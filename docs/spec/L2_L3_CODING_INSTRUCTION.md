@@ -81,27 +81,28 @@ are written once, in that parent. Each method keeps its own body. The author's c
 ```lm2
 math:
     sdl:
-        double:
-            x:
-                x :double
-                return: double
-                atan:
-                    return: c.SDL_atan(x)
-                sqrt:
-                    return: c.SDL_sqrt(x)
+        case:
+            double:
+                x:
+                    x :double
+                    return: double
+                    atan:
+                        return: c.SDL_atan(x)
+                    sqrt:
+                        return: c.SDL_sqrt(x)
 ```
 
 - A group is an ordinary Structure. Its direct DATA declares the inputs and, with `return`, the result. Its
   child Structures with code are the methods.
-- The group is named after the data it holds: after the argument types and names, as `double` and `x` here, or
+- The group is named after the data it holds: after the argument types and names, as the `double` branch under `case` and its `x` DATA owner here, or
   after the owner of the data. A group is never named after one of its methods. The names of groups are ordinary
   names of the graph; following a path through them calls nothing.
-- The lexical service root is `\`; its first separator is a dot, and later path steps use `\`. Bare `up` and
+- A leading `\` selects the lexical scope; graph path steps use adjacent `\`. Bare `up` and
   `node` remain ordinary user names. `length` is a method available everywhere. A field of a C layout record is not such a
   place: it keeps the name of the C field, `length` of the Lmx header included
   ([forms of the first build](#first-build-forms)).
 - Types, names, the order of the arguments and the presence and type of the result are kept as they were.
-- A method is called by its path: `math.sdl\double\x\sqrt(81.0)`. Actuals fill the places of this call in their
+- A method is called by its path: `math\sdl\case\double\x\sqrt(81.0)`. Actuals fill the places of this call in their
   written order; a named actual is written `x := 81.0`.
 - An input is not marked `required` merely because it has no default. `required` asks for an explicit actual at
   every call and is written only where the contract needs exactly that
@@ -196,8 +197,9 @@ Box:
 graph path such as `\x` in `run` reaches the source record
 ([`\`](../../html/LMX_semantics.en.md#node-context)).
 
-A recursive call keeps its own input after a deeper call returns. For instance, a tree traversal
-can use `item\@(Node\left)` and `item\@(Node\right)` on the same `item` across recursive calls.
+A recursive call keeps its own input after a deeper call returns. For a node with directly declared
+`left` and `right` fields, a tree traversal can use `item\left` and `item\right` on the same `item`
+across recursive calls.
 A call used as an actual may enter the same group. Evaluate demanded actuals once. Carry a place
 when aliasing or address identity requires it ([kernel contract](kernel-implementation.en.md#interpreter)).
 
@@ -208,12 +210,12 @@ LMX provides storage for returned locals automatically. `return: @x` preserves t
 A component gives its public methods short names at its own level, as the adapters do:
 
 ```lm2
-        SDL_double_x :: math.sdl\double\x
-        sqrt :@SDL_double_x @(math.sdl\double\x\sqrt)
+        SDL_double_x :: math\sdl\case\double\x
+        sqrt :@SDL_double_x @(math\sdl\case\double\x\sqrt)
 ```
 
 `Name :: DATA` names the signature of a group. A typed reference declares the public name and points at the
-method's body. A caller writes `math.sdl\sqrt(81.0)`; the body path `math.sdl\double\x\sqrt(81.0)` selects the
+method's body. A caller writes `math\sdl\sqrt(81.0)`; the body path `math\sdl\case\double\x\sqrt(81.0)` selects the
 same method. The reference keeps the actual parent of the body, so the DATA of the call is still the group
 ([signatures](../../html/LMX_semantics.en.md#fn-signature)).
 
@@ -698,7 +700,7 @@ The complete examples and named-order cases are in the
 
 The receiving declaration opts into contextual lookup. An ordinary caller field needs no modifier for reading or own-place filling. A direct contextual write to a selected caller place requires `context` on that source field and the same conditions that permit the corresponding lexical write. Without a visible receiving `context`, name resolution remains lexical and an ordinary empty input is not filled by a same-named caller field. The caller namespace overlays lexical sources only for names marked with `context`; the common resolver and ordinary place ownership remain unchanged.
 
-The `context` modifier requires a typed declaration. In `context: x :int` the type is explicit. In `context: x :T` it comes from the previously declared `T :lmx`. In `context: type(sample): x` it is the declared type of `sample`. Finding a same-named source never defines the type of `x`. Without the modifier, `x :T` and `type(sample): x` retain ordinary lexical visibility.
+The `context` modifier requires a typed declaration. In `context: x :int` the type is explicit. In `context: x :T` it comes from the previously declared `T :lmx`. In `context: x :type(sample)` it is the declared type of `sample`. Finding a same-named source never defines the type of `x`. Without the modifier, `x :T` and `x :type(sample)` retain ordinary lexical visibility.
 
 In the actual parent's DATA, `x` occupies an input position. In CODE it declares a local place. Signature matching, reflection and `partial` preserve the input position and its type requirement. [Types and binding](LMX_semantics.en.md#context-binding).
 

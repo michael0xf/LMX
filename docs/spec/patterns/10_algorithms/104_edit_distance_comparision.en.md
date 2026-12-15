@@ -125,8 +125,8 @@ EditWrite:
     return: int
     cell:
         throws: copy(@(EditCell\value\throws))
-        state\@\current[j] := EditCell\value(state west j)
-        return: state\@\current[j]
+        state\current[j] := EditCell\value(state west j)
+        return: state\current[j]
 
 EditRow:
     @: state previous
@@ -136,10 +136,10 @@ EditRow:
         throws: copy(@(FxSeqAllocate\make\throws)) copy(@(range\throws)) copy(@(foldl\throws)) copy(@(partial\throws)) ReceiverIndex
         state\previous := previous
         state\i := i
-        state\@\current := FxSeqAllocate\make([]int, length(state\@\right) + 1)
-        state\@\current[0] := i
-        foldl(range(1, length(state\@\right) + 1), (record(i)), partial(@(EditWrite\cell), (state)))
-        return: state\@\current
+        state\current := FxSeqAllocate\make([]int, length(state\right) + 1)
+        state\current[0] := i
+        foldl(range(1, length(state\right) + 1), (record(i)), partial(@(EditWrite\cell), (state)))
+        return: state\current
 
 EditDistance:
     @: left right same

@@ -194,7 +194,7 @@ While an expression awaits selection of a numeric representation, its numeral re
 
 When a direct initializer has a known destination type, the builder reads the original spelling under the admission rules and creates the destination's value record. A ready machine value keeps its actual type. In particular, consuming a ready C99 `double` uses the applicable admission or explicit conversion.
 
-A standalone occurrence of a number has its own name, the full literal spelling including radix notation and suffix. When the builder replaces the intermediate record with a numeric value, it explicitly transfers this binding to the new value address in the common name table. The spellings `7` and `0x7` are distinct keys even when their numeric values coincide. A [string key](#field-name-keys) such as `"0x7"` can supply a name. In `Numbers: 7 7` two slots have the same name `7`. The ordinary `(i)name` rule distinguishes occurrences. Their positions `Numbers[0]` and `Numbers[1]` also select them.
+A free numeric atom has its own name: the full spelling, including radix and suffix. `7` and `0x7` remain different names even when their numeric values coincide; a string key such as `"0x7"` follows the [common key rule](#field-name-keys). In `Numbers: 7 7` the two occurrences share the name `7` and use the ordinary `(i)name` selector; they can also be selected by `Numbers[0]` and `Numbers[1]`. This is not a transfer of a name from an intermediate record to a separate ready numeric record.
 
 For a standalone number obtained by computation the canonical spelling of the result supplies the name. Thus `2 + 2` gives the name `4`. A leaf with an explicit declaration keeps its name. For `x :int (2 + 2)` in `S` the path `S\x` selects the record `{int 4}` named `x`. Accessing a literal by name declares no frame variable. Dense Array elements retain the Array storage contract.
 
@@ -289,7 +289,7 @@ A semicolon follows its common rule inside a bounded body: `(1; 2)` and the body
 <a id="complete-source-graph"></a>
 The source graph holds Structures, their fields and retained comments. The role of a Structure determines whether it is read as data, a declaration, a method call or an expression. For example, `x :int calculate()` lets a reader inspect the call `calculate()` itself. Neither building the graph nor following the path to the call runs the method.
 
-A terminal primitive record has a compact representation. In `count :int 7`, the containing slot refers to the arena record for the initialized `int` value, and the name table associates `count` with the slot. Thus `S\count` selects the value itself. Ready pointer values have the same primitive treatment. Their declared pointer type and stored address remain distinguishable from the address of the pointer variable.
+A terminal primitive record has a compact representation. In `count :int 7`, the containing slot refers to the arena record for the initialized `int` value, and the name table associates `count` with the value address of that record. Thus `S\count` selects the value itself. Ready pointer values have the same primitive treatment. Their declared pointer type and stored address remain distinguishable from the address of the pointer variable.
 
 Forms used as calls, modifiers, `import`, `copy` and `merge` remain written Structures after their results have been obtained. Execution changes working places or produces explicit result values while preserving the program’s source graph.
 
@@ -2011,7 +2011,7 @@ A raw storage-address write uses the `[]@` view:
 destination[0] := source[0]
 ```
 
-This replaces the address stored in destination slot 0. The slot's own address and name stay unchanged; the pointed record is shared, not cloned or reparented. Subsequent named lookup follows the destination's original slot-name binding to its current target. This differs from `S\x := value`, which writes a declared value place while preserving its type.
+This replaces the address stored in destination slot 0. The slot's own address stays unchanged; the pointed record is shared, not cloned or reparented. Subsequent named lookup reads the name associated with the new stored value address. There is no separate slot name to preserve or register. This differs from `S\x := value`, which writes a declared value place while preserving its type.
 
 `S\(N)field` selects the Nth occurrence of that name. Index brackets and an explicit call of the exact method `` `[]` `` share preparation and select the same operation. The exact key bytes are `60 5B 5D 60`. Ordinary dense elements hold their declared T values.
 
@@ -2321,7 +2321,7 @@ Composition obtains fields from explicit sources. `copy` takes one structural so
 <a id="merge-two-forms"></a>
 #### 14.3.1. Shallow copying
 
-Copy transfers the address held in each source slot. It neither transfers the source slot's own address nor creates another copy of the pointed value record. The new slot has its own identity and name binding. Replacing that slot affects only it; an admitted mutation of the shared target is visible through every reference to that target.
+Copy transfers the address held in each source slot. It neither transfers the source slot's own address nor creates another copy of the pointed value record. The new slot has its own identity; the field name is read from the shared value address. Copying the reference creates no separate name binding for the receiving slot. Replacing that slot affects only it; an admitted mutation of the shared target is visible through every reference to that target.
 
 ```lmx
 Original:
@@ -3456,7 +3456,7 @@ Ordinary unmarked names use their lexical declarations. A receiving declaration 
 | --- | --- |
 | `context: x :int` | Declare an `int` place and permit contextual filling or binding. |
 | `context: x :T` | Use the type from an earlier `T :lmx` and allow the caller to supply the value. |
-| `context: type(sample): x` | Use the declared type of `sample` and allow the caller to supply the value. |
+| `context: x :type(sample)` | Use the declared type of `sample` and allow the caller to supply the value. |
 | `context: int: x y` | Apply the rule separately to both `int` inputs. |
 
 A `context` declaration always specifies a type. In DATA it occupies an argument position. In CODE it creates a local. A declaration in a lexical ancestor can supply an external place.
@@ -3545,7 +3545,7 @@ The selected binding remains stable within its scope. Replacing the source graph
 <a id="context-binding"></a>
 #### 17.3.5. Computed types and execution modes
 
-In `context: type(sample): x`, the expression `type(sample)` supplies the type. In `context: x :T`, an earlier `lmx` value `T` supplies it. The same requirement applies to an explicit argument and a value from the caller. The modifier alone supplies no type.
+In `context: x :type(sample)`, the expression `type(sample)` supplies the type. In `context: x :T`, an earlier `lmx` value `T` supplies it. The same requirement applies to an explicit argument and a value from the caller. The modifier alone supplies no type.
 
 Translation binds each name to a place or call input. [Native L2](#native-l2-addresses) receives addresses. In the example both reads have type `int`.
 

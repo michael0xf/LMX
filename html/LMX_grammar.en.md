@@ -201,7 +201,7 @@ Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal intege
 1.0 .5 1. 1e9 1.25e-3 1.0f 1.0L 0x1.8p+2 0x1p-4
 ```
 
-Whitespace separates neighboring numeric fields. Operator characters remain part of the common token stream: `1+2` contains two numbers and `+`. Numeric-looking text enclosed in backticks is an exact name.
+Whitespace separates neighboring numeric fields. A binary operation requires spaces on both sides: `1 + 2` is valid, whereas `1+2` violates the spelling rule even if its individual tokens are recognizable. Numeric-looking text enclosed in backticks is an exact name.
 
 **Where does a number end?** A dot followed by a digit begins a number even at the start of a line. Thus `.5` means one half. The pair `.(` begins a [depth modifier](#operation-depth), so the first number in `1.(2)+3` is `1`, while the first number in `1.+2` is `1.`.
 
@@ -733,7 +733,7 @@ x := 5
 
 Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` are recognized whole. The operation head retains its name and its body retains one or two operands. Thus `counter++` has head `++` and one field `counter`. A group such as `(a b)` remains one operand.
 
-Prefix `@` binds before postfix `@`, which binds before path `\`. Thus `@ptr@` means `(@ptr)@` and yields the value of `ptr`. To address the complete path result, write `@(S\field)`. Paths also require adjacency.
+Attached calls and indices bind before prefix `@`: `@encoded[i]` takes the address of the selected element, while `(@encoded)[i]` indexes the address already obtained. Prefix `@` binds before postfix `@`, which binds before path `\`. Thus `@ptr@` means `(@ptr)@` and yields the value of `ptr`. To address the complete path result, write `@(S\field)`. Paths also require adjacency. In `@make()[i()]`, both calls execute once; taking an address requires an addressable place.
 
 Built-ins retain their established relative precedence. Registered user operators have the highest expression-operator precedence. `linear(...)` retains its left-to-right contract. [Expression grouping](LMX_semantics.en.md#assignment-inside-expression).
 
@@ -822,9 +822,9 @@ The graph retains the written Structures and the links between them. The groupin
 <a id="paths"></a>
 ## 4. Composite heads
 
-### 4.1 The head before the colon
+### 4.1 A single declaration and its complete type
 
-A Frame's head can consist of several attached parts. The colon separates the entire head from the body:
+In the single form `name :TYPE value`, the colon touches the complete type. The field name precedes it; the optional value follows the type:
 
 ```lmx
 value :int 5
@@ -834,19 +834,19 @@ arrayPtr :@[]int
 matrix :[][3]int
 ```
 
-The first head is `int` with body `value := 5`. The second is `@int` with body `p := @value`. The remaining heads are `[]@int`, `@[]int` and `[][3]int`. Prefix order is preserved.
+The first declaration creates the direct field `value` of type `int`; the second creates `p` of type `@int`. Fields `pointers`, `arrayPtr` and `matrix` have requirements `[]@int`, `@[]int` and `[][3]int`. A single declaration introduces no intermediate field named after the type. Prefix order is preserved.
 
 In `int: a b c := 1` all three names have type `int`. Only `c` gets the initial value `1`. A comma separates short initializers, as in `int: x := 4, y := 5`. In a vertical block each assignment goes on its own line under the common `int:` head.
 
-The usual name rules apply to `int` and `Model`. In `(Model): p` the whole group precedes the colon. A complete type can be computed.
+An ordinary user Structure `Model: ...` declares a Structure, not variables of its type. A single declaration's complete requirement can come from a type variable or a computed expression:
 
 ```lmx
 T :lmx type(sample)
 x :T
-type(sample): y
+y :type(sample)
 ```
 
-In `x :T` the head refers to an already declared variable `T`. In `type(sample): y` the entire expression `type(sample)` is the head. In `type@(ptr)` the `@` touches `type` to request the type of the final pointer target. In `return: @(\right / 2)` the `@` precedes an expression and gives the address of its result.
+In `x :T`, the value of the already declared variable `T` supplies the type. In `y :type(sample)`, the complete expression `type(sample)` supplies the requirement. In `type@(ptr)`, the `@` touches `type` to request the type of the final pointer target. In `@(expression)`, the prefix requests the address of the whole expression's result; that result must denote an addressable place.
 
 ### 4.2 Attached groups
 
@@ -854,12 +854,12 @@ An attached round group can follow an `@` or `[]` prefix. It is retained with th
 
 ```lmx
 pointer :@(P)Model
-[](R)Model: array
-@(N)Lib\T: item
+array :[](R)Model
+item :@(N)Lib\T
 data :[](2)@(3)
 ```
 
-In `@(N)Lib\T` the group `(N)` specifies the pointer depth, and the [path](#field-paths-and-updates) `Lib\T` leads to the type `T`. Before the colon the last step of the path becomes the Frame head. Type analysis joins the earlier steps and the prefix to that head.
+In `@(N)Lib\T`, the group `(N)` specifies pointer depth, and the [path](#field-paths-and-updates) `Lib\T` leads to type `T`. In the declaration of `item`, the complete prefix and path belong to the requirement after `:`. The declared field is named `item`; the final step of its type path creates no extra field head.
 
 In `[](2)@(3)` each prefix has its own group. No base follows them. The usual expression rules apply inside these groups. The next chapter explains [how to read counts after a prefix](#dynamic-type-postfix).
 

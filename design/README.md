@@ -38,7 +38,19 @@ executors (code copies, controls, counters, inventories, OUTCOMES) stay under `d
 
 New designs go into the folder of their step; a new step gets a new folder and a row here.
 
-## Current author clarification: 2 December 2026
+## Current rules: 14 December 2026
+
+The [current rules and withdrawals](../lmx-dev/redesign/astra/01-LMX-rules.ru.md) govern the active targets of these
+designs. Single declarations use `name :TYPE value`; computed TYPE forms retain their complete written structure
+and obtain concrete descriptions in the evaluating frame. Array values follow ordinary argument/default filling.
+A leading `\` denotes lexical scope, postfix `@` dereferences, paths adjoin without spaces, and `(i)name` selects
+an occurrence. User operator forms are explicitly registered in `sys.operators`. Actual implementation and native
+acceptance are reported separately in the [migration status](../lmx-dev/redesign/astra/04-MIGRATION-STATUS.ru.md).
+
+The dated revisions and receipts below keep their original scope. Earlier syntax and intermediate design decisions
+are historical evidence wherever the current rules replace them.
+
+## Historical author clarification: 2 December 2026
 
 The current [Array, pointer and lmx-link revision](../docs/spec/REVISION_2026-12-02_ARRAYS.md)
 supersedes conflicting rules in the earlier designs and reviews below:

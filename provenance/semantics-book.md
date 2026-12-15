@@ -888,7 +888,7 @@ See [the argument and result conversion example](LMX_semantics_guide.en.md#messa
 <a id="correspondence-stability"></a>
 #### Сохранение установленного соответствия
 
-Принимающее место проверяет поданное значение по объявленному требованию. Именованные записи графа `S\x := value` и `S\(n)int\x := value` присваивают выбранное место значения и сохраняют его тип. Голое `x := value` пишет выбранное место кадра без публикации в исходный граф. Физическая запись storage использует сырое представление `[]@`: `slots[n] := p` заменяет адрес в слоте и сохраняет привязку имени к этому слоту. Действуют тип элемента Array, границы и время жизни выбранного режима; тип прежней адресуемой записи не переносится на новую цель. Транслятор, интерпретатор и нативный L3 сохраняют обычные проверки `satisfies`; нативный L2 не добавляет их автоматически. [Запись в граф](#graph-fragment-assignment).
+Принимающее место проверяет поданное значение по объявленному требованию. Именованные записи графа `S\x := value` и `S\(n)int\x := value` присваивают выбранное место значения и сохраняют его тип. Голое `x := value` пишет выбранное место кадра без публикации в исходный граф. Физическая запись storage использует сырое представление `[]@`: `slots[n] := p` заменяет адрес в слоте; последующий поиск имени читает имя новой адресуемой записи. Такая запись не создаёт отдельной привязки имени к слоту и не регистрирует имя. Действуют тип элемента Array, границы и время жизни выбранного режима; тип прежней адресуемой записи не переносится на новую цель. Транслятор, интерпретатор и нативный L3 сохраняют обычные проверки `satisfies`; нативный L2 не добавляет их автоматически. [Запись в граф](#graph-fragment-assignment).
 
 <a id="argument-compatibility-stage"></a>
 Трансляция проверяет сигнатуры, присваивания аргументов и обязательства, необходимые для корректного порождённого кода, включая записанные throw/catch. Она использует те же правила допуска, что и другие потребители. Одного имени известного метода недостаточно, чтобы доказать текущий тип изменяемой привязки.
@@ -1465,7 +1465,7 @@ Holder:
 
 ```text
 Context:
-    int: n
+    n :int
     return: int
     put:
         return: n
@@ -1746,7 +1746,7 @@ int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 ### Запись в чистый граф и физическая запись
 
 <a id="receiver-replacement"></a>
-Чистый граф сохраняет примитивные листья `{type value}` и все записанные Structure методов/групп. Именованный путь выбирает объявленное место значения поля; сырое представление `[]@` выбирает слот storage с адресом. `S\x := 0` пишет объявленное значение x. При `slots :@[]@ @S` запись `slots[n] := replacementAddress` заменяет хранимый указатель, оставляя имя слота при его прежнем адресе. Для дальнейшего использования результата как графа LMX замена должна адресовать допустимую запись значения в арене; произвольный сырой указатель или null не принимается молча как материал графа lmx.
+Чистый граф сохраняет примитивные листья `{type value}` и все записанные Structure методов/групп. Именованный путь выбирает объявленное место значения поля; сырое представление `[]@` выбирает слот storage с адресом. `S\x := 0` пишет объявленное значение x. При `slots :@[]@ @S` запись `slots[n] := replacementAddress` заменяет хранимый указатель; поиск имени в графе использует имя по новому адресу значения. Эта сырая запись не переносит и не регистрирует имя. Для дальнейшего использования результата как графа LMX замена должна адресовать допустимую запись значения в арене; произвольный сырой указатель или null не принимается молча как материал графа lmx.
 
 Присваивание сохраняет тип выбранного места. Для записи в существующее место при выполнении CODE служит `:=`. Транслятор, интерпретатор и нативный L3 применяют обычный допуск; нативный L2 не добавляет автоматические проверки типа/границ. Эта явная запись в граф не проверяет модификаторы привязки исполнения у исходного объявления: `D\const\value := 8` меняет инициализированное int-значение под записанной const-структурой, тогда как голое `value := 8` обязано учитывать const кадра. Обычное nullable-поле указателя может получить `D\fptr := 0` по обычному адресному допуску. `S\p := @x` сохраняет адрес x в значении p без изменения типа p. RHS потребляется по Expression-договору присваивания, а групповая запись сохраняет свой [поэлементный договор](#group-assign).
 
@@ -1757,7 +1757,7 @@ int: normal := 2 + 3 * 4, sequential := linear(2 + 3 * 4)
 
 Запись в чистый граф `S\novalue := 5` невозможна: места под значение в такой записи нет, тип присваиванием не меняется, и её отклоняют транслятор и интерпретатор. Такая запись нарушала бы печать чистого графа `sys.toLmx`. Запись в чистый граф возможна в поле, объявленное со значением: при `struct: i :int -1` запись `struct\i := 0` кладёт значение в запись `{type value}`. То же относится к не-Array объявлениям, допускающим отсутствие значения. Array всегда имеет дескриптор экземпляра в value; значения отдельных элементов могут быть ещё не инициализированы.
 
-Физическая запись через допущенное представление `[]@` может заменить хранимый адрес неинициализированной записи адресом другой допустимой записи. Это замена слота, а не присваивание отсутствующему payload прежней записи. Прежняя запись не меняется и не клонируется; имя слота назначения сохраняется. Вычисляемое объявление `i :int f()` остаётся Structure int, а не инициализированным int-листом; `struct\i := 5` отклоняется по общим правилам именованного места и допуска.
+Физическая запись через допущенное представление `[]@` может заменить хранимый адрес неинициализированной записи адресом другой допустимой записи. Это замена слота, а не присваивание отсутствующему payload прежней записи. Прежняя запись не меняется и не клонируется; имя поля читается по новому хранимому адресу значения, без отдельного имени слота назначения. Вычисляемое объявление `i :int f()` сохраняет написанное вычисление, а не инициализированный int-лист; `struct\i := 5` отклоняется по общим правилам именованного места и допуска.
 
 Если замена исходного материала требует нового машинного кода, применяется существующая [граница компиляции и перезапуска endturn](#explicit-compilation). Замена не стирает полный граф и не создаёт альтернативного исполняемого представления, и никакой автоматический механизм отслеживания правок не вводится.
 
@@ -2222,7 +2222,7 @@ If `put` is already defined as a callable Structure, the following declaration o
 
 ```text
 Context:
-    int: n
+    n :int
     return: int
     put:
         return: n
@@ -2522,7 +2522,7 @@ and the translator and the interpreter reject it. Such a write would break the p
 `struct: i :int -1`, `struct\i := 0` stores the value into the `{type value}` record. The same holds for any
 non-Array declaration whose type admits absence. Array declarations always create their instance descriptors in value; element values may still be uninitialized.
 
-A physical write through an admitted `[]@` view can replace the stored address of an uninitialized record with the address of a different valid record. That is slot replacement, not assignment into the missing payload of the old record. The old record is not mutated or cloned, and the destination slot retains its name. A computed declaration `i :int f()` remains the Structure int, not an initialized int leaf; `struct\i := 5` is rejected under the ordinary named-place/admission rules.
+A physical write through an admitted `[]@` view can replace the stored address of an uninitialized record with the address of a different valid record. That is slot replacement, not assignment into the missing payload of the old record. The old record is not mutated or cloned; the field name is read from the new stored value address, without a separate name for the destination slot. A computed declaration `i :int f()` retains the written computation rather than an initialized int leaf; `struct\i := 5` is rejected under the ordinary named-place/admission rules.
 
 If replacing source material requires new machine code, the existing
 [compilation and endturn restart boundary](#explicit-compilation) applies. Replacement does not erase
@@ -3062,7 +3062,7 @@ chosen :@SelectSignature @(First\select)
 
 В CODE `chosen(text := "x", count := 3)` отображает text на позицию 2 (`s`) и count на позицию 1 (`n`) и возвращает 3. Прямой вызов `First\select(s := "x", n := 3)` также допустим. Прямой вызов `Reordered\select(count := 3, text := "x")` может быть допустим, но присваивание этого вызываемого `chosen` завершается ошибкой: `[Array<char>, int]` не совпадает с `[int, Array<char>]`. Если бы оба типа были `int`, переименованные или переставленные метки не изменили бы позиционного отображения: публичные `a=1, b=2` по-прежнему попадают в позиции кандидата 1 и 2.
 
-В `context: x :T` при ранее объявленном `T :lmx` тип `x` задаёт значение `T`. При `context: type(sample): x` его задаёт объявленный тип `sample`. Сигнатура, отражение и `partial` сохраняют требование и позицию `x` в DATA. Если требование ещё не вычислено, оно остаётся связанным с выражением типа. Обнаружение одноимённого значения у вызывающего не заменяет вычисление этого выражения. Разрешение контекстного поиска не входит в тождество типа вызываемой структуры.
+В `context: x :T` при ранее объявленном `T :lmx` тип `x` задаёт значение `T`. При `context: x :type(sample)` его задаёт объявленный тип `sample`. Сигнатура, отражение и `partial` сохраняют требование и позицию `x` в DATA. Если требование ещё не вычислено, оно остаётся связанным с выражением типа. Обнаружение одноимённого значения у вызывающего не заменяет вычисление этого выражения. Разрешение контекстного поиска не входит в тождество типа вызываемой структуры.
 
 Сопоставление сигнатур извлекает форму типа; оно не переносит из шаблона ни значений по умолчанию, ни требований обязательности, ни throw, ни политики выполнения. `StepSignature :: (step :int 1)` описывает один вход int и отсутствие результата, но его 1 не становится значением по умолчанию кандидата. Совместимый кандидат с обязательным входом может отвергнуть опущенный фактический аргумент, несмотря на положительное сопоставление сигнатур; скрытое автозаполнение не может спасти его во время выбора. После явной подстановки неявное связывание использует реальные имена кандидата, его объявления и принимающее разрешение `context`, а не метки сигнатуры. Положительное сравнение сигнатур никогда не доказывает идентичность алгоритмов или допустимость каждого будущего набора фактических аргументов.
 
@@ -3651,7 +3651,7 @@ chosen :@SelectSignature @(First\select)
 
 In CODE, `chosen(text := "x", count := 3)` maps text to position 2 (`s`) and count to position 1 (`n`), and returns 3. Direct `First\select(s := "x", n := 3)` is also valid. Direct `Reordered\select(count := 3, text := "x")` can be valid, but assigning that callable to `chosen` fails: `[Array<char>, int]` does not match `[int, Array<char>]`. If both types were `int`, renamed or swapped labels would not change the positional map: public `a=1, b=2` still reaches candidate positions 1 and 2.
 
-In `context: x :T` with a preceding declaration `T :lmx`, the value of `T` specifies the type of `x`. In `context: type(sample): x` it is the declared type of `sample`. Signature processing, reflection and `partial` retain the requirement and position of `x` in DATA. A pending requirement stays bound to its type expression. Finding a same-named caller value does not replace evaluation of that expression. Context lookup permission is independent of callable type identity.
+In `context: x :T` with a preceding declaration `T :lmx`, the value of `T` specifies the type of `x`. In `context: x :type(sample)` it is the declared type of `sample`. Signature processing, reflection and `partial` retain the requirement and position of `x` in DATA. A pending requirement stays bound to its type expression. Finding a same-named caller value does not replace evaluation of that expression. Context lookup permission is independent of callable type identity.
 
 Signature matching extracts a type shape; it transfers no defaults, requiredness, throws or execution policy from the template. `StepSignature :: (step :int 1)` describes one int input and no result, but its 1 does not become a default of the candidate. A compatible candidate with a required input can reject an omitted actual despite positive signature match; hidden autofill cannot rescue it during selection. After explicit supply, implicit binding uses the candidate's real names, declarations and receiving `context` policy, not the signature labels. A positive signature comparison never proves identical algorithms or admissibility of every future actual set.
 
@@ -3947,7 +3947,7 @@ The key observations B01–B08, B11–B15, B18–B21 and C01/C17 are checked for
 | `context: x :int` | `x` имеет тип `int` |
 | `context: int: x y` | У `x` и `y` тип `int`. Поиск для каждого имени независим |
 | `context: x :T` | Тип задаёт значение ранее объявленной переменной `T :lmx` |
-| `context: type(sample): x` | У `x` объявленный тип переменной `sample` |
+| `context: x :type(sample)` | У `x` объявленный тип переменной `sample` |
 
 Объявление в DATA фактического `parent(C)` задаёт обычные позиции аргументов. Объявление в исполняемом CODE вводит собственное место при достижении. Видимое объявление в более далёком лексическом предке может быть внешним для этого вызова. Разные одноимённые объявления на одном лексическом уровне сохраняются раздельно; когда рассматриваемый набор содержит несколько совпадений, имя без номера неоднозначно и требуется `(i)`.
 
@@ -4404,7 +4404,7 @@ The `context` modifier on a receiving declaration permits lookup of a same-named
 | `context: x :int` | `x` has type `int` |
 | `context: int: x y` | Both `x` and `y` have type `int`. Each name is looked up independently |
 | `context: x :T` | The previously declared `T :lmx` supplies the type through its value |
-| `context: type(sample): x` | `x` has the declared type of `sample` |
+| `context: x :type(sample)` | `x` has the declared type of `sample` |
 
 A declaration in DATA of the actual `parent(C)` supplies ordinary argument positions. A declaration reached in CODE introduces locals of that invocation. A visible declaration in a more distant lexical ancestor may be external to this invocation. Distinct declarations with the same name at one lexical level remain separate; a bare-name use is ambiguous when its considered set contains more than one, and explicit `(i)` selects one.
 
@@ -7218,7 +7218,7 @@ This matrix states acceptance requirements. A documentation edit or successful b
 <a id="edit-api-source-conflicts"></a>
 ### Unresolved conflicts
 
-If an application form conflicts with the current general LMX contract, resolve it through that common contract; do not add an adapter workaround. If a genuine contradiction remains, identify both current rules and a minimal distinguishing example. Historical examples do not restore executable `fn`/`sub`, dirty publication, source-graph rewriting, or an operand registry.
+If an application form conflicts with the current general LMX contract, resolve it through that common contract; do not add an adapter workaround. If a genuine contradiction remains, identify both current rules and a minimal distinguishing example. Historical examples do not restore executable `fn`/`sub`, dirty publication or hidden source-graph rewriting. User operator forms are explicitly registered in `sys.operators` under the current contract.
 
 <a id="edit-api-non-goals"></a>
 ### Non-goals

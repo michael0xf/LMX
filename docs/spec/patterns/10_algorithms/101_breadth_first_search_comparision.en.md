@@ -120,12 +120,12 @@ BfsVisit:
     return: int
     next:
         throws: copy(@(foldl\throws)) copy(@(partial\throws)) Stop ReceiverIndex
-        if: state\int\head = state\int\tail
+        if: state\head = state\tail
             throw: Stop()
-        vertex :int state\@\queue[state\int\head]
-        state\int\head += 1
-        state\int\nextDistance := state\@\distance[vertex] + 1
-        state\int\tail := (foldl(state\@\graph[vertex], (record(state\int\tail)), partial(@(BfsDiscover\run), (state))))@
+        vertex :int state\queue[state\head]
+        state\head += 1
+        state\nextDistance := state\distance[vertex] + 1
+        state\tail := (foldl(state\graph[vertex], (record(state\tail)), partial(@(BfsDiscover\run), (state))))@
         return: vertex
 
 BfsFunctional:

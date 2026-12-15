@@ -36,12 +36,12 @@ FxLambdaMiddleEngine:
     run:
         throws: copy(@(FxThrows\retry))
         @: activeState := state, activeFrame := frame
-        k :int length(activeState\@\prefix)
+        k :int length(activeState\prefix)
         @:
             value := FxFrameRead\read(activeFrame 0)
-            captured := FxCaptureOne\capture(activeState\@\info\inputTypes[k], value)
-            next := FxAppend\append(activeState\@\prefix, FxOne\make(captured))
-        return: activeState\@\stageBuilder(operation := activeState\target, info := activeState\@\info, prefix := next)
+            captured := FxCaptureOne\capture(activeState\info\inputTypes[k], value)
+            next := FxAppend\append(activeState\prefix, FxOne\make(captured))
+        return: activeState\stageBuilder(operation := activeState\target, info := activeState\info, prefix := next)
 ```
 
 ### FxLambdaStages
@@ -74,9 +74,9 @@ FxLambdaStages:
             contract := FxSignatures\make(ownInputs ownResult)
             state := (merge(@FxCurryState, ()))
         state\target := operation
-        state\@\info := info
-        state\@\prefix := prefix
-        state\@\stageBuilder := @(FxLambdaStages\build)
+        state\info := info
+        state\prefix := prefix
+        state\stageBuilder := @(FxLambdaStages\build)
         policy :@ FxSourcePolicy\make(operation, FxIndices\make(k count), FxIndices\make(0 k), prefix, FxIndices\make(k + count, n - k - count))
         return: FxWrap\make(contract engine state failures policy)
 ```

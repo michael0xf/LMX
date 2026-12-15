@@ -1,0 +1,458 @@
+{
+  "format": "lmx.docs-removed-forms-review.v1",
+  "revision": "2026-12-14",
+  "revision_name": "astra-docs-removed-forms-2026-12-14",
+  "base_commit": "06268bfb404ea31d945a29b22df7b5c3dd69d302",
+  "authoritative_input": "git archive --format=tar 06268bfb404ea31d945a29b22df7b5c3dd69d302 docs/spec",
+  "authoritative_input_sha256": "9124f4b852ba41044c73179bc171189a4b7e01c24d2a435938e4c7f1181da73c",
+  "scope": "Documentation, source examples, metadata expectations, generated example mirrors and MCP documentation catalogue response budgets. No kernel/bootstrap implementation or kernel-3 historical-oracle changes; no commit or push.",
+  "review_sources": [
+    {
+      "path": "lmx-dev/review/haiku/2026-12-14-removed-forms-census.md",
+      "sha256": "5a3bee63bea05d51c081ee38c16546d796b212e21ad02817ab93ca6f8b2df1c6"
+    },
+    {
+      "path": "lmx-dev/review/fable/2026-12-14-removed-forms.md",
+      "sha256": "71d1e155365ed9dd0230cdb9c489ebf2221e52656453da5659be13bfee0f8535"
+    }
+  ],
+  "authority": {
+    "path": "lmx-dev/redesign/astra/01-LMX-rules.ru.md",
+    "sha256": "46d1593ffe5125236028d21566c458ea493ae0d8c2382f3dc8670aef0f36101a",
+    "numeric_handoff_commits": [
+      "e9a902b5d837816f9992bb958a44d8c4d36ba0b0",
+      "4a270f22e91ebe95c12c941525f69cad2d62ee30"
+    ]
+  },
+  "changes": {
+    "direct_field_path_fixes_in_repeated_listings": 56,
+    "repeated_lmx_listings": 10,
+    "algorithm_fragment_mirrors": 6,
+    "fn_uninit_record_paths": 10,
+    "single_c_pointer_declarations_in_two_tools": 17,
+    "address_adjacency_tokens_in_register_tool": 147,
+    "pattern_json_lexical_note_fixes": 11,
+    "acceptance_cases_updated": 24,
+    "acceptance_leaf_strings_updated": 33,
+    "adapter_acceptance_expected_strings_updated": 1,
+    "new_language_decisions": false,
+    "mcp_catalogue_budget_updates": {
+      "types.postfix": 5000,
+      "runtime.agent_api": 5000,
+      "kernel.interpreter_jit": 4000,
+      "expression.operator_forms": 5000
+    }
+  },
+  "checks": {
+    "doc_examples": {
+      "merge": {
+        "active_texts": 493,
+        "active_places": 1084,
+        "file_places": 358,
+        "block_places": 726,
+        "unchanged_baseline_texts": 490,
+        "new_active_texts_since_baseline": 3,
+        "retired_baseline_texts": 11,
+        "retired_texts_all_known_revisions": 11,
+        "removed_source_identities": 2162,
+        "new_ids_ever_allocated_since_baseline": 3,
+        "p0_recorded_not_rerun": {
+          "-": 489,
+          "0": 4
+        },
+        "classes": {
+          "не проверен": 489,
+          "-": 4
+        },
+        "kinds": {
+          "fragment": 493
+        },
+        "traceability_rows": 22,
+        "new_ids_allocated_this_run": 0
+      },
+      "verification": {
+        "status": "PASS",
+        "errors": [],
+        "active_texts": 493,
+        "active_places": 1084,
+        "file_places": 358,
+        "block_places": 726,
+        "retired_texts": 11,
+        "parser_or_runtime_executed": false,
+        "snapshot_sha256": "f513984e269ce21b3506b18417026d93b15d15bba9b430c3d624685eea458cbb"
+      }
+    },
+    "spec_revision_examples": {
+      "fixtures": 154,
+      "source_places": 228,
+      "fixture_kinds": {
+        "fragment": 154
+      },
+      "retired_fixtures": 2,
+      "issues": 0
+    },
+    "site_examples": {
+      "status": "PASS",
+      "places": 10908,
+      "distinct": 3340,
+      "new_mirrors": 2662,
+      "sections": {
+        "examples": 108,
+        "paired": 225,
+        "patterns": 498,
+        "negative": 17,
+        "language": 172,
+        "fragments": 469,
+        "libraries": 181,
+        "groups": 1670
+      },
+      "function_groups": 1570,
+      "group_examples": 1670,
+      "group_displays": 6680,
+      "call_forms": 131134,
+      "reference_pages": 860,
+      "changed": 0,
+      "differences": [],
+      "unreferenced": []
+    },
+    "draft_examples": {
+      "schema": "lmx-draft-examples-static-sync-v1",
+      "status": "STATIC_SYNC_PASS",
+      "scope": "exact byte mirrors, explicit source set, literal DATA declarations/arity, aliases, authority links, and NOT_RUN markers only",
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "canonical_sources": 8,
+      "byte_mirrors": 8,
+      "written_callable_mappings": 38,
+      "alias_mappings": 1,
+      "pending_cases": 44,
+      "cases_per_source": {
+        "c_sqrt_wrapper": 6,
+        "map_messages": 3,
+        "map_tags": 8,
+        "p0_cases": 5,
+        "p0_integration": 13,
+        "runtime_ask": 2,
+        "runtime_messages": 5,
+        "runtime_table": 2
+      },
+      "errors": [],
+      "input_sha256": {
+        "docs/com.mtk.map/README.md": "b84c9df0ee4624821c07ab235995b5aa07f0d56d8169dddd2ad61d44330018e3",
+        "docs/com.mtk.map/examples/message_case.lmx": "2b9be308f2585efc8516fe7423e3d41da0efb42352779eb1b7d28033e3899032",
+        "docs/com.mtk.map/examples/tag_cases.lmx": "5ec5cabc42f8121df29956d957589f95af7c73eb857c9a5ed31c8b9037446290",
+        "docs/com.mtk.map/p0/README.md": "eb2bfc2788a138e210024a2e1656334880bebe1a6af401ae7468f6c8d6e7e84d",
+        "docs/com.mtk.map/p0/cases.lmx": "da0aeab76a8a5073e8109a51f89c46c64da4a1807bfff5255025decba9f71808",
+        "docs/com.mtk.map/p0/example.lmx": "e66e3ea51ccc11a8af7448432eea82edbb46f26bc1349c57701a5476c9e128ae",
+        "docs/com.mtk.map/validation/README.md": "19222beb5c420399b63017b1f6be50c4a39ca878dc1bd3bdeadd5b2b6fc2762a",
+        "docs/com.mtk.map/validation/p0_cases.json": "fd9091ec834cfea30cf1e5422bce177d93746ab51f67913abe237a3f8a797a9c",
+        "docs/com.mtk.map/validation/tag_cases.json": "cba9cba2f8b1fb027593a56611d70ba55f0712c774682cf83accd5ddfaa257d9",
+        "docs/core_catalog/ARCHITECTURE.ru.md": "9e152ba0541deead852906c1b1ef40c95e6ff656dd3f23770cda1d4037c28be4",
+        "docs/core_catalog/core/wrapper_examples.lm2": "679abcc9720551e6c2994ca8a1fba050db189a80380581af2ce364d86ab223d1",
+        "docs/runtime_server/ACCEPTANCE.md": "87c93c2e280712a385fae9a6a18edd480095e6d4e6515e8dc435eba59e5b85e8",
+        "docs/runtime_server/API.md": "ee08792b4dc49ccf6154ec308aae064496ff1a80796752698b7d6b8d393bf9f7",
+        "docs/runtime_server/examples/01_table_and_tree.lmx": "ec9ba41e180bbb2cd373cfd9c94491ef0e6141ec1f64aa61adcbecc773b102f7",
+        "docs/runtime_server/examples/02_user_ask.lmx": "ee1487b034eccdac7f199af60423199eddc55bd7cc6e7df6bec2ab53ad1c16ec",
+        "docs/runtime_server/examples/03_local_messages.lmx": "92e67419a75f4d766a0a1e2cf78fa9fcf03ba5ba5f0dc667d8d52bdaef494415",
+        "docs/spec/LMX_semantics.en.md": "aada82516ddc70f174abbc8b18a0d4b055a50c5ad2f8b8ddcfaa06b464707577",
+        "tests/draft_examples/README.md": "77684deaf580fb45e358828b40e90cab3c706ddf45e12aeedc7ad42d4fe63f37",
+        "tests/draft_examples/cases.json": "2382e8a86e51476b8251750dbe9b83c9d628c7e146896d797a1358158b073710",
+        "tests/draft_examples/check_sync.py": "64bd56ba26ac35cc1b462fb476a74476852ca0161e046a923273c717ea082562",
+        "tests/draft_examples/src/com.mtk.map/examples/message_case.lmx": "2b9be308f2585efc8516fe7423e3d41da0efb42352779eb1b7d28033e3899032",
+        "tests/draft_examples/src/com.mtk.map/examples/tag_cases.lmx": "5ec5cabc42f8121df29956d957589f95af7c73eb857c9a5ed31c8b9037446290",
+        "tests/draft_examples/src/com.mtk.map/p0/cases.lmx": "da0aeab76a8a5073e8109a51f89c46c64da4a1807bfff5255025decba9f71808",
+        "tests/draft_examples/src/com.mtk.map/p0/example.lmx": "e66e3ea51ccc11a8af7448432eea82edbb46f26bc1349c57701a5476c9e128ae",
+        "tests/draft_examples/src/core_catalog/wrapper_examples.lm2": "679abcc9720551e6c2994ca8a1fba050db189a80380581af2ce364d86ab223d1",
+        "tests/draft_examples/src/runtime_server/01_table_and_tree.lmx": "ec9ba41e180bbb2cd373cfd9c94491ef0e6141ec1f64aa61adcbecc773b102f7",
+        "tests/draft_examples/src/runtime_server/02_user_ask.lmx": "ee1487b034eccdac7f199af60423199eddc55bd7cc6e7df6bec2ab53ad1c16ec",
+        "tests/draft_examples/src/runtime_server/03_local_messages.lmx": "92e67419a75f4d766a0a1e2cf78fa9fcf03ba5ba5f0dc667d8d52bdaef494415"
+      },
+      "limitations": [
+        "The outline scanner is not P0 and does not decide LMX validity, TYPE, effects, ownership, or callback admission.",
+        "Declared arity counts written immediate DATA fields. It is not the number of mandatory actuals; ordinary defaults/lexical DATA binding and explicit-actual provenance for required remain production-language work.",
+        "All expected observations are pending. No LMX/native test harness or passing production receipt is supplied."
+      ]
+    },
+    "metadata_tests": {
+      "count": 12,
+      "result": "PASS",
+      "log": "catalog-data-after.stderr.log"
+    },
+    "acceptance_metadata_preserved": [
+      {
+        "path": "docs/spec/patterns/LMX_Fn_Receivers/tests/uploaded_spec_acceptance.json",
+        "leaf_changes": 33,
+        "all_non_case_expected_values_unchanged": true
+      },
+      {
+        "path": "docs/spec/patterns/LMX_Fn_Receivers/tests/adapter_acceptance.json",
+        "leaf_changes": 1,
+        "all_non_case_expected_values_unchanged": true
+      }
+    ],
+    "source_strings_comments_preserved": [
+      {
+        "path": "docs/spec/comparision/SBCL_comparison/tools/verify_manifest.lm2",
+        "strings_and_comments_byte_equal": true,
+        "preserved_token_count": 35
+      },
+      {
+        "path": "docs/spec/tools/register_expression_slices_examples.lm2",
+        "strings_and_comments_byte_equal": true,
+        "preserved_token_count": 214
+      }
+    ],
+    "mcp_rules": {
+      "transport": "MCP stdio",
+      "server": "Python",
+      "rulesVerified": 104,
+      "compilerWindow": "closed",
+      "sourceChecks": {
+        "name": "python-bootstrap",
+        "automaticRoots": [
+          "src/",
+          "lmx-dev/"
+        ],
+        "producer": "lmx-dev/bootstrap/bootstrap.py",
+        "configured": true,
+        "legacyPermitRequired": false,
+        "executesProgram": false,
+        "phases": {
+          "syntax": "Python bootstrap syntax",
+          "static": "Python bootstrap validation (C lowering in memory)",
+          "translate": "Python bootstrap C translation"
+        },
+        "defaultSyntax": "current JS parser, outside this explicit bootstrap route",
+        "modelStatus": "partial repair: source spelling and direct declarations; full kernel-3 graph/runtime acceptance pending",
+        "coverage": "The temporary bootstrap subset, not the complete language or a kernel self-build.",
+        "lock": "build/lmx_dev/machine.lock.d",
+        "pipelineBusy": false
+      },
+      "historicalEntriesExplicitlyIncluded": true,
+      "programsExecuted": false
+    },
+    "source_syntax": {
+      "parser": "lmx-dev/js-parser",
+      "profile": "repair-2026-12-14",
+      "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+      "results": [
+        {
+          "source": "docs/core_catalog/signatures/examples/usage.lm2",
+          "status": "parsed",
+          "statements": 21,
+          "tokens": 162,
+          "errors": [],
+          "unsupported": []
+        },
+        {
+          "source": "docs/spec/comparision/SBCL_comparison/tools/verify_manifest.lm2",
+          "status": "parsed",
+          "statements": 278,
+          "tokens": 1738,
+          "errors": [],
+          "unsupported": []
+        },
+        {
+          "source": "docs/spec/tools/register_expression_slices_examples.lm2",
+          "status": "parsed",
+          "statements": 1005,
+          "tokens": 7343,
+          "errors": [],
+          "unsupported": []
+        },
+        {
+          "source": "docs/spec/patterns/LMX_Fn_Receivers/examples/fn_and_assignment.lmx",
+          "status": "partial",
+          "statements": 126,
+          "tokens": 862,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 38,
+              "column": 19
+            }
+          ]
+        }
+      ]
+    },
+    "source_syntax_baseline": {
+      "parser": "lmx-dev/js-parser",
+      "profile": "repair-2026-12-14",
+      "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+      "results": [
+        {
+          "source": "docs/spec/patterns/LMX_Fn_Receivers/examples/fn_and_assignment.lmx@06268bfb4",
+          "status": "partial",
+          "statements": 126,
+          "tokens": 882,
+          "errors": [],
+          "unsupported": [
+            {
+              "phase": "expression",
+              "message": "unsupported expression start '::'",
+              "line": 38,
+              "column": 19
+            }
+          ]
+        }
+      ]
+    },
+    "bootstrap_regression": {
+      "command": "python3 -B lmx-dev/bootstrap/tests/test_repair_20261214.py -v",
+      "exitCode": 0,
+      "tests": 17,
+      "nativeTests": 7,
+      "nativeExecutions": 8,
+      "skipped": 0,
+      "durationSeconds": 0.915,
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "compiler": "/usr/bin/cc",
+      "compilerVersion": "cc (Debian 14.2.0-19) 14.2.0"
+    },
+    "pattern_publication": {
+      "groups": 8,
+      "records": 95,
+      "source_mirrors": 285,
+      "status": "PASS"
+    },
+    "algorithm_publication": {
+      "records": 9,
+      "changed_files_after_regeneration_check": 0
+    },
+    "source_assembly": {
+      "parts": 54,
+      "lines": 11123,
+      "methods": 216,
+      "variants": 228,
+      "assertions_prepared": 226,
+      "errors": [],
+      "lmx_execution": false
+    }
+  },
+  "preservation": {
+    "protectedArchitectureBlob": "321efb66a36d14b2312e1c263e60d2fcdcf07a66",
+    "protectedSections": [
+      {
+        "anchor": "name-identity",
+        "unchanged": true,
+        "bytes": 2713,
+        "sha256": "4856758857cf25476fddd9733e22644f21da4afae3de106a4a2c1ace4c5b992f"
+      },
+      {
+        "anchor": "frame-type-lifetime",
+        "unchanged": true,
+        "bytes": 1555,
+        "sha256": "c2978c760826471b7946cf330750c482e55ec3f8eb280536009c69c218360a98"
+      }
+    ],
+    "incomingP5NumericTextPreserved": true,
+    "READ_ME_original_lines_preserved": true,
+    "source_and_history": {
+      "base_commit": "06268bfb404ea31d945a29b22df7b5c3dd69d302",
+      "raw_f5_lines": 3,
+      "active_f5_lines_in_checked_extensions": 0,
+      "preserved_historical_f5": [
+        {
+          "path": "docs/spec/REVISION_2026-11-26.md",
+          "line": 17,
+          "text": "[][][]int: arr"
+        },
+        {
+          "path": "docs/spec/REVISION_2026-11-26.md",
+          "line": 43,
+          "text": "@int(2): ptr_to_ptr"
+        },
+        {
+          "path": "docs/spec/reviews/2026-12-02-drafts/DOCS_DRAFTS.md",
+          "line": 81,
+          "text": "@: result (copy(Model))"
+        }
+      ],
+      "implementation_notes_historical_suffixes": [
+        {
+          "file": "docs/spec/implementation-notes.ru.md",
+          "from_heading": "## 7.",
+          "unchanged": true,
+          "sha256": "105cb37626c8fe0721883a40f4917143cfb5414356b511221cd5443d345a7efb"
+        },
+        {
+          "file": "docs/spec/implementation-notes.en.md",
+          "from_heading": "## 7.",
+          "unchanged": true,
+          "sha256": "b5d468b14a4dec4279a39836f45ef07f24aaca6b13c47090e86a0339162f03d6"
+        }
+      ],
+      "restoration_active_hashes_refreshed": [
+        "lmx-dev/bootstrap/README.md",
+        "lmx-dev/kernel-3/README.md",
+        "lmx-dev/review/README.md"
+      ],
+      "restoration_source_hashes_preserved": true,
+      "limitations": "Lexical spelling census, not semantic validation; JSON case prose separately reviewed, all kernel/bootstrap test inputs excluded from this docs-only correction."
+    },
+    "existing_global_audit_byte_findings": {
+      "byte_finding_count": 235,
+      "unique_files": 235,
+      "findings_by_message": {
+        "Byte order mark in an authored document": 235
+      },
+      "files_by_extension": {
+        ".md": 3,
+        ".txt": 232
+      },
+      "byte_equal_files": 235,
+      "sha256_equal_files": 235,
+      "changed_or_untracked_intersection": [],
+      "mismatches": []
+    }
+  },
+  "pending_code_and_oracles": {
+    "source": "kernel3-oracles-and-test-triage.json",
+    "census_meaning": {
+      "countedRevision": "ec98eadfb",
+      "referenceF5ClassA": 10048,
+      "classification": "By case block; not line-by-line semantic verification",
+      "allReferenceFiles": 12,
+      "allReferenceLines": 41443,
+      "historicalOracles": 14,
+      "censusIsNotRuntimeEvidence": true
+    },
+    "normalized_type_expectations": [
+      {
+        "path": "lmx-dev/kernel-3/tests/s3a-machine-reference.txt",
+        "matches": 12,
+        "consumers": [
+          "s3a_machine.lm2"
+        ]
+      },
+      {
+        "path": "lmx-dev/kernel-3/tests/typing-reference.txt",
+        "matches": 11,
+        "consumers": [
+          "typing.lm2"
+        ]
+      },
+      {
+        "path": "lmx-dev/kernel-3/tests/static-reference.txt",
+        "matches": 2,
+        "consumers": [
+          "static.lm2"
+        ]
+      }
+    ],
+    "warning": "Raw candidate counts are not counts of confirmed defects. No historical reference was recaptured or manually replaced."
+  },
+  "core_catalog_node_matches": {
+    "count": 19,
+    "classification": "8 declared DATA node path segments, 10 foreign help JSON newline escapes and 1 C-header comment match; none is a removed lexical prefix."
+  },
+  "runtime_scope": "The 17-test bootstrap regression executes eight small native programs. Documentation fixtures and full kernel-3 runtime were not executed. Static/translate for 181 sources without catalogue and the exporter failure are separate incoming recorded results, not rerun here.",
+  "final_delivery_checks": "The final MCP audit of changed text files, all 104 rule texts/hashes and declared budgets, source/search index checks and exact patch-application proof accompany the delivered patch. The initial repository-wide rejection and SHA256 provenance of all 235 unchanged historical BOM files are retained separately; there is no claim that the full repository passes the byte audit. A private target index is used for checks, while the normal index remains unchanged. These delivery receipts are kept outside the reviewed tree to avoid hash/self-reference cycles."
+}

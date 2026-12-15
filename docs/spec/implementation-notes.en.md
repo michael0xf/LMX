@@ -37,7 +37,7 @@ contracts are the [semantics](LMX_semantics.en.md), [grammar](LMX_grammar.en.md)
 The standalone package has not built or tested a current LMX repository. A bounded read-only inspection of the author-supplied selfbuild source for the 2026-11-27 [power clarification](EXPRESSION_ALGORITHM.md#power-priority) confirmed the existing numeric scale and the absence of `**` in its expression table. The new normative priority and RHS minimum `(131, 131)` are not a production implementation claim. Consequently,
 no old “current”, “PASS”, “OPEN”, or commit/push statement below is a current acceptance claim.
 This revision records documentation reconciliation and the evidence Fable will need when applying
-it to code. Historical typed-declaration examples below use current prefix notation when explaining the same intended declaration; this notation update does not rerun a historical receipt or carry its obsolete allocation behavior into the current norm. The [current forms](TYPE_DECLARATION_FORMS.md) govern new sources.
+it to code. Historical examples below retain the spellings of their revisions, including earlier typed declarations. They do not prescribe the current single declaration `name :TYPE` or carry obsolete allocation behavior into the current norm. Preserving a receipt does not rerun it. The [current forms](TYPE_DECLARATION_FORMS.md) govern new sources.
 The latest author clarification also supersedes any historical selected-entry or
 DATA-load startup interpretation: startup always executes R0 as an ordinary L3
 Thread without DATA or user actuals. Named cases are ordinary later calls; the
@@ -103,15 +103,15 @@ called a namespace image, descriptor cache, or execution metadata.
 
 A receiving declaration-list contract uses the [common immediate-field mechanism](LMX_semantics.en.md#receiver-structure-sequences); this internal DATA opening does not change outer actuals or common sequence processing.
 
-Fn matching and call selection are different operations. A method with types `[int, Array<char>]`
-and different formal names can satisfy that fn requirement; one with reverse types cannot,
+Signature matching and call selection are different operations. A method with types `[int, Array<char>]`
+and different formal names can satisfy that signature requirement; one with reverse types cannot,
 even if a direct named call could supply its parameters in another order. A reference constrained
-by fn accepts the signature's public actual labels and maps positions to the candidate. Defaults,
+by a signature accepts its public actual labels and maps positions to the candidate. Defaults,
 requiredness, throws, and hidden binding remain those of the candidate under its real names.
 
-The lexical node operation remains distinct from actual parent(C). Neither importing a method nor
-receiving copied fields redefines node as the destination. An old explicit data path cannot be
-mechanically renamed to node without checking the lexical source it should select.
+A leading `\` selects lexical scope, which remains distinct from actual `parent(C)`. Neither importing a method nor
+receiving copied fields substitutes the destination for that scope. An old special `data` path cannot be
+mechanically replaced by a leading `\` without checking the actual owner and the lexical source it should select.
 
 `lmx` is a pointer type referring to an LMX Structure. A consumer copies the link value without a second `parent/length/storage` header. `@link` addresses the variable's place under the general rule; `link@` dereferences and `@link@` recovers the original value. A field address is `@(S\field)`. Argument processing keeps the common LMX expansion contract. `[]lmx` stores links, `[]@` addresses and `[]int` dense integers. Dense elements have no individual type prefix; their description comes from the array and their name from the common `address → name` table.
 

@@ -84,11 +84,11 @@ Evolve:
         while: tick < steps
             i :int 0
             while: i < length(cells)
-                state\@\next[i] := Ring\value(state i)
+                state\next[i] := Ring\value(state i)
                 i += 1
             Publish\swap(state)
             tick += 1
-        return: state\@\current
+        return: state\current
 ```
 
 [Procedural client](examples/lmx/procedural/106_double_buffer.lm3) + [shared part](examples/lmx/shared/106_double_buffer.lm3).
@@ -101,7 +101,7 @@ Fill:
     index :int
     return: @
     cell:
-        state\@\next[index] := Ring\value(state index)
+        state\next[index] := Ring\value(state index)
         return: state
 
 Generation:
@@ -110,7 +110,7 @@ Generation:
     return: @
     advance:
         throws: copy(@(foldl\throws)) copy(@(range\throws))
-        foldl(range(0, length(state\@\current)), state, @(Fill\cell))
+        foldl(range(0, length(state\current)), state, @(Fill\cell))
         return: Publish\swap(state)
 
 Evolve:
@@ -122,7 +122,7 @@ Evolve:
         @:
             initial := BufferMake\make(cells steps)
             state := foldl(range(0 steps), initial, @(Generation\advance))
-        return: state\@\current
+        return: state\current
 ```
 
 [Functional client](examples/lmx/106_double_buffer.lm3) + [shared part](examples/lmx/shared/106_double_buffer.lm3).

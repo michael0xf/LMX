@@ -3,12 +3,14 @@
 Status: catalogue for the author's review. Nothing in the parser or in the grammar is changed by this file. Every
 case below is marked **today's parse kept until the author's review**.
 
-**Service bases, 13 Dec.** The author subsequently specified `up.`, `sys.` and `math.` as service bases;
-bare `up`, `sys`, `math` and `node` remain ordinary names. `up.` and `math.` may stand alone, and
-`sys.` may do so where admissible. In `f(math. other)` the space starts another field; `copy: math.`
-uses the standalone base. `up.(1)int\field` is a service selection, whereas `up\var` is an ordinary
-path. There is no general dotted-path rule. The cases below retain their original P0 evidence, including
-`c.*`, `py.*`, quoted forms, decimals, `.:` and `1.(2)`; they are not a run of this later rule.
+**Current boundary, 14 Dec.** A leading `\` denotes the lexical scope, for example `\field`; `@\`
+addresses that scope. A complete path is one Structure with head `\`, and its parts adjoin without spaces.
+An occurrence is written `S\(i)field` and preserves the full written form and expression. Prefix `@` takes an
+address; postfix `@` dereferences. The previous `node\` and `up.` spellings no longer denote lexical scope.
+Families are written `sys.*`, `math.*`, `c.*` and `py.*`; a trailing dot alone does not name a family, while
+complete service names such as `sys.operators` retain their spelling. The dated evidence below describes its
+original snapshots, not acceptance of the current rule. See [the current rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md)
+and [SIGNS](SIGNS.md#c9-точка).
 
 Scope: the spacing families and cases of the parser corpus (`tests/parser/current`, records added on 8 December 2026
 under «spacing families») and the grammar sections they cite. Work plan: stage 2, commit c87cc1681.
@@ -673,16 +675,13 @@ differently and one of them names no entry here, or a record names an entry that
 
 ### Square glued before a word (`[2]field`) (Haiku, 8 Dec)
 
-**Author clarifications, 13 Dec.** A TYPE form `[k]field` has target P0 NAME `[n0]field` and a separate editable
-expression field for `k`; the name does not contain the source text of `k`. A named occurrence is now written
-`(k)field`, with target NAME `(n0)field` and its own expression field. The `)` must touch the name, while a space
-after a preceding `\` is not forbidden. P0 does not choose a semantic role. The 11 December form with the final atom `]field` is the representation
-implemented and tested in the older tree, not the target; its receipts and the investigation below remain historical.
-The expression is retained even when it is a literal: `[4]char` has P0 NAME `[n0]char` and an expression field `4`;
-`[]char` has no count field. Builder may subsequently fold a ready count.
-The source adjacency and the admissible space after `\` do not change. See the
-[template design](../stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-rule) and
-[parser work item](../../work_plan.md#parser-apart-from-language-20261208).
+**Current target, 14 Dec.** A TYPE form `[k]field` preserves its full written form and the editable expression
+`k`. A named occurrence is written `(k)field`, retaining that spelling, the expression and the name. Neither form
+replaces `k` with a system-generated number. The `)` must touch the name, and the whole path `S\(k)field` has no
+spaces. P0 does not choose a semantic role or compute the expression; Builder may subsequently fold a ready count.
+An omitted count in `[]char` stays omitted. The former terminal atom `]field` and the investigation below are
+historical observations. See the [current form](../stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-rule)
+and [the current rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md).
 
 - The two sources: `[2]field` (glued) and `[2] field` (spaced). Only the spacing rule of 2.5 separates them.
 - 2.5 says that a square region «can stand alone, precede a head or follow another item», and that a square glued to a word «belongs to that word», as `@` does. Its examples show the square after the word (`arr[index]`) and the spaced square after a word (`arr [index]`). None shows a square glued before a word without a colon.

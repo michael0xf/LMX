@@ -147,6 +147,8 @@ A free number takes its spelling as its field name in the graph. After grouping,
 
 Numeric literals are values written directly in the source. Their forms follow ANSI C/C99: decimal, octal and hexadecimal integers; decimal and hexadecimal floating-point numbers; and their respective suffixes and exponents.
 
+Before admission to a required type, an unresolved literal retains its typed source spelling, including its suffix. For example, `x :ldouble 0.1` reads the spelling directly at `ldouble` precision, without an intermediate `double`. A ready numeric value retains its actual type and follows ordinary admission.
+
 A space separates adjacent numeric fields. An operation sign follows the [expression rules](#operators): `1 + 2` is a binary operation, while `1+2` violates its required spacing. Number-like text enclosed in backticks is an [exact name](#identifiers).
 
 A dot before a digit starts a number anywhere on a line: `.5` means one half. The forms `1.5` and `1.` are also valid. One significant boundary applies: `.(` starts a [depth modifier](#conditional-slice-grammar), so the first number in `1.(2)+3` is `1`, without the dot.
@@ -714,8 +716,8 @@ One level — no closing is needed:
 
 ```text
 Point:
-    int: x := 4
-int: after := 1
+    x :int 4
+after :int 1
 ```
 
 Several levels can be left without a closing word in either DATA or CODE. The following example includes an optional `end: Point` as an ordinary sibling Frame; its closing-head meaning is handled semantically. Omitting that end field preserves the nesting of Point and y:
@@ -724,9 +726,9 @@ Several levels can be left without a closing word in either DATA or CODE. The fo
 D:
     Point:
         Inner:
-            int: x := 4
+            x :int 4
     end: Point
-    int: y := 2
+    y :int 2
 ```
 
 Anonymous sibling sections at the same level require a visible marker: without a smaller level between them, indentation does not show their boundary. A dotted line or `---` materializes **its own** level K, not the level of the last inline head. When children at K + 1 follow, the marker opens an anonymous Structure at K; the same marker may close the preceding section and open the next. It is not a call and carries no arguments ([§16](#markers)).
@@ -797,7 +799,7 @@ Compare the Factory of the guide with the equivalent variant with `---` in which
 
 ````text
 OuterData:
-    int: a := 1
+    a :int 1
     return: int
     inner:
         return: a + 1
@@ -1049,7 +1051,7 @@ Registration defines a unary or binary user form; a unary form specifies its sid
 
 A registration stores a method address `operation :@` and an ordinary template structure reference `template :lmx`. Its fields `left :int` and `right :int` are 0 or 1: `0/1` is prefix, `1/0` suffix, `1/1` binary; `0/0` is invalid. These count sides, excluding automatic `T` and `depth`, rather than naming formals. A method may have several registrations. The library example uses `FxOperatorTemplates\prefix`, `\suffix`, `\binary` and `FxRegisterOperator\register(operation template)`; these names are not new language keywords. [Registration contract](EXPRESSION_ALGORITHM.md#registered-operator-forms).
 
-Structural operations retain attachment. Pointer forms obey `@x` → `x@` → path `\`: address-of binds tighter than dereference, which binds tighter than transition. Thus `@ptr@` is `(@ptr)@`. To take the address of an entire path result, write `@(S\field)`.
+Structural operations retain attachment. An attached call or index binds before prefix `@`: `@encoded[i]` takes the address of the selected element, whereas `(@encoded)[i]` indexes the pointer. Pointer forms then obey `@x` → `x@` → path `\`: address-of binds tighter than dereference, which binds tighter than transition. Thus `@ptr@` is `(@ptr)@`. To take the address of an entire path result, write `@(S\field)`.
 
 Other built-in operations retain the relative priorities and associativity of their C counterparts:
 
@@ -1113,7 +1115,7 @@ All path components touch: `S\(i)field` is valid; `S\ (i)field` is invalid. Elem
 
 ### Address, dereference and retained forms
 
-Prefix `@` takes the address of a variable or Structure. Postfix `@` dereferences a pointer. Priority is prefix `@`, postfix `@`, then `\`. `@ptr@` yields the value of `ptr`, and `@int_value@` that of `int_value`. Runs of backslashes do not encode dereference. `()@()` is not a binary operation.
+Prefix `@` takes the address of a variable or Structure. Postfix `@` dereferences a pointer. An attached call or index binds before prefix `@`, followed by postfix `@` and path `\`. Thus `@encoded[i]` takes the address of the selected element, whereas `(@encoded)[i]` indexes the pointer already obtained. In `@make()[i()]` each call runs once and the result must denote an addressable place. `@ptr@` yields the value of `ptr`, and `@int_value@` that of `int_value`. Runs of backslashes do not encode dereference. `()@()` is not a binary operation.
 
 A computed TYPE retains its complete source head: `[n]@(m)T` retains written `n` and `m` without numbered template names. On execution its concrete type appears in the frame's local descriptor. In `(exp)name` the head retains its full spelling and the fields contain `exp` and `name`; for a call the second field is `name(args)`. Depth, indices and slices use the same expression-retention principle.
 

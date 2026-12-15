@@ -115,15 +115,15 @@ DsuProcedural:
     run:
         throws: copy(@(DsuInitialize\run\throws)) copy(@(DsuJoin\run\throws)) copy(@(DsuEmit\run\throws))
         vertex :int 0
-        while: vertex < state\int\n
+        while: vertex < state\n
             DsuInitialize\run(state vertex)
             vertex += 1
-        int: count := state\int\n, i := 0
-        while: i < length(state\@\pairs)
-            count := DsuJoin\run(state, count, state\@\pairs[i])
+        int: count := state\n, i := 0
+        while: i < length(state\pairs)
+            count := DsuJoin\run(state, count, state\pairs[i])
             i += 1
         vertex := 0
-        while: vertex < state\int\n
+        while: vertex < state\n
             DsuEmit\run(state vertex)
             vertex += 1
         return: count
@@ -139,9 +139,9 @@ DsuFunctional:
     return: int
     run:
         throws: copy(@(range\throws)) copy(@(map\throws)) copy(@(foldl\throws)) copy(@(partial\throws))
-        vertices :@ range(0 state\int\n)
+        vertices :@ range(0 state\n)
         map(vertices, partial(@(DsuInitialize\run), (state)))
-        count :int (foldl(state\@\pairs, (record(state\int\n)), partial(@(DsuJoin\run), (state))))@
+        count :int (foldl(state\pairs, (record(state\n)), partial(@(DsuJoin\run), (state))))@
         map(vertices, partial(@(DsuEmit\run), (state)))
         return: count
 ```

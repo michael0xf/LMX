@@ -2,12 +2,14 @@
 
 Draft for Opus's review, revision 6, 8 Dec 2026. Basis: `main` at `77046fa0e`; the last WSL run is `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, 21 of 21). The quotes are copied from `work_plan.md` by a script, not retyped.
 
-**Later rule.** On 13 Dec the author specified service bases `up.`, `sys.` and `math.`, including
-standalone `up.` and `math.` and admissible standalone `sys.`; bare `up`, `sys`, `math` and `node` are
-ordinary names. `f(math. other)` has another field after the space. This is not general dotted path syntax:
-`up.(1)int\field` and the ordinary `up\var` are distinct; `c.*`, `py.*`, exact names, decimals, `.:`
-and `.(E)` retain their rules. The dated evidence in this document has not tested that later rule;
-see [SIGNS](SIGNS.md#c9-точка) for the current boundary.
+**Current boundary, 14 Dec.** A leading `\` denotes the lexical scope, for example `\field`; `@\`
+addresses that scope. A complete path is one Structure with head `\`, and its parts adjoin without spaces.
+An occurrence is written `S\(i)field` and preserves the full written form and expression. Prefix `@` takes an
+address; postfix `@` dereferences. The previous `node\` and `up.` spellings no longer denote lexical scope.
+Families are written `sys.*`, `math.*`, `c.*` and `py.*`; a trailing dot alone does not name a family, while
+complete service names such as `sys.operators` retain their spelling. The dated evidence below describes its
+original snapshots, not acceptance of the current rule. See [the current rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md)
+and [SIGNS](SIGNS.md#c9-точка).
 
 **Rule applied.** A bullet is *done* only when a run that checks it has passed on the current tree. *Partly done*: some code or checks exist, but a required part has no passing run on the current set. *Open*: no code or no run.
 

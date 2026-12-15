@@ -159,7 +159,7 @@ rs_read_text:
     out_len :@size_t
     return: int
     run:
-        @c.FILE: f := os_file_open(path, "rb")
+        f :@c.FILE os_file_open(path, "rb")
         @char: raw := 0, grown := 0
         size_t:
             cap := 4096U
@@ -276,7 +276,7 @@ rs_rstrip_ws:
         while: keep > 0U && go != 0
             rs :size_t 0U
             cp :unsigned 0U
-            if: rs_last_rune\run(text, keep, @ rs, @ cp) != 0
+            if: rs_last_rune\run(text, keep, @rs, @cp) != 0
                 go := 0
             else:
                 ws :int 0
@@ -565,13 +565,13 @@ rs_compare_or_write:
             dn :@@char 0
             dk :@unsigned 0
             dcount :size_t 0U
-            if: os_directory_entries(path, @ dn, @ dk, @ dcount) = 0
+            if: os_directory_entries(path, @dn, @dk, @dcount) = 0
                 c.fprintf(c.stderr, "%s: error: cannot read %s\n", prog, rel)
                 return: 1
             ---
             missing := 1
         else:
-            if: rs_read_text\run(path, @ disk, @ disk_len) != 0
+            if: rs_read_text\run(path, @disk, @disk_len) != 0
                 c.fprintf(c.stderr, "%s: error: cannot read %s\n", prog, rel)
                 return: 1
             ---
@@ -593,7 +593,7 @@ rs_compare_or_write:
         if: missing != 0
             rs_mkdir_of\run(path)
         ---
-        @c.FILE: f := os_file_open(path, "w")
+        f :@c.FILE os_file_open(path, "w")
         if: f = 0
             c.fprintf(c.stderr, "%s: error: cannot write %s\n", prog, rel)
             return: 1
@@ -680,7 +680,7 @@ rs_run:
             c.fprintf(c.stderr, "%s: error: cannot resolve the working directories\n", prog)
             return: 1
         ---
-        if: os_directory_entries(examples_dir, @ names, @ kinds, @ found) != 0
+        if: os_directory_entries(examples_dir, @names, @kinds, @found) != 0
             found := 0U
         ---
         sorted := c.calloc(found + 1U, sizeof(@char))
@@ -720,11 +720,11 @@ rs_run:
             stem :@char txt_ndup(sorted[i], nl - 4U)
             size_t: j := 0U, ej := 0U
             known :int 0
-            if: rs_read_text\run(path, @ raw, @ raw_len) != 0
+            if: rs_read_text\run(path, @raw, @raw_len) != 0
                 c.fprintf(c.stderr, "%s: error: cannot read %s\n", prog, path)
                 return: 1
             ---
-            if: rs_normalized\run(raw, raw_len, @ norm, @ norm_len) != 0
+            if: rs_normalized\run(raw, raw_len, @norm, @norm_len) != 0
                 return: 1
             ---
             while: j < 10U
@@ -750,7 +750,7 @@ rs_run:
             c.free(path)
             i := i + 1U
         ---
-        if: rs_read_text\run(readme_path, @ readme_raw, @ readme_len) != 0
+        if: rs_read_text\run(readme_path, @readme_raw, @readme_len) != 0
             c.fprintf(c.stderr, "%s: error: cannot read %s\n", prog, readme_path)
             return: 1
         ---
@@ -766,25 +766,25 @@ rs_run:
             return: 1
         ---
         strip_n :size_t head_len
-        rs_rstrip_ws\run(head, strip_n, @ head_len)
-        if: rs_buf_put\run(@ rm_data, @ rm_len, @ rm_cap, head, head_len) != 0
+        rs_rstrip_ws\run(head, strip_n, @head_len)
+        if: rs_buf_put\run(@rm_data, @rm_len, @rm_cap, head, head_len) != 0
             return: 1
         ---
-        if: rs_buf_str\run(@ rm_data, @ rm_len, @ rm_cap, "\n\n") != 0 || rs_buf_str\run(@ rm_data, @ rm_len, @ rm_cap, "<!-- generated-source-blocks:start -->") != 0 || rs_buf_str\run(@ rm_data, @ rm_len, @ rm_cap, "\n\n## Полные листинги\n\n[Указатель](doc_examples/README.md) связывает файлы с примерами ниже.\n") != 0
+        if: rs_buf_str\run(@rm_data, @rm_len, @rm_cap, "\n\n") != 0 || rs_buf_str\run(@rm_data, @rm_len, @rm_cap, "<!-- generated-source-blocks:start -->") != 0 || rs_buf_str\run(@rm_data, @rm_len, @rm_cap, "\n\n## Полные листинги\n\n[Указатель](doc_examples/README.md) связывает файлы с примерами ниже.\n") != 0
             return: 1
         ---
         i := 0U
         while: i < cases
-            if: rs_buf_str\run(@ rm_data, @ rm_len, @ rm_cap, "\n### ") != 0 || rs_buf_str\run(@ rm_data, @ rm_len, @ rm_cap, sorted[i]) != 0 || rs_buf_str\run(@ rm_data, @ rm_len, @ rm_cap, "\n\n```lmx\n") != 0
+            if: rs_buf_str\run(@rm_data, @rm_len, @rm_cap, "\n### ") != 0 || rs_buf_str\run(@rm_data, @rm_len, @rm_cap, sorted[i]) != 0 || rs_buf_str\run(@rm_data, @rm_len, @rm_cap, "\n\n```lmx\n") != 0
                 return: 1
             ---
             first_lines[i] := rs_count_lf\run(rm_data, rm_len) + 1U
-            if: rs_buf_put\run(@ rm_data, @ rm_len, @ rm_cap, codes[i], code_lens[i]) != 0 || rs_buf_str\run(@ rm_data, @ rm_len, @ rm_cap, "```\n") != 0
+            if: rs_buf_put\run(@rm_data, @rm_len, @rm_cap, codes[i], code_lens[i]) != 0 || rs_buf_str\run(@rm_data, @rm_len, @rm_cap, "```\n") != 0
                 return: 1
             ---
             i := i + 1U
         ---
-        if: rs_buf_str\run(@ rm_data, @ rm_len, @ rm_cap, "\n") != 0 || rs_buf_str\run(@ rm_data, @ rm_len, @ rm_cap, "<!-- generated-source-blocks:end -->") != 0 || rs_buf_str\run(@ rm_data, @ rm_len, @ rm_cap, "\n") != 0
+        if: rs_buf_str\run(@rm_data, @rm_len, @rm_cap, "\n") != 0 || rs_buf_str\run(@rm_data, @rm_len, @rm_cap, "<!-- generated-source-blocks:end -->") != 0 || rs_buf_str\run(@rm_data, @rm_len, @rm_cap, "\n") != 0
             return: 1
         ---
         row[0] := "id"
@@ -796,7 +796,7 @@ rs_run:
         row[6] := "class"
         row[7] := "step_or_fix"
         row[8] := "note"
-        if: rs_csv_row\run(@ ix_data, @ ix_len, @ ix_cap, row, 9U) != 0
+        if: rs_csv_row\run(@ix_data, @ix_len, @ix_cap, row, 9U) != 0
             return: 1
         ---
         row[0] := "#graph"
@@ -808,7 +808,7 @@ rs_run:
         row[6] := "-"
         row[7] := "-"
         row[8] := "No production Graph/parser/compiler/runtime was executed for this cohort"
-        if: rs_csv_row\run(@ ix_data, @ ix_len, @ ix_cap, row, 9U) != 0
+        if: rs_csv_row\run(@ix_data, @ix_len, @ix_cap, row, 9U) != 0
             return: 1
         ---
         i := 0U
@@ -822,7 +822,7 @@ rs_run:
             row[6] := "не проверен"
             row[7] := "2026-12-13"
             row[8] := "Normative source; P0/translator/LMX runtime NOT_RUN"
-            if: rs_csv_row\run(@ ix_data, @ ix_len, @ ix_cap, row, 9U) != 0
+            if: rs_csv_row\run(@ix_data, @ix_len, @ix_cap, row, 9U) != 0
                 return: 1
             ---
             i := i + 1U
@@ -832,7 +832,7 @@ rs_run:
         prow[2] := "kind"
         prow[3] := "block"
         prow[4] := "line"
-        if: rs_csv_row\run(@ pl_data, @ pl_len, @ pl_cap, prow, 5U) != 0
+        if: rs_csv_row\run(@pl_data, @pl_len, @pl_cap, prow, 5U) != 0
             return: 1
         ---
         i := 0U
@@ -846,14 +846,14 @@ rs_run:
             prow[2] := "file"
             prow[3] := "-"
             prow[4] := "1"
-            if: rs_csv_row\run(@ pl_data, @ pl_len, @ pl_cap, prow, 5U) != 0
+            if: rs_csv_row\run(@pl_data, @pl_len, @pl_cap, prow, 5U) != 0
                 return: 1
             ---
             prow[1] := "docs/spec/examples/expression_slices/README.md"
             prow[2] := "block"
             prow[3] := num
             prow[4] := line_num
-            if: rs_csv_row\run(@ pl_data, @ pl_len, @ pl_cap, prow, 5U) != 0
+            if: rs_csv_row\run(@pl_data, @pl_len, @pl_cap, prow, 5U) != 0
                 return: 1
             ---
             c.free(src_doc)
@@ -864,15 +864,15 @@ rs_run:
         @char:
             ex_n := txt_int((cast: (int) cases))
             pl_n := txt_int((cast: (int) (2U * cases)))
-        if: rs_buf_str\run(@ js_data, @ js_len, @ js_cap, "{\n  \"revision\": \"2026-12-13\",\n  \"status\": \"SOURCE_MD_SYNC_PASS\",\n  \"historical_reports\": [\n    \"validation/expression_slices_examples_20261202_v5.json\",\n    \"validation/expression_slices_examples_20261127.json\"\n  ],\n  \"scope\": \"Additive expression_slices cohort; no production execution\",\n  \"examples\": ") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, ex_n) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, ",\n  \"places\": ") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, pl_n) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, ",\n  \"normalization\": \"LF and exactly one final LF; all other bytes retained\",\n") != 0
+        if: rs_buf_str\run(@js_data, @js_len, @js_cap, "{\n  \"revision\": \"2026-12-13\",\n  \"status\": \"SOURCE_MD_SYNC_PASS\",\n  \"historical_reports\": [\n    \"validation/expression_slices_examples_20261202_v5.json\",\n    \"validation/expression_slices_examples_20261127.json\"\n  ],\n  \"scope\": \"Additive expression_slices cohort; no production execution\",\n  \"examples\": ") != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, ex_n) != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, ",\n  \"places\": ") != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, pl_n) != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, ",\n  \"normalization\": \"LF and exactly one final LF; all other bytes retained\",\n") != 0
             return: 1
         ---
         if: cases = 0U
-            if: rs_buf_str\run(@ js_data, @ js_len, @ js_cap, "  \"cases\": []\n}\n") != 0
+            if: rs_buf_str\run(@js_data, @js_len, @js_cap, "  \"cases\": []\n}\n") != 0
                 return: 1
             ---
         else:
-            if: rs_buf_str\run(@ js_data, @ js_len, @ js_cap, "  \"cases\": [\n") != 0
+            if: rs_buf_str\run(@js_data, @js_len, @js_cap, "  \"cases\": [\n") != 0
                 return: 1
             ---
             i := 0U
@@ -881,11 +881,11 @@ rs_run:
                     src_doc := txt_cat3("spec/examples/expression_slices/", sorted[i], "")
                     num := txt_int((cast: (int) (i + 1U)))
                     line_num := txt_int((cast: (int) first_lines[i]))
-                if: rs_buf_str\run(@ js_data, @ js_len, @ js_cap, "    {\n      \"id\": \"") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, txt_cat3("expression_slices__", stems[i], "")) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, "\",\n      \"source\": \"") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, src_doc) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, "\",\n      \"sha256\": \"") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, hexes[i]) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, "\",\n      \"markdown\": \"spec/examples/expression_slices/README.md\",\n      \"block\": ") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, num) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, ",\n      \"line\": ") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, line_num) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, ",\n      \"source_markdown_sync\": \"PASS\",\n      \"expected\": ") != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, rs_case_expected\run(expected_idx[i])) != 0 || rs_buf_str\run(@ js_data, @ js_len, @ js_cap, ",\n      \"production_p0\": \"NOT_RUN\",\n      \"production_translator\": \"NOT_RUN\",\n      \"lmx_runtime\": \"NOT_RUN\"\n    }") != 0
+                if: rs_buf_str\run(@js_data, @js_len, @js_cap, "    {\n      \"id\": \"") != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, txt_cat3("expression_slices__", stems[i], "")) != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, "\",\n      \"source\": \"") != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, src_doc) != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, "\",\n      \"sha256\": \"") != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, hexes[i]) != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, "\",\n      \"markdown\": \"spec/examples/expression_slices/README.md\",\n      \"block\": ") != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, num) != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, ",\n      \"line\": ") != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, line_num) != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, ",\n      \"source_markdown_sync\": \"PASS\",\n      \"expected\": ") != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, rs_case_expected\run(expected_idx[i])) != 0 || rs_buf_str\run(@js_data, @js_len, @js_cap, ",\n      \"production_p0\": \"NOT_RUN\",\n      \"production_translator\": \"NOT_RUN\",\n      \"lmx_runtime\": \"NOT_RUN\"\n    }") != 0
                     return: 1
                 ---
                 if: i + 1U < cases
-                    if: rs_buf_str\run(@ js_data, @ js_len, @ js_cap, ",\n") != 0
+                    if: rs_buf_str\run(@js_data, @js_len, @js_cap, ",\n") != 0
                         return: 1
                     ---
                 ---
@@ -894,7 +894,7 @@ rs_run:
                 c.free(line_num)
                 i := i + 1U
             ---
-            if: rs_buf_str\run(@ js_data, @ js_len, @ js_cap, "\n  ]\n}\n") != 0
+            if: rs_buf_str\run(@js_data, @js_len, @js_cap, "\n  ]\n}\n") != 0
                 return: 1
             ---
         ---
@@ -904,7 +904,7 @@ rs_run:
                 out_path := txt_cat3(catalog_dir, "/src/", txt_cat3("expression_slices__", stems[i], ""))
                 out_path2 := txt_cat3(out_path, ".lm3", "")
                 rel := txt_cat3("spec/examples/expression_slices/doc_examples/src/", txt_cat3("expression_slices__", stems[i], ""), ".lm3")
-            if: rs_compare_or_write\run(out_path2, codes[i], code_lens[i], check_flag, changed, @ changed_n, rel) != 0
+            if: rs_compare_or_write\run(out_path2, codes[i], code_lens[i], check_flag, changed, @changed_n, rel) != 0
                 return: 1
             ---
             c.free(out_path)
@@ -912,25 +912,25 @@ rs_run:
             c.free(rel)
             i := i + 1U
         ---
-        if: rs_compare_or_write\run(readme_path, rm_data, rm_len, check_flag, changed, @ changed_n, "spec/examples/expression_slices/README.md") != 0
+        if: rs_compare_or_write\run(readme_path, rm_data, rm_len, check_flag, changed, @changed_n, "spec/examples/expression_slices/README.md") != 0
             return: 1
         ---
         ix_path :@char txt_cat3(catalog_dir, "/index.tsv", "")
-        if: rs_compare_or_write\run(ix_path, ix_data, ix_len, check_flag, changed, @ changed_n, "spec/examples/expression_slices/doc_examples/index.tsv") != 0
+        if: rs_compare_or_write\run(ix_path, ix_data, ix_len, check_flag, changed, @changed_n, "spec/examples/expression_slices/doc_examples/index.tsv") != 0
             return: 1
         ---
         pl_path :@char txt_cat3(catalog_dir, "/places.tsv", "")
-        if: rs_compare_or_write\run(pl_path, pl_data, pl_len, check_flag, changed, @ changed_n, "spec/examples/expression_slices/doc_examples/places.tsv") != 0
+        if: rs_compare_or_write\run(pl_path, pl_data, pl_len, check_flag, changed, @changed_n, "spec/examples/expression_slices/doc_examples/places.tsv") != 0
             return: 1
         ---
         @char:
             crm := rs_catalog_readme\run()
             crm_path := txt_cat3(catalog_dir, "/README.md", "")
-        if: rs_compare_or_write\run(crm_path, crm, c.strlen(crm), check_flag, changed, @ changed_n, "spec/examples/expression_slices/doc_examples/README.md") != 0
+        if: rs_compare_or_write\run(crm_path, crm, c.strlen(crm), check_flag, changed, @changed_n, "spec/examples/expression_slices/doc_examples/README.md") != 0
             return: 1
         ---
         vj_path :@char txt_cat3(spec_dir, "/validation/expression_slices_examples_20261213.json", "")
-        if: rs_compare_or_write\run(vj_path, js_data, js_len, check_flag, changed, @ changed_n, "spec/validation/expression_slices_examples_20261213.json") != 0
+        if: rs_compare_or_write\run(vj_path, js_data, js_len, check_flag, changed, @changed_n, "spec/validation/expression_slices_examples_20261213.json") != 0
             return: 1
         ---
         failed :int 0
@@ -1005,7 +1005,7 @@ rs_cli:
         full :@char os_self\run()
         full_bytes :size_t 0U
         if: full = 0 && argc > 0
-            if: os_path_resolve_nonstrict(argv[0], c.strlen(argv[0]), @ full, @ full_bytes) != 0
+            if: os_path_resolve_nonstrict(argv[0], c.strlen(argv[0]), @full, @full_bytes) != 0
                 full := 0
             ---
         ---
@@ -1153,12 +1153,12 @@ os:
     win:
         include: "<windows.h>" "<shellapi.h>" "<wchar.h>"
         os_from_native:
-            @c.void: pointer
+            pointer :@c.void
             return: @char
             run:
-                @c.WCHAR: wide := (cast: (@c.WCHAR) pointer)
+                wide :@c.WCHAR (cast: (@c.WCHAR) pointer)
                 text :@char 0
-                if: fpw_from_counted(wide, c.wcslen(wide), @ text) != 0
+                if: fpw_from_counted(wide, c.wcslen(wide), @text) != 0
                     return: 0
                 return: text
         end: os_from_native
@@ -1168,7 +1168,7 @@ os:
                 count :unsigned c.GetCurrentDirectoryW(0U, 0)
                 if: count = 0U
                     return: 0
-                @c.WCHAR: wide := c.calloc((cast: (size_t) count), c.sizeof(c.WCHAR))
+                wide :@c.WCHAR c.calloc((cast: (size_t) count), c.sizeof(c.WCHAR))
                 if: wide = 0
                     return: 0
                 got :unsigned c.GetCurrentDirectoryW(count, wide)
@@ -1182,7 +1182,7 @@ os:
             path :@char
             return: int
             run:
-                @c.void: wpath := os_native(path)
+                wpath :@c.void os_native(path)
                 if: wpath = 0
                     return: 1
                 c.CreateDirectoryW((cast: (@c.WCHAR) wpath), 0)
@@ -1193,7 +1193,7 @@ os:
             return: @char
             run:
                 unsigned: cap := 260U, n := 0U
-                @c.WCHAR: w := 0
+                w :@c.WCHAR 0
                 s :@char 0
                 while: cap < 65536U
                     w := c.calloc((cast: (size_t) cap), c.sizeof(c.WCHAR))
@@ -1219,7 +1219,7 @@ os:
             return: int
             run:
                 argc :int 0
-                @@c.WCHAR: wide := c.CommandLineToArgvW(c.GetCommandLineW(), @ argc)
+                wide :@@c.WCHAR c.CommandLineToArgvW(c.GetCommandLineW(), @argc)
                 if: wide = 0 || argc < 1
                     return: 1
                 argv :@@char c.calloc((cast: (size_t) argc), sizeof(@char))

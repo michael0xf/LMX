@@ -671,7 +671,7 @@ Order is significant even when names match:
 SelectSignature :: (count :int; text :[]char; return: int)
 ```
 
-A method with an int input followed by a character array can match SelectSignature under different parameter names. Reversing those types no longer matches the signature, although a direct named call could supply values in a different order. An optional input or a computed-type input `type(sample): x` occupies its ordinary position. CODE locals, external bindings and internal native parameters do not become signature inputs.
+A method with an int input followed by a character array can match SelectSignature under different parameter names. Reversing those types no longer matches the signature, although a direct named call could supply values in a different order. An optional input or a computed-type input `x :type(sample)` occupies its ordinary position. CODE locals, external bindings and internal native parameters do not become signature inputs.
 
 A signature matches input and result types by position. Defaults, required, throws and value sources belong to the selected method. A template default is neither compared as a value nor substituted for the method's default. A structural input is checked for the named fields in use.
 

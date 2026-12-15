@@ -18,32 +18,32 @@ class OwnerDataExtraction(unittest.TestCase):
     def test_method_code_is_not_owner_data(self):
         text = '''Owner:
     context:
-        @: first
-        int: count
+        first :@
+        count :int
     required: first count
     return: @
     before:
         throws: Failure
-        context: int: local := 0
+        context: local :int 0
         if: local = 0
             throw: Failure()
         return: first
     after:
         context:
-            @: localRecord
+            localRecord :@
         return: localRecord
 '''
         data = owner_data(text)
-        self.assertEqual(data['declared_inputs'], ['@: first', 'int: count'])
+        self.assertEqual(data['declared_inputs'], ['first :@', 'count :int'])
         self.assertEqual(data['required'], ['first count'])
         self.assertEqual(data['result_declaration'], '@')
         for forbidden in ('before:', 'after:', 'throws:', 'if:', 'throw:', 'local'):
             self.assertNotIn(forbidden, data['source_declaration'])
 
     def test_method_order_and_header_position_do_not_change_contract(self):
-        a = '    first:\n        int: local := 1\n        return: local\n'
+        a = '    first:\n        local :int 1\n        return: local\n'
         b = '    second:\n        throws: Failure\n        throw: Failure()\n'
-        header = '    context: @: value\n    required: value\n    return: @\n'
+        header = '    context: value :@\n    required: value\n    return: @\n'
         expected = owner_data('Owner:\n' + header + a + b)
         self.assertEqual(expected, owner_data('Owner:\n' + b + header + a))
         self.assertEqual(expected, owner_data('Owner:\n' + a + b + header))
@@ -51,20 +51,20 @@ class OwnerDataExtraction(unittest.TestCase):
     def test_only_data_modifiers_expose_inputs(self):
         data = owner_data('''Owner:
     context:
-        @: value
+        value :@
         helper:
-            context: int: hidden := 1
+            context: hidden :int 1
             throws: Failure
             return: hidden
-        const: int: READY := 1
+        const: READY :int 1
     const:
-        int: LIMIT := 1
+        LIMIT :int 1
     Nested:
-        int: notAnInput
+        notAnInput :int
     run:
-        int: local := 2
+        local :int 2
 ''')
-        self.assertEqual(data['declared_inputs'], ['@: value'])
+        self.assertEqual(data['declared_inputs'], ['value :@'])
         self.assertNotIn('hidden', data['source_declaration'])
         self.assertNotIn('notAnInput', data['source_declaration'])
         self.assertNotIn('local', data['source_declaration'])
@@ -85,9 +85,9 @@ class OwnerDataExtraction(unittest.TestCase):
         self.assertNotIn('Local', data['source_declaration'])
 
     def test_computed_context_header_is_a_typed_input(self):
-        data = owner_data("Owner:\n    lmx: T\n    context: T: x\n    return: T\n    run:\n        context: int: local\n        return: x\n")
-        self.assertEqual(data['declared_inputs'], ['lmx: T', 'context: T: x'])
-        self.assertEqual(data['computed_type_inputs'], ['context: T: x'])
+        data = owner_data("Owner:\n    T :lmx\n    context: x :T\n    return: T\n    run:\n        context: local :int\n        return: x\n")
+        self.assertEqual(data['declared_inputs'], ['T :lmx', 'context: x :T'])
+        self.assertEqual(data['computed_type_inputs'], ['context: x :T'])
         self.assertNotIn('local', data['source_declaration'])
 
     def test_bare_context_is_not_a_declaration(self):
@@ -95,8 +95,8 @@ class OwnerDataExtraction(unittest.TestCase):
             owner_data("Owner:\n    context: x\n")
 
     def test_typed_context_keeps_its_declared_type(self):
-        data = owner_data("Owner:\n    context: int: x\n    run:\n        return\n")
-        self.assertEqual(data['declared_inputs'], ['context: int: x'])
+        data = owner_data("Owner:\n    context: x :int\n    run:\n        return\n")
+        self.assertEqual(data['declared_inputs'], ['context: x :int'])
         self.assertEqual(data['computed_type_inputs'], [])
 
     def test_single_declarations_keep_type_roles_and_source_order(self):
@@ -117,7 +117,7 @@ class OwnerDataExtraction(unittest.TestCase):
     def test_real_catalogue_has_no_code_as_input(self):
         rows = json.loads((ROOT / 'catalog.json').read_text())
         expected = {
-            r'RxOptionalOperand\optional': ['T :lmx', 'left :@'],
+            r'RxOptionalOperand\optional': ['left :@'],
             r'FxStdCut\drop': ['items :@', 'count :int'],
             r'FxTextTrim\trimEnd': ['[]char: text', '[]char: chars := " \\t\\r\\n\\v\\f"',
                                      '@: predicate := 0', '@: same := 0'],

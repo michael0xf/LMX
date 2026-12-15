@@ -1,8 +1,8 @@
 {
-  "revision": "astra-language-repair-2026-12-14",
-  "previous_revision": "astra-graph-types-context-2026-12-13",
-  "base_archive": "git archive --format=tar e6258722a32123c7b93c435470ee97722e51d7a5 docs/spec",
-  "base_archive_sha256": "58b7e3ce5205a877c0ee972a0911e259bd23c2a6feb6a0a1d8983783c4665fe2",
+  "revision": "astra-docs-removed-forms-2026-12-14",
+  "previous_revision": "astra-language-repair-2026-12-14",
+  "base_archive": "git archive --format=tar 06268bfb404ea31d945a29b22df7b5c3dd69d302 docs/spec",
+  "base_archive_sha256": "9124f4b852ba41044c73179bc171189a4b7e01c24d2a435938e4c7f1181da73c",
   "historical_provenance": {
     "prior_expansion": "expansion_baseline_20261124.json",
     "source_task_baseline_sha256": "bd14cbe23385397c0d56dbcf87457c85dd7f8ac60e51afdb4cebf4369de8a64f",
@@ -130,7 +130,7 @@
     "signatureData"
   ],
   "source_parts": 54,
-  "source_lines": 11122,
+  "source_lines": 11123,
   "prepared_assertions": 226,
   "named_signature_form": "Name :: Signature through the ordinary Expression operand protocol; no separate Frame",
   "type_constructor": "->: ordered TYPE inputs followed by the result TYPE",
@@ -141,8 +141,8 @@
   ],
   "runtime_executed": false,
   "manifest_self_excluded": true,
-  "current_revision_evidence": "../validation/documentation_repair_20261214.json",
-  "base_commit": "e6258722a32123c7b93c435470ee97722e51d7a5",
+  "current_revision_evidence": "../../../../lmx-dev/redesign/astra/verification_20261214_docs/summary.json",
+  "base_commit": "06268bfb404ea31d945a29b22df7b5c3dd69d302",
   "operator_registration": "sys.operators: operation/template; template left/right 0/1, 1/0 or 1/1",
   "files": [
     {
@@ -272,8 +272,8 @@
     },
     {
       "path": "LMX_Receivers.lmx",
-      "bytes": 393256,
-      "sha256": "e0ef5a5315d83fbbb829e286a64010eea4391cfa5bfb608b6acbfec174dc71b4"
+      "bytes": 393213,
+      "sha256": "4912aeda42fbd372032f3c3bd4cac1212c57bc7d198c30eeb7abd7c8bdc01001"
     },
     {
       "path": "OPERATOR_REGISTRATION_MIGRATION.md",
@@ -332,8 +332,8 @@
     },
     {
       "path": "examples/fn_and_assignment.lmx",
-      "bytes": 9444,
-      "sha256": "27b00b910c17df63a560dc9c55324deeefa3696d14dfd36c8fa3ff8de9246663"
+      "bytes": 9401,
+      "sha256": "548bd4d2e10506ac6fe701572e8bd8f13567641614aac5df4781fa0c6a12d096"
     },
     {
       "path": "examples/fn_equivalence.lmx",
@@ -628,12 +628,12 @@
     {
       "path": "tests/STATIC_REPORT.json",
       "bytes": 1701,
-      "sha256": "020f60911eadb6de32cfd0dc50b33c3fa108190c73da06bba035d541bec21bc9"
+      "sha256": "b951d574575cf266c6c69662d6c0cea7a29873a54216cf65655962b4fed29e19"
     },
     {
       "path": "tests/adapter_acceptance.json",
-      "bytes": 21788,
-      "sha256": "4507ad821f2c05ba826e61b676e6df2d46a5b3e1f881795e992cb6309976c8d7"
+      "bytes": 21818,
+      "sha256": "7d31c14e4e61209265fc3dfdd084901d9855dff8f59382c9c9c5521ee0a48234"
     },
     {
       "path": "tests/adapter_semantics.lmx",
@@ -647,8 +647,8 @@
     },
     {
       "path": "tests/catalog_data_extraction.py",
-      "bytes": 6044,
-      "sha256": "b67bffe16b64af5feff86df1a3cb252d07937a5d434c023d84a058035aa40afd"
+      "bytes": 6016,
+      "sha256": "f73f93e32796b55e0e6697ec02eaba1c5571edb4ec18ed8e23bba6923e054e14"
     },
     {
       "path": "tests/core_standard_lisp_cases.json",
@@ -1092,8 +1092,8 @@
     },
     {
       "path": "tests/uploaded_spec_acceptance.json",
-      "bytes": 122587,
-      "sha256": "2bf236b775f94533ad2110b8f5510772b70ff9516f17d40f385e5174f5d1ed90"
+      "bytes": 124064,
+      "sha256": "fab90a67d90650c69d9930c8365666e530f3fba820f768dbf39f08003b8dea65"
     },
     {
       "path": "tools/assemble.py",

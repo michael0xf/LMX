@@ -1,2 +1,0 @@
-        SDL_double_x :: math.sdl\double\x
-        sqrt :@SDL_double_x @(math.sdl\double\x\sqrt)

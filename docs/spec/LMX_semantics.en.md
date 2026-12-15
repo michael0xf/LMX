@@ -1027,7 +1027,7 @@ If `put` is already defined as a callable Structure, the following declaration o
 
 ```text
 Context:
-    int: n
+    n :int
     return: int
     put:
         return: n
@@ -1327,7 +1327,7 @@ and the translator and the interpreter reject it. Such a write would break the p
 `struct: i :int -1`, `struct\i := 0` stores the value into the `{type value}` record. The same holds for any
 non-Array declaration whose type admits absence. Array declarations always create their instance descriptors in value; element values may still be uninitialized.
 
-A physical write through an admitted `[]@` view can replace the stored address of an uninitialized record with the address of a different valid record. That is slot replacement, not assignment into the missing payload of the old record. The old record is not mutated or cloned, and the destination slot retains its name. A computed declaration `i :int f()` remains the Structure int, not an initialized int leaf; `struct\i := 5` is rejected under the ordinary named-place/admission rules.
+A physical write through an admitted `[]@` view can replace the stored address of an uninitialized record with the address of a different valid record. That is slot replacement, not assignment into the missing payload of the old record. The old record is not mutated or cloned; the field name is read from the new stored value address, without a separate name for the destination slot. A computed declaration `i :int f()` retains the written computation rather than an initialized int leaf; `struct\i := 5` is rejected under the ordinary named-place/admission rules.
 
 If replacing source material requires new machine code, the existing
 [compilation and endturn restart boundary](#explicit-compilation) applies. Replacement does not erase
@@ -1794,7 +1794,7 @@ chosen :@SelectSignature @(First\select)
 
 In CODE, `chosen(text := "x", count := 3)` maps text to position 2 (`s`) and count to position 1 (`n`), and returns 3. Direct `First\select(s := "x", n := 3)` is also valid. Direct `Reordered\select(count := 3, text := "x")` can be valid, but assigning that callable to `chosen` fails: `[Array<char>, int]` does not match `[int, Array<char>]`. If both types were `int`, renamed or swapped labels would not change the positional map: public `a=1, b=2` still reaches candidate positions 1 and 2.
 
-In `context: x :T` with a preceding declaration `T :lmx`, the value of `T` specifies the type of `x`. In `context: type(sample): x` it is the declared type of `sample`. Signature processing, reflection and `partial` retain the requirement and position of `x` in DATA. A pending requirement stays bound to its type expression. Finding a same-named caller value does not replace evaluation of that expression. Context lookup permission is independent of callable type identity.
+In `context: x :T` with a preceding declaration `T :lmx`, the value of `T` specifies the type of `x`. In `context: x :type(sample)` it is the declared type of `sample`. Signature processing, reflection and `partial` retain the requirement and position of `x` in DATA. A pending requirement stays bound to its type expression. Finding a same-named caller value does not replace evaluation of that expression. Context lookup permission is independent of callable type identity.
 
 Signature matching extracts a type shape; it transfers no defaults, requiredness, throws or execution policy from the template. `StepSignature :: (step :int 1)` describes one int input and no result, but its 1 does not become a default of the candidate. A compatible candidate with a required input can reject an omitted actual despite positive signature match; hidden autofill cannot rescue it during selection. After explicit supply, implicit binding uses the candidate's real names, declarations and receiving `context` policy, not the signature labels. A positive signature comparison never proves identical algorithms or admissibility of every future actual set.
 
@@ -2093,7 +2093,7 @@ The `context` modifier on a receiving declaration permits lookup of a same-named
 | `context: x :int` | `x` has type `int` |
 | `context: int: x y` | Both `x` and `y` have type `int`. Each name is looked up independently |
 | `context: x :T` | The previously declared `T :lmx` supplies the type through its value |
-| `context: type(sample): x` | `x` has the declared type of `sample` |
+| `context: x :type(sample)` | `x` has the declared type of `sample` |
 
 A declaration in DATA of the actual `parent(C)` supplies ordinary argument positions. A declaration reached in CODE introduces locals of that invocation. A visible declaration in a more distant lexical ancestor may be external to this invocation. Distinct declarations with the same name at one lexical level remain separate; a bare-name use is ambiguous when its considered set contains more than one, and explicit `(i)` selects one.
 
@@ -3789,7 +3789,7 @@ This matrix states acceptance requirements. A documentation edit or successful b
 <a id="edit-api-source-conflicts"></a>
 ### Unresolved conflicts
 
-If an application form conflicts with the current general LMX contract, resolve it through that common contract; do not add an adapter workaround. If a genuine contradiction remains, identify both current rules and a minimal distinguishing example. Historical examples do not restore executable `fn`/`sub`, dirty publication, source-graph rewriting, or an operand registry.
+If an application form conflicts with the current general LMX contract, resolve it through that common contract; do not add an adapter workaround. If a genuine contradiction remains, identify both current rules and a minimal distinguishing example. Historical examples do not restore executable `fn`/`sub`, dirty publication or hidden source-graph rewriting. User operator forms are explicitly registered in `sys.operators` under the current contract.
 
 <a id="edit-api-non-goals"></a>
 ### Non-goals

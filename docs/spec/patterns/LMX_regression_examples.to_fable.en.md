@@ -274,7 +274,7 @@ Checks:
         return: selected\marker
 ```
 
-Expect **9**. The `context` declaration is in `Actions`, above the actual DATA `Methods`, so `replace` uses an external place. The caller also marks the selected source field with `context`, authorizing this dynamic write under ordinary lexical write/admission rules. `selected` remains an ordinary reference variable in LMX; the hidden native address must address that variable's cell, not merely the previously selected Structure. `First\int\marker` remains 4. A second fixture giving `replace` an own declared `selected` input must leave the caller pointing at `First`.
+Expect **9**. The `context` declaration is in `Actions`, above the actual DATA `Methods`, so `replace` uses an external place. The caller also marks the selected source field with `context`, authorizing this dynamic write under ordinary lexical write/admission rules. `selected` remains an ordinary reference variable in LMX; the hidden native address must address that variable's cell, not merely the previously selected Structure. `First\marker` remains 4. A second fixture giving `replace` an own declared `selected` input must leave the caller pointing at `First`.
 
 **Negative write control:** with plain `@: selected := @First` in the caller, dynamic lookup may read the reference but the retargeting write is refused; the caller still refers to First. An explicit argument that fills an own formal and an explicit reference/path keep their ordinary ownership/access contracts.
 
@@ -335,9 +335,9 @@ LocalCode:
         return: i
 ```
 
-Starting with `Producer\int\calls = 0`, run `LocalCode\demo()` twice. Both calls return **12** and the persistent counter becomes **2**. The source declaration in `LocalCode\demo` continues to contain the call `Producer\make()`. Neither call publishes 12 into the source code or replaces the initializer. The second call must therefore still execute `make` once.
+Starting with `Producer\calls = 0`, run `LocalCode\demo()` twice. Both calls return **12** and the persistent counter becomes **2**. The source declaration in `LocalCode\demo` continues to contain the call `Producer\make()`. Neither call publishes 12 into the source code or replaces the initializer. The second call must therefore still execute `make` once.
 
-Compare the written code occurrences, initializer expression and their reference identities before and after the two runs using the existing graph inspector. Do not recursively equate all external pointee state: the explicitly mutated `Producer\int\calls` is an expected change. If serialization traverses that external graph, compare the relevant syntax fragment rather than asserting equality of the whole serialization. No dirty flags, writeback phase, automatic initializer destruction, or extra source graph is required to explain the behavior.
+Compare the written code occurrences, initializer expression and their reference identities before and after the two runs using the existing graph inspector. Do not recursively equate all external pointee state: the explicitly mutated `Producer\calls` is an expected change. If serialization traverses that external graph, compare the relevant syntax fragment rather than asserting equality of the whole serialization. No dirty flags, writeback phase, automatic initializer destruction, or extra source graph is required to explain the behavior.
 
 This is the current analogue of the earlier `int: i := findValue()` concern. The new accepted semantics make it an activation-local computation; its assignment no longer edits the code occurrence.
 
@@ -364,7 +364,7 @@ Deferred:
 
 Run these as independent cases from counter 0:
 
-| Call | Result | `Producer\int\calls` afterwards |
+| Call | Result | `Producer\calls` afterwards |
 |---|---:|---:|
 | `Deferred\ignore()` | 4 | 0 |
 | `Deferred\twice(value := 6)` | 12 | 0 |
@@ -497,7 +497,7 @@ Structural:
 
 | Call | Expected observation |
 |---|---|
-| `Numeric\read(Arg\int\x)` | The selected integer is 9. |
+| `Numeric\read(Arg\x)` | The selected integer is 9. |
 | `Numeric\read(x := @Arg)` | Reject the structural pointer for an integer formal. |
 | `Structural\read(object := @Arg)` | The whole structure supplies a compatible field. The result is 9. |
 | `Structural\read(@Arg)` | The positional call receives the same pointer and returns 9. |
@@ -541,7 +541,7 @@ stream:
         return: total
 ```
 
-Run `stream\demo()`. Expect **22** and `stream\int\calls = 4`.
+Run `stream\demo()`. Expect **22** and `stream\calls = 4`.
 
 | Step | `next` result | Body's `item` after `+= 3` | Added to `total` |
 |---|---:|---:|---:|
@@ -705,7 +705,7 @@ CoordinateProbe:
 ```
 
 Run `CoordinateProbe\run()` from the written initial graph. Expect **4797**.
-Afterward `Scrambled\int\x = 9`, `Scrambled\int\y = 7`, and `Scrambled\int\extra = 91`.
+Afterward `Scrambled\x = 9`, `Scrambled\y = 7`, and `Scrambled\extra = 91`.
 The typed reference transports the same candidate, without an implicit copy.
 
 The harness must inspect the established correspondence: model `x` resolves to
@@ -1056,7 +1056,7 @@ evaluation:
         return: (meter\next() twice 0)
 ```
 
-| Sequence, beginning with `meter\int\calls = 0` | Returned values | Final calls |
+| Sequence, beginning with `meter\calls = 0` | Returned values | Final calls |
 |---|---|---:|
 | `evaluation\prepared()` twice | `2`, then `4` | 2 |
 | `evaluation\raw()` twice, in a fresh fixture | `3`, then `7` | 4 |
@@ -1100,7 +1100,7 @@ selection:
 ```
 
 `selection\first()` returns **19**; `selection\second()` returns **23**.
-Both leave `meter\int\calls = 0`. The operator receives one right group.
+Both leave `meter\calls = 0`. The operator receives one right group.
 Only its selected member is evaluated. A later walk over the other member
 does not invoke it.
 
@@ -1192,7 +1192,7 @@ actions:
         return: before * 100 + result
 ```
 
-With a fresh graph, `actions\demo()` returns **1** and `actions\int\calls` becomes
+With a fresh graph, `actions\demo()` returns **1** and `actions\calls` becomes
 **1**. Capturing the reference performs no first call. An ordinary dereference
 of a callable reference likewise does not execute its body.
 
@@ -1283,7 +1283,7 @@ demand:
 ```
 
 From a fresh graph, two successive `demand\demo()` calls return **4004** and
-**5005**; `source\int\reads` becomes **2**. Each call calculates its whole assignment
+**5005**; `source\reads` becomes **2**. Each call calculates its whole assignment
 RHS, records `4` or `5`, and supplies `40` or `50` as its one positional actual.
 Neither late walker traversal nor native lowering repeats the source call.
 
@@ -1303,7 +1303,7 @@ effects:
         return: a * 10 + b
 ```
 
-`effects\demo()` returns **1**, leaving `effects\int\calls = 0`.
+`effects\demo()` returns **1**, leaving `effects\calls = 0`.
 
 Add two source-level expression cases with an existing local `x = 8`:
 
@@ -1596,14 +1596,14 @@ SamplingCheck:
         return: result = 28 && \calls = 1
 ```
 
-| Direct invocation | Verdict | `SamplingCheck\int\calls` afterward |
+| Direct invocation | Verdict | `SamplingCheck\calls` afterward |
 |---|---:|---:|
 | `SamplingCheck\check(candidate := Measurement\sample)` | 1 | 1 |
 | `SamplingCheck\check(candidate := Measurement\biased)` | 0 | 1 |
 | `SamplingCheck\check(candidate := Measurement\reads_twice)` | 0 | 2 |
 | Repeat the first call | 1 | 1 |
 
-The actual candidate is invoked. The checker explicitly supplies `read := fixed_read` and `gain := 4`; no local exists only to provide a matching dynamic name. The mock's count is explicit stored state accessed through `\int\calls`; the test does not depend on an accidental transitive writable alias.
+The actual candidate is invoked. The checker explicitly supplies `read := fixed_read` and `gain := 4`; no local exists only to provide a matching dynamic name. The mock's count is explicit stored state accessed through `\calls`; the test does not depend on an accidental transitive writable alias.
 
 The third candidate deliberately returns the correct number while doing the wrong amount of work. Checking the return value alone would miss it. The checker does not replace the candidate with a mock candidate; it replaces a dependency of that candidate.
 
@@ -2205,7 +2205,7 @@ Cursor:
         return: restored_second * 10 + read()
 ```
 
-**Entry:** `Cursor\demo()` → **84**; final source state is 4. Restoring the second snapshot produces 8, then the first produces 4. The snapshots preserve the saved values 4 and 8. read explicitly uses \int\state, the same graph place written by set/restore, instead of a value in the current call frame. **Basis:** [P2] §17.
+**Entry:** `Cursor\demo()` → **84**; final source state is 4. Restoring the second snapshot produces 8, then the first produces 4. The snapshots preserve the saved values 4 and 8. read explicitly uses \state, the same graph place written by set/restore, instead of a value in the current call frame. **Basis:** [P2] §17.
 
 ### P18 — Bridge: independently vary both selected behaviors
 
@@ -2255,7 +2255,7 @@ SharedConfiguration:
         return: seen_from_second * 10 + first\value
 ```
 
-**Entry:** `SharedConfiguration\demo()` → **114**, from observations 11 and 4; source `Configuration\int\value` ends at 4. Returning and storing the reference does not implicitly copy its referent. **Basis:** [P3] §19; one provider in one Message is the fixture's scope.
+**Entry:** `SharedConfiguration\demo()` → **114**, from observations 11 and 4; source `Configuration\value` ends at 4. Returning and storing the reference does not implicitly copy its referent. **Basis:** [P3] §19; one provider in one Message is the fixture's scope.
 
 ### P20 — Abstract Factory: family selection and independent products
 
@@ -2330,7 +2330,7 @@ Glyphs:
             return: render(first, -1) + render(second 4) + render(third 2)
 ```
 
-**Entry:** `Glyphs\drawing\demo()` → **75**, from **19,24,32**. `first` and `second` have the same referent, `third` has a different one; a separate negative fixture attempting `first\int\width := 99` must be rejected by the immutable contract. **Basis:** [P3] §21; negative position is ordinary arithmetic, not an array index.
+**Entry:** `Glyphs\drawing\demo()` → **75**, from **19,24,32**. `first` and `second` have the same referent, `third` has a different one; a separate negative fixture attempting `first\width := 99` must be rejected by the immutable contract. **Basis:** [P3] §21; negative position is ordinary arithmetic, not an array index.
 
 ### P22 — Mediator: copied wiring and two independent rooms
 
@@ -2444,7 +2444,7 @@ ComputedProbe:
 
 **Invoke:** `ComputedProbe\run()`.
 
-**Expected:** `4142`; `ReadSource\int\calls = 2`. Each call has its own `value`. The written initializer `ReadSource\next()` remains in the source graph, and neither local assignment stores `99` into that initializer. Compare the written declaration, executable bodies and their source reference identities before and after. A serializer may follow the reference to `ReadSource`, whose counter intentionally changes: do not require equality of that entire reachable serialization. Ignore native registration metadata when comparing source forms.
+**Expected:** `4142`; `ReadSource\calls = 2`. Each call has its own `value`. The written initializer `ReadSource\next()` remains in the source graph, and neither local assignment stores `99` into that initializer. Compare the written declaration, executable bodies and their source reference identities before and after. A serializer may follow the reference to `ReadSource`, whose counter intentionally changes: do not require equality of that entire reachable serialization. Ignore native registration metadata when comparing source forms.
 
 **Distinguishing mutation:** publish the local `value` back into the declaration on return. The second invocation would cease to evaluate the original initializer; this test must catch that.
 
@@ -2456,7 +2456,7 @@ ComputedProbe:
 LocalInitialization:
     return: int
     run:
-        ReadSource\int\calls := 0
+        ReadSource\calls := 0
         i :int
         i := ReadSource\next()
         i += 3
@@ -2465,7 +2465,7 @@ LocalInitialization:
 
 **Expected:** `LocalInitialization\run()` returns `44`; the producer runs once. No field named `i` is added to `LocalInitialization`, to `ReadSource`, or to a hidden persistent data graph. The source already contains the declaration and assignment forms; inspecting them does not reveal an activation's stored `44`.
 
-**Negative variant:** remove `int: i` and provide no valid own, caller, or fallback place named `i`. `i := ...` must not invent a field or declaration. Refuse the unresolved assignment under the ordinary rules.
+**Negative variant:** remove `i :int` and provide no valid own, caller, or fallback place named `i`. `i := ...` must not invent a field or declaration. Refuse the unresolved assignment under the ordinary rules.
 
 <a id="g03--copy-preserves-the-stored-target-addresses"></a>
 ### G03 — Copy preserves the stored target addresses
@@ -2613,7 +2613,7 @@ For a selected Thread, add a same-platform restart case for its serializable cal
 
 **Kind:** source fixture observation; use G01. **Sources:** [SEM] §12, `computed-field-address`; [L2] §11.
 
-In one active call to `ComputedInput\changeLocal`, obtain `@value`; separately obtain `@(ComputedInput\int\value)` from an external inspection call before executing the producer.
+In one active call to `ComputedInput\changeLocal`, obtain `@value`; separately obtain `@(ComputedInput\value)` from an external inspection call before executing the producer.
 
 **Expected:** under the [numeric-address rule](../LMX_semantics.en.md#method-reference-assignment) the explicit `@` operation produces a numeric address. In the first observation that address identifies the selected activation-local integer place, obtaining its value under the ordinary demand rules. In the second it identifies the written source declaration, not the result of `ReadSource\next()`, and does not run that producer. These address observations must not be relabelled as implicit ordinary reference construction. A native local is tested through its declared place/type contract; do not inspect four bytes before an arbitrary C local as if it were an arena record.
 
@@ -2651,9 +2651,9 @@ ReturnedMethodProbe:
         return: a * 100 + b
 ```
 
-**Expected:** `ReturnedMethodProbe\run()` returns `610`, encoding `6` and `10`. The two returned CODE references retain their respective explicitly reconstructed graph owners after both factory activations have ended; neither retains a completed factory frame. The prototype now holds `99`, and the caller's unrelated `saved = 1000` does not override explicit `owner\int\saved`.
+**Expected:** `ReturnedMethodProbe\run()` returns `610`, encoding `6` and `10`. The two returned CODE references retain their respective explicitly reconstructed graph owners after both factory activations have ended; neither retains a completed factory frame. The prototype now holds `99`, and the caller's unrelated `saved = 1000` does not override explicit `owner\saved`.
 
-`saved` is outside the methods' immediate input data. Consequently `plus5(1, saved := 40)` is an unknown-explicit-input rejection, unlike the true formal-default example B-01. The reference returned by `create` is not an address of its temporary local variable `instance`. The factory initializes the source through `AdderPrototype\int\saved := increment`. Each merge creates a separate owner. Neither method captures a completed factory activation.
+`saved` is outside the methods' immediate input data. Consequently `plus5(1, saved := 40)` is an unknown-explicit-input rejection, unlike the true formal-default example B-01. The reference returned by `create` is not an address of its temporary local variable `instance`. The factory initializes the source through `AdderPrototype\saved := increment`. Each merge creates a separate owner. Neither method captures a completed factory activation.
 
 <a id="uninit-graph"></a>
 ### G13 — Literal graph, zero-payload uninit, and the refused graph write
@@ -2697,14 +2697,14 @@ The harness invokes the listed methods without supplying unrelated same-named ca
 | Call `checkZero()` and `checkNull()` | Both return **1**: the integer zero and null reference are initialized values, distinct from typed absence. |
 | Call `localWrite()` | Returns **5**. Its local integer is 5 and its local reference is null; the two source declarations remain their original zero-payload uninitialized records. |
 | Call `numberReady()` and `referenceReady()` again | Both still return **0**; neither assignment was published on return. |
-| Translate or interpret `storeGraph()` | Rejected by the translator and the interpreter: `\int\novalue := 5` and `\@\noReference := 0` write into the clean graph into records without a value place. The two source declarations stay their original zero-payload uninitialized records. |
+| Translate or interpret `storeGraph()` | Rejected by the translator and the interpreter: `\novalue := 5` and `\noReference := 0` write into the clean graph into records without a value place. The two source declarations stay their original zero-payload uninitialized records. |
 | Call `numberReady()`, `referenceReady()`, and `requireNumber()` afterward | `numberReady()` and `referenceReady()` return **0**, and `requireNumber()` refuses at the reached `required`. `zero` and `nullReference` remain their original initialized zeros. |
 
 On a fresh graph, `numberReady(novalue := 0)` returns **1**, while `numberReady(novalue := nil)` returns **0**; neither explicit actual initializes the source field. A fresh `requireNumber()` refuses at the reached CODE `required`; `requireNumber(novalue := 0)` succeeds and returns **0**, while explicit `nil` satisfies the explicit-supply check but is rejected when consumed as the int result. Likewise `referenceReady(noReference := 0)` returns **1** without initializing the source reference.
 
 Inspect the source record's code and value-payload extent through the existing representation fixture. `sizeof(value) = 0` is the payload-size oracle, not a claim that a type code occupies zero bytes or a proposed new spelling of a public `sizeof` receiver. A native frame's local value is tested through the local-place contract; it is not required to contain an arena record before its machine storage.
 
-The clean graph keeps the written declaration and executable forms, with the ordinary terminal primitive representation `{type value}`. A write into the clean graph stores a value only into a record that has a value place: with `int: i := -1`, `S\int\i := 0`. Only the physical write by index replaces a reference in `storage`. The author's clarification of 2026-11-30 withdraws the former fragment replacement of an uninitialized record; this case does not leave it open.
+The clean graph keeps the written declaration and executable forms, with the ordinary terminal primitive representation `{type value}`. A write into the clean graph stores a value only into a record that has a value place: with `i :int -1`, `S\i := 0`. Only the physical write by index replaces a reference in `storage`. The author's clarification of 2026-11-30 withdraws the former fragment replacement of an uninitialized record; this case does not leave it open.
 
 Add a graph fixture with two distinct Lmx structure cells initially pointing at the same `{uninit_int}` fragment. A write into the clean graph through either path is rejected, and both cells still refer to `{uninit_int}`. A physical write by index into one cell replaces only that cell's reference. This guards the copied-owner fixes in P12/P16 and G04.
 

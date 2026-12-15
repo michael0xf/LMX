@@ -11,14 +11,15 @@
 ```lm2
 math:
     sdl:
-        double:
-            x:
-                x :double
-                return: double
-                sqrt:
-                    return: c.SDL_sqrt(x)
-                atan:
-                    return: c.SDL_atan(x)
+        case:
+            double:
+                x:
+                    x :double
+                    return: double
+                    sqrt:
+                        return: c.SDL_sqrt(x)
+                    atan:
+                        return: c.SDL_atan(x)
 ```
 
 Сигнатуры ссылаются на этот DATA:
@@ -26,11 +27,12 @@ math:
 ```lmx
 C99Signatures_platform_extra_sdl3:
     Facades:
-        SDL_sqrt :: math\sdl\double\x
-        SDL_atan :: math\sdl\double\x
+        SDL_sqrt :: math\sdl\case\double\x
+        SDL_atan :: math\sdl\case\double\x
 ```
 
-Полные исходники находятся в [components/](components/), а примеры выбора
+`case` помечает только непосредственную ветвь `double`; вложенное `x :double`
+остаётся обычным формалом в общем DATA `x:`. Полные исходники находятся в [components/](components/), а примеры выбора
 метода через сигнатуру — в [usage.lm2](examples/usage.lm2). В этом примере
 `x` инициализирован в DATA примера и явно передаётся в отдельный DATA
 выбранного адаптера. Вызов через ссылку сохраняет исходного родителя тела.

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 101,
+    "style": "functional",
+    "source": "docs/spec/patterns/10_algorithms/examples/lmx/101_breadth_first_search.lm3"
+  },
+  {
+    "id": 102,
+    "style": "functional",
+    "source": "docs/spec/patterns/10_algorithms/examples/lmx/102_topological_sort.lm3"
+  },
+  {
+    "id": 103,
+    "style": "procedural",
+    "source": "docs/spec/patterns/10_algorithms/examples/lmx/procedural/103_union_find.lm3"
+  },
+  {
+    "id": 103,
+    "style": "functional",
+    "source": "docs/spec/patterns/10_algorithms/examples/lmx/103_union_find.lm3"
+  },
+  {
+    "id": 104,
+    "style": "functional",
+    "source": "docs/spec/patterns/10_algorithms/examples/lmx/104_edit_distance.lm3"
+  },
+  {
+    "id": 105,
+    "style": "functional",
+    "source": "docs/spec/patterns/10_algorithms/examples/lmx/105_dijkstra.lm3"
+  }
+]

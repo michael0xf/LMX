@@ -1,4 +1,5 @@
 {
+  "historical_note": "Historical review recorded at reviewed_at_utc. The before/after metrics, preserved_checks and legacy spellings describe that review, not the current source. Current LMX rules are in lmx-dev/redesign/astra/01-LMX-rules.ru.md; regenerate current source checks separately without rewriting this receipt.",
   "reviewed_at_utc": "2026-11-21T14:10:42.196721+00:00",
   "scope": "Root examples/lmx: R01,R02,R03,R04,R06a,R06b,R07,R09,A01",
   "reviewed_count": 9,

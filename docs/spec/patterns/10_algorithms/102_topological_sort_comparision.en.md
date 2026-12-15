@@ -156,11 +156,11 @@ TopoVisit:
     return: int
     next:
         throws: copy(@(foldl\throws)) copy(@(partial\throws)) Stop ReceiverIndex
-        if: state\int\head = state\int\tail
+        if: state\head = state\tail
             throw: Stop()
-        vertex :int state\@\queue[state\int\head]
-        state\int\head += 1
-        state\int\tail := (foldl(state\@\graph[vertex], (record(state\int\tail)), partial(@(TopoRemove\run), (state))))@
+        vertex :int state\queue[state\head]
+        state\head += 1
+        state\tail := (foldl(state\graph[vertex], (record(state\tail)), partial(@(TopoRemove\run), (state))))@
         return: vertex
 
 TopoFunctional:
@@ -168,8 +168,8 @@ TopoFunctional:
     return: int
     run:
         throws: copy(@(map\throws)) copy(@(range\throws)) copy(@(collect\throws)) copy(@(partial\throws))
-        map(state\@\graph, partial(@(TopoRow\count), (state)))
-        map(range(0 state\int\n), partial(@(TopoEnqueue\run), (state)))
+        map(state\graph, partial(@(TopoRow\count), (state)))
+        map(range(0 state\n), partial(@(TopoEnqueue\run), (state)))
         collect(partial(@(TopoVisit\next), (state)))
         return: 0
 ```

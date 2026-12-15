@@ -206,11 +206,12 @@ belong to the P2 slice and are reachable only through the internal generated-L1 
 `occurrence_role_unsupported` of S1+S2 is gone: both seams of the step route into `member`
 since S5a, and its row was removed.
 
-**Representation update, 13 December 2026.** The terminal-based `square_*` and `member_name` descriptions and their
-receipts below describe the earlier implementation. The target P0 form of `[n]field` instead has one whole system
-NAME `[n0]field` and a separate editable expression field; P0 does not choose TYPE versus occurrence. The old refusal
-evidence is not proof of the new representation or its acceptance. The general consumer still reports the actual
-failure and source occurrence; no new implementation or replacement refusal is asserted here.
+**Current representation, 14 December 2026.** The terminal-based `square_*` and `member_name` descriptions and
+their receipts below describe the earlier implementation. TYPE `[n]field` and occurrence `(n)field` retain their
+full written forms and editable expressions; no generated number replaces `n`. A complete path is one Structure
+with head `\`, written without spaces. P0 does not choose the semantic role or evaluate the expression.
+The old refusal evidence is not proof of this representation or its acceptance. The consumer still reports the
+actual failure and source occurrence; no new implementation or replacement refusal is asserted here.
 
 | row | kind | minimal source | source | status |
 | --- | --- | --- | --- | --- |

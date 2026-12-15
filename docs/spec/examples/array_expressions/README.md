@@ -238,7 +238,7 @@ EmptyMatrixPower:
 
 [Полный исходник](matrix_bridge_models.lm3).
 
-Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\@\array` получает адрес массива `@values`, а `view\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.
+Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. В `Tensor` поля `array` и `access` объявлены непосредственно. Поле `view\array` получает адрес массива `@values`, а `view\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.
 
 - `ReverseMatrixView\make(reverseAxisAccess := @ProvidedReverseAxis)`: {"model": "BridgeData\\Tensor", "source_type": "[2][3]double", "declared_shape_source": "shared actual Array TYPE", "tensor_fields": ["array", "access"], "resolved_access": {"shape": [2, 3], "strides": [3, -1], "offset": 2, "reachable_range": [0, 5]}, "logical_flat": [3, 2, 1, 6, 5, 4], "native_admission": "REQUIRE_IMPLEMENTATION"}.
 - `PlanarComplexVector\make()`: {"model": "BridgeData\\ComplexBuffer", "layout": "planar", "profile": "double", "component_shape": [2, 3], "logical_shape": [3], "real": [1, 2, 3], "imaginary": [10, 20, 30], "component_shape_source": "shared [2][3]double Array TYPE; Tensor.access=0"}.

@@ -44,7 +44,7 @@ Primitives, pointers and Arrays use complete type descriptions. `@[]int` and `@[
 <a id="context-computed-type"></a>
 ## Computed types and context binding
 
-`context` permits a declaration to look for a value in the caller's namespace. Every such declaration has a type. Use `context: x :int` for a fixed requirement, `context: x :T` with a preceding `T :lmx` for a type parameter, or `context: type(sample): x` to use another variable's declared type. The forms `dynamic: x` and `context: x` are invalid. An ordinary `x :T` or `type(sample): x` does not grant context access.
+`context` permits a declaration to look for a value in the caller's namespace. Every such declaration has a type. Use `context: x :int` for a fixed requirement, `context: x :T` with a preceding `T :lmx` for a type parameter, or `context: x :type(sample)` to use another variable's declared type. The forms `dynamic: x` and `context: x` are invalid. An ordinary `x :T` or `x :type(sample)` does not grant context access.
 
 Reading from the caller to fill an input requires no modifier at the source. A [direct write](LMX_semantics.en.md#context-write-permission) to the selected external place also requires `context` on the source and ordinary lexical write permission. A parameter or local filled with a value of its own keeps its own place.
 
@@ -63,7 +63,7 @@ Arithmetic:
 ```lmx
 LikeSample:
     sample :double
-    type(sample): arg
+    arg :type(sample)
     return: type(sample)
     identity:
         return: arg
@@ -204,11 +204,11 @@ gives `[](3)int` or `[]([2 3])int`. The group after `[]` supplies the rank or
 the extent vector in both cases; it never supplies a base model.
 
 ```lmx
-[](3): anyVolume
+anyVolume :[](3)
 intVolume :[](3)int
 ```
 
-Both declarations create dynamic instance descriptors without guessing unspecified axis lengths. The concrete int form is an empty dynamic int Array; the generic void form does not invent an element layout, machine size or zero values. A void Array requirement is not `[]@` and does not force reference storage on an admitted dense Array. Its TYPE description is real even when mentioned only behind a pointer. This rule changes neither compact `[](name)` declarations in NAME role nor the empty Array value `[]` in VALUE role.
+Both declarations have no own initializer and receive their values through ordinary argument filling. Without an actual, an available permitted source or an initializer, required filling fails; neither declaration invents an empty Array. A materialized value has its instance descriptor without guessing unspecified axis lengths. The generic void requirement does not invent an element layout, machine size or zero values. It is not `[]@` and does not force reference storage on an admitted dense Array. Its TYPE description exists even when mentioned only behind a pointer. This rule changes neither compact `[](name)` declarations in NAME role nor the empty Array value `[]` in VALUE role.
 
 ## 3. Universal references are still ordinary value declarations
 

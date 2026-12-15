@@ -10,12 +10,14 @@ Scope read in full: `kernel/parser.lm2` (2025 lines), `kernel/fields.lm2` (1295)
 parser calls in `kernel/scan.lm2`, `kernel/text.lm2`, `kernel/literal.lm2`. Other modules the parser calls are listed in
 section 5 with the call lines; their bodies are not audited here.
 
-**Current boundary, 13 Dec.** The author has since specified service bases `up.`, `sys.` and `math.`;
-bare `up`, `sys`, `math` and `node` remain ordinary names. `up.` and `math.` can stand alone, as can
-`sys.` where admissible; in `f(math. other)` the space starts another field. A selected step such as
-`up.(1)int\field` is distinct from the ordinary path `up\var`. This does not make every dotted word a
-path or change `c.*`, `py.*`, exact quoted names, decimals, `.:`, or `.(E)`. The dated findings and runs below
-are observations of their original snapshot, not acceptance of this later rule. See [SIGNS](SIGNS.md#c9-точка).
+**Current boundary, 14 Dec.** A leading `\` denotes the lexical scope, for example `\field`; `@\`
+addresses that scope. A complete path is one Structure with head `\`, and its parts adjoin without spaces.
+An occurrence is written `S\(i)field` and preserves the full written form and expression. Prefix `@` takes an
+address; postfix `@` dereferences. The previous `node\` and `up.` spellings no longer denote lexical scope.
+Families are written `sys.*`, `math.*`, `c.*` and `py.*`; a trailing dot alone does not name a family, while
+complete service names such as `sys.operators` retain their spelling. The dated evidence below describes its
+original snapshots, not acceptance of the current rule. See [the current rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md)
+and [SIGNS](SIGNS.md#c9-точка).
 
 ## 1. Criteria
 

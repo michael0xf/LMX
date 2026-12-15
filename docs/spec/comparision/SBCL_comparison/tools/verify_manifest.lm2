@@ -9,7 +9,7 @@ manifest_matches:
         path :@char os_path_join(root, name)
         if: path = 0
             return: 0
-        @c.FILE: input := 0
+        input :@c.FILE 0
         if: os_path_kind(path) = 1
             input := os_file_open(path, "rb")
         c.free(path)
@@ -25,7 +25,7 @@ manifest_matches:
 end: manifest_matches
 
 manifest_note:
-    @c.FILE: out
+    out :@c.FILE
     mismatches :@size_t
     @char: prefix name
     return: int
@@ -44,7 +44,7 @@ end: manifest_note
 manifest_package_rows:
     @char: root data
     bytes :size_t
-    @c.FILE: out
+    out :@c.FILE
     @size_t: rows errors
     return: int
     run:
@@ -108,7 +108,7 @@ end: manifest_json_text
 manifest_spec_rows:
     @char: root data
     bytes :size_t
-    @c.FILE: out
+    out :@c.FILE
     errors :@size_t
     return: int
     run:
@@ -147,7 +147,7 @@ manifest_verify:
     @char: root spec
     return: int
     run:
-        @c.FILE: mismatches := os_file_temporary()
+        mismatches :@c.FILE os_file_temporary()
         if: mismatches = 0
             c.fputs("Cannot open a temporary report.\n", c.stderr)
             return: 2
@@ -235,10 +235,10 @@ os:
     win:
         include: "<windows.h>" "<shellapi.h>" "<wchar.h>"
         os_from_native:
-            @c.void: pointer
+            pointer :@c.void
             return: @char
             run:
-                @c.WCHAR: wide := (cast: (@c.WCHAR) pointer)
+                wide :@c.WCHAR (cast: (@c.WCHAR) pointer)
                 text :@char 0
                 if: fpw_from_counted(wide, c.wcslen(wide), @text) != 0
                     return: 0
@@ -250,7 +250,7 @@ os:
                 count :unsigned c.GetCurrentDirectoryW(0U, 0)
                 if: count = 0U
                     return: 0
-                @c.WCHAR: wide := c.calloc((cast: (size_t) count), c.sizeof(c.WCHAR))
+                wide :@c.WCHAR c.calloc((cast: (size_t) count), c.sizeof(c.WCHAR))
                 if: wide = 0
                     return: 0
                 got :unsigned c.GetCurrentDirectoryW(count, wide)
@@ -266,7 +266,7 @@ os:
             return: int
             run:
                 argc :int 0
-                @@c.WCHAR: wide := c.CommandLineToArgvW(c.GetCommandLineW(), @argc)
+                wide :@@c.WCHAR c.CommandLineToArgvW(c.GetCommandLineW(), @argc)
                 if: wide = 0 || argc < 1
                     return: 2
                 argv :@@char c.calloc((cast: (size_t) argc), sizeof(@char))

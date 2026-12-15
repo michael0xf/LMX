@@ -65,24 +65,24 @@ FxFnUninitExample:
     run:
         throws: copy(@(FxThrows\capture))
         lmx:
-            integralTag := type((FxFnUninitSamples\integral\int[0])@)
-            realTag := type((FxFnUninitSamples\real\double[0])@)
-            referenceTag := type((FxFnUninitSamples\reference\@[0])@)
+            integralTag := type((FxFnUninitSamples\integral[0])@)
+            realTag := type((FxFnUninitSamples\real[0])@)
+            referenceTag := type((FxFnUninitSamples\reference[0])@)
         tokens :[]@ []
         sys.resize(tokens 3)
-        tokens[0] := FxFnUninitSamples\integral\int[0]
-        tokens[1] := FxFnUninitSamples\real\double[0]
-        tokens[2] := FxFnUninitSamples\reference\@[0]
+        tokens[0] := FxFnUninitSamples\integral[0]
+        tokens[1] := FxFnUninitSamples\real[0]
+        tokens[2] := FxFnUninitSamples\reference[0]
         @:
-            made := FxToTypes\`->`(inputs := tokens, result := FxFnUninitSamples\integral\int[0])
+            made := FxToTypes\`->`(inputs := tokens, result := FxFnUninitSamples\integral[0])
             info := FxKernel\signature(subject := made)
         sys.assert(length(info\inputTypes) = 3)
         sys.assert(info\hasResult = 1)
         selected :@made @(FxFnMixedTarget\run)
         sys.assert(selected(p0 := 11, p1 := 3.0, p2 := @FxFnReadySamples) = 11)
-        sys.assert(type((FxFnUninitSamples\integral\int[0])@) = integralTag)
-        sys.assert(type((FxFnUninitSamples\real\double[0])@) = realTag)
-        sys.assert(type((FxFnUninitSamples\reference\@[0])@) = referenceTag)
+        sys.assert(type((FxFnUninitSamples\integral[0])@) = integralTag)
+        sys.assert(type((FxFnUninitSamples\real[0])@) = realTag)
+        sys.assert(type((FxFnUninitSamples\reference[0])@) = referenceTag)
         return: 1
 
 # Для контроля нульарной процедуры нужен настоящий callable без return в DATA.

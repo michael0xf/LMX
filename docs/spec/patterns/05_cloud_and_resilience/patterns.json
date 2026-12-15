@@ -518,8 +518,8 @@
         {
           "language": "LMX",
           "code": "AmbassadorMessage:\n    http :@\n    return: int\n    read:\n        return: \\http\\post(\"https://catalog.example\" \"/catalog/read\")\n    catalog:\n        throws: copy(@(FxThrows\\call)) FxArity FxPredicate FxRecordArity ReceiverIndex\n        return: retry(@read, @(Http503\\retryOn), 2)\n",
-          "notes_ru": "`read` хранит адрес службы и путь запроса. Он обращается к установленному HTTP-провайдеру через `node\\http`, поэтому промежуточные вызовы используют ту же зависимость.\n\n`catalog` задаёт политику: максимум две попытки, повтор только после 503. Задержка между попытками не задана. Так клиент выбирает службу и политику, а общий `retry` выполняет цикл.",
-          "notes_en": "`read` holds the service address and request path. It accesses the installed HTTP provider through `node\\http`, so intermediate calls use the same dependency.\n\n`catalog` selects the policy: at most two attempts, retrying only after 503. No delay is supplied. The client therefore chooses the service and policy, while the shared `retry` performs the loop.",
+          "notes_ru": "`read` хранит адрес службы и путь запроса. Он обращается к установленному HTTP-провайдеру через `\\http`, поэтому промежуточные вызовы используют ту же зависимость.\n\n`catalog` задаёт политику: максимум две попытки, повтор только после 503. Задержка между попытками не задана. Так клиент выбирает службу и политику, а общий `retry` выполняет цикл.",
+          "notes_en": "`read` holds the service address and request path. It accesses the installed HTTP provider through `\\http`, so intermediate calls use the same dependency.\n\n`catalog` selects the policy: at most two attempts, retrying only after 503. No delay is supplied. The client therefore chooses the service and policy, while the shared `retry` performs the loop.",
           "metrics": {
             "characters": 219,
             "nonblank_lines": 8,

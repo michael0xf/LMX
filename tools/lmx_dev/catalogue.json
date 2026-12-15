@@ -103,7 +103,7 @@
     },
     {
       "id": "types.postfix",
-      "budget": 4000,
+      "budget": 5000,
       "source": "docs/spec/TYPE_DECLARATION_FORMS.md#1-eight-author-approved-forms",
       "aliases": [
         "int@:",
@@ -1321,7 +1321,7 @@
     },
     {
       "id": "runtime.agent_api",
-      "budget": 4000,
+      "budget": 5000,
       "source": "docs/runtime_server/README.md#runtime-service",
       "aliases": [
         "API для агентов",
@@ -1364,6 +1364,7 @@
     },
     {
       "id": "kernel.interpreter_jit",
+      "budget": 4000,
       "source": "docs/spec/INTERPRETER_AND_NATIVE.md#kernel-before-jit",
       "aliases": [
         "общие операции интерпретатора",
@@ -1447,6 +1448,7 @@
     },
     {
       "id": "expression.operator_forms",
+      "budget": 5000,
       "source": "docs/spec/EXPRESSION_ALGORITHM.md#registered-operator-forms",
       "aliases": [
         "формы операторов",

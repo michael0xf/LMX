@@ -1,4 +1,5 @@
 {
+  "historical_note": "Historical before/after review paired with docs/spec/patterns/OPERAND_LIBRARY_REVIEW.md. Its metrics, decisions and legacy spellings are retained as evidence of that revision, not as current language rules. Current LMX rules are in lmx-dev/redesign/astra/01-LMX-rules.ru.md.",
   "reviewed_original_patterns": 90,
   "changed_main_examples": 11,
   "changed_lmx_examples": 11,

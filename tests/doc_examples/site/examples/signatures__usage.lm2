@@ -6,15 +6,15 @@ HighestBitExample:
         return: highest(n := 7)
 
 # Load bindings/math.lm2 and signatures/components/platform_extra_sdl3.lmx.
-# sqrt and atan use the same double/x DATA and return the native double.
+# sqrt and atan use the same case/double/x DATA and return the native double.
 MathSignatureExample:
     x :double 81
     return: double
     squareRoot:
-        operation :@C99Signatures_platform_extra_sdl3\Facades\SDL_sqrt @(math\sdl\x\sqrt)
+        operation :@C99Signatures_platform_extra_sdl3\Facades\SDL_sqrt @(math\sdl\case\double\x\sqrt)
         return: operation(x := x)
     arcTangent:
-        operation :@C99Signatures_platform_extra_sdl3\Facades\SDL_atan @(math\sdl\x\atan)
+        operation :@C99Signatures_platform_extra_sdl3\Facades\SDL_atan @(math\sdl\case\double\x\atan)
         return: operation(x := x)
 
 # The local descriptor denotes const genann; @ preserves its native pointer.

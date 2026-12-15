@@ -1,0 +1,4 @@
+pointer :@(P)Model
+array :[](R)Model
+item :@(N)Lib\T
+data :[](2)@(3)

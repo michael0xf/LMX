@@ -120,7 +120,7 @@
     {
       "id": "A09",
       "scenario": "Typed context present or absent, ordinary and context-marked sources; reads, own filling, direct external writes, explicit actuals and a computed-type DATA declaration",
-      "expected": "The receiving declaration enables caller namespace lookup. An ordinary caller source supplies reads/autofill; direct dynamic writes additionally require dynamic on the selected source and ordinary lexical write admissibility. An own formal remains its own place. Unmarked receiving inputs remain lexical; explicit actuals remain valid. dynamic:x in DATA is a full formal with a computed type, not an erased argument.",
+      "expected": "The receiving declaration enables caller namespace lookup. An ordinary caller source supplies reads/autofill; direct external writes additionally require context on the selected source and ordinary lexical write admissibility. An own formal remains its own place. Unmarked receiving inputs remain lexical; explicit actuals remain valid. With a preceding T :lmx, context: x :T in DATA is a full formal with a computed type, not an erased argument.",
       "source": "../../../LMX_semantics.en.md#adapter-observations",
       "fixture": "adapter_semantics.lmx",
       "fixture_coverage": "partial_source_probe",

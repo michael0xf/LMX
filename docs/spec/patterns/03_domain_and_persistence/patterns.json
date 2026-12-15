@@ -320,7 +320,7 @@
         {
           "language": "LMX",
           "code": "Account:\n    id :int 7\n    cents :int 100\n    db :@\n    amount :int\n    debit:\n        throws: Funds\n        if: amount < 0 || amount > \\cents\n            throw: Funds()\n        \\cents -= amount\n    save:\n        \\db\\upsert(\\id \\cents)\n",
-          "notes_ru": "Состояние обновляется через node\\cents. db — явно заданный порт upsert(id,cents). Debit и Save принадлежат одному фактическому DATA.",
+          "notes_ru": "Состояние обновляется через \\cents. db — явно заданный порт upsert(id,cents). Debit и Save принадлежат одному фактическому DATA.",
           "notes_en": "Persistent object state is updated through node. db explicitly supplies upsert. Debit and Save belong to the same actual DATA.",
           "metrics": {
             "characters": 138,
@@ -640,8 +640,8 @@
         {
           "language": "LMX",
           "code": "Account:\n    balance :int 100\n    amount :int\n    return: int\n    debit:\n        throws: Funds\n        if: amount < 0 || amount > \\balance\n            throw: Funds()\n        \\balance -= amount\n        return: \\balance\n",
-          "notes_ru": "node\\balance — явное доменное состояние выбранного экземпляра. Обычное balance := ... изменяло бы локальное место вызова.",
-          "notes_en": "node\\balance selects instance state. An unqualified assignment would update the invocation local.",
+          "notes_ru": "\\balance — явное доменное состояние выбранного экземпляра. Обычное balance := ... изменяло бы локальное место вызова.",
+          "notes_en": "\\balance selects instance state. An unqualified assignment would update the invocation local.",
           "metrics": {
             "characters": 132,
             "nonblank_lines": 10,

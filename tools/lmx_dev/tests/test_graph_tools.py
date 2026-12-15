@@ -56,7 +56,7 @@ class GraphToolsTests(unittest.TestCase):
         self.assertEqual({r['kind'] for r in kinds['items']},{'structure','leaf'})
 
     def test_static_and_translation_facts_and_no_execution(self):
-        self.path.write_text('include: "<stdio.h>"\nP:\n    int: x 1\n    return: int\n    run:\n        c.puts("would execute")\n        return: x\n')
+        self.path.write_text('include: "<stdio.h>"\nP:\n    x :int 1\n    return: int\n    run:\n        c.puts("would execute")\n        return: x\n')
         built=self.build('translate')
         facts=built['items'][0]
         query=self.tools.query_catalogue(sql='SELECT (SELECT COUNT(*) FROM decl) AS declarations,(SELECT COUNT(*) FROM csym) AS symbols,(SELECT COUNT(*) FROM ref) AS refs')

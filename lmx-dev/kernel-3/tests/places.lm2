@@ -25,9 +25,20 @@ PlacesCheck:
             if: original != nested || original = @(PlacesCheck\x\x)
                 return: -1
             write(9)
-            if: original@ != 9 || PlacesCheck\x\x != 3
+            # Rule 01 §11: write(9) changes its own argument, not the caller's x.
+            if: original@ != 3 || PlacesCheck\x\x != 3
                 return: -2
             return: before * 100 + read() * 10 + x
+        lexical_check:
+            x := 3
+            edit\set()
+            return: x
+        ---
+        edit:
+            return: int
+            set:
+                x := 7
+                return: x
         ---
         ref_int:
             return: @int
@@ -70,16 +81,23 @@ PlacesCheck:
     S :: @Shape
     return: int
     run:
-        if: a\fill() != 17
+        # Rule 01 §11: read(7) changes the callee's argument, leaving the caller's a unchanged.
+        if: a\fill() != 11
             return: 10
-        if: x\check() != 399
+        # Rule 01 §11: write(9) has its own x; the caller keeps x = 3.
+        if: x\check() != 333
             return: 11
         if: PlacesCheck\x\x != 3 || x\read() != 3
             return: 12
-        if: n\check() != 1201
+        # Rule 01 §11: kept(5) owns n; check retains its explicitly supplied n = 1.
+        if: n\check(n := 1) != 1201
             return: 13
-        if: n\shared(5) != 1
+        # Rule 01 §11: each recursive call owns its n.
+        if: n\shared(5) != 120
             return: 14
+        # Rule 01 §11: edit\set has no x of its own and writes the lexical owner's x.
+        if: x\lexical_check() != 7
+            return: 16
         # every actual is evaluated before any place takes it, though a later one reaches the same places: the same method
         # again, one that calls it, and a typed reference
         chosen :@S @(PlacesCheck\pair\sum)

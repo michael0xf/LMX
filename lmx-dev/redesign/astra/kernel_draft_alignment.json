@@ -882,7 +882,7 @@
       "target": "lmx-dev/kernel-draft/tests/literal_typed.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/literal_typed.lm2",
       "previousActiveSha256": null,
-      "sha256": "156561f381483c75f23e621674746c187ebe1aab39baf34f51b98d6b78707ffc"
+      "sha256": "87757df54d8919b9869b8a0140af76609c1cba517a41c3df517890ab3fe3edde"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/lower-array-actual.txt",
@@ -2142,7 +2142,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/literal_typed.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/literal_typed.lm2",
       "previousActiveSha256": null,
-      "sha256": "156561f381483c75f23e621674746c187ebe1aab39baf34f51b98d6b78707ffc"
+      "sha256": "87757df54d8919b9869b8a0140af76609c1cba517a41c3df517890ab3fe3edde"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/lower-array-actual.txt",

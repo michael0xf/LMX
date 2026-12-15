@@ -79,5 +79,5 @@ LiteralTypedCheck:
             return: 29
         if: Literal\arena_type_text_count_negate\written(arena twice "abc" 3U 0) != 0 || Literal\arena_type_text_count_negate\written(arena twice "" 0U 0) != 0
             return: 30
-        Arena\arena\destroy(arena)
+        Arena\arena\release(arena)
         return: 0

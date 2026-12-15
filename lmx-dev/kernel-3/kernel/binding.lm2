@@ -2456,10 +2456,9 @@ Binding:
             base :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) first\storage) + pointers length(first) - pointers)
             if: base = 0
                 return: -1
-            int: kind := walk\kind, place := walk\place
-            held :@@ walk\slot
-            held_container :@KernelLmx walk\container
-            coded :int walk\coded
+            held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
+            if: held = 0
+                return: -1
             walk\coded := 0
             current :@KernelLmx 0
             if: Binding\walk_word_container_first\lookup(walk base list items + back) > 0 && walk\kind = Binding\denotes\structure && walk\slot != 0
@@ -2481,11 +2480,7 @@ Binding:
                 if: made_alias != 0U && made_alias != (cast: (size_t) -1) && walk\slot != 0 && Binding\walk_container_at_coded_to_int\declares(walk walk\container Binding\arena_list_slot_to_size_t\index(arena walk\container walk\slot) 0) = 3
                     alias := walk\slot
                     alias_container := walk\container
-            walk\kind := kind
-            walk\place := place
-            walk\slot := held
-            walk\container := held_container
-            walk\coded := coded
+            Binding\walk_held_to_int\restore(walk held)
             if: alias = 0
                 return: 0
             walk\shape := Binding\shapes\signature
@@ -2520,25 +2515,14 @@ Binding:
                 return: -1
             return: Binding\shape_to_int\kind(walk\shape)
         # the same, made in the scope walk\container holds (the list the place is a field of) and with the walk left as it was found: what the lookups of the shape wrote into
-        # it (the kind, the place, the slot and the container of a lookup, the shape and its owner, alias and levels) is put back, so that a row being made, or a contract being
-        # scanned, asks it where it stands; -1 where memory is short
+        # it is put back by the pair walk_to_ref_held keep, walk_held_to_int restore, so that a row being made, or a contract being scanned, asks it where it stands; -1 where memory
+        # is short
         classified:
-            int: held_kind := walk\kind, held_place := walk\place, held_coded := walk\coded, held_guarded := walk\guarded, held_shape := walk\shape
-            @@: held_slot := walk\slot, held_alias := walk\alias
-            @KernelLmx: held_container := walk\container, held_owner := walk\owner, held_alias_container := walk\alias_container
-            held_pointers :size_t walk\pointers
+            held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
+            if: held = 0
+                return: -1
             made :int Binding\walk_slot_to_int\kinded(walk slot)
-            walk\kind := held_kind
-            walk\place := held_place
-            walk\coded := held_coded
-            walk\guarded := held_guarded
-            walk\shape := held_shape
-            walk\slot := held_slot
-            walk\alias := held_alias
-            walk\container := held_container
-            walk\owner := held_owner
-            walk\alias_container := held_alias_container
-            walk\pointers := held_pointers
+            Binding\walk_held_to_int\restore(walk held)
             return: made
         # the kind that the row of the declaration bound at a slot tells (Binding kinds), as it was classified where the row was made; none where the slot was bound to anything else
         head_kind:
@@ -2601,21 +2585,16 @@ Binding:
             @KernelLmx: frame := (cast: (@KernelLmx) slot@), container := frame\parent
             if: container = 0
                 return: 0
-            int: kind := walk\kind, place := walk\place
-            held :@@ walk\slot
-            held_container :@KernelLmx walk\container
-            coded :int walk\coded
+            held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
+            if: held = 0
+                return: -1
             walk\coded := 0
             int:
                 found := Binding\walk_word_container_first\lookup(walk base container slot)
                 seen := walk\kind
             target :@@ walk\slot
             target_container :@KernelLmx walk\container
-            walk\kind := kind
-            walk\place := place
-            walk\slot := held
-            walk\container := held_container
-            walk\coded := coded
+            Binding\walk_held_to_int\restore(walk held)
             if: found < 0
                 return: -1
             if: found = 0 || target = 0
@@ -2671,14 +2650,11 @@ Binding:
                 return: -1
             if: Builder\arena_word\base(arena base) != 0
                 return: 0
-            int: saved_kind := walk\kind, saved_place := walk\place
-            held :@@ walk\slot
-            held_container :@KernelLmx walk\container
+            held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
+            if: held = 0
+                return: -1
             found :int Binding\walk_word_container_first\lookup(walk base container slot)
-            walk\kind := saved_kind
-            walk\place := saved_place
-            walk\slot := held
-            walk\container := held_container
+            Binding\walk_held_to_int\restore(walk held)
             if: found < 0
                 return: -1
             if: found != 0
@@ -2727,10 +2703,9 @@ Binding:
                 return: (cast: (@KernelLmx) fields[i])
             if: kind != Printer\field\atom || Printer\arena_place\operator(arena fields + i) != 0
                 return: 0
-            int: seen := walk\kind, place := walk\place
-            held :@@ walk\slot
-            held_container :@KernelLmx walk\container
-            coded :int walk\coded
+            held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
+            if: held = 0
+                return: 0
             walk\coded := 0
             current :@KernelLmx 0
             found :int Binding\walk_word_container_first\lookup(walk Names\arena_slot\lookup(arena fields + i) line fields + i)
@@ -2748,11 +2723,7 @@ Binding:
                 i := i + 2U
             if: i < past
                 current := 0
-            walk\kind := seen
-            walk\place := place
-            walk\slot := held
-            walk\container := held_container
-            walk\coded := coded
+            Binding\walk_held_to_int\restore(walk held)
             return: current
         # the method whose address the Frame at a slot has as its value: `@Name: place @Group\method`, the value a path that starts with the one @ of an address, its first word
         # looked up as every word is, back and up from where it stands, and each next one a Structure that is a member of the one before; 0 where the value is no such path or
@@ -2773,10 +2744,9 @@ Binding:
             base :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) first\storage) + 1U length(first) - 1U)
             if: base = 0
                 return: 0
-            int: seen := walk\kind, place := walk\place
-            held :@@ walk\slot
-            held_container :@KernelLmx walk\container
-            coded :int walk\coded
+            held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
+            if: held = 0
+                return: 0
             walk\coded := 0
             current :@KernelLmx 0
             if: Binding\walk_word_container_first\lookup(walk base frame items + 1U) > 0 && walk\kind = Binding\denotes\structure && walk\slot != 0
@@ -2793,11 +2763,7 @@ Binding:
                 i := i + 2U
             if: i != length(frame)
                 current := 0
-            walk\kind := seen
-            walk\place := place
-            walk\slot := held
-            walk\container := held_container
-            walk\coded := coded
+            Binding\walk_held_to_int\restore(walk held)
             return: current
     ---
     walk_type_to_int:
@@ -2846,6 +2812,48 @@ Binding:
                 return: 0
             walk\shape := Binding\shapes\link
             walk\owner := (cast: (@KernelLmx) record@)
+            return: 0
+    ---
+    walk_to_ref_held:
+        walk :@BindingWalk
+        return: @BindingHeld
+        # what the walk holds now of everything a lookup writes into it (BindingHeld), for the reader that must leave the walk as it found it: it keeps this and puts it back with
+        # walk_held_to_int restore, whatever the lookups wrote meanwhile. The one place that lists the fields: a reader never copies them itself. 0 where memory is short
+        keep:
+            held :@BindingHeld (cast: (@BindingHeld) Memory\count_size\allocate(1U sizeof(BindingHeld)))
+            if: held = 0
+                return: 0
+            held\kind := walk\kind
+            held\place := walk\place
+            held\coded := walk\coded
+            held\guarded := walk\guarded
+            held\shape := walk\shape
+            held\pointers := walk\pointers
+            held\slot := walk\slot
+            held\alias := walk\alias
+            held\container := walk\container
+            held\owner := walk\owner
+            held\alias_container := walk\alias_container
+            return: held
+    ---
+    walk_held_to_int:
+        walk :@BindingWalk
+        held :@BindingHeld
+        return: int
+        # what walk_to_ref_held keep held, put back into the walk, and the record freed: 0. A reader writes the facts it gives after this, never before
+        restore:
+            walk\kind := held\kind
+            walk\place := held\place
+            walk\coded := held\coded
+            walk\guarded := held\guarded
+            walk\shape := held\shape
+            walk\pointers := held\pointers
+            walk\slot := held\slot
+            walk\alias := held\alias
+            walk\container := held\container
+            walk\owner := held\owner
+            walk\alias_container := held\alias_container
+            Memory\address\free(held)
             return: 0
     ---
     shape_to_int:
@@ -3546,10 +3554,11 @@ Binding:
             made\answer := Binding\answers\unknown
             if: data = 0
                 return: made
-            # what the walk holds is kept while the scans run
-            @@: kept_slot := walk\slot
-            kept_container :@KernelLmx walk\container
-            kept_guarded :int walk\guarded
+            # what the walk holds is kept while the scans run, by the pair that keeps and puts back what a scan or a lookup writes into it
+            kept :@BindingHeld Binding\walk_to_ref_held\keep(walk)
+            if: kept = 0
+                Memory\address\free(made)
+                return: 0
             total :size_t Binding\walk_level_word_occurrence\count(walk data 0 (cast: (size_t) -1) 0)
             guarded :int walk\guarded
             if: total != (cast: (size_t) -1)
@@ -3558,9 +3567,7 @@ Binding:
                 if: total != 0U
                     made\formals := (cast: (@BindingFormal) Memory\count_size\allocate(total sizeof(BindingFormal)))
                     if: made\formals = 0
-                        walk\slot := kept_slot
-                        walk\container := kept_container
-                        walk\guarded := kept_guarded
+                        Binding\walk_held_to_int\restore(walk kept)
                         Memory\address\free(made)
                         return: 0
                 at :size_t 0U
@@ -3575,9 +3582,7 @@ Binding:
                         made\count := at
                         break
                     at := at + 1U
-            walk\slot := kept_slot
-            walk\container := kept_container
-            walk\guarded := kept_guarded
+            Binding\walk_held_to_int\restore(walk kept)
             # the result: the field return of the DATA first; an os receiver tells it only where it has a target
             slots :@@ (cast: (@@) data\storage)
             found :@@ 0

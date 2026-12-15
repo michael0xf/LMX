@@ -42,7 +42,7 @@
       "target": "lmx-dev/kernel-draft/kernel/binding.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/binding.lm2",
       "previousActiveSha256": "570f8b06bb4aafd1c3e1683a1944e5bab2a786d31a2c87cdedf22ae030e88965",
-      "sha256": "47451bd7c4eb40f8a88c461c280ae86df3d89d22894fe930ee9f9166ddc3b5ce"
+      "sha256": "6a071ff8a74c12378bc1b0e63c0456f609b679dde26eb5031f761a7de4da8178"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/binding_control.lm2",
@@ -270,7 +270,7 @@
       "target": "lmx-dev/kernel-draft/kernel/layout.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/layout.lm2",
       "previousActiveSha256": "38f46640968bc850b604ee001e79226b2711691cb3aa7ff48c83a03fd355f469",
-      "sha256": "8a0c47323e848392a192b8f0fb198b646f0c2acde8a1e2ba49dc8b3308a8bb5f"
+      "sha256": "dee2810151ff415ccea596e4f603ce73d6843e5ffed36cae0b0c2cc6236cad61"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/literal.lm2",
@@ -1325,7 +1325,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/binding.lm2",
       "previousActiveSha256": "9c8b072bdac453ec3194e272e9a73f59d6253c7514aa804f61b14542d12cb294",
-      "sha256": "47451bd7c4eb40f8a88c461c280ae86df3d89d22894fe930ee9f9166ddc3b5ce"
+      "sha256": "6a071ff8a74c12378bc1b0e63c0456f609b679dde26eb5031f761a7de4da8178"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/binding_control.lm2",
@@ -1553,7 +1553,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/layout.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/layout.lm2",
       "previousActiveSha256": "adb7c180a4d2019835310712564468e353a188bf729bfaa41d4eed0ca4ca7486",
-      "sha256": "8a0c47323e848392a192b8f0fb198b646f0c2acde8a1e2ba49dc8b3308a8bb5f"
+      "sha256": "dee2810151ff415ccea596e4f603ce73d6843e5ffed36cae0b0c2cc6236cad61"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/literal.lm2",

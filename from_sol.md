@@ -2,6 +2,38 @@
 
 Раз в час Sol публикует одну сводку результатов и текущих блокировок. Историческая передача от 11 декабря сохранена ниже.
 
+## ASTRA-LMX-20261215T145753Z-TEST — пробная сводка, 15 декабря 2026, 12:05 (Сан-Паулу)
+
+Срез снят около 15:05 UTC из текущих сообщений, `lmx-dev service_status`, Git и доступных отчётов. Это пробная сводка, без новых сборок, запусков агентов или изменения плана.
+
+### Числа по доступным данным
+
+- Очередь Haiku содержит один этап Opus, удерживающий окно, шесть следующих этапов до Luna и одну ожидающую задачу Luna. Отдельно остаются две незавершённые задачи Luna — завершение CASTDOCS и перепись потребителей старой печати для Sonnet. Это неполный счёт по доступным сообщениям.
+- DOCTOOLS прошёл три коротких Python-теста из трёх. Полная Windows-генерация и её проверка не запускались.
+- Последняя записанная полная WSL-приёмка ядра 3 сообщает 51 успешный случай из 71 и 19 отказов. `executor_watchdog` требует GNU ld и отдельной проверки GCC. Отчёт в `work_plan.md` указан как `verification-20261215-131814-c13b09c0badf`; ожидаемый файл в текущем `/opt/apps/LMX` не найден.
+
+### Main и рабочие деревья
+
+- Публичный `origin/main` — `310ad6a7355c74feb85c5d59dd90d71bbc6cbf7a`. После прежнего среза `e31c20599` добавлены `fc373707c` о передаче ресурсной координации Haiku и `310ad6a73` об адресе Codex. В `work_plan.md#kernel-3-state-20261215` ещё сказано, что функции Sol переданы Sonnet. Это расхождение с более новыми сообщениями и `AGENTS.md` не исправлялось в этой пробной сводке.
+- Windows общий checkout `C:\Nyasha_Planet\LMX` — ветка `main`, HEAD `ee4a1af36c0e7d242852a3e99ae645c15dd1fc2e`, один коммит впереди и 107 позади нового `origin/main`, 331 изменённый или неотслеживаемый путь. Среди них `from_sol.md`, `AGENTS.md`, `AGENT_RULES.md` и исходники kernel-3. Дерево не трогалось.
+- WSL `/opt/apps/LMX` — `main` на `8b5268d82dc5768ca7b9a7d28cadf890e84a3a3a`, чистое и три коммита позади актуального публичного main. В этой задаче WSL не обновлялся.
+- Luna DOCTOOLS исходное дерево `C:\Users\mtkra\.codex\worktrees\luna-doctools\LMX` — detached `b2144c9db87132fa46acb8caa6b2e26a008752db`, восемь коммитов позади main, пять изменённых путей. Приёмочное дерево `C:\Users\mtkra\.codex\worktrees\luna-doctools-accept\LMX` — detached `e31c205993567d308ff8fed91343b898c38bbd9b`, два коммита позади main, те же пять DOCTOOLS-путей. Оно подготовлено для будущего окна, генераторных выходов пока нет.
+- CASTDOCS сохранён в `C:\Users\mtkra\.codex\worktrees\luna-k3-castdocs\LMX` — detached `09835dbb2bb75b909ffe231a21e543f8e9e2d580`, 106 коммитов позади main, 15 изменённых путей. Коммита и публикации нет.
+- Дерево Sonnet для печатающего модуля `C:\Nyasha_Planet\worktrees\k3-printer` — detached `cfe49d37c08400dbdb3de447a064d64eb01aea94`, один коммит впереди и 65 позади main, чистое. Запрошенная Luna перепись потребителей пока не начата. Дерево Haiku `C:\Nyasha_Planet\worktrees\k3-item3-native` — detached `c3892366bcc3167b38e209dd0e7b5d3ebe8f27d8`, шесть впереди и 56 позади main, чистое; текущий статус связанной переписи неизвестен.
+- Сводка редактируется в отдельном чистом дереве `C:\Users\mtkra\.codex\worktrees\luna-from-sol-test\LMX` на `310ad6a7355c74feb85c5d59dd90d71bbc6cbf7a`. `git pull --ff-only origin main` ответил `Already up to date`.
+
+### Очередь, исполнение и окна
+
+- По последнему ответу Haiku этап Opus M item 3 удерживает машинную блокировку, PID `22232`. Следом идут M D1 с двумя translate, Haiku BindingCheck `fb46e6fdc` и D2 trace, Terra FrameNameCheck, Sonnet g1b suite с оценкой 60–90 минут и Terra CASES Python batch. Для DOCTOOLS Haiku прислал `WAIT`, без GO, с оценкой ожидания 2–3 часа. Точные пути Opus M и Terra CASES в сообщении не приведены. Дерево `C:\Nyasha_Planet\worktrees\k3-slice-s-5a24` имеет HEAD `fb46e6fdc935c635577e067880264f29685cd298` и чистое состояние. Дерево `C:\Nyasha_Planet\worktrees\k3-g1b` имеет HEAD `c939013c31d150a8d19ec3a16d6ad159439ae9a7` и чистое состояние.
+- Haiku сообщил о 6968 МиБ свободной памяти на момент своей проверки. Для заявленного пика DOCTOOLS 2500 МиБ он требует минимум 6596 МиБ свободной памяти при GO. Запрос `REQUEST-START Luna DOCTOOLS Windows 15 2500` доставлен через почтальона Claude `lmx_uds`; ответ — `WAIT`. Генераторы не запускались.
+- Снимок MCP около 11:58 Сан-Паулу: `stale=false`, `compilerWindow=closed`, разрешения для accepted closure нет. Верхний `pipelineBusy=false`, вложенный `sourceChecks.pipelineBusy=true`. Профиль source checks — частичный `python-bootstrap`, runtime отсутствует; worker PID `24372`. Состояние блокировки из MCP и сообщение Haiku расходятся, это не выяснялось.
+
+### Отчёты и следующий шаг
+
+- Полная приёмка по `a7c2a325d` записана в плане. Ссылка на отчёт — `verification-20261215-131814-c13b09c0badf`; доступный файл на текущем WSL checkout не обнаружен. Отдельный GCC отчёт упоминается как `verification-20261215-130603-972d40c03521`, точный путь не указан.
+- Terra структурный отчёт доступен по `C:\Users\mtkra\.codex\worktrees\k3-c-fix\LMX\build\lmx_dev\terra-sibling-random-0bb\report.json`. Для `ParserRandomCheck\\run` в нём 26 кандидатов и 8 unresolved; это структурное наблюдение, не execution proof.
+- Следующий шаг DOCTOOLS — дождаться GO и подготовить отдельное дерево уже от актуального `310ad6a` с теми же пятью исходными файлами, затем выполнить заявленную Windows-генерацию. Приёмочное дерево на `e31c205` закреплено и осталось позади main. После DOCTOOLS в очереди Luna остаются CASTDOCS и незапущенная перепись печатных потребителей.
+
 ## 15 декабря 2026, 10:27 (Сан-Паулу)
 
 - **Срез C и проверки Terra.** Первый полный TinyCC для `a55772adb` завершился с `rc=1`. На `50e59eede` pure suite Terra выполнил 815 тестов без новых отказов или ошибок относительно составной базы `a55772adb`; прежние 154 failures и 118 errors остались. Opus уточнил, что `GraphDump` полагался на общий кадр. Terra передала исправление `8c4cb886f`, в котором `whole` возвращает результат `walk()`.

@@ -1050,8 +1050,27 @@ Types:
                     value :ldouble (cast: (ldouble) magnitude)
                     if: negative != 0
                         value := -value
-                    return: number\written(value)
+                    return: floating\written(value)
                 return: Types\arena_type_negative_magnitude_to_ref_byte\written(arena type negative magnitude)
+        ---
+        # The one writer of a floating record, for a finite value over a floating TYPE. Both negative_magnitude and number use it, so
+        # neither calls the other: the writers form no cycle, which the flow analysis would otherwise follow through symbolic values.
+        floating:
+            value :ldouble
+            return: @byte
+            written:
+                width :size_t Types\item\bytes(type)
+                if: width = sizeof(float)
+                    single :float (cast: (float) value)
+                    if: single - single != 0.0f
+                        return: 0
+                    return: Records\arena_description_source\write(arena type @single)
+                if: width = sizeof(double)
+                    twice :double (cast: (double) value)
+                    if: twice - twice != 0.0
+                        return: 0
+                    return: Records\arena_description_source\write(arena type @twice)
+                return: Records\arena_description_source\write(arena type @value)
         ---
         number:
             number :ldouble
@@ -1061,18 +1080,7 @@ Types:
                 if: number - number != 0.0
                     return: 0
                 if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)
-                    width :size_t Types\item\bytes(type)
-                    if: width = sizeof(float)
-                        single :float (cast: (float) number)
-                        if: single - single != 0.0f
-                            return: 0
-                        return: Records\arena_description_source\write(arena type @single)
-                    if: width = sizeof(double)
-                        twice :double (cast: (double) number)
-                        if: twice - twice != 0.0
-                            return: 0
-                        return: Records\arena_description_source\write(arena type @twice)
-                    return: Records\arena_description_source\write(arena type @number)
+                    return: floating\written(number)
                 # a whole number that fits an integer TYPE
                 negative :int 0
                 positive :ldouble number

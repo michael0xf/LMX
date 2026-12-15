@@ -31,11 +31,14 @@ BindingDraftCheck:
                     files := files + 1U
                 i := i + 1U
             arena :@KernelArena Arena\chunk_size\create(4096U)
-            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            if: arena = 0
+                return: 2
+            if: Types\arena_to_int\start(arena) != 0
+                Arena\arena\release(arena)
                 return: 2
             roots :@KernelLmx Graph\arena_parent_count\create(arena 0 files)
-            documents :@@ (cast: (@@) Memory\count_size\allocate(files sizeof(@)))
-            if: roots = 0 || documents = 0
+            if: roots = 0
+                Arena\arena\release(arena)
                 return: 2
             size_t:
                 at := 0U
@@ -47,14 +50,19 @@ BindingDraftCheck:
                     end := end + 1U
                 path :@char (cast: (@char) Memory\count_size\allocate(end - at + 1U 1U))
                 if: path = 0
+                    Arena\arena\release(arena)
                     return: 2
                 Memory\destination_source_count\copy(path modules + at end - at)
-                problems := problems + BindingDraftCheck\arena_root_path_roots_documents_number\module(arena root path roots documents built)
+                problems := problems + BindingDraftCheck\arena_root_path_roots_number\module(arena root path roots built)
                 built := built + 1U
                 Memory\address\free(path)
                 at := end
                 if: modules[at] = ';'
                     at := at + 1U
+            if: problems != 0U
+                Platform\text_code\line("problems:" (cast: (int) problems))
+                Arena\arena\release(arena)
+                return: 3
             work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
             refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
             if: work = 0 || refusal = 0
@@ -113,11 +121,6 @@ BindingDraftCheck:
             Memory\address\free(work\items)
             Memory\address\free(work)
             Memory\address\free(refusal)
-            closing :size_t 0U
-            while: closing < built
-                Parser\document\close((cast: (@P0Document) documents[closing]))
-                closing := closing + 1U
-            Memory\address\free(documents)
             Arena\arena\release(arena)
             if: problems + refused != 0U
                 Platform\text_code\line("problems:" (cast: (int) (problems + refused)))
@@ -150,11 +153,10 @@ BindingDraftCheck:
                 Memory\destination_source_count\copy(copy modules + at end - at)
             return: copy
     ---
-    arena_root_path_roots_documents_number:
+    arena_root_path_roots_number:
         arena :@KernelArena
         @char: root path
         roots :@KernelLmx
-        documents :@@
         number :size_t
         return: size_t
         # a module read and built as a graph in the arena, its root held at number among the roots; 1 where it is not
@@ -166,13 +168,17 @@ BindingDraftCheck:
                 Platform\text\line(path)
                 return: 1U
             document :@P0Document Parser\arena_source_count\parse(arena source count)
-            if: document = 0 || document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
+            Memory\address\free(source)
+            graph :@KernelLmx 0
+            if: document != 0 && document\code = 0
+                graph := document\root
+            Parser\document\close(document)
+            if: graph = 0 || Builder\arena_root\graph(arena graph) != 0
                 Platform\text\line("not built:")
                 Platform\text\line(path)
                 return: 1U
             held :@@ (cast: (@@) roots\storage)
-            held[number] := (cast: (@) document\root)
-            documents[number] := (cast: (@) document)
+            held[number] := (cast: (@) graph)
             return: 0U
     ---
     arena_root_work:

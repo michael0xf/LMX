@@ -53,6 +53,7 @@ CASES = {
     "conversions": "ConversionCheck\\run",
     "lexer": "LexerCheck\\run",
     "parser_output": "ParserOutputCheck\\run",
+    "parser_borrowed": "ParserOutputCheck\\borrowed_case\\run",
     "p0_right_tail": "P0RightTailCheck\\run",
     "p0_square_terminal": "P0SquareTerminalCheck\\run",
     "parser_stream": "ParserStreamCheck\\run",

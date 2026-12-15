@@ -48,6 +48,24 @@ Parser:
                 return: 0
             Parser\document_to_int\parse_continue(document)
             return: document
+        # Read exactly source_count bytes. The caller retains the source until close;
+        # the completed graph and its spellings belong to arena, not to scratch or source.
+        parse_borrowed:
+            if: source = 0 && source_count != 0U
+                return: 0
+            input :@char (cast: (@char) source)
+            if: input = 0
+                # No input byte is read for the empty range.
+                input := ""
+            document :@P0Document Parser\arena_source_count\open(arena input source_count)
+            if: document = 0
+                return: 0
+            document\stream := Parser\document_to_ref_P0Stream\state_new(document)
+            if: document\stream = 0
+                Parser\document\close(document)
+                return: 0
+            Parser\document_to_int\parse_continue(document)
+            return: document
     ---
     document:
         document :@P0Document

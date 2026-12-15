@@ -99,7 +99,7 @@ ParserService:
             text :@KernelLmx (cast: (@KernelLmx) asked[ParserService\request_fields\text])
             if: Names\arena\own_spellings(arena) != 0
                 return: 0
-            document :@P0Document Parser\arena_source_count\parse(arena, (cast: (@char) text\storage), length(text))
+            document :@P0Document Parser\arena_source_count\parse_borrowed(arena, (cast: (@char) text\storage), length(text))
             if: document = 0
                 return: 0
             count :size_t ParserService\reply_fields\read_count

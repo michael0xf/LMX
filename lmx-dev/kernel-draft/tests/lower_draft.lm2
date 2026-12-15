@@ -57,11 +57,14 @@ LowerDraftCheck:
                     files := files + 1U
                 i := i + 1U
             built_arena :@KernelArena Arena\chunk_size\create(4096U)
-            if: built_arena = 0 || Types\arena_to_int\start(built_arena) != 0
+            if: built_arena = 0
+                return: 2
+            if: Types\arena_to_int\start(built_arena) != 0
+                Arena\arena\release(built_arena)
                 return: 2
             roots :@KernelLmx Graph\arena_parent_count\create(built_arena 0 files)
-            documents :@@ (cast: (@@) Memory\count_size\allocate(files sizeof(@)))
-            if: roots = 0 || documents = 0
+            if: roots = 0
+                Arena\arena\release(built_arena)
                 return: 2
             size_t:
                 at := 0U
@@ -73,14 +76,18 @@ LowerDraftCheck:
                     end := end + 1U
                 path :@char (cast: (@char) Memory\count_size\allocate(end - at + 1U 1U))
                 if: path = 0
+                    Arena\arena\release(built_arena)
                     return: 2
                 Memory\destination_source_count\copy(path modules + at end - at)
-                problems := problems + BindingDraftCheck\arena_root_path_roots_documents_number\module(built_arena root path roots documents built)
+                problems := problems + BindingDraftCheck\arena_root_path_roots_number\module(built_arena root path roots built)
                 built := built + 1U
                 Memory\address\free(path)
                 at := end
                 if: modules[at] = ';'
                     at := at + 1U
+            if: problems != 0U
+                Arena\arena\release(built_arena)
+                return: 3
             work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
             refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
             win :@KernelLmx Names\arena_bytes_count\intern(built_arena "win" 3U)

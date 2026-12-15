@@ -617,18 +617,11 @@ Printer:
     state_value:
         state :@PrinterState
         value :@byte
-        # a TYPE as a head writes it: its prefixes from the outside, then its name; value is the TYPE
+        # a TYPE as a head writes it: its prefixes from the outside, then its name; value is the TYPE. It is the TYPE of a value, always a concrete one: a TYPE with a template (the raw expression
+        # its head was written with) belongs to a place, a Structure that is written as a head (Printer arena_head text), never to a record, so the machine has no branch for it: it would have
+        # to write that head with a state of its own, a run of the machine inside the machine, which no flow analysis can memoize
         type:
             arena :@KernelArena state\arena
-            # a TYPE with a template is named by its raw expression, the head as it was written, which is written like every head
-            raw :@KernelLmx Types\arena_type_to_ref_lmx\template_name(arena (cast: (@KernelLmx) value))
-            if: raw != 0
-                shown :@KernelLmx Printer\arena_head\text(arena raw)
-                if: shown = 0
-                    state\failed := 1
-                    return
-                Printer\state_bytes_count\write(state (cast: (@char) shown\storage) length(shown))
-                return
             # the internal name of the TYPE where it has one: the counted forms and the
             # shorter absent runs (K51 item 6); the chain for the TYPEs it does not name
             named :@KernelLmx Types\arena_type_to_ref_lmx\internal_name(arena (cast: (@KernelLmx) value))

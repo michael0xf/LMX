@@ -420,7 +420,7 @@
       "target": "lmx-dev/kernel-draft/kernel/printer.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/printer.lm2",
       "previousActiveSha256": "429ef83dc5beeb390d7a81ae96ae3ef99d2fdfba0719e89b6f7540cbffab2783",
-      "sha256": "d8420ff5103bb7de6cddf98e1db687ed4a15c218ef15af06c97be041f2656468"
+      "sha256": "729345382ecb78c44c0951d5c292d617a6db01d598dc342425b8adbba8ae4c96"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/process_deadline.lm2",
@@ -1703,7 +1703,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/printer.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/printer.lm2",
       "previousActiveSha256": "0da1a85696aecb6d90f3832e12ba0746c08bce5043abfa3d1f4bfe259ac41394",
-      "sha256": "d8420ff5103bb7de6cddf98e1db687ed4a15c218ef15af06c97be041f2656468"
+      "sha256": "729345382ecb78c44c0951d5c292d617a6db01d598dc342425b8adbba8ae4c96"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/process_deadline.lm2",

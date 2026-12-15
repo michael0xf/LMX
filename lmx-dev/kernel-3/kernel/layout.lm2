@@ -332,6 +332,8 @@ layout:
         requests :@size_t
         # the Thread that was current when this Thread was entered: leave gives it back, so no arena is released under a current Thread
         entered_from :@@
+        # the synchronous callback packet kept visible to the collector by this Thread
+        callback_packet :@@
     ScheduleFields:
         owner :@@, arena :@@
         started :@ulong, limit :@ulong
@@ -392,6 +394,7 @@ layout:
     CallbackFields:
         entry :@@, argument :@@
         status :@int
+        owner :@@, root_token :@@
     RetentionVisitFields:
         value :@@, description :@@
         bytes :@size_t

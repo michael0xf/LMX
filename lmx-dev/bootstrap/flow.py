@@ -1634,6 +1634,8 @@ def validate_entry(program: Program, entry: Scope, memory: FlowMemory | None = N
     no language-level interpreter or accepting-test phase is implemented here.
     """
     diagnostics = os.environ.get("LMX_BOOTSTRAP_FLOW_DIAGNOSTICS") == "1"
+    # A failed revalidation must not reuse a proof from an earlier attempt.
+    program.frame_proof_entries.discard(entry)
     analysis = _Analysis(program, diagnostics=diagnostics, memory=memory)
     state = State()
     complete = False

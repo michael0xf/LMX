@@ -207,9 +207,9 @@ class SourceCatalogue:
         try:
             db.row_factory=sqlite3.Row
             db.execute('PRAGMA temp_store=MEMORY')
-            current=[]; stale=[]
+            current=[]; stale=[]; stale_count=0
             producer=producer_hash(self.root)
-            files=list(db.execute('SELECT * FROM file'))
+            files=list(db.execute('SELECT * FROM file ORDER BY path'))
             hashes={}
             def live_hash(name):
                 if name not in hashes:
@@ -224,7 +224,17 @@ class SourceCatalogue:
                 closure=json.loads(row['closure'])
                 source_hashes=closure.get('sources',closure)
                 good=row['producer']==producer and row['sha256']==live_hash(row['path']) and all(live_hash(name)==sha for name,sha in source_hashes.items())
-                (current if good else stale).append(row['id'] if good else row['path'])
+                if good:
+                    current.append(row['id'])
+                else:
+                    # The shared default catalogue can contain other source trees.
+                    # Only the requested tree belongs in its stale diagnostics;
+                    # this does not change which current rows the SQL can query.
+                    lexical=Path(os.path.abspath(self.root/row['path']))
+                    if lexical.is_relative_to(self.tree.path):
+                        stale_count+=1
+                        if len(stale)<min(limit,20):
+                            stale.append(lexical.relative_to(self.root).as_posix())
             ids=','.join(str(i) for i in current) or '-1'
             db.execute(f'CREATE TEMP TABLE file AS SELECT * FROM main.file WHERE id IN ({ids})')
             db.execute('CREATE TEMP TABLE node AS SELECT * FROM main.node WHERE file IN (SELECT id FROM temp.file)')
@@ -256,11 +266,11 @@ class SourceCatalogue:
                 rows=[{k:(v.hex() if isinstance(v,bytes) else v) for k,v in dict(row).items()} for row in cursor]
                 more=len(rows)>limit
                 return {'result':'passed','items':rows[:limit],'truncated':more,'nextOffset':offset+limit if more else None,
-                        'staleFiles':len(stale),'stalePaths':stale[:100],'stalePathsTruncated':len(stale)>100,
+                        'staleFiles':stale_count,'stalePaths':stale,'stalePathsTruncated':stale_count>len(stale),
                         'producer':producer,'ledgerStale':not ledger_live}
             except sqlite3.Error as error:
                 return {'result':'rejected','message':str(error),'items':[],'truncated':False,'nextOffset':None,
-                        'staleFiles':len(stale),'producer':producer}
+                        'staleFiles':stale_count,'producer':producer}
         finally:
             db.close()
 

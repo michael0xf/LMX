@@ -59,7 +59,9 @@ class KernelTreeSelection(unittest.TestCase):
                             producer, 'before-selector', 'syntax', '{"sources":{}}'))
         visible = catalogues[0].query('SELECT path FROM file')
         self.assertEqual(visible['items'], [{'path': DEFAULT_TREE + '/tests/same.lm2'}])
-        self.assertEqual(visible['staleFiles'], 1)
+        # The foreign row is hidden from SQL, but is not a stale file of this tree.
+        self.assertEqual(visible['staleFiles'], 0)
+        self.assertEqual(visible['stalePaths'], [])
         (self.root / DRAFT_TREE / 'tests/same.lm2').write_text('Changed:\n', encoding='utf8')
         self.assertEqual(len(catalogues[0].query('SELECT path FROM file')['items']), 1)
         self.assertEqual(catalogues[1].query('SELECT path FROM file')['items'], [])

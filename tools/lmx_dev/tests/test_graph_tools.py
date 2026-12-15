@@ -77,11 +77,15 @@ class GraphToolsTests(unittest.TestCase):
         self.build()
         self.path.write_text(SOURCE+'# change\n')
         result=self.tools.query_catalogue(sql='SELECT COUNT(*) AS n FROM node')
-        self.assertEqual(result['items'],[{'n':0}]);self.assertEqual(result['staleFiles'],1)
+        # This legacy sample is outside the selected kernel tree: it is still
+        # hidden from SQL, but does not belong to that tree's stale summary.
+        self.assertEqual(result['items'],[{'n':0}]);self.assertEqual(result['staleFiles'],0)
+        self.assertEqual(result['stalePaths'],[])
         self.build()
         p=self.root/'lmx-dev/bootstrap/syntax.py';p.write_text(p.read_text()+'\n# changed producer\n')
         result=self.tools.query_catalogue(sql='SELECT COUNT(*) AS n FROM node')
-        self.assertEqual(result['items'],[{'n':0}]);self.assertEqual(result['staleFiles'],1)
+        self.assertEqual(result['items'],[{'n':0}]);self.assertEqual(result['staleFiles'],0)
+        self.assertEqual(result['stalePaths'],[])
 
     def test_entry_context_refusal_replaces_other_entry_facts(self):
         self.path.write_text('''P:

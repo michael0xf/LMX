@@ -314,6 +314,17 @@ class CallFrameOwnership(unittest.TestCase):
                 storage = "&local->frame" if expected_stack else "NULL"
                 self.assertIn("lm_prepare_" + backend.name(worker) + "(e, " + storage + ")", prepare)
 
+    def test_failed_revalidation_discards_the_earlier_frame_proof(self):
+        source = "P:\n    return: int\n    run:\n        return: 1\n"
+        program = analyze([("proof.lm2", source)], abi=ABI, entry="P\\run", target_os="linux")
+        entry = resolve(program.roots[0], "P\\run", program)
+        validate_entry(program, entry)
+        self.assertIn(entry, program.frame_proof_entries)
+        with patch.object(_Analysis, "call", side_effect=BootstrapError("proof interrupted")):
+            with self.assertRaisesRegex(BootstrapError, "proof interrupted"):
+                validate_entry(program, entry)
+        self.assertNotIn(entry, program.frame_proof_entries)
+
     def test_indirect_array_address_does_not_escape_unrelated_owners(self):
         fixture = Path(__file__).parent / "fixtures" / "call_frame_indirect_address.lm2"
         program = analyze([(str(fixture), fixture.read_text(encoding="utf-8"))], abi=ABI,

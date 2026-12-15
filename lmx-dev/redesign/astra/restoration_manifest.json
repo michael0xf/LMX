@@ -169,7 +169,7 @@
       "target": "lmx-dev/bootstrap/model.py",
       "sourceSha256": "91e2c30caa934c0902e987a79f43f5f50c379cb9540e1dea137de92720934f40",
       "action": "copied_for_migration",
-      "activeSha256": "7b88aed37402cb47831d1deb9e491cf43c159420fe2784cf638f0466147b61b7",
+      "activeSha256": "03021126cae01c8164f38c4f98a72e4ec9b88588bbe32a60bac82474dc6b3ce1",
       "activeDiffersFromArchive": true
     },
     {
@@ -201,7 +201,7 @@
       "target": "lmx-dev/bootstrap/semantic.py",
       "sourceSha256": "86eddadf6436c284bc3a2420cf6a76982a13f6d368493b1a1c73560eda3454bc",
       "action": "copied_for_migration",
-      "activeSha256": "c06185a06b61120314e44f48334eeaa2e96f63f49381b9852057cd48570f14cc",
+      "activeSha256": "8431378167fd3f96989b5369fbf85083116f0476c28a9b18d730e4c0d32c9d08",
       "activeDiffersFromArchive": true
     },
     {
@@ -209,7 +209,7 @@
       "target": "lmx-dev/bootstrap/syntax.py",
       "sourceSha256": "8fed6f708d297fe28d52271619c8c7cfe4dc6a737c8f16a3bd6061608abd5345",
       "action": "copied_for_migration",
-      "activeSha256": "66ca4910dde75b4c28204fa855cda699cca07feac3100610e28185143a62188f",
+      "activeSha256": "1d85dec3bbcf6426067776137e40c73484ec5e08a700215df723e79f291372fc",
       "activeDiffersFromArchive": true
     },
     {

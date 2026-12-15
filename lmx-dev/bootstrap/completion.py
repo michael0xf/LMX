@@ -8,7 +8,7 @@ declarations. Neither DATA nor CODE requires a word on a multilevel dedent.
 from __future__ import annotations
 
 from semantic import Result, UNKNOWN, analyse, place_of
-from syntax import (BootstrapError, Expr, Statement, application, bare, destination_root, head_colon,
+from syntax import (SCALARS, BootstrapError, Expr, Statement, application, bare, destination_root, head_colon,
                     declaration_type_tokens, single_declaration)
 
 
@@ -86,7 +86,7 @@ class CompletionTyping:
 
 def prepare_roles(program, entry: str | None) -> None:
     from ctables import FOREIGN_TYPES
-    from model import (BatchUnsupported, CONTROL, Field, Scope, Type, _expr_path, _mark_call_node, _member,
+    from model import (BatchUnsupported, CONTROL, Field, Scope, Type, _expr_path, _mark_call_node, _member, code_type_group,
                        SizeError, _reject_receiver, _top_index, grouped_declarations, declaration, match_actuals, mark_method, member_owner,
                        parse_type, resolve)
 
@@ -378,13 +378,15 @@ def prepare_roles(program, entry: str | None) -> None:
     consumed = set()
     walked = set()
 
-    def named_paths(statements):
-        """The name tokens of each written path (names joined by `\\`), nested blocks included."""
+    def named_paths(statements, in_code=False):
+        """The name tokens of each written path (names joined by `\\`), nested blocks included.
+        The head of a CODE TYPE group block is a TYPE, not a member name, so it is not yielded."""
         for stmt in statements:
             tokens = stmt.tokens
-            index = 0
+            index = 1 if (code_type_group(stmt, in_code) and tokens[0].kind == "name") else 0
             while index < len(tokens):
-                if tokens[index].kind != "name":
+                # A system TYPE spelling in a TYPE place is that TYPE (parse_type returns SCALARS first): it is not a member name.
+                if tokens[index].kind != "name" or tokens[index].text in SCALARS:
                     index += 1
                     continue
                 parts = [tokens[index]]
@@ -393,7 +395,7 @@ def prepare_roles(program, entry: str | None) -> None:
                     parts.append(tokens[index + 1])
                     index += 2
                 yield parts
-            yield from named_paths(stmt.children)
+            yield from named_paths(stmt.children, in_code)
 
     def consume_target(target):
         if isinstance(target, Field):
@@ -404,7 +406,7 @@ def prepare_roles(program, entry: str | None) -> None:
     def consume_named(scope):
         # DATA fields are not registered until the inventory pass, so each name is read with the completion's own
         # lexical lookup (field_fact), not with resolve; a later segment is a member of the earlier one.
-        for parts in named_paths(scope.statements):
+        for parts in named_paths(scope.statements, scope.is_method):
             target = CompletionTyping(program, field_fact, scope).lookup(Expr("name", parts[0].text, [], parts[0]))
             for token in parts[1:]:
                 if target is None:

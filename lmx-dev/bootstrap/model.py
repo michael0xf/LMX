@@ -774,6 +774,13 @@ def _reject_receiver(stmt: Statement, scope: Scope | None = None) -> None:
         raise BootstrapError(f"{stmt.tokens[0].text} is outside the bootstrap subset", stmt.tokens[0])
 
 
+def code_type_group(stmt: Statement, in_code: bool) -> bool:
+    """A CODE block whose head is a system TYPE spelling (`size_t:`, `int:`) is a declaration group, not a member:
+    its head names a TYPE (01 section 4). It is the same head that _collect reads through _structure_name, so the
+    completion pass and the registration agree on which heads are TYPE heads."""
+    return in_code and _structure_name(stmt) in SCALARS
+
+
 def _structure_name(stmt: Statement) -> str | None:
     if len(stmt.tokens) == 2 and stmt.tokens[0].kind == "name" and stmt.tokens[1].text == ":":
         if stmt.tokens[0].text not in CONTROL:

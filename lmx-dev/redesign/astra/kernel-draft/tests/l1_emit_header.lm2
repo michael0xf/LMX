@@ -170,7 +170,7 @@ L1EmitHeaderCheck:
                 return: 20
             if: L1EmitHeaderCheck\arena_root\refused\is(arena := arena, source := "struct: A\n    values :[3]int 0\n", expect := "values", rule_expect := 0) != 0
                 return: 21
-            if: L1EmitHeaderCheck\arena_root\refused\is(arena := arena, source := "struct: A\n    B: b 0\nstruct: B\n    A: a 0\n", expect := "A", rule_expect := "by-value cycle between struct A and struct B; make one a pointer") != 0
+            if: L1EmitHeaderCheck\arena_root\refused\is(arena := arena, source := "struct: A\n    b :B 0\nstruct: B\n    a :A 0\n", expect := "A", rule_expect := "by-value cycle between struct A and struct B; make one a pointer") != 0
                 return: 22
             if: L1EmitHeaderCheck\arena_root\refused\is(arena := arena, source := "struct: A\n    flags :unsigned\n", expect := "A", rule_expect := "a declaration spells a type word that is no system TYPE and no type of the unit") != 0
                 return: 23

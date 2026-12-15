@@ -30,7 +30,7 @@ L1UnitCheck:
         arena :@KernelArena
         return: int
         run:
-            declarations :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "fnptr: TlsUnary (input :int) int\ntls:\n    TlsUnary: tls_target 0\n    tls_counter :size_t 0U\n"))
+            declarations :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "fnptr: TlsUnary (input :int) int\ntls:\n    tls_target :TlsUnary 0\n    tls_counter :size_t 0U\n"))
             if: declarations = 0
                 return: 186
             methods :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    return: int\n    p2_tls_invoke:\n        return: c.tls_target(5)\n    p2_tls_discard:\n        c.tls_target(5)\n        return: 0\n    p2_tls_address_stable:\n        address :@TlsUnary @c.tls_target\n        return: address = @c.tls_target\n"))
@@ -302,7 +302,7 @@ L1UnitCheck:
                 return: 88
             # case 9 (section 7s.1): a door word that names a TYPE of a layout record among the roots of the walk is a TYPE. The
             # declaration c.timespec: reading takes the head of the TYPE struct timespec, and a declaration with a value is one line
-            door_methods :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "Probe:\n    run:\n        c.timespec: reading sys.c\\zero(c.timespec)\n"))
+            door_methods :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "Probe:\n    run:\n        reading :c.timespec sys.c\\zero(c.timespec)\n"))
             if: door_methods = 0
                 return: 89
             door_layout :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "layout:\n    timespec:\n        foreign: \"<time.h>\"\n        tv_sec :long\n"))
@@ -387,7 +387,7 @@ L1UnitCheck:
             fn_declarations :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: Ctx\n    cells :@@ 0\nfnptr: Bridge_1 (e :@Ctx; args :@) int\n"))
             if: fn_declarations = 0
                 return: 110
-            fn_methods :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "Probe:\n    e :@Ctx\n    return: int\n    run:\n        x :@ 0\n        Bridge_1: c cast: (Bridge_1) x\n        r :int c(e, x)\n        return: r\n"))
+            fn_methods :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "Probe:\n    e :@Ctx\n    return: int\n    run:\n        x :@ 0\n        c :Bridge_1 cast: (Bridge_1) x\n        r :int c(e, x)\n        return: r\n"))
             if: fn_methods = 0
                 return: 111
             fn_probe_cell :@@ L1Graph\slot_at\address(fn_methods 0U)

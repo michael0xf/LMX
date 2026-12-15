@@ -1,0 +1,36 @@
+probe:
+    Node:
+        n :int 0
+        a :longlong 0
+        b :longlong 0
+        c :longlong 0
+        d :longlong 0
+        e :longlong 0
+        f :longlong 0
+        g :longlong 0
+        h :longlong 0
+        return: int
+        walk:
+            if: n <= 0
+                return: 0
+            target :@Signature @(Node\walk)
+            result :int target(n := n - 1)
+            return: result + 1
+    Signature :: @Node
+    return: int
+    run:
+        target :@Signature @(Node\walk)
+        shallow :int target(n := 128)
+        if: shallow != 128
+            return: 1
+        before :size_t c.lmx_allocations()
+        deep :int target(n := 1024)
+        if: deep != 1024
+            return: 2
+        after :size_t c.lmx_allocations()
+        if: after <= before
+            return: 3
+        repeat :int target(n := 1024)
+        if: repeat != 1024 || c.lmx_allocations() != after
+            return: 4
+        return: 0

@@ -290,6 +290,20 @@ class CallFrameOwnership(unittest.TestCase):
         self.assertNotIn("lm_prepare_" + backend.name(outer) + "(e)", body)
         self.assertNotIn("lm_seed_" + backend.name(outer) + "(e", body)
 
+    def test_lexical_markers_remain_activations_until_materialized(self):
+        fixture = Path(__file__).parent / "fixtures" / "call_stack_marker_alignment.lm2"
+        program = analyze([(str(fixture), fixture.read_text(encoding="utf-8"))], abi=ABI,
+                          entry="probe\\run", target_os="linux")
+        entry = resolve(program.roots[0], "probe\\run", program)
+        validate_entry(program, entry)
+        backend = Backend(program, ABI)
+        code = backend.compile(entry, [])
+        self.assertIn("LmActivation *lexical_", code)
+        self.assertNotRegex(code, r"Frame_\w+ \*\w+ = \(Frame_\w+ \*\)(?:lm_outer\(|e->cells\[)")
+        self.assertNotRegex(code, r"pending->c[1-9]\d* = \(Frame_\w+ \*\)lm_outer\(")
+        self.assertIn("(Frame_", code)
+        self.assertIn("*)lm_data(e,", code)
+
     def test_frame_storage_requires_proof_and_excludes_addressed_places(self):
         fixtures = Path(__file__).parent / "fixtures"
         for filename, validated, expected_stack in (

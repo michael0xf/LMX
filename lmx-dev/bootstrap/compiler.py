@@ -203,8 +203,9 @@ class Backend:
             scope = scope.parent
         return owners
 
-    def chain_parameters(self, owners: list[Scope]) -> str:
-        return "".join(f", Frame_{self.name(owner)} *c{depth}" for depth, owner in enumerate(owners))
+    def chain_parameters(self, owners: list[Scope], *, first_materialized=False) -> str:
+        return "".join(f", {('Frame_' + self.name(owner)) if first_materialized and depth == 0 else 'LmActivation'} *c{depth}"
+                       for depth, owner in enumerate(owners))
 
     def defaulted(self, field: Field) -> bool:
         """A field that a read may first have to fill: it has a default, or it is constructed."""
@@ -666,8 +667,7 @@ class Backend:
                               "}"])
                 lines.extend([f"static void lm_seed_{owner}(LmContext *e, LmActivation *prepared, LmActivation *saved, LmActivation *const *outer, unsigned depth) {{",
                               f"    Frame_{owner} *frame = (Frame_{owner} *)prepared;",
-                              f"    Frame_{owner} *source = (Frame_{owner} *)saved;",
-                              "    (void)e; (void)frame; (void)source; (void)outer; (void)depth;"])
+                              "    (void)e; (void)frame; (void)saved; (void)outer; (void)depth;"])
                 owners = self.chain(scope)
                 for field in scope.fields.values():
                     if not self.defaulted(field):
@@ -679,7 +679,7 @@ class Backend:
                                   "        pending->c0 = frame;"])
                     for depth, ancestor in enumerate(owners[1:], 1):
                         position = len(owners) - 1 - depth
-                        lines.append(f"        pending->c{depth} = (Frame_{self.name(ancestor)} *)lm_outer(e, outer, depth, {position}u, {self.scope_ref(ancestor)}, {self.cells[ancestor]}u);")
+                        lines.append(f"        pending->c{depth} = lm_outer(e, outer, depth, {position}u, {self.scope_ref(ancestor)}, {self.cells[ancestor]}u);")
                     lines.append("    }")
                 lines.append("}")
         return "\n".join(lines)
@@ -766,7 +766,8 @@ class Backend:
                 lines.append(f"typedef struct Fact_{name}_{fname} {{")
                 lines.append(f"    unsigned char ready; {self.ctype(field.type)} value;")
                 for depth, owner in enumerate(owners):
-                    lines.append(f"    Frame_{self.name(owner)} *c{depth};")
+                    typ = f"Frame_{self.name(owner)}" if depth == 0 else "LmActivation"
+                    lines.append(f"    {typ} *c{depth};")
                 lines.append(f"}} Fact_{name}_{fname};")
         for scope in self.groups:
             name = self.name(scope)
@@ -795,7 +796,7 @@ class Backend:
             for field in scope.fields.values():
                 if self.defaulted(field):
                     lines.append(f"static {self.ctype(field.type)} *fill_{name}_{self.field_name(field)}"
-                                 f"(LmContext *e{self.chain_parameters(owners)});")
+                                 f"(LmContext *e{self.chain_parameters(owners, first_materialized=True)});")
             if scope in self.record_models:
                 lines.append(f"static Lmx *instance_{name}(LmContext *e, Lmx *parent{self.chain_parameters(owners)});")
         for method in self.program.methods:
@@ -845,15 +846,14 @@ class Backend:
             lines.append(f"static void invoke_callback_{name}(LmxCallback *packet) {{")
             lines.append("    LmContext *e = &packet->context;")
             lines.append(f"    const LmShape_{shape} *entry = (const LmShape_{shape} *)packet->call;")
-            lines.append("    if (!entry->storage_align || entry->storage_size > SIZE_MAX - entry->storage_align) lm_fail(\"call storage size overflow\");")
-            lines.append("    unsigned char storage[entry->storage_size + entry->storage_align - 1u];")
-            lines.append("    uintptr_t address = (uintptr_t)storage;")
-            lines.append("    address += (entry->storage_align - address % entry->storage_align) % entry->storage_align;")
-            lines.append("    LmPrepared *prepared = entry->open(e, (void *)address, NULL, 0u);")
+            lines.append("    LmCallMark mark;")
+            lines.append("    void *storage = lm_call_push(e, entry->storage_size, entry->storage_align, &mark);")
+            lines.append("    LmPrepared *prepared = entry->open(e, storage, NULL, 0u);")
             if result.kind == "pointer":
                 lines.append(f"    packet->result = (void *){invocation};")
             else:
                 lines.append(f"    packet->status = {invocation};")
+            lines.append("    lm_call_pop(e, &mark);")
             lines.append("}")
         return "\n".join(lines)
 
@@ -921,8 +921,7 @@ class Backend:
                     emitter.indent += 1
                     # the default reads the caller's frames of the owners the two chains share
                     for at, ancestor in enumerate(reversed(self.chain(owner)[1:])):
-                        spelled = self.name(ancestor)
-                        emitter.line(f"Frame_{spelled} *a{at} = (Frame_{spelled} *)lm_outer(e, outer, depth, {at}u, "
+                        emitter.line(f"LmActivation *a{at} = lm_outer(e, outer, depth, {at}u, "
                                      f"{self.scope_ref(ancestor)}, {self.cells[ancestor]}u);")
                         emitter.frames[ancestor] = (f"a{at}", False)
                     emitter.obtain(field, "f")
@@ -1055,7 +1054,7 @@ class Backend:
                 fname = self.field_name(field)
                 emitter = Body(self, scope)
                 emitter.frames = {owner: (f"c{depth}", depth == 0) for depth, owner in enumerate(owners)}
-                emitter.line(f"static {self.ctype(field.type)} *fill_{name}_{fname}(LmContext *e{self.chain_parameters(owners)}) {{")
+                emitter.line(f"static {self.ctype(field.type)} *fill_{name}_{fname}(LmContext *e{self.chain_parameters(owners, first_materialized=True)}) {{")
                 emitter.indent += 1
                 emitter.line(f"Frame_{name} *destination = c0;")
                 emitter.line(f"Fact_{name}_{fname} *fact = c0->pending_{fname};")
@@ -1848,14 +1847,14 @@ class Body:
             if owner not in self.named:
                 continue
             name = self.b.name(owner)
-            setup.line(f"Frame_{name} *lexical_{name} = (Frame_{name} *){self.b.cell(owner)};")
+            setup.line(f"LmActivation *lexical_{name} = {self.b.cell(owner)};")
         self.lines[self.lexical_at:self.lexical_at] = setup.lines
 
     def frame(self, owner: Scope) -> str:
         """The DATA frame of `owner` as this code sees it: its own pointer, else the owner's running frame, if any."""
         held = self.frames.get(owner)
         if held is None:
-            return f"((Frame_{self.b.name(owner)} *){self.b.cell(owner)})"
+            return self.b.cell(owner)
         self.named.add(owner)
         return held[0]
 
@@ -1868,11 +1867,11 @@ class Body:
 
     def fill_call(self, field: Field, frame: str) -> str:
         """The fill of the default of `field` in `frame`, with the frames of its owner's chain that this code sees."""
-        arguments = ["e", frame, *(self.frame(owner) for owner in self.b.chain(field.scope)[1:])]
+        arguments = ["e", frame, *(f"(LmActivation *){self.frame(owner)}" for owner in self.b.chain(field.scope)[1:])]
         return f"fill_{self.b.name(field.scope)}_{self.b.field_name(field)}({', '.join(arguments)})"
 
     def instance_call(self, model: Scope, parent: str) -> str:
-        arguments = ["e", parent, *(self.frame(owner) for owner in self.b.chain(model))]
+        arguments = ["e", parent, *(f"(LmActivation *){self.frame(owner)}" for owner in self.b.chain(model))]
         return f"instance_{self.b.name(model)}({', '.join(arguments)})"
 
     def outer_frames(self) -> str:
@@ -2330,11 +2329,9 @@ class Body:
             self.b.sequence += 1
             call = f"call_entry_{self.b.sequence}"
             self.line(f"const LmShape_{shape} *{call} = (const LmShape_{shape} *){self.b.entry_of(dynamic_target)};")
-            self.line(f"if (!{call}->storage_align || {call}->storage_size > SIZE_MAX - {call}->storage_align) lm_fail(\"call storage size overflow\");")
-            self.line(f"unsigned char call_storage[{call}->storage_size + {call}->storage_align - 1u];")
-            self.line(f"uintptr_t call_address = (uintptr_t)call_storage;")
-            self.line(f"call_address += ({call}->storage_align - call_address % {call}->storage_align) % {call}->storage_align;")
-            self.line(f"LmPrepared *call_state = {call}->open(e, (void *)call_address, {self.outer_frames()});")
+            self.line("LmCallMark call_mark;")
+            self.line(f"void *call_storage = lm_call_push(e, {call}->storage_size, {call}->storage_align, &call_mark);")
+            self.line(f"LmPrepared *call_state = {call}->open(e, call_storage, {self.outer_frames()});")
             self.line("LmActivation *saved = call_state->saved;")
             self.line("LmActivation *local = call_state->frame;")
             receivers = {field.name: Receiver(field.type, call=call,
@@ -2371,6 +2368,8 @@ class Body:
         invocation = ((f"{call}->complete" if complete else f"{call}->entry") if method is None else
                       (f"invoke_complete_{self.b.name(method)}" if complete else f"invoke_{self.b.name(method)}")) + f"({', '.join(arguments)})"
         self.line((f"{result} = " if result is not None else "") + invocation + ";")
+        if method is None:
+            self.line("lm_call_pop(e, &call_mark);")
         self.indent -= 1
         self.line("}")
         return Value(result if result is not None else "((void)0)", result_type)

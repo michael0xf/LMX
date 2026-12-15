@@ -1,0 +1,23 @@
+probe:
+    Worker:
+        x :int 0
+        return: int
+        f:
+            return: x + 1
+    Signature :: @Worker
+    return: int
+    run:
+        target :@Signature @(Worker\f)
+        warm :int target(x := 0)
+        if: warm != 1
+            return: 1
+        before :size_t c.lmx_allocations()
+        index :int 0
+        while: index < 100000
+            value :int target(x := index)
+            if: value != index + 1
+                return: 2
+            index += 1
+        if: c.lmx_allocations() != before
+            return: 3
+        return: 0

@@ -274,7 +274,11 @@ Executor:
                 # and a child whose own limit has passed since its stop refuses this stage with overdue. The absolute deadline, stored at the
                 # first arm and never re-armed, bounds the whole close (the watchdog aborts when it passes), not this wait alone
                 if: ((fields\progress)@ & bit\levels) = 0
-                    if: Settle\item_arena_deadline\one_level(thread arena deadline) != 0
+                    # overdue is passed up as itself (close returns it); any other refusal of the level pass is 1
+                    level_outcome :int Settle\item_arena_deadline\one_level(thread arena deadline)
+                    if: level_outcome = Settle\status\overdue
+                        return: level_outcome
+                    if: level_outcome != 0
                         return: 1
                     (fields\progress)@ := (fields\progress)@ + bit\levels
                 # the mailbox closes: the preflight checked them; each one that runs reports its status

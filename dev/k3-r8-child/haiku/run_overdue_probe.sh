@@ -8,7 +8,7 @@ OUT="$ROOT/build/k3-r8-child"
 mkdir -p "$OUT"
 if [ "$MODE" = "finish" ]; then FIXTURE="dev/k3-r8-child/haiku/hang_child_finish.c"; else FIXTURE="dev/k3-r8-child/haiku/hang_child.c"; fi
 python -B lmx-dev/bootstrap/bootstrap.py lmx-dev/kernel-3/kernel dev/k3-r8-child/haiku/overdue_probe.lm2 \
-    --entry 'OverdueProbe\run' --data-model llp64 --target-os win -o "$OUT/overdue_$MODE.c" > "$OUT/overdue_${MODE}_translate.log" 2>&1
+    --entry 'OverdueProbe\run\run' --data-model llp64 --target-os win -o "$OUT/overdue_$MODE.c" > "$OUT/overdue_${MODE}_translate.log" 2>&1
 echo "translate exit $?"
 gcc -std=gnu99 -w -pthread -o "$OUT/overdue_$MODE.exe" "$OUT/overdue_$MODE.c" "$FIXTURE" -Wl,--wrap=__imp_CreateThread > "$OUT/overdue_${MODE}_cc.log" 2>&1
 echo "cc exit $?"

@@ -6,6 +6,9 @@ RunningCheck:
         argument :@
         return: int
         run:
+            # probe (b) of K3-ITEM3-NATIVE: the carrier's OS thread starts with an empty TLS, so no Thread is current at the entry
+            if: Thread\ref_lmx\current() != 0
+                return: 99
             if: argument != 0
                 return: 8
             return: 23

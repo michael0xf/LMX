@@ -124,7 +124,7 @@ Extent:
             if: kind = Printer\field\literal || kind = Printer\field\group
                 return: Operand\class\value
             if: kind = Printer\field\frame
-                if: Binding\walk_name_to_int\evaluated(walk Names\arena_slot\lookup(arena slot)) != 0
+                if: Binding\walk_name_to_int\evaluated(walk Names\arena_slot\lookup(arena slot)) != 0 || Binding\walk_slot_to_int\query(walk slot) != 0
                     return: Operand\class\value
                 return: -1
             if: kind != Printer\field\atom

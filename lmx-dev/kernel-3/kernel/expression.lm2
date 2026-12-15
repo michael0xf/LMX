@@ -199,7 +199,9 @@ Expression:
         refusal :@BindingRefusal
         return: int
         # the names that sys\priority is asked for: the string of a call of it that names no sign is B10 at the string (L2, the queries of
-        # priority: "Unknown or ambiguous operands produce ordinary resolution errors, never an invented priority"). A word of the program
+        # priority: "Unknown or ambiguous operands produce ordinary resolution errors, never an invented priority"). The call is the
+        # language's sys.priority (Binding walk_slot_to_int query), never a method of the program that is named priority, nor the path
+        # sys\priority into a Structure of the program that is named sys (ASTRA-DOT). A word of the program
         # is resolved by its visibility, which the binding does not do yet; until it does, a name that is no sign is refused as well.
         # 0, or 1 where one is refused
         queried:
@@ -212,8 +214,8 @@ Expression:
                 index := index + 1U
                 if: row\count = 0U || row\opener = 0 || Printer\arena_place\field(arena row\opener) != Printer\field\frame
                     continue
-                head :@KernelLmx Names\arena_slot\lookup(arena row\opener)
-                if: head = 0 || Printer\arena_name_word\equals(arena head "priority") = 0 || Binding\walk_name_to_int\evaluated(binding head) = 0
+                # the call of the language's sys.priority, by the form of the service root and, where bound, what it denotes (Binding walk_slot_to_int query), never by the word priority
+                if: Binding\walk_slot_to_int\query(binding row\opener) = 0
                     continue
                 at :size_t 0U
                 while: at < row\count && binding\fields[row\first + at]\class = Binding\fields\skipped
@@ -263,6 +265,11 @@ Expression:
         # operator uses. All user registrations have the highest precedence.
         priorities:
             walk\refusal := refusal
+            # a name that sys\priority is asked for and that is no sign is B10 at the string, wherever the call stands: in the CODE, in a DATA, in the extent of a square (Extent reads
+            # a square's extent with the same walk of the queries)
+            asked :int Expression\walk_queries_to_int\queried(walk refusal)
+            if: asked != 0
+                return: asked
             binding :@BindingWalk walk\binding
             walk\words := (cast: (@ExpressionSign) Memory\count_size\allocate(binding\result_count + 1U sizeof(ExpressionSign)))
             if: walk\words = 0

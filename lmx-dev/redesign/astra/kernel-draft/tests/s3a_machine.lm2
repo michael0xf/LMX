@@ -47,6 +47,8 @@ S3aMachineCheck:
             if: outcome = 0
                 if: used != expected_bytes || Memory\left_right_count\compare(written reference + next + source_bytes used) != 0
                     reference[space] := 0
+                    # the text the check wrote ends where its length says, so that what an earlier case left after it is not printed with it
+                    written[used] := 0
                     Platform\text\line("failed case:")
                     Platform\text\line(reference + at + 3U)
                     Platform\text\line(written)

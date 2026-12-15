@@ -401,7 +401,7 @@ def run_site_search(check=False, report=None, inputs=None):
     inputs = inputs if inputs is not None else search_publication_inputs()
     with tempfile.TemporaryDirectory(prefix="lmx-site-search-") as temporary:
         path = Path(temporary) / "inputs.json"
-        path.write_text(json.dumps(inputs, ensure_ascii=False), encoding="utf-8")
+        path.write_text(json.dumps(inputs, ensure_ascii=False), encoding="utf-8", newline="\n")
         command = ["node", str(ROOT / "tools/build_site_search.mjs"), "--root", str(ROOT),
                    "--output", str(ROOT / SEARCH_INDEX), "--inputs", str(path)]
         if check:
@@ -1176,7 +1176,7 @@ def refresh_adapter_help(base):
     if errors:
         raise ValueError("\n".join(errors[:20]))
     for path, text in outputs.items():
-        path.write_text(text, encoding="utf-8")
+        path.write_text(text, encoding="utf-8", newline="\n")
     result["methods"] = len(result["methods"])
     result["changed_pages"] = len(outputs)
     return result
@@ -1322,7 +1322,7 @@ def rebuild_staged_search_index(target):
     inputs = staged_search_inputs(target)
     with tempfile.TemporaryDirectory(prefix="lmx-pages-search-") as temporary:
         path = Path(temporary) / "inputs.json"
-        path.write_text(json.dumps(inputs, ensure_ascii=False), encoding="utf-8")
+        path.write_text(json.dumps(inputs, ensure_ascii=False), encoding="utf-8", newline="\n")
         command = ["node", str(ROOT / "tools/build_site_search.mjs"),
                    "--root", str(ROOT), "--output", str(output), "--inputs", str(path)]
         result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
@@ -1404,7 +1404,7 @@ def stage_site(target, docs, search_inputs):
                     ignore=shutil.ignore_patterns(".DS_Store", "search-index"))
     search_report = rebuild_staged_search_index(target)
     # Actions Pages deploys the artifact as static files; keep Jekyll off.
-    (target / ".nojekyll").write_text("", encoding="utf-8")
+    (target / ".nojekyll").write_text("", encoding="utf-8", newline="\n")
     files = [path for path in target.rglob("*") if path.is_file()]
     return {"files": len(files), "bytes": sum(path.stat().st_size for path in files), **search_report}
 
@@ -1450,7 +1450,8 @@ def main():
         report = refresh_source_files(check=args.check_source_files)
         if args.source_files_report:
             args.source_files_report.parent.mkdir(parents=True, exist_ok=True)
-            args.source_files_report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            args.source_files_report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+                                                encoding="utf-8", newline="\n")
         print(json.dumps(report, ensure_ascii=False))
         return
     if args.refresh_search_index or args.check_search_index:
@@ -1491,13 +1492,14 @@ def main():
         previous = config.read_text(encoding="utf-8")
         updated = implementation_include_text(previous, implementation_sources | implementation_licenses)
         if updated != previous:
-            config.write_text(updated, encoding="utf-8")
+            config.write_text(updated, encoding="utf-8", newline="\n")
     implementation_report = check_implementation_publication(
         implementations, implementation_sources, implementation_licenses)
     if args.implementation_report:
         args.implementation_report.parent.mkdir(parents=True, exist_ok=True)
         args.implementation_report.write_text(json.dumps(implementation_report, ensure_ascii=False,
-                                                        sort_keys=True, indent=2) + "\n", encoding="utf-8")
+                                                        sort_keys=True, indent=2) + "\n",
+                                             encoding="utf-8", newline="\n")
     if args.refresh_implementation_publication:
         print(json.dumps({key: value for key, value in implementation_report.items()
                           if key != "sources_sha256"}, ensure_ascii=False))

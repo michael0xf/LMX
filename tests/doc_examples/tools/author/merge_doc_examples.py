@@ -29,7 +29,7 @@ import json
 import os
 import re
 import tempfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 INDEX_FIELDS = ['id', 'kind', 'places', 'p0', 'build', 'run', 'class', 'step_or_fix', 'note']
 PLACE_FIELDS = ['id', 'doc', 'kind', 'block', 'line']
@@ -51,6 +51,11 @@ def normalized(data: bytes) -> bytes:
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def relative_posix_path(path: Path, root: Path) -> PurePosixPath:
+    """Order repository paths like Linux Path without host-specific case rules."""
+    return PurePosixPath(path.relative_to(root).as_posix())
 
 
 def tsv_rows(path: Path):
@@ -197,7 +202,7 @@ def input_paths(root: Path):
     paths = {path for folder in SOURCE_ROOTS for path in (root / folder).rglob('*')
              if path.is_file() and in_scope(path, root / folder)}
     paths.update(root/relative for relative in EXTRA_MARKDOWN if (root/relative).is_file())
-    return sorted(paths)
+    return sorted(paths, key=lambda path: relative_posix_path(path, root))
 
 
 def discover(root: Path):
@@ -674,7 +679,7 @@ def site_inputs(root):
     # Prefer a complete source over an excerpt and a canonical file over a
     # local documentation mirror. Repeated places get links, never new IDs.
     return sorted(files, key=lambda p: (p.suffix.lower() == '.md', 'doc_examples' in p.parts,
-                                        p.parent != root / 'html', p))
+                                        p.parent != root / 'html', relative_posix_path(p, root)))
 
 
 def site_section(source):
@@ -808,7 +813,8 @@ def site_examples(root: Path, check_only: bool):
     for directory in ['doc_examples/src', 'spec_revision_examples/src', 'draft_examples/src',
                       'parser/current/dynamic_binding', 'l2/current/data_frames/src',
                       'catch_groups/src', 'array_pointer_revision/src', 'lmx_link_revision/src']:
-        for path in sorted((root / 'tests' / directory).rglob('*')):
+        for path in sorted((root / 'tests' / directory).rglob('*'),
+                           key=lambda path: relative_posix_path(path, root)):
             if path.suffix.lower() in ('.lmx', '.lm3', '.lm2'):
                 mirrors.setdefault(normalized(path.read_bytes()), path)
     places = collections.defaultdict(list)

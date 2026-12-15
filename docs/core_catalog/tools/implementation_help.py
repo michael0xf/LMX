@@ -215,7 +215,9 @@ def source_viewer_url(path, line, document_path, language="en", *, revision=None
         source_path(path)
     if type(line) is not int or line < 1:
         raise ValueError("Invalid source viewer line: " + repr(line))
-    reader = posixpath.relpath("html/read.html", posixpath.dirname(str(document_path)))
+    document = (document_path.as_posix() if hasattr(document_path, "as_posix")
+                else str(document_path).replace("\\", "/"))
+    reader = posixpath.relpath("html/read.html", posixpath.dirname(document))
     parameters = {"doc": path, "lang": "ru" if language.startswith("ru") else "en"}
     if revision is not None:
         if (not isinstance(revision, str) or not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9._-]{0,199}", revision)

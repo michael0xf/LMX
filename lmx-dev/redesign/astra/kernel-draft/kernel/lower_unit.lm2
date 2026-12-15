@@ -35,6 +35,7 @@ LowerPlan:
             at :size_t 0U
             while: at < unit\owner_count
                 Memory\address\free(unit\owners[at]\places)
+                Memory\address\free(unit\owners[at]\shape_facts)
                 at := at + 1U
             Memory\address\free(unit\owners)
             Memory\address\free(unit\methods)
@@ -44,6 +45,218 @@ LowerPlan:
             LowerOut\text_to_int\release(unit\synthetic)
             Memory\address\free(unit\references)
             Memory\address\free(unit)
+            return: 0
+    ---
+    # Write a proven descriptor as an L1 field TYPE. Binding kind is a
+    # spelling fact, not proof of TYPE identity. Record and model heads stay
+    # unknown until Binding supplies their resolved owner and levels.
+    arena_fact_text_to_int:
+        arena :@KernelArena
+        fact :@LowerShapeFact
+        out :@LowerText
+        return: int
+        type:
+            if: arena = 0 || fact = 0 || out = 0
+                return: 2
+            if: out\failed != 0
+                return: 1
+            if: fact\kind = Binding\kinds\record || fact\kind = Binding\kinds\model
+                return: 2
+            if: fact\kind = Binding\kinds\signature
+                if: (fact\type = 0 && fact\owner = 0) || (fact\type != 0 && fact\owner != 0)
+                    return: 2
+                return: LowerOut\text_word_to_int\add(out "@KernelLmx")
+            if: fact\type = 0 || fact\owner != 0 || fact\levels != 0U
+                return: 2
+            temporary :@LowerText LowerOut\to_ref_text\new()
+            if: temporary = 0
+                return: 1
+            status :int Lower\arena_type_text_to_int\spelled(arena fact\type temporary)
+            if: status = 0 && temporary\used = 0U
+                status := 2
+            if: status = 0 && LowerOut\text_bytes_count_to_int\add(out temporary\bytes temporary\used) != 0
+                status := 1
+            LowerOut\text_to_int\release(temporary)
+            return: status
+    ---
+    # A transient pointer to the captured representative. It must not be
+    # retained across a plan growth, which can move the owners array.
+    unit_index_to_ref_owner:
+        unit :@LowerUnit
+        index :size_t
+        return: @LowerOwner
+        representative:
+            if: unit = 0 || unit\owners = 0 || index >= unit\owner_count || unit\owners[index]\shape_known != 1
+                return: 0
+            at :size_t unit\owners[index]\shape_representative
+            if: at >= unit\owner_count || unit\owners[at]\shape_known != 1 || unit\owners[at]\shape_representative != at
+                return: 0
+            return: unit\owners + at
+    ---
+    # One L1 record per proven signature shape. The caller chooses its
+    # representative owner after exact shape comparison. Only indexed
+    # generated members are emitted; user NAMEs remain graph facts. A null
+    # fcell_i means formal_i itself holds a ready value.
+    arena_owner_text_to_int:
+        arena :@KernelArena
+        owner :@LowerOwner
+        out :@LowerText
+        return: int
+        shape:
+            if: arena = 0 || owner = 0 || out = 0
+                return: 2
+            if: out\failed != 0
+                return: 1
+            temporary :@LowerText LowerOut\to_ref_text\new()
+            if: temporary = 0
+                return: 1
+            status :int LowerPlan\arena_owner_text_to_int\shape_raw(arena owner temporary)
+            if: status = 0 && LowerOut\text_bytes_count_to_int\add(out temporary\bytes temporary\used) != 0
+                status := 1
+            LowerOut\text_to_int\release(temporary)
+            return: status
+        shape_raw:
+            if: owner\data = 0 || owner\shape_known != 1 || owner\shape_has_result < 0 || owner\shape_has_result > 1
+                return: 2
+            if: owner\shape_has_result = 1 && owner\count = (cast: (size_t) -1)
+                return: 2
+            total :size_t owner\count + (cast: (size_t) owner\shape_has_result)
+            if: total != 0U && owner\shape_facts = 0
+                return: 2
+            if: LowerOut\text_word_to_int\add(out "struct: ") != 0
+                return: 1
+            named :int LowerCall\arena_target_text_prefix_to_int\generated(arena owner\data out "S_")
+            if: named != 0
+                return: named
+            if: LowerOut\text_char_to_int\put(out '\n') != 0
+                return: 1
+            i :size_t 0U
+            while: i < owner\count
+                if: LowerOut\text_word_to_int\add(out "    formal_") != 0 || LowerOut\text_number_to_int\write(out i) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
+                    return: 1
+                formal_written :int LowerPlan\arena_fact_text_to_int\type(arena owner\shape_facts + i out)
+                if: formal_written != 0
+                    return: formal_written
+                if: LowerOut\text_word_to_int\add(out " 0\n") != 0
+                    return: 1
+                if: LowerOut\text_word_to_int\add(out "    fcell_") != 0 || LowerOut\text_number_to_int\write(out i) != 0 || LowerOut\text_word_to_int\add(out " :@LmFCellHead 0\n") != 0
+                    return: 1
+                i := i + 1U
+            if: owner\shape_has_result = 1
+                if: LowerOut\text_word_to_int\add(out "    result :") != 0
+                    return: 1
+                result_written :int LowerPlan\arena_fact_text_to_int\type(arena owner\shape_facts + owner\count out)
+                if: result_written != 0
+                    return: result_written
+                if: LowerOut\text_word_to_int\add(out " 0\n") != 0
+                    return: 1
+            if: total = 0U && LowerOut\text_word_to_int\add(out "    unused :uchar 0\n") != 0
+                return: 1
+            return: 0
+    ---
+    # Emit one typed deferred cell for a captured formal TYPE. The name is
+    # derived from the formal's proven TYPE representative, not its spelling.
+    unit_owner_formal_arena_text_to_int:
+        unit :@LowerUnit
+        size_t: owner_index formal_index
+        arena :@KernelArena
+        out :@LowerText
+        return: int
+        fcell:
+            if: unit = 0 || unit\owners = 0 || owner_index >= unit\owner_count || arena = 0 || out = 0
+                return: 2
+            if: out\failed != 0
+                return: 1
+            owner :@LowerOwner unit\owners + owner_index
+            if: owner\shape_known != 1 || owner\shape_facts = 0 || formal_index >= owner\count
+                return: 2
+            temporary :@LowerText LowerOut\to_ref_text\new()
+            if: temporary = 0
+                return: 1
+            status :int LowerOut\text_word_to_int\add(temporary "struct: ")
+            if: status = 0
+                status := LowerCall\unit_owner_formal_arena_text_to_int\fcell(unit owner_index formal_index arena temporary)
+            if: status = 0 && LowerOut\text_word_to_int\add(temporary "\n    head :LmFCellHead 0\n    value :") != 0
+                status := 1
+            if: status = 0
+                status := LowerPlan\arena_fact_text_to_int\type(arena owner\shape_facts + formal_index temporary)
+            if: status = 0 && LowerOut\text_word_to_int\add(temporary " 0\n") != 0
+                status := 1
+            if: status = 0 && LowerOut\text_bytes_count_to_int\add(out temporary\bytes temporary\used) != 0
+                status := 1
+            LowerOut\text_to_int\release(temporary)
+            return: status
+    ---
+    # One declaration per captured representative, regardless of plan
+    # registration order. Unknown owners emit nothing. This writer does not
+    # change any representative or publish a partial declaration sequence.
+    unit_arena_text_to_int_shapes:
+        unit :@LowerUnit
+        arena :@KernelArena
+        out :@LowerText
+        return: int
+        write:
+            if: unit = 0 || arena = 0 || out = 0 || (unit\owner_count != 0U && unit\owners = 0)
+                return: 2
+            if: out\failed != 0
+                return: 1
+            temporary :@LowerText LowerOut\to_ref_text\new()
+            if: temporary = 0
+                return: 1
+            status :int LowerPlan\unit_arena_text_to_int_shapes\lines(unit arena temporary)
+            if: status = 0 && LowerOut\text_bytes_count_to_int\add(out temporary\bytes temporary\used) != 0
+                status := 1
+            LowerOut\text_to_int\release(temporary)
+            return: status
+        lines:
+            has_formals :int 0
+            at :size_t 0U
+            while: at < unit\owner_count
+                owner :@LowerOwner unit\owners + at
+                if: owner\shape_known = 1 && owner\count != 0U
+                    has_formals := 1
+                at := at + 1U
+            if: has_formals = 1
+                if: LowerOut\text_word_to_int\add(out "fnptr: LmFCellRun (origin :@; index :size_t; cell :@LmFCellHead) int\nstruct: LmFCellHead\n    state :uchar 0\n    run :LmFCellRun 0\n    origin :@ 0\n    index :size_t 0\n") != 0
+                    return: 1
+            at := 0U
+            while: at < unit\owner_count
+                owner :@LowerOwner unit\owners + at
+                if: owner\shape_known = 1
+                    if: owner\count != 0U && owner\shape_facts = 0
+                        return: 2
+                    formal :size_t 0U
+                    while: formal < owner\count
+                        fact :@LowerShapeFact owner\shape_facts + formal
+                        if: fact\cell_owner >= unit\owner_count
+                            return: 2
+                        first_owner :@LowerOwner unit\owners + fact\cell_owner
+                        if: first_owner\shape_known != 1 || first_owner\shape_facts = 0 || fact\cell_index >= first_owner\count
+                            return: 2
+                        first :@LowerShapeFact first_owner\shape_facts + fact\cell_index
+                        if: first\cell_owner != fact\cell_owner || first\cell_index != fact\cell_index
+                            return: 2
+                        if: fact\cell_owner = at && fact\cell_index = formal
+                            written :int LowerPlan\unit_owner_formal_arena_text_to_int\fcell(unit at formal arena out)
+                            if: written != 0
+                                return: written
+                        formal := formal + 1U
+                at := at + 1U
+            at := 0U
+            while: at < unit\owner_count
+                owner :@LowerOwner unit\owners + at
+                if: owner\shape_known = 1
+                    representative :size_t owner\shape_representative
+                    if: representative >= unit\owner_count || unit\owners[representative]\shape_known != 1 || unit\owners[representative]\shape_representative != representative
+                        return: 2
+                    if: representative = at
+                        written :int LowerPlan\arena_owner_text_to_int\shape(arena owner out)
+                        if: written != 0
+                            return: written
+                else:
+                    if: owner\shape_known != 0
+                        return: 2
+                at := at + 1U
             return: 0
     ---
     unit_lmx_to_int:

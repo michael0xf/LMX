@@ -1,0 +1,207 @@
+include: "<stdio.h>"
+
+# Emits the C unit built from the actual shape and deferred-cell writers. A separate
+# child compiles and runs that C; neither this fixture nor its output is a
+# receipt until that round trip has executed.
+ShapeL1Roundtrip:
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 1
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            Ownership\arena\release(canonical)
+            return: 2
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0 || ParserService\arena_thread\start(arena thread) != 0
+            return: 3
+        Thread\item\make_current(thread)
+        result :int 0
+        if: TypingKnownRelationCheck\run() != 0
+            c.fputs("TypingKnownRelationCheck failed\n" c.stderr)
+            result := 20
+        else:
+            if: ShapeCompareCheck\run() != 0
+                c.fputs("ShapeCompareCheck failed\n" c.stderr)
+                result := 21
+            else:
+                result := ShapeL1Roundtrip\arena_to_int\emit(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread arena (Clock\size_t\now() + 10000U)) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 4
+        return: result
+    ---
+    arena_to_int:
+        arena :@KernelArena
+        return: int
+        emit:
+            root :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+            demo :@KernelLmx Graph\arena_parent_count\create(arena root 2U)
+            work :@KernelLmx Graph\arena_parent_count\create(arena demo 0U)
+            other :@KernelLmx Graph\arena_parent_count\create(arena demo 0U)
+            if: root = 0 || demo = 0 || work = 0 || other = 0
+                return: 5
+            root_slots :@@ (cast: (@@) root\storage)
+            demo_slots :@@ (cast: (@@) demo\storage)
+            root_slots[0] := demo
+            demo_slots[0] := work
+            demo_slots[1] := other
+            if: Names\arena_slot_bytes_count\bind(arena @root_slots[0] "Demo" 4U) != 0 || Names\arena_slot_bytes_count\bind(arena @demo_slots[0] "Work" 4U) != 0 || Names\arena_slot_bytes_count\bind(arena @demo_slots[1] "Other" 5U) != 0
+                return: 6
+            owner :@LowerOwner (cast: (@LowerOwner) Memory\count_size\allocate(2U sizeof(LowerOwner)))
+            facts :@LowerShapeFact (cast: (@LowerShapeFact) Memory\count_size\allocate(9U sizeof(LowerShapeFact)))
+            unit :@LowerUnit (cast: (@LowerUnit) Memory\count_size\allocate(1U sizeof(LowerUnit)))
+            decl_text :@LowerText LowerOut\to_ref_text\new()
+            method_text :@LowerText LowerOut\to_ref_text\new()
+            result :int 0
+            if: owner = 0 || facts = 0 || unit = 0 || decl_text = 0 || method_text = 0
+                result := 7
+            else:
+                owner\data := work
+                owner\count := 1U
+                owner\shape_known := 1
+                owner\shape_representative := 0U
+                owner\shape_facts := facts
+                facts[0]\type := Types\arena_to_ref_lmx\integer(arena)
+                facts[0]\cell_owner := 0U
+                facts[0]\cell_index := 0U
+                owner[1]\data := other
+                owner[1]\count := 1U
+                owner[1]\shape_known := 1
+                owner[1]\shape_has_result := 1
+                owner[1]\shape_representative := 1U
+                owner[1]\shape_facts := facts + 1U
+                facts[1]\type := facts[0]\type
+                facts[1]\cell_owner := 0U
+                facts[1]\cell_index := 0U
+                facts[2]\type := facts[0]\type
+                unit\owners := owner
+                unit\owner_count := 2U
+                # Use the production unit declarations writer for its
+                # includes, then the as-yet-unconnected D1 shape writer.
+                unit\roots := Graph\arena_parent_count\create(arena 0 0U)
+                unit\declarations := decl_text
+                if: unit\roots = 0 || LowerPlan\unit_arena_to_int\declarations(unit arena) != 0 || LowerPlan\unit_arena_text_to_int_shapes\write(unit arena decl_text) != 0 || LowerOut\text_word_to_int\add(method_text "external:\n    return: int\n    main:\n") != 0 || LowerCall\arena_owner_site_indent_text_to_int\prepare(arena owner 7U 8U method_text) != 0 || LowerCall\arena_owner_site_indent_text_to_int\prepare(arena owner + 1U 8U 8U method_text) != 0
+                    result := 8
+                if: result = 0 && (LowerOut\text_word_to_int\add(method_text "        if: lm_s7\\fcell_0 != 0 || lm_s8\\fcell_0 != 0\n            return: 1\n") != 0 || LowerCall\unit_owner_formal_arena_site_indent_text_to_int\unresolved(unit 0U 0U arena 7U 8U method_text) != 0 || LowerOut\text_word_to_int\add(method_text "        if: lm_h7_0\\state != 4 || lm_s7\\fcell_0 != lm_h7_0\n            return: 3\n        lm_h7_0\\state := 1,\n        lm_q7_0\\value := 42,\n        lm_s8\\fcell_0 := lm_s7\\fcell_0,\n        lm_s7\\formal_0 := 7,\n        lm_s7\\fcell_0 := 0,\n        if: lm_s7\\formal_0 != 7 || lm_s7\\fcell_0 != 0 || lm_s8\\fcell_0 != lm_h7_0 || lm_h7_0\\state != 1 || lm_q7_0\\value != 42\n            return: 2\n        return: 0\n") != 0)
+                    result := 9
+                if: result = 0
+                    result := ShapeL1Roundtrip\arena_declarations_methods_to_int\emit(arena decl_text method_text)
+            LowerOut\text_to_int\release(method_text)
+            LowerOut\text_to_int\release(decl_text)
+            Memory\address\free(unit)
+            Memory\address\free(facts)
+            Memory\address\free(owner)
+            return: result
+    ---
+    arena_declarations_methods_to_int:
+        arena :@KernelArena
+        declarations :@LowerText
+        methods :@LowerText
+        return: int
+        emit:
+            declared :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena declarations\bytes))
+            code :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena methods\bytes))
+            if: declared = 0 || code = 0
+                return: 11
+            scope_slot :@@ L1Graph\slot_at\address(code 0U)
+            scope :@KernelLmx scope_slot@
+            if: scope = 0
+                return: 12
+            main_slot :@@ L1Graph\slot_at\address(scope 1U)
+            main :@KernelLmx main_slot@
+            roots :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+            if: main = 0 || roots = 0
+                return: 13
+            held :@@ (cast: (@@) roots\storage)
+            held[0] := code
+            walk :@BindingWalk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            refusal :@BindingRefusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            result :int 0
+            if: walk = 0 || work = 0 || refusal = 0
+                result := 14
+            else:
+                walk\declarations := declared
+                if: Binding\work_method\add(work main) < 0
+                    c.fputs("L1 work-list allocation failed\n" c.stderr)
+                    result := 18
+                else:
+                    bound :int Binding\walk_group_code_refusal_work_to_int\bind(walk scope main refusal work)
+                    if: bound < 0
+                        c.fputs("L1 binding allocation failed\n" c.stderr)
+                        result := 19
+                    if: bound > 0
+                        c.fputs("L1 binding refusal: " c.stderr)
+                        if: refusal\rule != 0
+                            c.fputs(refusal\rule c.stderr)
+                        else:
+                            c.fputs("no rule recorded" c.stderr)
+                        if: refusal\slot != 0
+                            refused_name :@KernelLmx Names\arena_slot\lookup(arena refusal\slot)
+                            if: refused_name != 0
+                                name_text :@LowerText LowerOut\to_ref_text\new()
+                                if: name_text != 0
+                                    if: LowerOut\text_lmx_to_int\add(name_text refused_name) = 0
+                                        c.fputs("; slot: " c.stderr)
+                                        c.fputs(name_text\bytes c.stderr)
+                                    LowerOut\text_to_int\release(name_text)
+                        # Use the same anchored graph path and refusal reader
+                        # that BindingCheck uses for its native references.
+                        refusal\slot := Binding\walk_slot_to_ref_slot\anchored(walk refusal\slot)
+                        BindingCheck\arena_group_refusal\locate(arena code refusal)
+                        written :@char (cast: (@char) Memory\count_size\allocate(65536U 1U))
+                        if: written != 0
+                            BindingCheck\refusal_written\line(refusal written)
+                            c.fputs("\n" c.stderr)
+                            c.fputs(written c.stderr)
+                            Memory\address\free(written)
+                        c.fputs("\nL1 declarations:\n" c.stderr)
+                        c.fputs(declarations\bytes c.stderr)
+                        c.fputs("L1 methods:\n" c.stderr)
+                        c.fputs(methods\bytes c.stderr)
+                        result := 15
+                if: result = 0
+                    rule :@char 0
+                    node :@KernelLmx 0
+                    text :@char L1Unit\write(arena := arena, declarations := declared, methods := code, source := "shape.lm2", calls := walk, work := work, refused_rule := @rule, refused_node := @node)
+                    if: text = 0
+                        c.fputs("L1Unit refusal: " c.stderr)
+                        if: rule != 0
+                            c.fputs(rule c.stderr)
+                        else:
+                            c.fputs("no rule recorded" c.stderr)
+                        shown :@KernelLmx 0
+                        if: node != 0 && Records\value\type_of((cast: (@byte) node)) = Types\arena_to_ref_lmx\structure(arena)
+                            shown := Printer\arena_structure\text(arena node)
+                        if: node != 0 && Records\value\type_of((cast: (@byte) node)) = Types\arena_to_ref_lmx\characters(arena)
+                            shown := node
+                        if: shown != 0
+                            node_text :@LowerText LowerOut\to_ref_text\new()
+                            if: node_text != 0
+                                if: LowerOut\text_lmx_to_int\add(node_text shown) = 0
+                                    c.fputs("; node: " c.stderr)
+                                    c.fputs(node_text\bytes c.stderr)
+                                LowerOut\text_to_int\release(node_text)
+                        else:
+                            c.fputs("; no printable node" c.stderr)
+                        c.fputs("\n" c.stderr)
+                        c.fputs("L1 declarations:\n" c.stderr)
+                        c.fputs(declarations\bytes c.stderr)
+                        c.fputs("L1 methods:\n" c.stderr)
+                        c.fputs(methods\bytes c.stderr)
+                        result := 16
+                    else:
+                        if: c.fputs(text c.stdout) < 0
+                            result := 17
+                        Memory\address\free(text)
+            if: walk != 0
+                Binding\walk_to_int\release(walk)
+            if: work != 0
+                Memory\address\free(work\items)
+            Memory\address\free(work)
+            if: refusal != 0
+                Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            return: result

@@ -8,6 +8,15 @@ include: "<stddef.h>"
 # given back where the call made the frame. A value that is read before a later call of the statement is kept in a variable before the call,
 # so that the call cannot change it first (the order of evaluation is the written one, every operand once).
 LowerCall:
+    # The zero state of a concrete F cell is absent, never a ready value.
+    # A null fcell pointer means that the formal place itself is ready.
+    fcell_state:
+        absent :int 0
+        pending :int 1
+        evaluating :int 2
+        ready :int 3
+        unresolved :int 4
+    ---
     # a name the lines of a call are written with: lm_ then a letter, a number, and where a second is given an underscore and it
     lm_name_text_to_int:
         out :@LowerText
@@ -21,6 +30,48 @@ LowerCall:
             if: pair != 0
                 if: LowerOut\text_char_to_int\put(out '_') != 0 || LowerOut\text_number_to_int\write(out second) != 0
                     return: 1
+            return: 0
+    ---
+    # The automatic portion of a proven nonescaping call's signature record.
+    # Its entire value is zeroed before any field or F-cell pointer is written.
+    # lm_s<site> is a pointer to the record, passed unchanged to the entry.
+    arena_owner_site_indent_text_to_int:
+        arena :@KernelArena
+        owner :@LowerOwner
+        size_t: site indent
+        out :@LowerText
+        return: int
+        prepare:
+            if: arena = 0 || owner = 0 || owner\shape_known != 1 || owner\data = 0 || out = 0
+                return: 2
+            if: out\failed != 0
+                return: 1
+            temporary :@LowerText LowerOut\to_ref_text\new()
+            if: temporary = 0
+                return: 1
+            status :int LowerCall\arena_owner_site_indent_text_to_int\lines(arena owner site indent temporary)
+            if: status = 0 && LowerOut\text_bytes_count_to_int\add(out temporary\bytes temporary\used) != 0
+                status := 1
+            LowerOut\text_to_int\release(temporary)
+            return: status
+        lines:
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'v' site 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
+                return: 1
+            named :int LowerCall\arena_target_text_prefix_to_int\generated(arena owner\data out "S_")
+            if: named != 0
+                return: named
+            if: LowerOut\text_char_to_int\put(out '\n') != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 's' site 0U 0) != 0 || LowerOut\text_word_to_int\add(out " :@") != 0
+                return: 1
+            named := LowerCall\arena_target_text_prefix_to_int\generated(arena owner\data out "S_")
+            if: named != 0
+                return: named
+            if: LowerOut\text_word_to_int\add(out " @") != 0 || LowerCall\lm_name_text_to_int\write(out 'v' site 0U 0) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'v' site 0U 0) != 0 || LowerOut\text_word_to_int\add(out " := sys\\c\\zero(c.") != 0
+                return: 1
+            named := LowerCall\arena_target_text_prefix_to_int\generated(arena owner\data out "S_")
+            if: named != 0
+                return: named
+            if: LowerOut\text_word_to_int\add(out "),\n") != 0
+                return: 1
             return: 0
     ---
     # the Frame operand that is the call a node stands for: the node itself where it is an operand whose field is a Frame bound to a method,
@@ -753,6 +804,103 @@ LowerCall:
             path\used := 0U
             path\bytes[0] := 0
             wrote :int LowerOut\text_word_to_int\add(path prefix)
+            if: wrote = 0
+                wrote := LowerOut\text_word_to_int\add(path name)
+            if: wrote = 0
+                wrote := LowerOut\text_bytes_count_to_int\add(out path\bytes path\used)
+            Memory\address\free(name)
+            LowerOut\text_to_int\release(path)
+            return: wrote
+    ---
+    # A cell local to this call site keeps an early formal unresolved until
+    # its first demand or PUBLISH. Its pointer is attached to that formal;
+    # a later explicit store disconnects the formal without changing the cell.
+    unit_owner_formal_arena_site_indent_text_to_int:
+        unit :@LowerUnit
+        size_t: owner_index formal_index
+        arena :@KernelArena
+        size_t: site indent
+        out :@LowerText
+        return: int
+        unresolved:
+            if: unit = 0 || arena = 0 || out = 0
+                return: 2
+            if: out\failed != 0
+                return: 1
+            temporary :@LowerText LowerOut\to_ref_text\new()
+            if: temporary = 0
+                return: 1
+            status :int LowerCall\unit_owner_formal_arena_site_indent_text_to_int\unresolved_lines(unit owner_index formal_index arena site indent temporary)
+            if: status = 0 && LowerOut\text_bytes_count_to_int\add(out temporary\bytes temporary\used) != 0
+                status := 1
+            LowerOut\text_to_int\release(temporary)
+            return: status
+        unresolved_lines:
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'f' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out " :") != 0
+                return: 1
+            named :int LowerCall\unit_owner_formal_arena_text_to_int\fcell(unit owner_index formal_index arena out)
+            if: named != 0
+                return: named
+            if: LowerOut\text_char_to_int\put(out '\n') != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'f' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out " := sys\\c\\zero(c.") != 0
+                return: 1
+            named := LowerCall\unit_owner_formal_arena_text_to_int\fcell(unit owner_index formal_index arena out)
+            if: named != 0
+                return: named
+            if: LowerOut\text_word_to_int\add(out "),\n") != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'q' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out " :@") != 0
+                return: 1
+            named := LowerCall\unit_owner_formal_arena_text_to_int\fcell(unit owner_index formal_index arena out)
+            if: named != 0
+                return: named
+            if: LowerOut\text_word_to_int\add(out " @") != 0 || LowerCall\lm_name_text_to_int\write(out 'f' site formal_index 1) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0 || LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'h' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out " :@LmFCellHead @") != 0 || LowerCall\lm_name_text_to_int\write(out 'q' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out "\\head\n") != 0
+                return: 1
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'h' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out "\\state := ") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) LowerCall\fcell_state\unresolved)) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                return: 1
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 's' site 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\fcell_") != 0 || LowerOut\text_number_to_int\write(out formal_index) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0 || LowerCall\lm_name_text_to_int\write(out 'h' site formal_index 1) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                return: 1
+            return: 0
+    ---
+    # F-type names derive from the captured TYPE representative. The hash
+    # input is the owner path plus # and the formal index: # cannot occur in
+    # a real LMX path. L1Unit still checks generated/user name collisions.
+    unit_owner_formal_arena_text_to_int:
+        unit :@LowerUnit
+        size_t: owner_index formal_index
+        arena :@KernelArena
+        out :@LowerText
+        return: int
+        fcell:
+            if: unit = 0 || unit\owners = 0 || owner_index >= unit\owner_count || arena = 0 || out = 0
+                return: 2
+            if: out\failed != 0
+                return: 1
+            owner :@LowerOwner unit\owners + owner_index
+            if: owner\shape_known != 1 || owner\shape_facts = 0 || formal_index >= owner\count
+                return: 2
+            fact :@LowerShapeFact owner\shape_facts + formal_index
+            if: fact\cell_owner >= unit\owner_count
+                return: 2
+            representative :@LowerOwner unit\owners + fact\cell_owner
+            if: representative\shape_known != 1 || representative\data = 0 || representative\shape_facts = 0 || fact\cell_index >= representative\count
+                return: 2
+            first :@LowerShapeFact representative\shape_facts + fact\cell_index
+            if: first\cell_owner != fact\cell_owner || first\cell_index != fact\cell_index
+                return: 2
+            path :@LowerText LowerOut\to_ref_text\new()
+            if: path = 0
+                return: 1
+            found :int LowerCall\arena_lmx_to_int\path(arena representative\data path)
+            if: found = 0 && (LowerOut\text_char_to_int\put(path '#') != 0 || LowerOut\text_number_to_int\write(path fact\cell_index) != 0)
+                found := 1
+            if: found != 0
+                LowerOut\text_to_int\release(path)
+                return: found
+            name :@char L1CName\name(path := path\bytes, path_count := path\used)
+            if: name = 0
+                LowerOut\text_to_int\release(path)
+                return: 1
+            path\used := 0U
+            path\bytes[0] := 0
+            wrote :int LowerOut\text_word_to_int\add(path "LmF_")
             if: wrote = 0
                 wrote := LowerOut\text_word_to_int\add(path name)
             if: wrote = 0

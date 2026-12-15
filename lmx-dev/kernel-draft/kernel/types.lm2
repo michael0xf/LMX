@@ -891,6 +891,18 @@ Types:
         arena :@KernelArena
         type :@KernelLmx
         return: int
+        # A descriptor with a computed marker is not shared. A static
+        # descriptor is shared only if canonical find returns that item.
+        shared:
+            if: arena = 0 || type = 0 || type\storage = 0
+                return: 0
+            fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family = 0 || fields\bytes = 0 || fields\alignment = 0 || fields\target = 0 || fields\axes = 0 || fields\template = 0 || fields\requirements = 0 || fields\rank = 0
+                return: 0
+            if: (fields\template)@ != 0 || (fields\requirements)@ != 0 || (fields\rank)@ != 0
+                return: 0
+            found :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\find(arena fields\family (fields\bytes)@ (fields\alignment)@ (cast: (@KernelLmx) (fields\target)@) (cast: (@KernelLmx) (fields\axes)@) 0 0 0)
+            return: (cast: (int) (found = type))
         # a scalar holds its value in its bytes: a primary of its own family, neither a Structure family nor a pointer;
         # name, void and the literal families have no bytes
         scalar:
@@ -1335,6 +1347,21 @@ Types:
                     i += 1U
                 return: 1
             ---
+        item_to_int:
+            item :@KernelLmx
+            return: int
+            # The read-only finder mirrors the current interner key. D1's
+            # connection must make the interner use the same search path.
+            matches:
+                if: item = 0
+                    return: 0
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) item\storage)
+                if: fields\family != family || (fields\bytes)@ != bytes || (fields\alignment)@ != alignment || (fields\target)@ != target || (cast: (@KernelLmx) (fields\requirements)@) != requirements || (cast: (@KernelLmx) (fields\rank)@) != rank
+                    return: 0
+                if: template != 0 || (fields\template)@ != 0
+                    return: 0
+                return: left_right\equal((cast: (@KernelLmx) (fields\axes)@) shape)
+            ---
         arena_source_parent:
             arena :@KernelArena
             @KernelLmx: source parent
@@ -1360,6 +1387,26 @@ Types:
                     i += 1U
                 return: result
             ---
+        # A SHARED descriptor has a static key and is interned once in canonical rows.
+        # A RECIPE describes a written computed head, carries a marker and is never found by key.
+        # A per-execution LOCAL descriptor lives in an execution arena, not canonical rows.
+        # Read only: return the existing shared row for this key, or 0.
+        find:
+            if: arena = 0 || arena\ready = 0 || template != 0 || requirements != 0 || rank != 0
+                return: 0
+            canonical :@KernelArena arena_to_ref_KernelArena\canonical(arena)
+            if: canonical = 0 || canonical\root = 0
+                return: 0
+            roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
+            if: roots\type_rows = 0
+                return: 0
+            row :@KernelLmx (cast: (@KernelLmx) (roots\type_rows)@)
+            while: row != 0
+                link :@KernelLinkFields (cast: (@KernelLinkFields) row\storage)
+                if: item_to_int\matches(link\value) != 0
+                    return: link\value
+                row := (cast: (@KernelLmx) (link\next)@)
+            return: 0
         intern:
             if: arena = 0 || arena\ready = 0
                 return: 0

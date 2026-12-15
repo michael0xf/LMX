@@ -63,17 +63,17 @@ class SiblingFrameReportTests(unittest.TestCase):
         findings = [c for c in result["candidates"] if c["caller"] == r"probe\Owner\caller"]
         self.assertTrue(any(c["read"]["line"] == 7 for c in findings))
 
-    def test_c_door_is_reported_as_unresolved(self):
+    def test_c_door_without_callable_is_closed(self):
         source = 'include: "<stdio.h>"\n' + SOURCE.replace("            sibling()", '            c.puts("hi")\n            sibling()')
         result = report(source)
-        self.assertTrue(any(u["reason"] == "door" for u in result["unresolved"]))
+        self.assertFalse(any("door" in u["reason"] for u in result["unresolved"]))
 
     def test_call_inside_c_door_actual_is_still_seen(self):
         source = 'include: "<stdio.h>"\n' + SOURCE.replace("            sibling()", '            c.printf("%d", sibling())')
         result = report(source)
         self.assertTrue(any(c["caller"] == r"probe\Owner\caller" and c["field"] == "out"
                             for c in result["candidates"]))
-        self.assertTrue(any(u["reason"] == "door" for u in result["unresolved"]))
+        self.assertFalse(any("door" in u["reason"] for u in result["unresolved"]))
 
     def test_call_inside_helper_then_read_in_same_helper(self):
         source = SOURCE.replace("            sibling()\n            return: out\n",
@@ -110,6 +110,18 @@ class SiblingFrameReportTests(unittest.TestCase):
                                 "    Signature :: @Owner\n    return: int\n    run:\n        ref :@Signature @(Owner\\caller)\n        return: ref()")
         result = report(source)
         self.assertTrue(any(u["reason"] == "reference" for u in result["unresolved"]))
+
+    def test_c_door_receiving_reference_is_unresolved(self):
+        source = (Path(__file__).parent / "fixtures/call_frame_callback_lazy.lm2").read_text(encoding="utf-8")
+        result = report(source)
+        self.assertTrue(any(u["reason"] == "door receives callable" and u["site"]["line"] == 33
+                            for u in result["unresolved"]))
+
+    def test_c_door_receiving_callback_packet_is_unresolved(self):
+        source = (Path(__file__).parent / "fixtures/call_frame_callback_lazy.lm2").read_text(encoding="utf-8")
+        result = report(source)
+        self.assertTrue(any(u["reason"] == "door receives callable" and u["site"]["line"] == 34
+                            for u in result["unresolved"]))
 
 
 if __name__ == "__main__":

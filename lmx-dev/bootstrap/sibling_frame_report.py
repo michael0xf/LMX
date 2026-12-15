@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 
 from compiler import ensure_typed
-from model import Field, Scope, analyze, resolve
+from model import Field, Scope, Type, analyze, pointer_signature, resolve
 from numeric import NumericABI
 from semantic import ASSIGNMENTS
 from syntax import BootstrapError, bare
@@ -58,6 +58,28 @@ class Report:
         fields = self.names.get((token.source, token.line, token.column), ())
         return next(iter(fields)) if len(fields) == 1 else None
 
+    def callable_argument(self, node):
+        """Known LMX callable/reference or native callback packet supplied to a door."""
+        found = self.program.results.get(id(node))
+        result = found[1] if found is not None and found[0] is node else None
+        if result is not None:
+            if result.scope is not None and result.scope.is_method:
+                return True
+            typ = result.type
+            if typ is not None and pointer_signature(typ) is not None:
+                return True
+            while typ is not None and typ.kind == "pointer" and isinstance(typ.target, Type):
+                typ = typ.target
+            if typ is not None and typ.kind == "c" and typ.name == "LmxCallback":
+                return True
+            if result.callee is not None and result.callee.kind == "door" and result.callee.name in {"sys\\c\\callback", "sys.c\\callback"}:
+                return True
+        # A cast or parenthesis can hide a callable's original TYPE. Do not
+        # descend into calls: their inputs are not their returned value.
+        if node.kind in {"group", "cast"} and len(node.args) == 1:
+            return self.callable_argument(node.args[0])
+        return False
+
     def expression(self, node, method, events, loops, mode="read"):
         if node is None:
             return
@@ -92,10 +114,12 @@ class Report:
             elif callee is not None and callee.kind == "method" and callee.scope is not None:
                 events.append(("call", callee.scope, node.token, loops))
                 self.calls[method].add(callee.scope)
-            elif callee is None or callee.kind in {"reference", "door"}:
+            elif (callee is None or callee.kind == "reference" or
+                  callee.kind == "door" and any(self.callable_argument(arg) for arg in node.args[1:])):
                 if node.token is not None:
                     self.unknown.append({"method": path(method), "site": location(node.token),
-                                         "reason": "unresolved" if callee is None else callee.kind})
+                                         "reason": ("unresolved" if callee is None else
+                                                    "door receives callable" if callee.kind == "door" else "reference")})
             return
         field = self.field(node)
         if field is not None and node.token is not None:

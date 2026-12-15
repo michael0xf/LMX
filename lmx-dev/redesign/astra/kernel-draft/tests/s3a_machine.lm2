@@ -170,7 +170,10 @@ S3aMachineCheck:
                     at := at + 1U,
                     used@ := at
                     return: 0
-                named :@KernelLmx Types\arena_type_to_ref_lmx\template_name(arena made)
+                template :@KernelLmx Types\arena_type_to_ref_lmx\template_name(arena made)
+                if: template = 0
+                    return: 12
+                named :@KernelLmx Printer\arena_head\text(arena template)
                 if: named = 0
                     return: 12
                 at := ExpressionCheck\written_used_text\add(written at "name ")
@@ -269,7 +272,10 @@ S3aMachineCheck:
             made :@KernelLmx Builder\arena_head_status_template_to_ref_lmx\classify(arena head @status)
             if: made = 0
                 return: 19
-            named :@KernelLmx Types\arena_type_to_ref_lmx\template_name(arena made)
+            template :@KernelLmx Types\arena_type_to_ref_lmx\template_name(arena made)
+            if: template = 0
+                return: 20
+            named :@KernelLmx Printer\arena_head\text(arena template)
             if: named = 0
                 return: 20
             at := ExpressionCheck\written_used_text\add(written at "marker ")

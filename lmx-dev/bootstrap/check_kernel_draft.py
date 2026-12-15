@@ -100,6 +100,7 @@ CASES = {
     "thread": "ThreadCheck\\run",
     "running": "RunningCheck\\run",
     "executor": "ExecutorCheck\\R0",
+    "executor_watchdog": "ExecutorCheck\\watchdog\\run",
     "executor_mail": "ExecutorMailCheck\\run",
     "deadline_expiry": "RunningCheck\\expired",
     "c_call_one_actual": "CDoorProbe\\run",
@@ -140,6 +141,15 @@ def case_entry(name: str) -> str:
 EXPECTED_EXIT = {
     "deadline_expiry": {"linux": -signal.SIGABRT, "win": 3},
     "c_call_one_actual": {"linux": 7, "win": 7},
+}
+
+# Extra C sources and link flags of one case. Only the named case receives them: every other case compiles exactly as before.
+# The probe wraps pthread_create, pthread_join and free; those wrappers must not reach any other case.
+CASE_LINK = {
+    "executor_watchdog": {
+        "sources": ("lmx-dev/kernel-3/tests/watchdog_join.c",),
+        "flags": ("-pthread", "-Wl,--wrap=pthread_create,--wrap=pthread_join,--wrap=free"),
+    },
 }
 
 # Cases whose ASAN run also detects leaks (a ptraced host cannot run LeakSanitizer: then this case fails, visibly).
@@ -729,6 +739,23 @@ def reserved_atomic_link(arguments: list[str]) -> bool:
     return False
 
 
+def case_link(name: str) -> dict:
+    """The extra C sources and link flags of one case (empty for every case not listed in CASE_LINK)."""
+    return CASE_LINK.get(name, {})
+
+
+def linked_inventory(name: str) -> dict:
+    """SHA-256 of each extra C source of one case, keyed by its tree-relative path."""
+    return {path: sha(ROOT / path) for path in case_link(name).get("sources", ())}
+
+
+def compile_argv(prefix, compile_flags, c_path, executable, link_flags, name: str) -> list[str]:
+    """The compiler command of one case. An ordinary case gets the form it had before CASE_LINK existed."""
+    link = case_link(name)
+    return [*prefix, *compile_flags, str(c_path), *(str(ROOT / path) for path in link.get("sources", ())),
+            "-o", str(executable), *link_flags, *link.get("flags", ())]
+
+
 def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: Compiler, flags: list[str],
                  config: dict, shared: bool) -> None:
     """Compile one case and record the executable that will be checked before running it."""
@@ -762,8 +789,9 @@ def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: Compiler,
     print(name + ": C compilation", flush=True)
     compile_before = children_peak_rss_mb()
     try:
-        compilation = process([*compiler.prefix, *compile_flags, artifacts["c"]["path"], "-o", str(executable),
-                               *link_flags], directory, "compile", args.timeout, cancel,
+        linked_before = linked_inventory(name)
+        compilation = process(compile_argv(compiler.prefix, compile_flags, artifacts["c"]["path"], executable, link_flags, name),
+                              directory, "compile", args.timeout, cancel,
                               memory_floor=config.get("memory_floor_mb", 0))
     finally:
         if provider is not None:
@@ -776,6 +804,11 @@ def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: Compiler,
                 atomic_provider.inspect_c(Path(artifacts["c"]["path"]), inspected["sha256"])
             except Exception as error:
                 work.update(stale=True, atomicInputError=str(error))
+    if linked_inventory(name) != linked_before:
+        work.update(stale=True, linkedSourceError="A linked C source changed during compilation")
+        raise ValueError(work["linkedSourceError"])
+    work["linkedSources"] = linked_before
+    compilation["linkedSources"] = linked_before
     compilation["memory"] = stage_memory(compile_before, children_peak_rss_mb(), shared)
     log_text = Path(compilation["log"]).read_text(encoding="utf-8", errors="replace")
     compilation["warnings"] = sum(1 for line in log_text.splitlines() if "warning:" in line)

@@ -51,7 +51,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d550a1a2d4518eb2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_d550a1a2d4518eb2"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`crypto\crypto_verify16`](../../docs/core_catalog/bindings/crypto.lm2#L25615)
 
@@ -67,7 +69,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_4413cc7f1b85b981).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:70 (monocypher: crypto_verify16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-70) · [LMX adapter: crypto.lm2:25609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25609)
+  <a id="reading-method-capi_4413cc7f1b85b981"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_verify32`](../../docs/core_catalog/bindings/crypto.lm2#L25626)
 
@@ -83,7 +87,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_b5bd910ce5815e10).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:71 (monocypher: crypto_verify32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-71) · [LMX adapter: crypto.lm2:25620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25620)
+  <a id="reading-method-capi_b5bd910ce5815e10"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_verify64`](../../docs/core_catalog/bindings/crypto.lm2#L25637)
 
@@ -99,7 +105,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_ef1a6a609a38235d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:72 (monocypher: crypto_verify64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-72) · [LMX adapter: crypto.lm2:25631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25631)
+  <a id="reading-method-capi_ef1a6a609a38235d"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_verify_16`](../../docs/core_catalog/bindings/crypto.lm2#L2182)
 
@@ -115,7 +123,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b6c75ca8553a4d67).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_b6c75ca8553a4d67"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_verify_16_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8001)
 
@@ -131,7 +141,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ea70b7ae1d6ad8db).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_ea70b7ae1d6ad8db"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_verify_32`](../../docs/core_catalog/bindings/crypto.lm2#L2188)
 
@@ -147,7 +159,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_38bdeb86fed346cb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_38bdeb86fed346cb"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_verify_32_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8006)
 
@@ -163,7 +177,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b4888334451b8e5b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_b4888334451b8e5b"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_verify_64`](../../docs/core_catalog/bindings/crypto.lm2#L2194)
 
@@ -179,7 +195,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d563051360da473e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_d563051360da473e"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_verify_64_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8011)
 
@@ -195,7 +213,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_86e069041f382bba).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_86e069041f382bba"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_wipe`](../../docs/core_catalog/bindings/crypto.lm2#L25697)
 
@@ -211,7 +231,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_77bf5443b313f4b8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:77 (monocypher: crypto_wipe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-77) · [LMX adapter: crypto.lm2:25691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25691)
+  <a id="reading-method-capi_77bf5443b313f4b8"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_calloc`](../../docs/core_catalog/bindings/crypto.lm2#L22772)
 
@@ -229,7 +251,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7e9845d51658014e).
 
-  **Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_7e9845d51658014e"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_ct_memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L10757)
 
@@ -264,7 +288,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3e258986d53fd99d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_3e258986d53fd99d"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_memory_buffer_alloc_count_get`](../../docs/core_catalog/bindings/crypto.lm2#L22738)
 
@@ -282,7 +308,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e6dacaf3d584e9ae).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_e6dacaf3d584e9ae"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_memory_buffer_alloc_cur_get`](../../docs/core_catalog/bindings/crypto.lm2#L22749)
 
@@ -300,7 +328,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1b47fc2545001bf3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_1b47fc2545001bf3"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_memory_buffer_alloc_init`](../../docs/core_catalog/bindings/crypto.lm2#L20568)
 
@@ -326,7 +356,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ee1c8bf06e33265f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_ee1c8bf06e33265f"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_memory_buffer_alloc_max_get`](../../docs/core_catalog/bindings/crypto.lm2#L22760)
 
@@ -344,7 +376,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6ea32c51993d6f71).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_6ea32c51993d6f71"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_memory_buffer_alloc_max_reset`](../../docs/core_catalog/bindings/crypto.lm2#L20954)
 
@@ -362,7 +396,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a0a6828289aab311).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_a0a6828289aab311"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_memory_buffer_alloc_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10148)
 
@@ -396,7 +432,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d2a1a37b5c874c7e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_d2a1a37b5c874c7e"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_memory_buffer_alloc_status`](../../docs/core_catalog/bindings/crypto.lm2#L20962)
 
@@ -414,7 +452,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9084b3e60b9d35f2).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9084b3e60b9d35f2"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_memory_buffer_alloc_verify`](../../docs/core_catalog/bindings/crypto.lm2#L20768)
 
@@ -444,7 +484,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c9a2f27a3239667d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_c9a2f27a3239667d"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_memory_buffer_set_verify`](../../docs/core_catalog/bindings/crypto.lm2#L10261)
 
@@ -462,7 +504,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_550053a55b6c1634).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_550053a55b6c1634"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_platform_zeroize`](../../docs/core_catalog/bindings/crypto.lm2#L11940)
 
@@ -520,7 +564,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_079021f9df6cbfc2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_079021f9df6cbfc2"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\add`](../../docs/core_catalog/bindings/crypto.lm2#L3681)
 
@@ -536,7 +582,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b343b2679054f5b6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_b343b2679054f5b6"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\compare`](../../docs/core_catalog/bindings/crypto.lm2#L2432)
 
@@ -554,7 +602,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e3048d654678ee29).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_e3048d654678ee29"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\increment`](../../docs/core_catalog/bindings/crypto.lm2#L3490)
 
@@ -570,7 +620,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e95343e13602e7d8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_e95343e13602e7d8"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L2416)
 
@@ -586,7 +638,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3b7fa8c38651c23e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_3b7fa8c38651c23e"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\memcmp`](../../docs/core_catalog/bindings/crypto.lm2#L2560)
 
@@ -604,7 +658,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e4ae2c1100fa775e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_e4ae2c1100fa775e"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\pad`](../../docs/core_catalog/bindings/crypto.lm2#L3479)
 
@@ -620,7 +676,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a453fb7e01628caa).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_a453fb7e01628caa"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\sub`](../../docs/core_catalog/bindings/crypto.lm2#L3688)
 
@@ -636,7 +694,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8b308f12298b51f7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_8b308f12298b51f7"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\unpad`](../../docs/core_catalog/bindings/crypto.lm2#L3463)
 
@@ -652,7 +712,9 @@ Functions take an input length or define one in their contract; comparisons conc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a251d085ed9225b6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_a251d085ed9225b6"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 <a id="example-capi_4413cc7f1b85b981"></a>
 #### LMX example · `crypto_verify16`
@@ -702,7 +764,9 @@ Clearing removes a value from the specified buffer before reuse or release.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_23fe10a3d3c364cd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_23fe10a3d3c364cd"></a>
+
+  [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
 - [`crypto\memzero`](../../docs/core_catalog/bindings/crypto.lm2#L6236)
 
@@ -733,7 +797,9 @@ Clearing removes a value from the specified buffer before reuse or release.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_389c19e5a11ae6ca).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_389c19e5a11ae6ca"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\stackzero`](../../docs/core_catalog/bindings/crypto.lm2#L2147)
 
@@ -749,7 +815,9 @@ Clearing removes a value from the specified buffer before reuse or release.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9d01efda56ef8ca4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_9d01efda56ef8ca4"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 ### Memory with access control
 
@@ -775,7 +843,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4e1c4e7f30e3f3d0).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_4e1c4e7f30e3f3d0"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_memory_buffer_alloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L20948)
 
@@ -793,7 +863,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac387f3c0e2ec5eb).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_ac387f3c0e2ec5eb"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_platform_set_calloc_free`](../../docs/core_catalog/bindings/crypto.lm2#L11041)
 
@@ -826,7 +898,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_249e120be9073bff).
 
-  **Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_249e120be9073bff"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_psa_crypto_free`](../../docs/core_catalog/bindings/crypto.lm2#L20968)
 
@@ -875,7 +949,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fd9ac983416ebc3d).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_fd9ac983416ebc3d"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_threading_free_alt`](../../docs/core_catalog/bindings/crypto.lm2#L20974)
 
@@ -900,7 +976,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_093e2d69c5980e26).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_093e2d69c5980e26"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\allocarray`](../../docs/core_catalog/bindings/crypto.lm2#L8352)
 
@@ -916,7 +994,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0bdc4cae31a5f6ab).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_0bdc4cae31a5f6ab"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\free`](../../docs/core_catalog/bindings/crypto.lm2#L8129)
 
@@ -932,7 +1012,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9324cacd5eb5c486).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_9324cacd5eb5c486"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\malloc`](../../docs/core_catalog/bindings/crypto.lm2#L2157)
 
@@ -985,7 +1067,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b457e144ef0bce0e).
 
-  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_b457e144ef0bce0e"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mlock`](../../docs/core_catalog/bindings/crypto.lm2#L6219)
 
@@ -1001,7 +1085,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_03697c8e597209c5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_03697c8e597209c5"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mprotect_noaccess`](../../docs/core_catalog/bindings/crypto.lm2#L8111)
 
@@ -1017,7 +1103,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_69ee2d858cbb870a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_69ee2d858cbb870a"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mprotect_readonly`](../../docs/core_catalog/bindings/crypto.lm2#L8116)
 
@@ -1033,7 +1121,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_73035ab3af21ae9d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_73035ab3af21ae9d"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mprotect_readwrite`](../../docs/core_catalog/bindings/crypto.lm2#L8121)
 
@@ -1049,7 +1139,9 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d0bbf7e9dc7fcec4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_d0bbf7e9dc7fcec4"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\munlock`](../../docs/core_catalog/bindings/crypto.lm2#L6225)
 
@@ -1065,6 +1157,8 @@ Operations allocate, lock and protect memory; release it after use of the data i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_014c5d752a960059).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_014c5d752a960059"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Cryptography](crypto.en.md)

@@ -77,7 +77,7 @@ document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
 
 Источник: [apr_base64.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-91) · [Адаптер LMX: document.lm2:576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-576) · [apr_base64.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-576)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как Base64 переносит binary data через текстовый канал](../../../../html/read.html?doc=html/reading/base64.ru.md&lang=ru)
 
 
 <a id="method-capi_998d539a33ca6761"></a>
@@ -110,7 +110,7 @@ document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
 
 Источник: [apr_base64.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-622) · [apr_base64.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-105) · [Адаптер LMX: document.lm2:622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-622)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как Base64 переносит binary data через текстовый канал](../../../../html/read.html?doc=html/reading/base64.ru.md&lang=ru)
 
 
 <a id="method-capi_00006c3595fd9839"></a>
@@ -142,7 +142,7 @@ document\binary\apr_util\base64_decode_len(input_coded_src)
 
 Источник: [apr_base64.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-83) · [Адаптер LMX: document.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-552) · [apr_base64.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-89) · [Адаптер LMX: document.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-552)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как Base64 переносит binary data через текстовый канал](../../../../html/read.html?doc=html/reading/base64.ru.md&lang=ru)
 
 
 <a id="method-capi_becddb92e2c387dc"></a>
@@ -176,7 +176,7 @@ document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len
 
 Источник: [apr_base64.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-62) · [Адаптер LMX: document.lm2:590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-590) · [apr_base64.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-69) · [Адаптер LMX: document.lm2:590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-590)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как Base64 переносит binary data через текстовый канал](../../../../html/read.html?doc=html/reading/base64.ru.md&lang=ru)
 
 
 <a id="method-capi_fbd6edc84e2fb2f8"></a>
@@ -210,7 +210,7 @@ document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src in
 
 Источник: [apr_base64.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-72) · [Адаптер LMX: document.lm2:606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-606) · [apr_base64.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-79) · [Адаптер LMX: document.lm2:606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-606)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как Base64 переносит binary data через текстовый канал](../../../../html/read.html?doc=html/reading/base64.ru.md&lang=ru)
 
 
 <a id="method-capi_4995926417c4fdcd"></a>
@@ -242,7 +242,7 @@ document\binary\apr_util\base64_encode_len(input_len)
 
 Источник: [apr_base64.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-53) · [Адаптер LMX: document.lm2:564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-564) · [apr_base64.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_base64.h&lang=ru#line-60) · [Адаптер LMX: document.lm2:564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-564)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как Base64 переносит binary data через текстовый канал](../../../../html/read.html?doc=html/reading/base64.ru.md&lang=ru)
 
 
 <a id="method-capi_5046a88d088390b0"></a>
@@ -279,7 +279,7 @@ hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input
 
 Источник: [apr_md5.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-142) · [Адаптер LMX: hash.lm2:127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-127) · [apr_md5.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-151) · [Адаптер LMX: hash.lm2:127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-127)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_189a4962e07b8dbe"></a>
@@ -311,7 +311,7 @@ seq\apr_util\brigade_cleanup(input_data)
 
 Источник: [apr_buckets.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-670) · [Адаптер LMX: seq.lm2:1910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1910) · [apr_buckets.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-681) · [Адаптер LMX: seq.lm2:1910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1910)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_0617cc82c392d856"></a>
@@ -344,7 +344,7 @@ seq\apr_util\brigade_create(input_p input_list)
 
 Источник: [apr_buckets.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-653) · [Адаптер LMX: seq.lm2:1717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1717) · [apr_buckets.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-660) · [Адаптер LMX: seq.lm2:1717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1717)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_447e3fcca0986361"></a>
@@ -376,7 +376,7 @@ seq\apr_util\brigade_destroy(input_b)
 
 Источник: [apr_buckets.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-663) · [Адаптер LMX: seq.lm2:2013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2013) · [apr_buckets.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-668) · [Адаптер LMX: seq.lm2:2013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2013)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
 
 <a id="method-capi_2e491dc485252c07"></a>
@@ -410,7 +410,7 @@ seq\apr_util\brigade_flatten(input_bb input_c input_len)
 
 Источник: [apr_buckets.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-744) · [Адаптер LMX: seq.lm2:1386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1386) · [apr_buckets.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-751) · [Адаптер LMX: seq.lm2:1386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1386)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_1bc42ae65b22cf34"></a>
@@ -446,7 +446,7 @@ seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
 
 Источник: [apr_buckets.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-914) · [Адаптер LMX: seq.lm2:1366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1366) · [apr_buckets.h:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-926) · [Адаптер LMX: seq.lm2:1366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1366)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как path, file handle и filesystem связывают имя с хранилищем](../../../../html/read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
 
 <a id="method-capi_94d289b68256a79d"></a>
@@ -492,7 +492,7 @@ matched :int (observed = expectedStatus)
 
 Источник: [apr_buckets.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-732) · [Адаптер LMX: seq.lm2:1299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1299) · [apr_buckets.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-740) · [Адаптер LMX: seq.lm2:1299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1299)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_eef131b778bbf9bd"></a>
@@ -526,7 +526,7 @@ seq\apr_util\brigade_partition(input_b input_point input_after_point)
 
 Источник: [apr_buckets.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-716) · [Адаптер LMX: seq.lm2:1280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1280) · [apr_buckets.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-728) · [Адаптер LMX: seq.lm2:1280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1280)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_4017f4a198db6b8e"></a>
@@ -561,7 +561,7 @@ seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
 
 Источник: [apr_buckets.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-755) · [Адаптер LMX: seq.lm2:1402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1402) · [apr_buckets.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-762) · [Адаптер LMX: seq.lm2:1402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1402)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_14bed5b213762021"></a>
@@ -595,7 +595,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_printf ( apr_bucket_brigade * b 
 
 Источник: [apr_buckets.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-883) · [Описание LMX: platform_extra_apr_util.lmx:161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-161) · [apr_buckets.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-893) · [Описание LMX: platform_extra_apr_util.lmx:161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-161)
 
-**По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_16d79b2ed9bfbb43"></a>
@@ -630,7 +630,7 @@ seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
 
 Источник: [apr_buckets.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-859) · [Адаптер LMX: seq.lm2:1166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1166) · [apr_buckets.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-867) · [Адаптер LMX: seq.lm2:1166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1166)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_29fbe6564f9a7346"></a>
@@ -665,7 +665,7 @@ seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
 
 Источник: [apr_buckets.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-847) · [Адаптер LMX: seq.lm2:1184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1184) · [apr_buckets.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-855) · [Адаптер LMX: seq.lm2:1184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1184)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_930c0b1f076e2e2e"></a>
@@ -698,7 +698,7 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_putstrs ( apr_bucket_brigade * b
 
 Источник: [apr_buckets.h:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-871) · [Описание LMX: platform_extra_apr_util.lmx:164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-164) · [apr_buckets.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-879) · [Описание LMX: platform_extra_apr_util.lmx:164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-164)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
 
 <a id="method-capi_34b96fa0f5966f6f"></a>
@@ -738,7 +738,7 @@ seq\apr_util\brigade_split(input_b input_e)
 
 Источник: [apr_buckets.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-702) · [Адаптер LMX: seq.lm2:1315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1315) · [apr_buckets.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-713) · [Адаптер LMX: seq.lm2:1315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1315)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_295c5b2a8dee77da"></a>
@@ -779,7 +779,7 @@ seq\apr_util\brigade_split_ex(input_b input_e input_a)
 
 Источник: [apr_buckets.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-683) · [Адаптер LMX: seq.lm2:1347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1347) · [apr_buckets.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-698) · [Адаптер LMX: seq.lm2:1347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1347)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_af1b891db5d65d5e"></a>
@@ -814,7 +814,7 @@ seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbyte
 
 Источник: [apr_buckets.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-767) · [Адаптер LMX: seq.lm2:1330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1330) · [apr_buckets.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-775) · [Адаптер LMX: seq.lm2:1330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1330)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_3a9458a92a269002"></a>
@@ -848,7 +848,7 @@ seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
 
 Источник: [apr_buckets.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-780) · [Адаптер LMX: seq.lm2:1419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1419) · [apr_buckets.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-789) · [Адаптер LMX: seq.lm2:1419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1419)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_5e6e791eab13941b"></a>
@@ -884,7 +884,7 @@ seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
 
 Источник: [apr_buckets.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-899) · [Адаптер LMX: seq.lm2:1222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1222) · [apr_buckets.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-909) · [Адаптер LMX: seq.lm2:1222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1222)
 
-**По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_c258f019b916cec6"></a>
@@ -919,7 +919,7 @@ seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
 
 Источник: [apr_buckets.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-792) · [Адаптер LMX: seq.lm2:1262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1262) · [apr_buckets.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-800) · [Адаптер LMX: seq.lm2:1262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1262)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
 
 <a id="method-capi_5e51269f3b37d21a"></a>
@@ -966,7 +966,7 @@ function apr_brigade_write пытается эффективно обрабат�
 
 Источник: [apr_buckets.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-805) · [Адаптер LMX: seq.lm2:1202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1202) · [apr_buckets.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-828) · [Адаптер LMX: seq.lm2:1202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1202)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как path, file handle и filesystem связывают имя с хранилищем](../../../../html/read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
 
 <a id="method-capi_4eb1f1773734938e"></a>
@@ -1002,7 +1002,7 @@ seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
 
 Источник: [apr_buckets.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-832) · [Адаптер LMX: seq.lm2:1242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1242) · [apr_buckets.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-841) · [Адаптер LMX: seq.lm2:1242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1242)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как path, file handle и filesystem связывают имя с хранилищем](../../../../html/read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
 
 <a id="method-capi_eaa38629d5d1b489"></a>
@@ -1035,7 +1035,7 @@ seq\apr_util\bucket_alloc(input_size input_list)
 
 Источник: [apr_buckets.h:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-978) · [Адаптер LMX: seq.lm2:1021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1021) · [apr_buckets.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-983) · [Адаптер LMX: seq.lm2:1021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1021)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_87c12bf88b69b8a5"></a>
@@ -1068,7 +1068,7 @@ seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
 
 Источник: [apr_buckets.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-966) · [Адаптер LMX: seq.lm2:1098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1098) · [apr_buckets.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-974) · [Адаптер LMX: seq.lm2:1098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1098)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_495c547084212257"></a>
@@ -1107,7 +1107,7 @@ seq\apr_util\bucket_alloc_create(input_p)
 
 Источник: [apr_buckets.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-935) · [Адаптер LMX: seq.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2025) · [apr_buckets.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-948) · [Адаптер LMX: seq.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2025)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_7fcd663738e803ff"></a>
@@ -1146,7 +1146,7 @@ seq\apr_util\bucket_alloc_create_ex(input_allocator)
 
 Источник: [apr_buckets.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-950) · [Адаптер LMX: seq.lm2:1949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1949) · [apr_buckets.h:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-958) · [Адаптер LMX: seq.lm2:1949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1949)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_cbe29002b4e8233a"></a>
@@ -1176,7 +1176,7 @@ seq\apr_util\bucket_alloc_destroy(input_list)
 
 Источник: [apr_buckets.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-960) · [Адаптер LMX: seq.lm2:2003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2003) · [apr_buckets.h:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-964) · [Адаптер LMX: seq.lm2:2003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2003)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_465f71e3af48ea5c"></a>
@@ -1209,7 +1209,7 @@ seq\apr_util\bucket_copy_notimpl(input_e input_c)
 
 Источник: [apr_buckets.h:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1152) · [Адаптер LMX: seq.lm2:1647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1647) · [apr_buckets.h:1159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1159) · [Адаптер LMX: seq.lm2:1647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1647)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_c8accfc0286e9c2e"></a>
@@ -1239,7 +1239,7 @@ seq\apr_util\bucket_destroy_noop(input_data)
 
 Источник: [apr_buckets.h:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1162) · [Адаптер LMX: seq.lm2:1936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1936) · [apr_buckets.h:1171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1171) · [Адаптер LMX: seq.lm2:1936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1936)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
 
 <a id="method-capi_b809c9baf30197b2"></a>
@@ -1271,7 +1271,7 @@ seq\apr_util\bucket_eos_create(input_list)
 
 Источник: [apr_buckets.h:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1337) · [Адаптер LMX: seq.lm2:1983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1983) · [apr_buckets.h:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1343) · [Адаптер LMX: seq.lm2:1983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1983)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_e6f00a40ef700cb3"></a>
@@ -1315,7 +1315,7 @@ hasAddress :int (address != 0)
 
 Источник: [apr_buckets.h:1345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1345) · [Адаптер LMX: seq.lm2:1962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1962) · [apr_buckets.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1352) · [Адаптер LMX: seq.lm2:1962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1962)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_0ef445fe02ca12a5"></a>
@@ -1351,7 +1351,7 @@ seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_li
 
 Источник: [apr_buckets.h:1537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1537) · [Адаптер LMX: seq.lm2:1661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1661) · [apr_buckets.h:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1553) · [Адаптер LMX: seq.lm2:1661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1661)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как path, file handle и filesystem связывают имя с хранилищем](../../../../html/read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
 
 <a id="method-capi_958f6e27605bd115"></a>
@@ -1384,7 +1384,7 @@ seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
 
 Источник: [apr_buckets.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1573) · [Адаптер LMX: seq.lm2:1498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1498) · [apr_buckets.h:1579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1579) · [Адаптер LMX: seq.lm2:1498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1498)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как path, file handle и filesystem связывают имя с хранилищем](../../../../html/read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
 
 <a id="method-capi_8857cc632d12dd5e"></a>
@@ -1420,7 +1420,7 @@ seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
 
 Источник: [apr_buckets.h:1559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1559) · [Адаптер LMX: seq.lm2:1546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1546) · [apr_buckets.h:1569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1569) · [Адаптер LMX: seq.lm2:1546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1546)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как path, file handle и filesystem связывают имя с хранилищем](../../../../html/read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
 
 <a id="method-capi_58719e0168f97e21"></a>
@@ -1453,7 +1453,7 @@ seq\apr_util\bucket_file_set_buf_size(input_b input_size)
 
 Источник: [apr_buckets.h:1582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1582) · [Адаптер LMX: seq.lm2:1138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1138) · [apr_buckets.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1592) · [Адаптер LMX: seq.lm2:1138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1138)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как path, file handle и filesystem связывают имя с хранилищем](../../../../html/read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
 
 <a id="method-capi_16b38b973d744f16"></a>
@@ -1485,7 +1485,7 @@ seq\apr_util\bucket_flush_create(input_list)
 
 Источник: [apr_buckets.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1354) · [Адаптер LMX: seq.lm2:1983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1983) · [apr_buckets.h:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1361) · [Адаптер LMX: seq.lm2:1983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1983)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_c852c4c74faf88dd"></a>
@@ -1517,7 +1517,7 @@ seq\apr_util\bucket_flush_make(input_b)
 
 Источник: [apr_buckets.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1363) · [Адаптер LMX: seq.lm2:1962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1962) · [apr_buckets.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1370) · [Адаптер LMX: seq.lm2:1962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1962)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_bd5c5da21d4da640"></a>
@@ -1547,7 +1547,7 @@ seq\apr_util\bucket_free(input_block)
 
 Источник: [apr_buckets.h:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-985) · [Адаптер LMX: seq.lm2:1901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1901) · [apr_buckets.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-989) · [Адаптер LMX: seq.lm2:1901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1901)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_bb4b1b2cbd3241ef"></a>
@@ -1582,7 +1582,7 @@ seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list
 
 Источник: [apr_buckets.h:1416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1416) · [Адаптер LMX: seq.lm2:1034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1034) · [apr_buckets.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1430) · [Адаптер LMX: seq.lm2:1034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1034)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_28aed4ba2b764747"></a>
@@ -1617,7 +1617,7 @@ seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
 
 Источник: [apr_buckets.h:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1434) · [Адаптер LMX: seq.lm2:1461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1461) · [apr_buckets.h:1443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1443) · [Адаптер LMX: seq.lm2:1461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1461)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_d4bf645cd002b30f"></a>
@@ -1651,7 +1651,7 @@ seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
 
 Источник: [apr_buckets.h:1372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1372) · [Адаптер LMX: seq.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1055) · [apr_buckets.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1379) · [Адаптер LMX: seq.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1055)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_4559eed0add1a882"></a>
@@ -1685,7 +1685,7 @@ seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
 
 Источник: [apr_buckets.h:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1383) · [Адаптер LMX: seq.lm2:1436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1436) · [apr_buckets.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1390) · [Адаптер LMX: seq.lm2:1436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1436)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_fa53ccef35c61dcb"></a>
@@ -1720,7 +1720,7 @@ seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
 
 Источник: [apr_buckets.h:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1474) · [Адаптер LMX: seq.lm2:1699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1699) · [apr_buckets.h:1483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1483) · [Адаптер LMX: seq.lm2:1699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1699)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_85dce27e290cab57"></a>
@@ -1755,7 +1755,7 @@ seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
 
 Источник: [apr_buckets.h:1488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1488) · [Адаптер LMX: seq.lm2:1567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1567) · [apr_buckets.h:1497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1497) · [Адаптер LMX: seq.lm2:1567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1567)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_c6d57eff7fad9ada"></a>
@@ -1788,7 +1788,7 @@ seq\apr_util\bucket_pipe_create(input_thispipe input_list)
 
 Источник: [apr_buckets.h:1519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1519) · [Адаптер LMX: seq.lm2:1685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1685) · [apr_buckets.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1525) · [Адаптер LMX: seq.lm2:1685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1685)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_8f805a9c42a84db8"></a>
@@ -1821,7 +1821,7 @@ seq\apr_util\bucket_pipe_make(input_b input_thispipe)
 
 Источник: [apr_buckets.h:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1528) · [Адаптер LMX: seq.lm2:1532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1532) · [apr_buckets.h:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1534) · [Адаптер LMX: seq.lm2:1532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1532)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_5238a5162854a807"></a>
@@ -1856,7 +1856,7 @@ seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
 
 Источник: [apr_buckets.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1447) · [Адаптер LMX: seq.lm2:1080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1080) · [apr_buckets.h:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1456) · [Адаптер LMX: seq.lm2:1080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1080)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_5d399f3896f3f0c7"></a>
@@ -1891,7 +1891,7 @@ seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
 
 Источник: [apr_buckets.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1461) · [Адаптер LMX: seq.lm2:1480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1480) · [apr_buckets.h:1469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1469) · [Адаптер LMX: seq.lm2:1480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1480)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_b3ee05dd7b792069"></a>
@@ -1924,7 +1924,7 @@ seq\apr_util\bucket_setaside_noop(input_data input_pool)
 
 Источник: [apr_buckets.h:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1120) · [Адаптер LMX: seq.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1585) · [apr_buckets.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1129) · [Адаптер LMX: seq.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1585)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_ce9b04c2a1a50a02"></a>
@@ -1957,7 +1957,7 @@ seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
 
 Источник: [apr_buckets.h:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1132) · [Адаптер LMX: seq.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1585) · [apr_buckets.h:1139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1139) · [Адаптер LMX: seq.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1585)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_5faa19b502e2fb9e"></a>
@@ -1990,7 +1990,7 @@ seq\apr_util\bucket_shared_copy(input_a input_b)
 
 Источник: [apr_buckets.h:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1312) · [Адаптер LMX: seq.lm2:1623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1623) · [apr_buckets.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1321) · [Адаптер LMX: seq.lm2:1623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1623)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_a5966b2f9444a8d4"></a>
@@ -2022,7 +2022,7 @@ seq\apr_util\bucket_shared_destroy(input_data)
 
 Источник: [apr_buckets.h:1288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1288) · [Адаптер LMX: seq.lm2:1923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1923) · [apr_buckets.h:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1296) · [Адаптер LMX: seq.lm2:1923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1923)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
 
 <a id="method-capi_c55598af80105969"></a>
@@ -2057,7 +2057,7 @@ seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
 
 Источник: [apr_buckets.h:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1270) · [Адаптер LMX: seq.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1512) · [apr_buckets.h:1284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1284) · [Адаптер LMX: seq.lm2:1512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1512)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_e939898eca2903cd"></a>
@@ -2090,7 +2090,7 @@ seq\apr_util\bucket_shared_split(input_b input_point)
 
 Источник: [apr_buckets.h:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1298) · [Адаптер LMX: seq.lm2:1113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1113) · [apr_buckets.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1309) · [Адаптер LMX: seq.lm2:1113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1113)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_fa64cb98902e85f4"></a>
@@ -2123,7 +2123,7 @@ seq\apr_util\bucket_simple_copy(input_a input_b)
 
 Источник: [apr_buckets.h:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1254) · [Адаптер LMX: seq.lm2:1623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1623) · [apr_buckets.h:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1264) · [Адаптер LMX: seq.lm2:1623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1623)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_1f341daac9b324bb"></a>
@@ -2156,7 +2156,7 @@ seq\apr_util\bucket_simple_split(input_b input_point)
 
 Источник: [apr_buckets.h:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1240) · [Адаптер LMX: seq.lm2:1113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1113) · [apr_buckets.h:1251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1251) · [Адаптер LMX: seq.lm2:1113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1113)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_d1cf72281c1fbb59"></a>
@@ -2189,7 +2189,7 @@ seq\apr_util\bucket_socket_create(input_thissock input_list)
 
 Источник: [apr_buckets.h:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1502) · [Адаптер LMX: seq.lm2:1842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1842) · [apr_buckets.h:1508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1508) · [Адаптер LMX: seq.lm2:1842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1842)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_d462d986c1b01e75"></a>
@@ -2222,7 +2222,7 @@ seq\apr_util\bucket_socket_make(input_b input_thissock)
 
 Источник: [apr_buckets.h:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1510) · [Адаптер LMX: seq.lm2:1609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1609) · [apr_buckets.h:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1516) · [Адаптер LMX: seq.lm2:1609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1609)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Сокет (программный интерфейс)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BA%D0%B5%D1%82_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%BD%D1%8B%D0%B9_%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_817c715a5d5d94b8"></a>
@@ -2255,7 +2255,7 @@ seq\apr_util\bucket_split_notimpl(input_data input_point)
 
 Источник: [apr_buckets.h:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1142) · [Адаптер LMX: seq.lm2:1152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1152) · [apr_buckets.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1149) · [Адаптер LMX: seq.lm2:1152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1152)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_335ccf2dc8107726"></a>
@@ -2289,7 +2289,7 @@ seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
 
 Источник: [apr_buckets.h:1394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1394) · [Адаптер LMX: seq.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1055) · [apr_buckets.h:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1401) · [Адаптер LMX: seq.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1055)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_69ec586bff4816db"></a>
@@ -2323,7 +2323,7 @@ seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
 
 Источник: [apr_buckets.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1405) · [Адаптер LMX: seq.lm2:1436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1436) · [apr_buckets.h:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_buckets.h&lang=ru#line-1412) · [Адаптер LMX: seq.lm2:1436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1436)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_dc907dbef6cca061"></a>
@@ -2362,7 +2362,7 @@ crypto\apr_util\crypto_block_cleanup(input_ctx)
 
 Источник: [apr_crypto.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-475) · [Адаптер LMX: crypto.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-426) · [apr_crypto.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-481) · [Адаптер LMX: crypto.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-426)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_569a026a2aa8cecc"></a>
@@ -2405,7 +2405,7 @@ crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen
 
 Источник: [apr_crypto.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-432) · [Адаптер LMX: crypto.lm2:366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-366) · [apr_crypto.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-450) · [Адаптер LMX: crypto.lm2:366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-366)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_468ea2c610d6aff7"></a>
@@ -2448,7 +2448,7 @@ crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
 
 Источник: [apr_crypto.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-454) · [Адаптер LMX: crypto.lm2:397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-397) · [apr_crypto.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-472) · [Адаптер LMX: crypto.lm2:397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-397)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_35829cc15b231c92"></a>
@@ -2493,7 +2493,7 @@ crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv inp
 
 Источник: [apr_crypto.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-415) · [Адаптер LMX: crypto.lm2:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-198) · [apr_crypto.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-428) · [Адаптер LMX: crypto.lm2:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-198)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_241950f06d7beae7"></a>
@@ -2536,7 +2536,7 @@ crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen
 
 Источник: [apr_crypto.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-372) · [Адаптер LMX: crypto.lm2:366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-366) · [apr_crypto.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-390) · [Адаптер LMX: crypto.lm2:366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-366)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_57b358449166ca40"></a>
@@ -2579,7 +2579,7 @@ crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
 
 Источник: [apr_crypto.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-394) · [Адаптер LMX: crypto.lm2:397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-397) · [apr_crypto.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-412) · [Адаптер LMX: crypto.lm2:397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-397)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_3786d98a675ecaa6"></a>
@@ -2624,7 +2624,7 @@ crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blo
 
 Источник: [apr_crypto.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-352) · [Адаптер LMX: crypto.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-175) · [apr_crypto.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-368) · [Адаптер LMX: crypto.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-175)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_d6bb21ee3e862880"></a>
@@ -2675,7 +2675,7 @@ matched :int (observed = expectedStatus)
 
 Источник: [apr_crypto.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-483) · [Адаптер LMX: crypto.lm2:438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-438) · [apr_crypto.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-489) · [Адаптер LMX: crypto.lm2:438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-438)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_db9a131f5676ec67"></a>
@@ -2709,7 +2709,7 @@ crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
 
 Источник: [apr_crypto.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-180) · [Адаптер LMX: crypto.lm2:160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-160) · [apr_crypto.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-187) · [Адаптер LMX: crypto.lm2:160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-160)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_a58740df68124be2"></a>
@@ -2741,7 +2741,7 @@ crypto\apr_util\crypto_driver_name(input_driver)
 
 Источник: [apr_crypto.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-234) · [Адаптер LMX: crypto.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-473) · [apr_crypto.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-240) · [Адаптер LMX: crypto.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-473)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_d550a1a2d4518eb2"></a>
@@ -2775,7 +2775,7 @@ crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
 
 Источник: [apr_crypto.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-199) · [Адаптер LMX: crypto.lm2:131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-131) · [apr_crypto.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-208) · [Адаптер LMX: crypto.lm2:131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-131)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_bc1bd54834744ca8"></a>
@@ -2808,7 +2808,7 @@ crypto\apr_util\crypto_error(input_result input_f)
 
 Источник: [apr_crypto.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-243) · [Адаптер LMX: crypto.lm2:352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-352) · [apr_crypto.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-250) · [Адаптер LMX: crypto.lm2:352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-352)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_1287284031c59b07"></a>
@@ -2841,7 +2841,7 @@ crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
 
 Источник: [apr_crypto.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-285) · [Адаптер LMX: crypto.lm2:303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-303) · [apr_crypto.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-294) · [Адаптер LMX: crypto.lm2:303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-303)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_34fe1c2bd4bccf18"></a>
@@ -2874,7 +2874,7 @@ crypto\apr_util\crypto_get_block_key_types(input_types input_f)
 
 Источник: [apr_crypto.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-273) · [Адаптер LMX: crypto.lm2:317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-317) · [apr_crypto.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-282) · [Адаптер LMX: crypto.lm2:317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-317)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_4f6df5af38a9d3e8"></a>
@@ -2918,7 +2918,7 @@ OpenSSL: в настоящее время параметры не поддерж
 
 Источник: [apr_crypto.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-211) · [Адаптер LMX: crypto.lm2:332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-332) · [apr_crypto.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-229) · [Адаптер LMX: crypto.lm2:332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-332)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_9fc638f157ca79a3"></a>
@@ -2962,7 +2962,7 @@ matched :int (observed = expectedStatus)
 
 Источник: [apr_crypto.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-172) · [Адаптер LMX: crypto.lm2:450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-450) · [apr_crypto.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-178) · [Адаптер LMX: crypto.lm2:450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-450)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_e6b57c375184449b"></a>
@@ -3006,7 +3006,7 @@ crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
 
 Источник: [apr_crypto.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-297) · [Адаптер LMX: crypto.lm2:259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-259) · [apr_crypto.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-313) · [Адаптер LMX: crypto.lm2:259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-259)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_b7d698f2f353e928"></a>
@@ -3041,7 +3041,7 @@ crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
 
 Источник: [apr_crypto.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-253) · [Адаптер LMX: crypto.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-281) · [apr_crypto.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-269) · [Адаптер LMX: crypto.lm2:281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-281)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_23fe10a3d3c364cd"></a>
@@ -3074,7 +3074,7 @@ crypto\apr_util\crypto_memzero(input_buffer input_size)
 
 Источник: [apr_crypto.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-190) · [Адаптер LMX: crypto.lm2:147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-147) · [apr_crypto.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-197) · [Адаптер LMX: crypto.lm2:147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-147)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_67da53c606587b9c"></a>
@@ -3127,7 +3127,7 @@ crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLe
 
 Источник: [apr_crypto.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-316) · [Адаптер LMX: crypto.lm2:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-219) · [apr_crypto.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-345) · [Адаптер LMX: crypto.lm2:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-219)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_c43a0e80529fa71f"></a>
@@ -3166,7 +3166,7 @@ crypto\apr_util\crypto_shutdown(input_driver)
 
 Источник: [apr_crypto.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-491) · [Адаптер LMX: crypto.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-462) · [apr_crypto.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-497) · [Адаптер LMX: crypto.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-462)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_c811f3898dfb9c57"></a>
@@ -3199,7 +3199,7 @@ os\time\apr_util\date_checkmask(input_data input_mask)
 
 Источник: [apr_date.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-45) · [Адаптер LMX: os.lm2:13859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13859) · [apr_date.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:13859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13859)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_6b368021b454eb48"></a>
@@ -3240,7 +3240,7 @@ Sun ноя 6 08:49:37 1994       ; ANSI C's asctime() format
 
 Источник: [apr_date.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-62) · [Адаптер LMX: os.lm2:13872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13872) · [apr_date.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-73) · [Адаптер LMX: os.lm2:13872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13872)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_6bc8f1e28e0ba5d1"></a>
@@ -3286,7 +3286,7 @@ Sun Nov 6 08:49:37 1994       ; ANSI C format asctime() Sun, 6 ноя 1994 08:49
 
 Источник: [apr_date.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:13872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13872) · [apr_date.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_date.h&lang=ru#line-99) · [Адаптер LMX: os.lm2:13872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13872)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_ec09b7891bd18b77"></a>
@@ -3320,7 +3320,7 @@ db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
 
 Источник: [apr_dbd.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-186) · [Адаптер LMX: db.lm2:21231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21231) · [apr_dbd.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-193) · [Адаптер LMX: db.lm2:21231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21231)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_a0419a6ef21d4ade"></a>
@@ -3353,7 +3353,7 @@ db\sql\apr_util\dbd_close(input_driver input_handle)
 
 Источник: [apr_dbd.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-159) · [Адаптер LMX: db.lm2:21063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21063) · [apr_dbd.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-165) · [Адаптер LMX: db.lm2:21063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21063)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_cd8bef857be86de5"></a>
@@ -3389,7 +3389,7 @@ db\sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_
 
 Источник: [apr_dbd.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-530) · [Адаптер LMX: db.lm2:21043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21043) · [apr_dbd.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-539) · [Адаптер LMX: db.lm2:21043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21043)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_3deef951a4aaabff"></a>
@@ -3423,7 +3423,7 @@ db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
 
 Источник: [apr_dbd.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-344) · [Адаптер LMX: db.lm2:21090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21090) · [apr_dbd.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-352) · [Адаптер LMX: db.lm2:21090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21090)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_accc3489094b6d87"></a>
@@ -3458,7 +3458,7 @@ db\sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
 
 Источник: [apr_dbd.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-355) · [Адаптер LMX: db.lm2:21155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21155) · [apr_dbd.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-363) · [Адаптер LMX: db.lm2:21155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21155)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_7b3340a9777762f7"></a>
@@ -3492,7 +3492,7 @@ db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
 
 Источник: [apr_dbd.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-95) · [Адаптер LMX: db.lm2:20972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-20972) · [apr_dbd.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-105) · [Адаптер LMX: db.lm2:20972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-20972)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_5a02ce0175e4c020"></a>
@@ -3526,7 +3526,7 @@ db\sql\apr_util\dbd_get_entry(input_driver input_row input_col)
 
 Источник: [apr_dbd.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-323) · [Адаптер LMX: db.lm2:21027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21027) · [apr_dbd.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-330) · [Адаптер LMX: db.lm2:21027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21027)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_68a6a19f0d5a349b"></a>
@@ -3560,7 +3560,7 @@ db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
 
 Источник: [apr_dbd.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-333) · [Адаптер LMX: db.lm2:21011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21011) · [apr_dbd.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-340) · [Адаптер LMX: db.lm2:21011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21011)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_4f118a40cefee3cf"></a>
@@ -3596,7 +3596,7 @@ db\sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_ro
 
 Источник: [apr_dbd.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-309) · [Адаптер LMX: db.lm2:21211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21211) · [apr_dbd.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-319) · [Адаптер LMX: db.lm2:21211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21211)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_b5a20d7783e3a70d"></a>
@@ -3628,7 +3628,7 @@ db\sql\apr_util\dbd_init(input_pool)
 
 Источник: [apr_dbd.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-89) · [Адаптер LMX: db.lm2:21439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21439) · [apr_dbd.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-93) · [Адаптер LMX: db.lm2:21439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21439)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_ecdcc3ba5f672b2d"></a>
@@ -3660,7 +3660,7 @@ db\sql\apr_util\dbd_name(input_driver)
 
 Источник: [apr_dbd.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-170) · [Адаптер LMX: db.lm2:21450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21450) · [apr_dbd.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-175) · [Адаптер LMX: db.lm2:21450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21450)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_3913aa85c9090c39"></a>
@@ -3693,7 +3693,7 @@ db\sql\apr_util\dbd_native_handle(input_driver input_handle)
 
 Источник: [apr_dbd.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-177) · [Адаптер LMX: db.lm2:21076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21076) · [apr_dbd.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-183) · [Адаптер LMX: db.lm2:21076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21076)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_82aed1ebad0c77a3"></a>
@@ -3726,7 +3726,7 @@ db\sql\apr_util\dbd_num_cols(input_driver input_res)
 
 Источник: [apr_dbd.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-290) · [Адаптер LMX: db.lm2:20989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-20989) · [apr_dbd.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-296) · [Адаптер LMX: db.lm2:20989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-20989)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_d5a16780e10b13f9"></a>
@@ -3759,7 +3759,7 @@ db\sql\apr_util\dbd_num_tuples(input_driver input_res)
 
 Источник: [apr_dbd.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-299) · [Адаптер LMX: db.lm2:20989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-20989) · [apr_dbd.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-306) · [Адаптер LMX: db.lm2:20989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-20989)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_1dc9920e6c348060"></a>
@@ -3801,7 +3801,7 @@ db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
 
 Источник: [apr_dbd.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-145) · [Адаптер LMX: db.lm2:21193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21193) · [apr_dbd.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-155) · [Адаптер LMX: db.lm2:21193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21193)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_75d9368837832de1"></a>
@@ -3851,7 +3851,7 @@ Oracle: параметры могут иметь ключи "user", "pass", "dbn
 
 Источник: [apr_dbd.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-108) · [Адаптер LMX: db.lm2:21173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21173) · [apr_dbd.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-140) · [Адаптер LMX: db.lm2:21173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21173)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_4da9dde6840d4781"></a>
@@ -3888,7 +3888,7 @@ db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows inp
 
 Источник: [apr_dbd.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-466) · [Адаптер LMX: db.lm2:21311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21311) · [apr_dbd.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-476) · [Адаптер LMX: db.lm2:21311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21311)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_6758ed56751e4344"></a>
@@ -3926,7 +3926,7 @@ db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res inpu
 
 Источник: [apr_dbd.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-481) · [Адаптер LMX: db.lm2:21351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21351) · [apr_dbd.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-492) · [Адаптер LMX: db.lm2:21351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21351)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_4306b2ba5257e0f7"></a>
@@ -3964,7 +3964,7 @@ db\sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows inpu
 
 Источник: [apr_dbd.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-401) · [Адаптер LMX: db.lm2:21287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21287) · [apr_dbd.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-412) · [Адаптер LMX: db.lm2:21287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21287)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_ca87bd9112208903"></a>
@@ -4018,7 +4018,7 @@ INT), \%ld (LONG), \%lu (UNSIGNED LONG), \%lld (LONG LONG), \%llu (UNSIGNED LONG
 
 Источник: [apr_dbd.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-367) · [Адаптер LMX: db.lm2:21265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21265) · [apr_dbd.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-395) · [Адаптер LMX: db.lm2:21265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21265)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_301b14438ea34b9d"></a>
@@ -4057,7 +4057,7 @@ db\sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input
 
 Источник: [apr_dbd.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-417) · [Адаптер LMX: db.lm2:21398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21398) · [apr_dbd.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-429) · [Адаптер LMX: db.lm2:21398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21398)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_6de3d6ed4849493a"></a>
@@ -4099,7 +4099,7 @@ APU_DECLARE_NONSTD ( int ) apr_dbd_pvbquery ( const apr_dbd_driver_t * driver , 
 
 Источник: [apr_dbd.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-498) · [Описание LMX: platform_extra_apr_util.lmx:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-263) · [apr_dbd.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-508) · [Описание LMX: platform_extra_apr_util.lmx:263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-263)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_c66a9a5a109a231a"></a>
@@ -4142,7 +4142,7 @@ APU_DECLARE_NONSTD ( int ) apr_dbd_pvbselect ( const apr_dbd_driver_t * driver ,
 
 Источник: [apr_dbd.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-513) · [Описание LMX: platform_extra_apr_util.lmx:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-264) · [apr_dbd.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-524) · [Описание LMX: platform_extra_apr_util.lmx:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-264)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_6be10522cff7f7dd"></a>
@@ -4184,7 +4184,7 @@ APU_DECLARE_NONSTD ( int ) apr_dbd_pvquery ( const apr_dbd_driver_t * driver , a
 
 Источник: [apr_dbd.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-434) · [Описание LMX: platform_extra_apr_util.lmx:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-265) · [apr_dbd.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-444) · [Описание LMX: platform_extra_apr_util.lmx:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-265)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_dad671ab628af7bd"></a>
@@ -4227,7 +4227,7 @@ APU_DECLARE_NONSTD ( int ) apr_dbd_pvselect ( const apr_dbd_driver_t * driver , 
 
 Источник: [apr_dbd.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-449) · [Описание LMX: platform_extra_apr_util.lmx:266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-266) · [apr_dbd.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-460) · [Описание LMX: platform_extra_apr_util.lmx:266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-266)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_2dfcaea9b96b059f"></a>
@@ -4262,7 +4262,7 @@ db\sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
 
 Источник: [apr_dbd.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-263) · [Адаптер LMX: db.lm2:21107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21107) · [apr_dbd.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-271) · [Адаптер LMX: db.lm2:21107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21107)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_62a68b8865d915f3"></a>
@@ -4299,7 +4299,7 @@ db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_
 
 Источник: [apr_dbd.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-274) · [Адаптер LMX: db.lm2:21375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21375) · [apr_dbd.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-286) · [Адаптер LMX: db.lm2:21375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21375)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_614a4ae39d730047"></a>
@@ -4334,7 +4334,7 @@ db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
 
 Источник: [apr_dbd.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-196) · [Адаптер LMX: db.lm2:21247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21247) · [apr_dbd.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-204) · [Адаптер LMX: db.lm2:21247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21247)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_7db1e1860bf07ebe"></a>
@@ -4368,7 +4368,7 @@ db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
 
 Источник: [apr_dbd.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-226) · [Адаптер LMX: db.lm2:21423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21423) · [apr_dbd.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-235) · [Адаптер LMX: db.lm2:21423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21423)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_0de1514c4ba9fff3"></a>
@@ -4414,7 +4414,7 @@ int:
 
 Источник: [apr_dbd.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-243) · [Адаптер LMX: db.lm2:21125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21125) · [apr_dbd.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-249) · [Адаптер LMX: db.lm2:21125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21125)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_3f9f461b6f2e2de6"></a>
@@ -4448,7 +4448,7 @@ db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
 
 Источник: [apr_dbd.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-252) · [Адаптер LMX: db.lm2:21139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21139) · [apr_dbd.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-259) · [Адаптер LMX: db.lm2:21139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21139)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_737c2c23dc136946"></a>
@@ -4490,7 +4490,7 @@ db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input
 
 Источник: [apr_dbd.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-207) · [Адаптер LMX: db.lm2:21333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21333) · [apr_dbd.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=ru#line-221) · [Адаптер LMX: db.lm2:21333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21333)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_7026fee57f8e0ae9"></a>
@@ -4520,7 +4520,7 @@ db\apr_util\dbm_close(input_dbm)
 
 Источник: [apr_dbm.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-115) · [Адаптер LMX: db.lm2:804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-804) · [apr_dbm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-119) · [Адаптер LMX: db.lm2:804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-804)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_24b7bb54c796a78b"></a>
@@ -4565,7 +4565,7 @@ matched :int (observed = expectedStatus)
 
 Источник: [apr_dbm.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-138) · [Адаптер LMX: db.lm2:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-226) · [apr_dbm.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-144) · [Адаптер LMX: db.lm2:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-226)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_edb335f19c671368"></a>
@@ -4598,7 +4598,7 @@ db\apr_util\dbm_exists(input_dbm input_key)
 
 Источник: [apr_dbm.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-146) · [Адаптер LMX: db.lm2:238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-238) · [apr_dbm.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-151) · [Адаптер LMX: db.lm2:238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-238)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_7f2bb196cb2228e3"></a>
@@ -4632,7 +4632,7 @@ db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
 
 Источник: [apr_dbm.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-121) · [Адаптер LMX: db.lm2:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-265) · [apr_dbm.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-127) · [Адаптер LMX: db.lm2:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-265)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_512008832dec1efe"></a>
@@ -4665,7 +4665,7 @@ db\apr_util\dbm_firstkey(input_dbm input_pkey)
 
 Источник: [apr_dbm.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-153) · [Адаптер LMX: db.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-280) · [apr_dbm.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-158) · [Адаптер LMX: db.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-280)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_606fbf4113556aaa"></a>
@@ -4696,7 +4696,7 @@ db\apr_util\dbm_freedatum(input_dbm input_data)
 
 Источник: [apr_dbm.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-167) · [Адаптер LMX: db.lm2:215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-215) · [apr_dbm.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-172) · [Адаптер LMX: db.lm2:215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-215)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_d05e60315cfecc43"></a>
@@ -4729,7 +4729,7 @@ db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
 
 Источник: [apr_dbm.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-205) · [Адаптер LMX: db.lm2:618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-618) · [apr_dbm.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-217) · [Адаптер LMX: db.lm2:618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-618)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_97f5c7a50d6273a9"></a>
@@ -4765,7 +4765,7 @@ db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used
 
 Источник: [apr_dbm.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-185) · [Адаптер LMX: db.lm2:597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-597) · [apr_dbm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-199) · [Адаптер LMX: db.lm2:597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-597)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_0f108be064c1a753"></a>
@@ -4800,7 +4800,7 @@ db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
 
 Источник: [apr_dbm.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-174) · [Адаптер LMX: db.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-300) · [apr_dbm.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-183) · [Адаптер LMX: db.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-300)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_0e2e91b990ac8996"></a>
@@ -4833,7 +4833,7 @@ db\apr_util\dbm_nextkey(input_dbm input_pkey)
 
 Источник: [apr_dbm.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-160) · [Адаптер LMX: db.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-280) · [apr_dbm.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-165) · [Адаптер LMX: db.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-280)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_fdf570a0e1102c99"></a>
@@ -4869,7 +4869,7 @@ db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
 
 Источник: [apr_dbm.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-95) · [Адаптер LMX: db.lm2:733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-733) · [apr_dbm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-111) · [Адаптер LMX: db.lm2:733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-733)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_44e6098ad66969fb"></a>
@@ -4906,7 +4906,7 @@ db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm in
 
 Источник: [apr_dbm.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-61) · [Адаптер LMX: db.lm2:755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-755) · [apr_dbm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-89) · [Адаптер LMX: db.lm2:755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-755)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_759a2985990f25c3"></a>
@@ -4940,7 +4940,7 @@ db\apr_util\dbm_store(input_dbm input_key input_value)
 
 Источник: [apr_dbm.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-129) · [Адаптер LMX: db.lm2:251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-251) · [apr_dbm.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbm.h&lang=ru#line-135) · [Адаптер LMX: db.lm2:251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-251)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_f8d951be2bf15aaa"></a>
@@ -4969,7 +4969,7 @@ os\apr_util\dynamic_fn_register(input_szName input_pfn)
 
 Источник: [apr_optional.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:1889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1889) · [apr_optional.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-61) · [Адаптер LMX: os.lm2:1889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1889)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_574657af30eabda2"></a>
@@ -5001,7 +5001,7 @@ os\apr_util\dynamic_fn_retrieve(input_szName)
 
 Источник: [apr_optional.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1824) · [apr_optional.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-78) · [Адаптер LMX: os.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1824)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_f2798b17fcef3bf4"></a>
@@ -5033,7 +5033,7 @@ os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
 
 Источник: [apr_hooks.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-337) · [Адаптер LMX: os.lm2:1876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1876) · [apr_hooks.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-344) · [Адаптер LMX: os.lm2:1876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1876)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_bad3f18a02484903"></a>
@@ -5061,7 +5061,7 @@ os\apr_util\hook_deregister_all()
 
 Источник: [apr_hooks.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-348) · [Адаптер LMX: os.lm2:1946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1946) · [apr_hooks.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-351) · [Адаптер LMX: os.lm2:1946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1946)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_3f57e94f41348b69"></a>
@@ -5089,7 +5089,7 @@ os\apr_util\hook_sort_all()
 
 Источник: [apr_hooks.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-332) · [Адаптер LMX: os.lm2:1946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1946) · [apr_hooks.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-335) · [Адаптер LMX: os.lm2:1946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1946)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_140d5b89a8157590"></a>
@@ -5120,7 +5120,7 @@ os\apr_util\hook_sort_register(input_szHookName input_aHooks)
 
 Источник: [apr_hooks.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-325) · [Адаптер LMX: os.lm2:1900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1900) · [apr_hooks.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-330) · [Адаптер LMX: os.lm2:1900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1900)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_efbec99ade192405"></a>
@@ -5165,7 +5165,7 @@ if: flag
 
 Источник: [apr_ldap_url.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-70) · [Адаптер LMX: os.lm2:1834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1834) · [apr_ldap_url.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:1834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1834)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_3ed1f46050fa5750"></a>
@@ -5197,7 +5197,7 @@ os\apr_util\ldap_is_ldapi_url(input_url)
 
 Источник: [apr_ldap_url.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:1834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1834) · [apr_ldap_url.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-86) · [Адаптер LMX: os.lm2:1834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1834)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_02b19af014b32af1"></a>
@@ -5229,7 +5229,7 @@ os\apr_util\ldap_is_ldaps_url(input_url)
 
 Источник: [apr_ldap_url.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:1834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1834) · [apr_ldap_url.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:1834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1834)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_2024a8a47aa497c8"></a>
@@ -5269,7 +5269,7 @@ APU_DECLARE_LDAP ( apr_status_t ) apr_ldap_rebind_add ( apr_pool_t * pool , LDAP
 
 Источник: [apr_ldap_rebind.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_rebind.h&lang=ru#line-54) · [Описание LMX: platform_extra_apr_util.lmx:299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-299) · [apr_ldap_rebind.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_rebind.h&lang=ru#line-75) · [Описание LMX: platform_extra_apr_util.lmx:299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-299)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_e1f4fa297c19e7b4"></a>
@@ -5304,7 +5304,7 @@ APU_DECLARE_LDAP ( apr_status_t ) apr_ldap_rebind_remove ( LDAP * ld )
 
 Источник: [apr_ldap_rebind.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_rebind.h&lang=ru#line-80) · [Описание LMX: platform_extra_apr_util.lmx:301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-301) · [apr_ldap_rebind.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_rebind.h&lang=ru#line-91) · [Описание LMX: platform_extra_apr_util.lmx:301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr_util.lmx&lang=ru#line-301)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_f9a39d891d8398ac"></a>
@@ -5339,7 +5339,7 @@ os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
 
 Источник: [apr_ldap_url.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-100) · [Адаптер LMX: os.lm2:1912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1912) · [apr_ldap_url.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-107) · [Адаптер LMX: os.lm2:1912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1912)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_bec7663d376d29b6"></a>
@@ -5374,7 +5374,7 @@ os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_
 
 Источник: [apr_ldap_url.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-88) · [Адаптер LMX: os.lm2:1912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1912) · [apr_ldap_url.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-95) · [Адаптер LMX: os.lm2:1912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1912)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_2e62a922beaef536"></a>
@@ -5408,7 +5408,7 @@ hash\apr_util\md4(input_digest input_input input_inputLen)
 
 Источник: [apr_md4.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-120) · [Адаптер LMX: hash.lm2:283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-283) · [apr_md4.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-126) · [Адаптер LMX: hash.lm2:283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-283)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_14fdb0e8c57c6028"></a>
@@ -5441,7 +5441,7 @@ hash\apr_util\md4_final(input_digest input_context)
 
 Источник: [apr_md4.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-110) · [Адаптер LMX: hash.lm2:298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-298) · [apr_md4.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-116) · [Адаптер LMX: hash.lm2:298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-298)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_c98dc22cfc652bad"></a>
@@ -5485,7 +5485,7 @@ matched :int (observed = expectedStatus)
 
 Источник: [apr_md4.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-80) · [Адаптер LMX: hash.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-404) · [apr_md4.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-84) · [Адаптер LMX: hash.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-404)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_3b3cf4cec83b1962"></a>
@@ -5518,7 +5518,7 @@ hash\apr_util\md4_set_xlate(input_context input_xlate)
 
 Источник: [apr_md4.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-87) · [Адаптер LMX: hash.lm2:211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-211) · [apr_md4.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-93) · [Адаптер LMX: hash.lm2:211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-211)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_55407dfe1f9da87b"></a>
@@ -5552,7 +5552,7 @@ hash\apr_util\md4_update(input_context input_input input_inputLen)
 
 Источник: [apr_md4.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-99) · [Адаптер LMX: hash.lm2:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-195) · [apr_md4.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md4.h&lang=ru#line-106) · [Адаптер LMX: hash.lm2:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-195)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_1ab1e4ac11333a53"></a>
@@ -5586,7 +5586,7 @@ hash\apr_util\md5(input_digest input_input input_inputLen)
 
 Источник: [apr_md5.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-122) · [Адаптер LMX: hash.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-311) · [apr_md5.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-128) · [Адаптер LMX: hash.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-311)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_1675876de42f295f"></a>
@@ -5621,7 +5621,7 @@ hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
 
 Источник: [apr_md5.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-132) · [Адаптер LMX: hash.lm2:96](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-96) · [apr_md5.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-139) · [Адаптер LMX: hash.lm2:96](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-96)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_a44d7ef737ab2cb6"></a>
@@ -5654,7 +5654,7 @@ hash\apr_util\md5_final(input_digest input_context)
 
 Источник: [apr_md5.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-113) · [Адаптер LMX: hash.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-326) · [apr_md5.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-119) · [Адаптер LMX: hash.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-326)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_cb9b413e34888401"></a>
@@ -5686,7 +5686,7 @@ hash\apr_util\md5_init(input_context)
 
 Источник: [apr_md5.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-87) · [Адаптер LMX: hash.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-415) · [apr_md5.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-91) · [Адаптер LMX: hash.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-415)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_234d00a809100534"></a>
@@ -5719,7 +5719,7 @@ hash\apr_util\md5_set_xlate(input_context input_xlate)
 
 Источник: [apr_md5.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-93) · [Адаптер LMX: hash.lm2:241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-241) · [apr_md5.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-99) · [Адаптер LMX: hash.lm2:241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-241)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_f3ad172afc5d1165"></a>
@@ -5753,7 +5753,7 @@ hash\apr_util\md5_update(input_context input_input input_inputLen)
 
 Источник: [apr_md5.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-102) · [Адаптер LMX: hash.lm2:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-225) · [apr_md5.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-109) · [Адаптер LMX: hash.lm2:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-225)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_95b2ceac299340d7"></a>
@@ -5790,7 +5790,7 @@ db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_ti
 
 Источник: [apr_memcache.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-298) · [Адаптер LMX: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-443) · [apr_memcache.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-309) · [Адаптер LMX: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-443)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_dc65b67bace5e8c0"></a>
@@ -5822,7 +5822,7 @@ db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
 
 Источник: [apr_memcache.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-255) · [Адаптер LMX: db.lm2:636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-636) · [apr_memcache.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-263) · [Адаптер LMX: db.lm2:636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-636)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_92aa75cf9e6612c8"></a>
@@ -5862,7 +5862,7 @@ db\apr_util\memcache_add_server(input_mc input_server)
 
 Источник: [apr_memcache.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-164) · [Адаптер LMX: db.lm2:507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-507) · [apr_memcache.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-172) · [Адаптер LMX: db.lm2:507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-507)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_64982c7826ce7213"></a>
@@ -5897,7 +5897,7 @@ db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
 
 Источник: [apr_memcache.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-225) · [Адаптер LMX: db.lm2:558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-558) · [apr_memcache.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-232) · [Адаптер LMX: db.lm2:558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-558)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_603189dd797aa704"></a>
@@ -5932,7 +5932,7 @@ db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
 
 Источник: [apr_memcache.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-355) · [Адаптер LMX: db.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-362) · [apr_memcache.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-362) · [Адаптер LMX: db.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-362)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_7da03f3e2e1c21e3"></a>
@@ -5966,7 +5966,7 @@ db\apr_util\memcache_delete(input_mc input_key input_timeout)
 
 Источник: [apr_memcache.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-333) · [Адаптер LMX: db.lm2:411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-411) · [apr_memcache.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-339) · [Адаптер LMX: db.lm2:411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-411)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_77abd9a50fb77688"></a>
@@ -5999,7 +5999,7 @@ db\apr_util\memcache_disable_server(input_mc input_ms)
 
 Источник: [apr_memcache.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-196) · [Адаптер LMX: db.lm2:488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-488) · [apr_memcache.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-201) · [Адаптер LMX: db.lm2:488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-488)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_29c17075638c577f"></a>
@@ -6032,7 +6032,7 @@ db\apr_util\memcache_enable_server(input_mc input_ms)
 
 Источник: [apr_memcache.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-187) · [Адаптер LMX: db.lm2:488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-488) · [apr_memcache.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-192) · [Адаптер LMX: db.lm2:488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-488)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_456f4df0fd1e0324"></a>
@@ -6066,7 +6066,7 @@ db\apr_util\memcache_find_server(input_mc input_host input_port)
 
 Источник: [apr_memcache.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-176) · [Адаптер LMX: db.lm2:395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-395) · [apr_memcache.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-183) · [Адаптер LMX: db.lm2:395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-395)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_2b6d3fc64f9f5bce"></a>
@@ -6118,7 +6118,7 @@ hasAddress :int (address != 0)
 
 Источник: [apr_memcache.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-147) · [Адаптер LMX: db.lm2:348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-348) · [apr_memcache.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-154) · [Адаптер LMX: db.lm2:348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-348)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_9d170f44d549ae52"></a>
@@ -6152,7 +6152,7 @@ db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
 
 Источник: [apr_memcache.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-157) · [Адаптер LMX: db.lm2:199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-199) · [apr_memcache.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-160) · [Адаптер LMX: db.lm2:199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-199)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_7faa0608d08e93a9"></a>
@@ -6189,7 +6189,7 @@ db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input
 
 Источник: [apr_memcache.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-237) · [Адаптер LMX: db.lm2:520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-520) · [apr_memcache.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-247) · [Адаптер LMX: db.lm2:520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-520)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_8c3eacb21d55add6"></a>
@@ -6240,7 +6240,7 @@ ReadMemcacheHash:
 
 Источник: [apr_memcache.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-121) · [Адаптер LMX: db.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-426) · [apr_memcache.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-129) · [Адаптер LMX: db.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-426)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_794037e333283ba7"></a>
@@ -6274,7 +6274,7 @@ db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
 
 Источник: [apr_memcache.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-133) · [Адаптер LMX: db.lm2:174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-174) · [apr_memcache.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-136) · [Адаптер LMX: db.lm2:174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-174)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_f9653edc442fba7e"></a>
@@ -6308,7 +6308,7 @@ db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
 
 Источник: [apr_memcache.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-140) · [Адаптер LMX: db.lm2:174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-174) · [apr_memcache.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-143) · [Адаптер LMX: db.lm2:174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-174)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_85cb906e34078fa8"></a>
@@ -6343,7 +6343,7 @@ db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
 
 Источник: [apr_memcache.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-343) · [Адаптер LMX: db.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-378) · [apr_memcache.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-350) · [Адаптер LMX: db.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-378)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_b2fee75698c739e2"></a>
@@ -6378,7 +6378,7 @@ db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_val
 
 Источник: [apr_memcache.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-267) · [Адаптер LMX: db.lm2:541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-541) · [apr_memcache.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-277) · [Адаптер LMX: db.lm2:541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-541)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_72ee629275c2064b"></a>
@@ -6415,7 +6415,7 @@ db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size inpu
 
 Источник: [apr_memcache.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-316) · [Адаптер LMX: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-443) · [apr_memcache.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-327) · [Адаптер LMX: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-443)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_6b395613eb883ed7"></a>
@@ -6461,7 +6461,7 @@ db\apr_util\memcache_server_create(input_p input_host input_port input_min input
 
 Источник: [apr_memcache.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-204) · [Адаптер LMX: db.lm2:575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-575) · [apr_memcache.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-217) · [Адаптер LMX: db.lm2:575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-575)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_7c4ba6470f4f3f72"></a>
@@ -6498,7 +6498,7 @@ db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_ti
 
 Источник: [apr_memcache.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-282) · [Адаптер LMX: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-443) · [apr_memcache.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-291) · [Адаптер LMX: db.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-443)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_8980fbd56ecd6fa2"></a>
@@ -6532,7 +6532,7 @@ db\apr_util\memcache_stats(input_ms input_p input_stats)
 
 Источник: [apr_memcache.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-427) · [Адаптер LMX: db.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-318) · [apr_memcache.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-433) · [Адаптер LMX: db.lm2:318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-318)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_04c4c2555bbefdf2"></a>
@@ -6566,7 +6566,7 @@ db\apr_util\memcache_version(input_ms input_p input_baton)
 
 Источник: [apr_memcache.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-367) · [Адаптер LMX: db.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-333) · [apr_memcache.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_memcache.h&lang=ru#line-374) · [Адаптер LMX: db.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-333)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_9e37ab8e8043b221"></a>
@@ -6607,7 +6607,7 @@ os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc 
 
 Источник: [apr_optional_hooks.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-35) · [Адаптер LMX: os.lm2:1857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1857) · [apr_optional_hooks.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-48) · [Адаптер LMX: os.lm2:1857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1857)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_46f0e26ed0b5aefd"></a>
@@ -6637,7 +6637,7 @@ os\apr_util\optional_hook_get(input_szName)
 
 Источник: [apr_optional_hooks.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-69) · [Адаптер LMX: os.lm2:1814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1814) · [apr_optional_hooks.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:1814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1814)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_6a8a5d9888e0f0ac"></a>
@@ -6670,7 +6670,7 @@ hash\apr_util\password_validate(input_passwd input_hash)
 
 Источник: [apr_md5.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-157) · [Адаптер LMX: hash.lm2:81](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-81) · [apr_md5.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_md5.h&lang=ru#line-167) · [Адаптер LMX: hash.lm2:81](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-81)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_878aec08cbfda9c7"></a>
@@ -6704,7 +6704,7 @@ seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
 
 Источник: [apr_queue.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-49) · [Адаптер LMX: seq.lm2:1856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1856) · [apr_queue.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-55) · [Адаптер LMX: seq.lm2:1856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1856)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_ccd478834ba21042"></a>
@@ -6736,7 +6736,7 @@ seq\apr_util\queue_interrupt_all(input_queue)
 
 Источник: [apr_queue.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-115) · [Адаптер LMX: seq.lm2:2040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2040) · [apr_queue.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-120) · [Адаптер LMX: seq.lm2:2040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2040)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_cdbe1f6b87177fbf"></a>
@@ -6769,7 +6769,7 @@ seq\apr_util\queue_pop(input_queue input_data)
 
 Источник: [apr_queue.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-70) · [Адаптер LMX: seq.lm2:1756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1756) · [apr_queue.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-79) · [Адаптер LMX: seq.lm2:1756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1756)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_1b945eb1c646749e"></a>
@@ -6802,7 +6802,7 @@ seq\apr_util\queue_push(input_queue input_data)
 
 Источник: [apr_queue.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-59) · [Адаптер LMX: seq.lm2:1732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1732) · [apr_queue.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-68) · [Адаптер LMX: seq.lm2:1732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1732)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_abec617f584ee888"></a>
@@ -6853,7 +6853,7 @@ atLeast16 :int (measured >= 16)
 
 Источник: [apr_queue.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-105) · [Адаптер LMX: seq.lm2:2056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2056) · [apr_queue.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-113) · [Адаптер LMX: seq.lm2:2056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2056)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_ac23af31f64b6cf7"></a>
@@ -6885,7 +6885,7 @@ seq\apr_util\queue_term(input_queue)
 
 Источник: [apr_queue.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-122) · [Адаптер LMX: seq.lm2:2040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2040) · [apr_queue.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-128) · [Адаптер LMX: seq.lm2:2040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2040)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_6a50a9805998f358"></a>
@@ -6918,7 +6918,7 @@ seq\apr_util\queue_trypop(input_queue input_data)
 
 Источник: [apr_queue.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-93) · [Адаптер LMX: seq.lm2:1756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1756) · [apr_queue.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-103) · [Адаптер LMX: seq.lm2:1756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1756)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_1db793b2cc6401a6"></a>
@@ -6951,7 +6951,7 @@ seq\apr_util\queue_trypush(input_queue input_data)
 
 Источник: [apr_queue.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-81) · [Адаптер LMX: seq.lm2:1732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1732) · [apr_queue.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_queue.h&lang=ru#line-91) · [Адаптер LMX: seq.lm2:1732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1732)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_02111ffbc879e844"></a>
@@ -6991,7 +6991,7 @@ db\redis\apr_util\redis_add_server(input_rc input_server)
 
 Источник: [apr_redis.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-176) · [Адаптер LMX: db.lm2:16628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16628) · [apr_redis.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-184) · [Адаптер LMX: db.lm2:16628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16628)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_d0e1566f5fa06fc1"></a>
@@ -7026,7 +7026,7 @@ db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
 
 Источник: [apr_redis.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-239) · [Адаптер LMX: db.lm2:16366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16366) · [apr_redis.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-246) · [Адаптер LMX: db.lm2:16366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16366)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_eaa565f194e81e59"></a>
@@ -7061,7 +7061,7 @@ db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
 
 Источник: [apr_redis.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-339) · [Адаптер LMX: db.lm2:16458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16458) · [apr_redis.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-346) · [Адаптер LMX: db.lm2:16458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16458)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_58d75b1a88e7f02f"></a>
@@ -7095,7 +7095,7 @@ db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
 
 Источник: [apr_redis.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-298) · [Адаптер LMX: db.lm2:16500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16500) · [apr_redis.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-304) · [Адаптер LMX: db.lm2:16500](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16500)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_0a3d190135de4c7e"></a>
@@ -7128,7 +7128,7 @@ db\redis\apr_util\redis_disable_server(input_rc input_rs)
 
 Источник: [apr_redis.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-208) · [Адаптер LMX: db.lm2:16609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16609) · [apr_redis.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-213) · [Адаптер LMX: db.lm2:16609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16609)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_adb2913a005881ce"></a>
@@ -7161,7 +7161,7 @@ db\redis\apr_util\redis_enable_server(input_rc input_rs)
 
 Источник: [apr_redis.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-199) · [Адаптер LMX: db.lm2:16609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16609) · [apr_redis.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-204) · [Адаптер LMX: db.lm2:16609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16609)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_6c9ccb4c518c0e89"></a>
@@ -7195,7 +7195,7 @@ db\redis\apr_util\redis_find_server(input_rc input_host input_port)
 
 Источник: [apr_redis.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-188) · [Адаптер LMX: db.lm2:16484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16484) · [apr_redis.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-195) · [Адаптер LMX: db.lm2:16484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16484)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_0ea96f1bf90f2e84"></a>
@@ -7247,7 +7247,7 @@ hasAddress :int (address != 0)
 
 Источник: [apr_redis.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-159) · [Адаптер LMX: db.lm2:16444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16444) · [apr_redis.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-166) · [Адаптер LMX: db.lm2:16444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16444)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_a13472fb8435ba91"></a>
@@ -7281,7 +7281,7 @@ db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash
 
 Источник: [apr_redis.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-169) · [Адаптер LMX: db.lm2:16350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16350) · [apr_redis.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-172) · [Адаптер LMX: db.lm2:16350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16350)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_f21095fc223f0872"></a>
@@ -7318,7 +7318,7 @@ db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len in
 
 Источник: [apr_redis.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-251) · [Адаптер LMX: db.lm2:16572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16572) · [apr_redis.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-261) · [Адаптер LMX: db.lm2:16572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16572)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_b24fb25c54aac5c7"></a>
@@ -7352,7 +7352,7 @@ db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
 
 Источник: [apr_redis.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-133) · [Адаптер LMX: db.lm2:16515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16515) · [apr_redis.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-141) · [Адаптер LMX: db.lm2:16515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16515)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_4505ddcc0ec4daa8"></a>
@@ -7386,7 +7386,7 @@ db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
 
 Источник: [apr_redis.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-145) · [Адаптер LMX: db.lm2:16325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16325) · [apr_redis.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-148) · [Адаптер LMX: db.lm2:16325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16325)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_960531d96badc468"></a>
@@ -7420,7 +7420,7 @@ db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
 
 Источник: [apr_redis.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-152) · [Адаптер LMX: db.lm2:16325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16325) · [apr_redis.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-155) · [Адаптер LMX: db.lm2:16325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16325)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_ef8ec22de442f1ba"></a>
@@ -7455,7 +7455,7 @@ db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
 
 Источник: [apr_redis.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-328) · [Адаптер LMX: db.lm2:16458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16458) · [apr_redis.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-335) · [Адаптер LMX: db.lm2:16458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16458)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_38172d803dec10d1"></a>
@@ -7489,7 +7489,7 @@ db\redis\apr_util\redis_info(input_rs input_p input_baton)
 
 Источник: [apr_redis.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-318) · [Адаптер LMX: db.lm2:16421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16421) · [apr_redis.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-324) · [Адаптер LMX: db.lm2:16421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16421)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_b6263fa623c9a745"></a>
@@ -7524,7 +7524,7 @@ db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_
 
 Источник: [apr_redis.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-358) · [Адаптер LMX: db.lm2:16593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16593) · [apr_redis.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-368) · [Адаптер LMX: db.lm2:16593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16593)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_11ab2d4c063bdbd4"></a>
@@ -7556,7 +7556,7 @@ db\redis\apr_util\redis_ping(input_rs)
 
 Источник: [apr_redis.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-352) · [Адаптер LMX: db.lm2:16641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16641) · [apr_redis.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-356) · [Адаптер LMX: db.lm2:16641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16641)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_412f78c8ad3acb3e"></a>
@@ -7603,7 +7603,7 @@ db\redis\apr_util\redis_server_create(input_p input_host input_port input_min in
 
 Источник: [apr_redis.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-216) · [Адаптер LMX: db.lm2:16383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16383) · [apr_redis.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-230) · [Адаптер LMX: db.lm2:16383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16383)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_80c8ecce28d0e018"></a>
@@ -7639,7 +7639,7 @@ db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input
 
 Источник: [apr_redis.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-268) · [Адаптер LMX: db.lm2:16532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16532) · [apr_redis.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-276) · [Адаптер LMX: db.lm2:16532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16532)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_0a2ec092cfb05510"></a>
@@ -7676,7 +7676,7 @@ db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size inp
 
 Источник: [apr_redis.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-282) · [Адаптер LMX: db.lm2:16551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16551) · [apr_redis.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-291) · [Адаптер LMX: db.lm2:16551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16551)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_583fa44a8e49f382"></a>
@@ -7710,7 +7710,7 @@ db\redis\apr_util\redis_stats(input_rs input_p input_stats)
 
 Источник: [apr_redis.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-443) · [Адаптер LMX: db.lm2:16406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16406) · [apr_redis.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-449) · [Адаптер LMX: db.lm2:16406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16406)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_1dba297c8f4325cd"></a>
@@ -7744,7 +7744,7 @@ db\redis\apr_util\redis_version(input_rs input_p input_baton)
 
 Источник: [apr_redis.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-308) · [Адаптер LMX: db.lm2:16421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16421) · [apr_redis.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_redis.h&lang=ru#line-314) · [Адаптер LMX: db.lm2:16421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16421)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_7721f189dbafa6bc"></a>
@@ -7777,7 +7777,7 @@ seq\apr_util\reslist_acquire(input_reslist input_resource)
 
 Источник: [apr_reslist.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-110) · [Адаптер LMX: seq.lm2:1828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1828) · [apr_reslist.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-118) · [Адаптер LMX: seq.lm2:1828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1828)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_4d40a2e59ee3ad70"></a>
@@ -7809,7 +7809,7 @@ seq\apr_util\reslist_acquired_count(input_reslist)
 
 Источник: [apr_reslist.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-138) · [Адаптер LMX: seq.lm2:2088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2088) · [apr_reslist.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-142) · [Адаптер LMX: seq.lm2:2088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2088)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_0c984ed69b916d02"></a>
@@ -7840,7 +7840,7 @@ seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
 
 Источник: [apr_reslist.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-161) · [Адаптер LMX: seq.lm2:1792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1792) · [apr_reslist.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-174) · [Адаптер LMX: seq.lm2:1792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1792)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_ae5ebb2e4509d7b5"></a>
@@ -7880,7 +7880,7 @@ seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_
 
 Источник: [apr_reslist.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-66) · [Адаптер LMX: seq.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1871) · [apr_reslist.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-89) · [Адаптер LMX: seq.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1871)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_d49dd64f5abbecab"></a>
@@ -7912,7 +7912,7 @@ seq\apr_util\reslist_destroy(input_reslist)
 
 Источник: [apr_reslist.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-97) · [Адаптер LMX: seq.lm2:2068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2068) · [apr_reslist.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-108) · [Адаптер LMX: seq.lm2:2068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2068)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
 
 <a id="method-capi_6a292ae0fc583572"></a>
@@ -7945,7 +7945,7 @@ seq\apr_util\reslist_invalidate(input_reslist input_resource)
 
 Источник: [apr_reslist.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-144) · [Адаптер LMX: seq.lm2:1807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1807) · [apr_reslist.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-151) · [Адаптер LMX: seq.lm2:1807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1807)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_07e13cec6174dec1"></a>
@@ -7977,7 +7977,7 @@ seq\apr_util\reslist_maintain(input_reslist)
 
 Источник: [apr_reslist.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-154) · [Адаптер LMX: seq.lm2:2068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2068) · [apr_reslist.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-159) · [Адаптер LMX: seq.lm2:2068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2068)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_0c913bd736cb83e6"></a>
@@ -8010,7 +8010,7 @@ seq\apr_util\reslist_release(input_reslist input_resource)
 
 Источник: [apr_reslist.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-121) · [Адаптер LMX: seq.lm2:1807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1807) · [apr_reslist.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-126) · [Адаптер LMX: seq.lm2:1807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1807)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_5fe60ccf3a413a16"></a>
@@ -8041,7 +8041,7 @@ seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
 
 Источник: [apr_reslist.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-129) · [Адаптер LMX: seq.lm2:1780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1780) · [apr_reslist.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_reslist.h&lang=ru#line-135) · [Адаптер LMX: seq.lm2:1780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-1780)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_1c80865e12352976"></a>
@@ -8086,7 +8086,7 @@ hasAddress :int (address != 0)
 
 Источник: [apr_rmm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-111) · [Адаптер LMX: os.lm2:4383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4383) · [apr_rmm.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-117) · [Адаптер LMX: os.lm2:4383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4383)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_e3e9a267d77b5f92"></a>
@@ -8121,7 +8121,7 @@ os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
 
 Источник: [apr_rmm.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:4465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4465) · [apr_rmm.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-73) · [Адаптер LMX: os.lm2:4465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4465)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_550e422b805d0719"></a>
@@ -8154,7 +8154,7 @@ os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
 
 Источник: [apr_rmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-97) · [Адаптер LMX: os.lm2:4397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4397) · [apr_rmm.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:4397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4397)
 
-**По теме:** [DevDocs: calloc (связанная операция C)](https://devdocs.io/c/memory/calloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_4eee75ff7cdc2c0b"></a>
@@ -8198,7 +8198,7 @@ matched :int (observed = expectedStatus)
 
 Источник: [apr_rmm.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:4482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4482) · [apr_rmm.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-64) · [Адаптер LMX: os.lm2:4482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4482)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
 
 <a id="method-capi_648e56c36331dad3"></a>
@@ -8230,7 +8230,7 @@ os\memory\apr_util\rmm_detach(input_rmm)
 
 Источник: [apr_rmm.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:4482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4482) · [apr_rmm.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:4482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4482)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_36ebf50e001f6120"></a>
@@ -8263,7 +8263,7 @@ os\memory\apr_util\rmm_free(input_rmm input_entity)
 
 Источник: [apr_rmm.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-104) · [Адаптер LMX: os.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4371) · [apr_rmm.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-109) · [Адаптер LMX: os.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4371)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_b15de209146a276e"></a>
@@ -8299,7 +8299,7 @@ os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize inpu
 
 Источник: [apr_rmm.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-45) · [Адаптер LMX: os.lm2:4445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4445) · [apr_rmm.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-56) · [Адаптер LMX: os.lm2:4445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4445)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_79be1dcd7b38e37c"></a>
@@ -8332,7 +8332,7 @@ os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
 
 Источник: [apr_rmm.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:4397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4397) · [apr_rmm.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-87) · [Адаптер LMX: os.lm2:4397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4397)
 
-**По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_c25aa7678e28dd85"></a>
@@ -8365,7 +8365,7 @@ os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
 
 Источник: [apr_rmm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-119) · [Адаптер LMX: os.lm2:4417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4417) · [apr_rmm.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-124) · [Адаптер LMX: os.lm2:4417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4417)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_eba4e2407d9643f6"></a>
@@ -8397,7 +8397,7 @@ os\memory\apr_util\rmm_overhead_get(input_n)
 
 Источник: [apr_rmm.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-126) · [Адаптер LMX: os.lm2:4360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4360) · [apr_rmm.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-130) · [Адаптер LMX: os.lm2:4360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4360)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_d0a88c3024ebeec0"></a>
@@ -8431,7 +8431,7 @@ os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
 
 Источник: [apr_rmm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-89) · [Адаптер LMX: os.lm2:4430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4430) · [apr_rmm.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_rmm.h&lang=ru#line-95) · [Адаптер LMX: os.lm2:4430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4430)
 
-**По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как allocation и lifetime определяют работу с памятью](../../../../html/read.html?doc=html/reading/memory.ru.md&lang=ru)
 
 
 <a id="method-capi_b3631c9a235488a1"></a>
@@ -8463,7 +8463,7 @@ db\apr_util\sdbm_close(input_db)
 
 Источник: [apr_sdbm.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-90) · [Адаптер LMX: db.lm2:814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-814) · [apr_sdbm.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-94) · [Адаптер LMX: db.lm2:814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-814)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_51e17f8493138e3d"></a>
@@ -8496,7 +8496,7 @@ db\apr_util\sdbm_delete(input_db input_key)
 
 Источник: [apr_sdbm.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-143) · [Адаптер LMX: db.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-667) · [apr_sdbm.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-149) · [Адаптер LMX: db.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-667)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_03c75b7017e169b0"></a>
@@ -8530,7 +8530,7 @@ db\apr_util\sdbm_fetch(input_db input_value input_key)
 
 Источник: [apr_sdbm.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-119) · [Адаптер LMX: db.lm2:718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-718) · [apr_sdbm.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-125) · [Адаптер LMX: db.lm2:718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-718)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_95d188689366ea65"></a>
@@ -8563,7 +8563,7 @@ db\apr_util\sdbm_firstkey(input_db input_key)
 
 Источник: [apr_sdbm.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-152) · [Адаптер LMX: db.lm2:696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-696) · [apr_sdbm.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-161) · [Адаптер LMX: db.lm2:696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-696)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_1a689573b3ef2860"></a>
@@ -8596,7 +8596,7 @@ db\apr_util\sdbm_lock(input_db input_type)
 
 Источник: [apr_sdbm.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-96) · [Адаптер LMX: db.lm2:680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-680) · [apr_sdbm.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-111) · [Адаптер LMX: db.lm2:680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-680)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_9d0f48b2143b074c"></a>
@@ -8629,7 +8629,7 @@ db\apr_util\sdbm_nextkey(input_db input_key)
 
 Источник: [apr_sdbm.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-163) · [Адаптер LMX: db.lm2:696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-696) · [apr_sdbm.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-168) · [Адаптер LMX: db.lm2:696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-696)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_6bb49cc1a685f934"></a>
@@ -8665,7 +8665,7 @@ db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
 
 Источник: [apr_sdbm.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-68) · [Адаптер LMX: db.lm2:781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-781) · [apr_sdbm.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-86) · [Адаптер LMX: db.lm2:781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-781)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_abf2b51056f12322"></a>
@@ -8697,7 +8697,7 @@ db\apr_util\sdbm_rdonly(input_db)
 
 Источник: [apr_sdbm.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-170) · [Адаптер LMX: db.lm2:830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-830) · [apr_sdbm.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-174) · [Адаптер LMX: db.lm2:830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-830)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_eef53e8a725c1929"></a>
@@ -8732,7 +8732,7 @@ db\apr_util\sdbm_store(input_db input_key input_value input_opt)
 
 Источник: [apr_sdbm.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-129) · [Адаптер LMX: db.lm2:650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-650) · [apr_sdbm.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-140) · [Адаптер LMX: db.lm2:650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-650)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_a72d9ada74410c64"></a>
@@ -8764,7 +8764,7 @@ db\apr_util\sdbm_unlock(input_db)
 
 Источник: [apr_sdbm.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-113) · [Адаптер LMX: db.lm2:814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-814) · [apr_sdbm.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sdbm.h&lang=ru#line-117) · [Адаптер LMX: db.lm2:814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-814)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_2aaf8354e842b63b"></a>
@@ -8803,7 +8803,7 @@ hash\apr_util\sha1_base64(input_clear input_len input_out)
 
 Источник: [apr_sha1.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-67) · [Адаптер LMX: hash.lm2:112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-112) · [apr_sha1.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-82) · [Адаптер LMX: hash.lm2:112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-112)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как Base64 переносит binary data через текстовый канал](../../../../html/read.html?doc=html/reading/base64.ru.md&lang=ru)
 
 
 <a id="method-capi_b728ed9a844c0ca4"></a>
@@ -8834,7 +8834,7 @@ hash\apr_util\sha1_final(input_digest input_context)
 
 Источник: [apr_sha1.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-109) · [Адаптер LMX: hash.lm2:339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-339) · [apr_sha1.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-114) · [Адаптер LMX: hash.lm2:339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-339)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_9c1da02650e06b80"></a>
@@ -8864,7 +8864,7 @@ hash\apr_util\sha1_init(input_context)
 
 Источник: [apr_sha1.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-84) · [Адаптер LMX: hash.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-426) · [apr_sha1.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-88) · [Адаптер LMX: hash.lm2:426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-426)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_f2de77e29514fb87"></a>
@@ -8896,7 +8896,7 @@ hash\apr_util\sha1_update(input_context input_input input_inputLen)
 
 Источник: [apr_sha1.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-90) · [Адаптер LMX: hash.lm2:255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-255) · [apr_sha1.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-96) · [Адаптер LMX: hash.lm2:255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-255)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_f73327a5e4540cbf"></a>
@@ -8928,7 +8928,7 @@ hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
 
 Источник: [apr_sha1.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-99) · [Адаптер LMX: hash.lm2:269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-269) · [apr_sha1.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_sha1.h&lang=ru#line-105) · [Адаптер LMX: hash.lm2:269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-269)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_f68c5b92d62ea62e"></a>
@@ -8964,7 +8964,7 @@ hash\apr_util\siphash(input_src input_len input_key input_c input_d)
 
 Источник: [apr_siphash.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-60) · [Адаптер LMX: hash.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-175) · [apr_siphash.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-70) · [Адаптер LMX: hash.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-175)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_8188a964af2c756b"></a>
@@ -8998,7 +8998,7 @@ hash\apr_util\siphash24(input_src input_len input_key)
 
 Источник: [apr_siphash.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-92) · [Адаптер LMX: hash.lm2:148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-148) · [apr_siphash.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-100) · [Адаптер LMX: hash.lm2:148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-148)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_f7bcfdebf05b8cca"></a>
@@ -9031,7 +9031,7 @@ hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
 
 Источник: [apr_siphash.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-103) · [Адаптер LMX: hash.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-351) · [apr_siphash.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-114) · [Адаптер LMX: hash.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-351)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_5a5eeb223edae854"></a>
@@ -9065,7 +9065,7 @@ hash\apr_util\siphash48(input_src input_len input_key)
 
 Источник: [apr_siphash.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-118) · [Адаптер LMX: hash.lm2:148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-148) · [apr_siphash.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-126) · [Адаптер LMX: hash.lm2:148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-148)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_806be4195b2a6f08"></a>
@@ -9098,7 +9098,7 @@ hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
 
 Источник: [apr_siphash.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-129) · [Адаптер LMX: hash.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-351) · [apr_siphash.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-140) · [Адаптер LMX: hash.lm2:351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-351)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_e9ac09439bcd11b0"></a>
@@ -9133,7 +9133,7 @@ hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input
 
 Источник: [apr_siphash.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-74) · [Адаптер LMX: hash.lm2:382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-382) · [apr_siphash.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_siphash.h&lang=ru#line-87) · [Адаптер LMX: hash.lm2:382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-382)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как map и hash table находят value по key](../../../../html/read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 
 <a id="method-capi_43bcca599d1a80e1"></a>
@@ -9177,7 +9177,7 @@ hasAddress :int (address != 0)
 
 Источник: [apr_strmatch.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=ru#line-53) · [Адаптер LMX: text.lm2:8846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8846) · [apr_strmatch.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=ru#line-61) · [Адаптер LMX: text.lm2:8846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8846)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
 
 <a id="method-capi_3e7359a2f60634b1"></a>
@@ -9223,7 +9223,7 @@ hasAddress :int (address != 0)
 
 Источник: [apr_strmatch.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=ru#line-67) · [Адаптер LMX: text.lm2:8830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8830) · [apr_strmatch.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_strmatch.h&lang=ru#line-74) · [Адаптер LMX: text.lm2:8830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8830)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
 
 <a id="method-capi_19c7d87691b5cabe"></a>
@@ -9255,7 +9255,7 @@ document\xml\apr_util\text_append(input_p input_hdr input_text)
 
 Источник: [apr_xml.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-71) · [Адаптер LMX: document.lm2:104795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104795) · [apr_xml.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-77) · [Адаптер LMX: document.lm2:104795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104795)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_204596c318ad5316"></a>
@@ -9302,7 +9302,7 @@ ReadThreadPoolBusyCount:
 
 Источник: [apr_thread_pool.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-165) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435) · [apr_thread_pool.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-170) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_bfd9d89b0197d32c"></a>
@@ -9337,7 +9337,7 @@ os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_thre
 
 Источник: [apr_thread_pool.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:10407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10407) · [apr_thread_pool.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-77) · [Адаптер LMX: os.lm2:10407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10407)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_88df12da0f7d12c4"></a>
@@ -9369,7 +9369,7 @@ os\thread\apr_util\thread_pool_destroy(input_me)
 
 Источник: [apr_thread_pool.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:10515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10515) · [apr_thread_pool.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-86) · [Адаптер LMX: os.lm2:10515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10515)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_7fdc8f58edf28c2f"></a>
@@ -9401,7 +9401,7 @@ os\thread\apr_util\thread_pool_idle_count(input_me)
 
 Источник: [apr_thread_pool.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-172) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435) · [apr_thread_pool.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-177) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_c0124367dbcfa6ba"></a>
@@ -9433,7 +9433,7 @@ os\thread\apr_util\thread_pool_idle_max_get(input_me)
 
 Источник: [apr_thread_pool.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-221) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435) · [apr_thread_pool.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-226) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_7dbe38e14bd04a33"></a>
@@ -9466,7 +9466,7 @@ os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
 
 Источник: [apr_thread_pool.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-179) · [Адаптер LMX: os.lm2:10291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10291) · [apr_thread_pool.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-186) · [Адаптер LMX: os.lm2:10291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10291)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_711e0dafd1334b8d"></a>
@@ -9496,7 +9496,7 @@ os\thread\apr_util\thread_pool_idle_wait_get(input_me)
 
 Источник: [apr_thread_pool.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-258) · [Адаптер LMX: os.lm2:10426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10426) · [apr_thread_pool.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-254) · [Адаптер LMX: os.lm2:10426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10426)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_63de5dbbfd2ba162"></a>
@@ -9527,7 +9527,7 @@ os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
 
 Источник: [apr_thread_pool.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-248) · [Адаптер LMX: os.lm2:10279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10279) · [apr_thread_pool.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-242) · [Адаптер LMX: os.lm2:10279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10279) · [apr_thread_pool.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-243) · [Адаптер LMX: os.lm2:10279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10279)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_d53e43e5987cda07"></a>
@@ -9563,7 +9563,7 @@ os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priori
 
 Источник: [apr_thread_pool.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-88) · [Адаптер LMX: os.lm2:10327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10327) · [apr_thread_pool.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-97) · [Адаптер LMX: os.lm2:10327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10327)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_b8f8bbae54ccd615"></a>
@@ -9599,7 +9599,7 @@ os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_ti
 
 Источник: [apr_thread_pool.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:10358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10358) · [apr_thread_pool.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-111) · [Адаптер LMX: os.lm2:10358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10358)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_509f92dc1b8e975e"></a>
@@ -9631,7 +9631,7 @@ os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
 
 Источник: [apr_thread_pool.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-151) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435) · [apr_thread_pool.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-156) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_5cefbb7a8cf8eed5"></a>
@@ -9664,7 +9664,7 @@ os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
 
 Источник: [apr_thread_pool.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-283) · [Адаптер LMX: os.lm2:10393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10393) · [apr_thread_pool.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-289) · [Адаптер LMX: os.lm2:10393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10393)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_35a5859698f17857"></a>
@@ -9704,7 +9704,7 @@ os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
 
 Источник: [apr_thread_pool.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-132) · [Адаптер LMX: os.lm2:10378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10378) · [apr_thread_pool.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-141) · [Адаптер LMX: os.lm2:10378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10378)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_f2c3ffecdf6cda05"></a>
@@ -9736,7 +9736,7 @@ os\thread\apr_util\thread_pool_tasks_count(input_me)
 
 Источник: [apr_thread_pool.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-144) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435) · [apr_thread_pool.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-149) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_b97b7bdca6125821"></a>
@@ -9766,7 +9766,7 @@ os\thread\apr_util\thread_pool_tasks_high_count(input_me)
 
 Источник: [apr_thread_pool.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-203) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435) · [apr_thread_pool.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-199) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_3c84192d1f572ae8"></a>
@@ -9796,7 +9796,7 @@ os\thread\apr_util\thread_pool_tasks_run_count(input_me)
 
 Источник: [apr_thread_pool.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-195) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435) · [apr_thread_pool.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-191) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_e23172f7a633e45b"></a>
@@ -9828,7 +9828,7 @@ os\thread\apr_util\thread_pool_thread_max_get(input_me)
 
 Источник: [apr_thread_pool.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-260) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435) · [apr_thread_pool.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-265) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_2d3832a4be273cb2"></a>
@@ -9861,7 +9861,7 @@ os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
 
 Источник: [apr_thread_pool.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-228) · [Адаптер LMX: os.lm2:10291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10291) · [apr_thread_pool.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-234) · [Адаптер LMX: os.lm2:10291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10291)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_d8f0aadb4c652ec3"></a>
@@ -9893,7 +9893,7 @@ os\thread\apr_util\thread_pool_threads_count(input_me)
 
 Источник: [apr_thread_pool.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-158) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435) · [apr_thread_pool.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-163) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_419298c4e0b7c3a6"></a>
@@ -9923,7 +9923,7 @@ os\thread\apr_util\thread_pool_threads_high_count(input_me)
 
 Источник: [apr_thread_pool.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-211) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435) · [apr_thread_pool.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-207) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_5265a2d5e74dc28a"></a>
@@ -9953,7 +9953,7 @@ os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
 
 Источник: [apr_thread_pool.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-219) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435) · [apr_thread_pool.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-215) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_63c46f447c13c4e3"></a>
@@ -9985,7 +9985,7 @@ os\thread\apr_util\thread_pool_threshold_get(input_me)
 
 Источник: [apr_thread_pool.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-276) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435) · [apr_thread_pool.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-281) · [Адаптер LMX: os.lm2:10435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10435)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_0b4b73150f470152"></a>
@@ -10018,7 +10018,7 @@ os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
 
 Источник: [apr_thread_pool.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-267) · [Адаптер LMX: os.lm2:10313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10313) · [apr_thread_pool.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-273) · [Адаптер LMX: os.lm2:10313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10313)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_9af599ef291c5f7b"></a>
@@ -10054,7 +10054,7 @@ os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priorit
 
 Источник: [apr_thread_pool.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-117) · [Адаптер LMX: os.lm2:10327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10327) · [apr_thread_pool.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_thread_pool.h&lang=ru#line-126) · [Адаптер LMX: os.lm2:10327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10327)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как threads согласуют доступ к shared memory](../../../../html/read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
 
 <a id="method-capi_3e5d83a8f4dbb99d"></a>
@@ -10088,7 +10088,7 @@ net\apr_util\uri_parse(input_p input_uri input_uptr)
 
 Источник: [apr_uri.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-150) · [Адаптер LMX: net.lm2:1044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1044) · [apr_uri.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-159) · [Адаптер LMX: net.lm2:1044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1044)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 <a id="scenario-more_systems_apu_uri_components"></a>
 **Собрать публичный URL из разобранных частей**
@@ -10155,7 +10155,7 @@ net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
 
 Источник: [apr_uri.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-162) · [Адаптер LMX: net.lm2:1029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1029) · [apr_uri.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-169) · [Адаптер LMX: net.lm2:1029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1029)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_83d297b6a90ebddd"></a>
@@ -10202,7 +10202,7 @@ ReadUriPortOfScheme:
 
 Источник: [apr_uri.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-121) · [Адаптер LMX: net.lm2:1016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1016) · [apr_uri.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-127) · [Адаптер LMX: net.lm2:1016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1016)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_264d6a2fe0d67480"></a>
@@ -10236,7 +10236,7 @@ net\apr_util\uri_unparse(input_p input_uptr input_flags)
 
 Источник: [apr_uri.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-129) · [Адаптер LMX: net.lm2:1061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1061) · [apr_uri.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uri.h&lang=ru#line-146) · [Адаптер LMX: net.lm2:1061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-1061)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_fbe994e41d96a8ff"></a>
@@ -10267,7 +10267,7 @@ random\apr_util\uuid_format(input_buffer input_uuid)
 
 Источник: [apr_uuid.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-55) · [Адаптер LMX: random.lm2:243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-243) · [apr_uuid.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-62) · [Адаптер LMX: random.lm2:243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-243)
 
-**По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_87c7ce6e046291dd"></a>
@@ -10297,7 +10297,7 @@ random\apr_util\uuid_get(input_uuid)
 
 Источник: [apr_uuid.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-49) · [Адаптер LMX: random.lm2:256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-256) · [apr_uuid.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-53) · [Адаптер LMX: random.lm2:256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-256)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_34b97f96923644e7"></a>
@@ -10330,7 +10330,7 @@ random\apr_util\uuid_parse(input_uuid input_uuid_str)
 
 Источник: [apr_uuid.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-64) · [Адаптер LMX: random.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-230) · [apr_uuid.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_uuid.h&lang=ru#line-69) · [Адаптер LMX: random.lm2:230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-230)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_9754210f03d3130e"></a>
@@ -10369,7 +10369,7 @@ text\unicode\apr_util\xlate_close(input_convset)
 
 Источник: [apr_xlate.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-149) · [Адаптер LMX: text.lm2:9520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9520) · [apr_xlate.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-156) · [Адаптер LMX: text.lm2:9520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9520)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_da7b3914d672e787"></a>
@@ -10415,7 +10415,7 @@ text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_
 
 Источник: [apr_xlate.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-95) · [Адаптер LMX: text.lm2:9457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9457) · [apr_xlate.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-117) · [Адаптер LMX: text.lm2:9457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9457)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_6b72ba506e5089df"></a>
@@ -10456,7 +10456,7 @@ text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
 
 Источник: [apr_xlate.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-138) · [Адаптер LMX: text.lm2:9491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9491) · [apr_xlate.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-146) · [Адаптер LMX: text.lm2:9491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9491)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_9932eefd88a9c5ec"></a>
@@ -10488,7 +10488,7 @@ text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
 
 Источник: [apr_xlate.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-125) · [Адаптер LMX: text.lm2:9442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9442) · [apr_xlate.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-134) · [Адаптер LMX: text.lm2:9442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9442)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_3adafe90012d66e6"></a>
@@ -10535,7 +10535,7 @@ APR_DEFAULT_CHARSET бесполезен, если исходный код вы�
 
 Источник: [apr_xlate.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-41) · [Адаптер LMX: text.lm2:9504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9504) · [apr_xlate.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-66) · [Адаптер LMX: text.lm2:9504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9504)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_26558b64b2b7c8b6"></a>
@@ -10575,7 +10575,7 @@ text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
 
 Источник: [apr_xlate.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-84) · [Адаптер LMX: text.lm2:9478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9478) · [apr_xlate.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=ru#line-93) · [Адаптер LMX: text.lm2:9478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9478)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_e46d889bb6962659"></a>
@@ -10608,7 +10608,7 @@ document\xml\apr_util\xml_empty_elem(input_p input_elem)
 
 Источник: [apr_xml.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-298) · [Адаптер LMX: document.lm2:104837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104837) · [apr_xml.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-304) · [Адаптер LMX: document.lm2:104837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104837)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_6d7106be78076d98"></a>
@@ -10641,7 +10641,7 @@ document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
 
 Источник: [apr_xml.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-329) · [Адаптер LMX: document.lm2:104765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104765) · [apr_xml.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-335) · [Адаптер LMX: document.lm2:104765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104765)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_36e7bcad6e0d9fe8"></a>
@@ -10677,7 +10677,7 @@ document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlf
 
 Источник: [apr_xml.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-217) · [Адаптер LMX: document.lm2:104875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104875) · [apr_xml.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-227) · [Адаптер LMX: document.lm2:104875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104875)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как path, file handle и filesystem связывают имя с хранилищем](../../../../html/read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
 
 <a id="method-capi_b6e55c2f95b75803"></a>
@@ -10711,7 +10711,7 @@ document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
 
 Источник: [apr_xml.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-342) · [Адаптер LMX: document.lm2:104809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104809) · [apr_xml.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-349) · [Адаптер LMX: document.lm2:104809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104809)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_3692513054f2805c"></a>
@@ -10743,7 +10743,7 @@ document\xml\apr_util\xml_parser_create(input_pool)
 
 Источник: [apr_xml.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:104943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104943) · [apr_xml.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-215) · [Адаптер LMX: document.lm2:104943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104943)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_3281e187ff1818ce"></a>
@@ -10776,7 +10776,7 @@ document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
 
 Источник: [apr_xml.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-246) · [Адаптер LMX: document.lm2:104928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104928) · [apr_xml.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-254) · [Адаптер LMX: document.lm2:104928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104928)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_df4075d3db8503a9"></a>
@@ -10810,7 +10810,7 @@ document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
 
 Источник: [apr_xml.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-234) · [Адаптер LMX: document.lm2:104896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104896) · [apr_xml.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-242) · [Адаптер LMX: document.lm2:104896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104896)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_d2bcfb720127f5a8"></a>
@@ -10844,7 +10844,7 @@ document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbuf
 
 Источник: [apr_xml.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-257) · [Адаптер LMX: document.lm2:104912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104912) · [apr_xml.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-264) · [Адаптер LMX: document.lm2:104912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104912)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_c30dc69229a2cc40"></a>
@@ -10875,7 +10875,7 @@ document\xml\apr_util\xml_quote_elem(input_p input_elem)
 
 Источник: [apr_xml.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-320) · [Адаптер LMX: document.lm2:104825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104825) · [apr_xml.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-325) · [Адаптер LMX: document.lm2:104825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104825)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_029c5d43f01e7863"></a>
@@ -10916,7 +10916,7 @@ document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
 
 Источник: [apr_xml.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-307) · [Адаптер LMX: document.lm2:104779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104779) · [apr_xml.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-317) · [Адаптер LMX: document.lm2:104779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104779)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_0c835d7d0cd1f2cf"></a>
@@ -10952,7 +10952,7 @@ document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespace
 
 Источник: [apr_xml.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-269) · [Адаптер LMX: document.lm2:104851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104851) · [apr_xml.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xml.h&lang=ru#line-286) · [Адаптер LMX: document.lm2:104851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104851)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_e32c57226c3109ba"></a>
@@ -10982,7 +10982,7 @@ os\apr_util\apu_version(input_pvsn)
 
 Источник: [apu_version.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-121) · [Адаптер LMX: os.lm2:1962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1962) · [apu_version.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-127) · [Адаптер LMX: os.lm2:1962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1962)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_ba740464e3b6fd1d"></a>
@@ -11012,7 +11012,7 @@ os\apr_util\apu_version_string()
 
 Источник: [apu_version.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-129) · [Адаптер LMX: os.lm2:1937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1937) · [apu_version.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-130) · [Адаптер LMX: os.lm2:1937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1937)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Чем bytes, code points и graphemes отличаются в Unicode](../../../../html/read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
 
 <a id="method-capi_4aaa1548f62a4f22"></a>
@@ -11059,7 +11059,7 @@ int:
 
 **Реализация C** [apr_ldap_option.c:51 (apr_ldap_get_option)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_option.c&lang=ru#line-51)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_4b413b6d75915493"></a>
@@ -11100,7 +11100,7 @@ int: status := os\apr_util\ldap_info(pool, @info), ready := status = 0 && info !
 
 **Реализация C** [apr_ldap_init.c:203 (apr_ldap_info)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_init.c&lang=ru#line-203)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_48c47bb17372a2ab"></a>
@@ -11146,7 +11146,7 @@ status :int os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
 
 **Реализация C** [apr_ldap_init.c:147 (apr_ldap_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_init.c&lang=ru#line-147)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_4d00e96a31030c5e"></a>
@@ -11186,7 +11186,7 @@ ready :int (status = 0)
 
 **Реализация C** [apr_ldap_rebind.c:76 (apr_ldap_rebind_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_rebind.c&lang=ru#line-76)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_2d6016c025484b8a"></a>
@@ -11231,7 +11231,7 @@ status :int os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
 
 **Реализация C** [apr_ldap_option.c:89 (apr_ldap_set_option)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_option.c&lang=ru#line-89)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_91fcfa5753909a00"></a>
@@ -11268,7 +11268,7 @@ int: status := os\apr_util\ldap_ssl_deinit(), finished := status = 0
 
 **Реализация C** [apr_ldap_init.c:116 (apr_ldap_ssl_deinit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_init.c&lang=ru#line-116)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 
 <a id="method-capi_7a3cacdf1c29c9b0"></a>
@@ -11311,4 +11311,4 @@ int: status := os\apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := stat
 
 **Реализация C** [apr_ldap_init.c:59 (apr_ldap_ssl_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_init.c&lang=ru#line-59)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+[По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)

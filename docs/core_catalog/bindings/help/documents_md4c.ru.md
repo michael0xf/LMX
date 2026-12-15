@@ -104,7 +104,7 @@ callback process_output() вызывается с фрагментами выв�
 
 Источник: [md4c-html.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-43) · [Адаптер LMX: document.lm2:68090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68090) · [md4c-html.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-59) · [Адаптер LMX: document.lm2:68090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68090) · [md2html.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fmd4c%2Fmd2html%2Fmd2html.c&lang=ru#line-178)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Markdown](https://ru.wikipedia.org/wiki/Markdown) · [Исходник C: md4c-html.h:59 (md4c: md_html)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-59) · [Адаптер LMX: document.lm2:68090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68090)
+[По теме: Как Markdown помогает писать связные документы](../../../../html/read.html?doc=html/reading/markdown.ru.md&lang=ru)
 
 <a id="scenario-more_data_md4c_html"></a>
 **Преобразовать Markdown в HTML**
@@ -176,4 +176,4 @@ document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
 
 Источник: [md4c.c:7334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=ru#line-7334) · [md4c.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-479) · [Адаптер LMX: document.lm2:68111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68111) · [md4c.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-488) · [Адаптер LMX: document.lm2:68111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68111)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Markdown](https://ru.wikipedia.org/wiki/Markdown) · [Исходник C: md4c.h:488 (md4c: md_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-488) · [Адаптер LMX: document.lm2:68111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68111)
+[По теме: Как Markdown помогает писать связные документы](../../../../html/read.html?doc=html/reading/markdown.ru.md&lang=ru)

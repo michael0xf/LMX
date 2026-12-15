@@ -120,7 +120,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b4a398f50981b274).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreatePopupWindow](https://wiki.libsdl.org/SDL3/SDL_CreatePopupWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b4a398f50981b274"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L14318)
 
@@ -223,7 +225,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_023dfde9080721a9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateWindow](https://wiki.libsdl.org/SDL3/SDL_CreateWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_023dfde9080721a9"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L14117)
 
@@ -401,7 +405,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de01ce8c18a99101).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateWindowWithProperties](https://wiki.libsdl.org/SDL3/SDL_CreateWindowWithProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_de01ce8c18a99101"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L15040)
 
@@ -448,7 +454,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d535af6b551188c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_CreateContext](https://wiki.libsdl.org/SDL3/SDL_GL_CreateContext) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8d535af6b551188c"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 ### Completion and release
 
@@ -495,7 +503,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff413660a8ba1d71).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DestroyWindow](https://wiki.libsdl.org/SDL3/SDL_DestroyWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ff413660a8ba1d71"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15153)
 
@@ -528,7 +538,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1e7403f779159b36).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DestroyWindowSurface](https://wiki.libsdl.org/SDL3/SDL_DestroyWindowSurface) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1e7403f779159b36"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`ui\window\GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L14105)
 
@@ -574,7 +586,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_841dc1780a6cd5c1).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_DestroyContext](https://wiki.libsdl.org/SDL3/SDL_GL_DestroyContext) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_841dc1780a6cd5c1"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`ui\window\GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14218)
 
@@ -614,7 +628,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f060c7c63ad7d668).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetClosestFullscreenDisplayMode](https://wiki.libsdl.org/SDL3/SDL_GetClosestFullscreenDisplayMode) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f060c7c63ad7d668"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### State and parameter queries
 
@@ -652,7 +668,9 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b5eaa71ae5abe42).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGrabbedWindow](https://wiki.libsdl.org/SDL3/SDL_GetGrabbedWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0b5eaa71ae5abe42"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15167)
 
@@ -683,7 +701,9 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3e246742a18fbcf4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowKeyboardGrab](https://wiki.libsdl.org/SDL3/SDL_GetWindowKeyboardGrab) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_3e246742a18fbcf4"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15174)
 
@@ -731,7 +751,9 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_337f2c18ea84971a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowMouseGrab](https://wiki.libsdl.org/SDL3/SDL_GetWindowMouseGrab) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_337f2c18ea84971a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L14993)
 
@@ -763,7 +785,9 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8cca8153f89a9b5b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowParent](https://wiki.libsdl.org/SDL3/SDL_GetWindowParent) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8cca8153f89a9b5b"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### Operations on working state
 
@@ -819,7 +843,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42b9e9b998bc06d6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HideWindow](https://wiki.libsdl.org/SDL3/SDL_HideWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_42b9e9b998bc06d6"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15188)
 
@@ -870,7 +896,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1e9fe59da07f791d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_MaximizeWindow](https://wiki.libsdl.org/SDL3/SDL_MaximizeWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1e9fe59da07f791d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15195)
 
@@ -916,7 +944,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9718a8ab7633345).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_MinimizeWindow](https://wiki.libsdl.org/SDL3/SDL_MinimizeWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c9718a8ab7633345"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L15202)
 
@@ -952,7 +982,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e38566175c5660fc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RaiseWindow](https://wiki.libsdl.org/SDL3/SDL_RaiseWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e38566175c5660fc"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L15209)
 
@@ -998,7 +1030,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d09e807a252ac5c0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RestoreWindow](https://wiki.libsdl.org/SDL3/SDL_RestoreWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d09e807a252ac5c0"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L15216)
 
@@ -1031,7 +1065,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f52ea02984bb1240).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ShowWindow](https://wiki.libsdl.org/SDL3/SDL_ShowWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f52ea02984bb1240"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L14513)
 
@@ -1069,7 +1105,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4c67db06a54d9ca5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ShowWindowSystemMenu](https://wiki.libsdl.org/SDL3/SDL_ShowWindowSystemMenu) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4c67db06a54d9ca5"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### Settings and callbacks
 
@@ -1109,7 +1147,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6e6043d29c43f9a9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowFocusable](https://wiki.libsdl.org/SDL3/SDL_SetWindowFocusable) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6e6043d29c43f9a9"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L14599)
 
@@ -1158,7 +1198,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b7bc6ee5f30ebef7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowKeyboardGrab](https://wiki.libsdl.org/SDL3/SDL_SetWindowKeyboardGrab) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b7bc6ee5f30ebef7"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L14620)
 
@@ -1208,7 +1250,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0d2e4dc0d4be9370).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowModal](https://wiki.libsdl.org/SDL3/SDL_SetWindowModal) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0d2e4dc0d4be9370"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L14607)
 
@@ -1244,7 +1288,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_69342061965229f2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowMouseGrab](https://wiki.libsdl.org/SDL3/SDL_SetWindowMouseGrab) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_69342061965229f2"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15005)
 
@@ -1294,7 +1340,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a6a7646195ac319).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowParent](https://wiki.libsdl.org/SDL3/SDL_SetWindowParent) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7a6a7646195ac319"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 <a id="purpose-geometry"></a>
 ## Size, position and display
@@ -1342,7 +1390,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_72faf260f4486b90).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EGL_GetCurrentDisplay](https://wiki.libsdl.org/SDL3/SDL_EGL_GetCurrentDisplay) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_72faf260f4486b90"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14086)
 
@@ -1380,7 +1430,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e8b9fbc9d4969798).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCurrentDisplayMode](https://wiki.libsdl.org/SDL3/SDL_GetCurrentDisplayMode) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e8b9fbc9d4969798"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14034)
 
@@ -1412,7 +1464,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_06e9a7ceab845cc1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCurrentDisplayOrientation](https://wiki.libsdl.org/SDL3/SDL_GetCurrentDisplayOrientation) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_06e9a7ceab845cc1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14093)
 
@@ -1450,7 +1504,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c700ef21b03addd8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDesktopDisplayMode](https://wiki.libsdl.org/SDL3/SDL_GetDesktopDisplayMode) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c700ef21b03addd8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L14232)
 
@@ -1500,7 +1556,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b8672daaaf9e86b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayBounds](https://wiki.libsdl.org/SDL3/SDL_GetDisplayBounds) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1b8672daaaf9e86b"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L14075)
 
@@ -1544,7 +1602,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_30355be41360f7d8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayContentScale](https://wiki.libsdl.org/SDL3/SDL_GetDisplayContentScale) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_30355be41360f7d8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L15292)
 
@@ -1577,7 +1637,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8cdd8d01abcbd90c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayForPoint](https://wiki.libsdl.org/SDL3/SDL_GetDisplayForPoint) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8cdd8d01abcbd90c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L15305)
 
@@ -1611,7 +1673,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b97440953db9e8dd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayForRect](https://wiki.libsdl.org/SDL3/SDL_GetDisplayForRect) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b97440953db9e8dd"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L15017)
 
@@ -1645,7 +1709,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d616e9acb36dbb47).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayForWindow](https://wiki.libsdl.org/SDL3/SDL_GetDisplayForWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d616e9acb36dbb47"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L14064)
 
@@ -1677,7 +1743,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a51d626bfb83376).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayName](https://wiki.libsdl.org/SDL3/SDL_GetDisplayName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2a51d626bfb83376"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L14053)
 
@@ -1732,7 +1800,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f6bd8ae3306c463).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayProperties](https://wiki.libsdl.org/SDL3/SDL_GetDisplayProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8f6bd8ae3306c463"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L14240)
 
@@ -1773,7 +1843,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f84fa401fe090958).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplayUsableBounds](https://wiki.libsdl.org/SDL3/SDL_GetDisplayUsableBounds) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f84fa401fe090958"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L15318)
 
@@ -1804,7 +1876,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c2a5ec93014679e4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDisplays](https://wiki.libsdl.org/SDL3/SDL_GetDisplays) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c2a5ec93014679e4"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L14255)
 
@@ -1847,7 +1921,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_491e4f3223c407fd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetFullscreenDisplayModes](https://wiki.libsdl.org/SDL3/SDL_GetFullscreenDisplayModes) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_491e4f3223c407fd"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14042)
 
@@ -1879,7 +1955,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a592e68b39b081f0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetNaturalDisplayOrientation](https://wiki.libsdl.org/SDL3/SDL_GetNaturalDisplayOrientation) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a592e68b39b081f0"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L14865)
 
@@ -1911,7 +1989,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a746365da23e44b7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetPrimaryDisplay](https://wiki.libsdl.org/SDL3/SDL_GetPrimaryDisplay) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a746365da23e44b7"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14750)
 
@@ -1943,7 +2023,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7db6c8d5bdb4fee9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowAspectRatio](https://wiki.libsdl.org/SDL3/SDL_GetWindowAspectRatio) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7db6c8d5bdb4fee9"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L14838)
 
@@ -1988,7 +2070,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_77717943efe3a5b3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowBordersSize](https://wiki.libsdl.org/SDL3/SDL_GetWindowBordersSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_77717943efe3a5b3"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L15119)
 
@@ -2029,7 +2113,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ff2bc7f845bb541).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowDisplayScale](https://wiki.libsdl.org/SDL3/SDL_GetWindowDisplayScale) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4ff2bc7f845bb541"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15259)
 
@@ -2062,7 +2148,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b12e3e45816fdc97).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowFullscreenMode](https://wiki.libsdl.org/SDL3/SDL_GetWindowFullscreenMode) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b12e3e45816fdc97"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14780)
 
@@ -2095,7 +2183,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce42093aaeb7f826).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowMaximumSize](https://wiki.libsdl.org/SDL3/SDL_GetWindowMaximumSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ce42093aaeb7f826"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14789)
 
@@ -2128,7 +2218,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6904f77eef42e31e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowMinimumSize](https://wiki.libsdl.org/SDL3/SDL_GetWindowMinimumSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6904f77eef42e31e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L15134)
 
@@ -2164,7 +2256,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65e799da9737669e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowPixelDensity](https://wiki.libsdl.org/SDL3/SDL_GetWindowPixelDensity) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_65e799da9737669e"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`ui\window\GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L15052)
 
@@ -2195,7 +2289,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aba345eda646e2f8).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowPixelFormat](https://wiki.libsdl.org/SDL3/SDL_GetWindowPixelFormat) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_aba345eda646e2f8"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`ui\window\GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14821)
 
@@ -2233,7 +2329,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d821793db4a89fb9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowPosition](https://wiki.libsdl.org/SDL3/SDL_GetWindowPosition) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d821793db4a89fb9"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14798)
 
@@ -2272,7 +2370,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5fe9df4ba01957f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowSize](https://wiki.libsdl.org/SDL3/SDL_GetWindowSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e5fe9df4ba01957f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L14807)
 
@@ -2305,7 +2405,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f70f579b027cddee).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowSizeInPixels](https://wiki.libsdl.org/SDL3/SDL_GetWindowSizeInPixels) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f70f579b027cddee"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 ### Settings and callbacks
 
@@ -2370,7 +2472,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b05f5e9aa2251169).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowAspectRatio](https://wiki.libsdl.org/SDL3/SDL_SetWindowAspectRatio) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b05f5e9aa2251169"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L14547)
 
@@ -2408,7 +2512,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9ee2552cbd3a9129).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowBordered](https://wiki.libsdl.org/SDL3/SDL_SetWindowBordered) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9ee2552cbd3a9129"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L14586)
 
@@ -2456,7 +2562,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9eb72915c3d087f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowFullscreen](https://wiki.libsdl.org/SDL3/SDL_SetWindowFullscreen) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c9eb72915c3d087f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L14703)
 
@@ -2504,7 +2612,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_266fbb9e25c78513).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowFullscreenMode](https://wiki.libsdl.org/SDL3/SDL_SetWindowFullscreenMode) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_266fbb9e25c78513"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14462)
 
@@ -2537,7 +2647,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8df228192c58f725).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowMaximumSize](https://wiki.libsdl.org/SDL3/SDL_SetWindowMaximumSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8df228192c58f725"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14476)
 
@@ -2570,7 +2682,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5fdd4c63733202b4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowMinimumSize](https://wiki.libsdl.org/SDL3/SDL_SetWindowMinimumSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5fdd4c63733202b4"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14504)
 
@@ -2624,7 +2738,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c898a040f733c627).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowPosition](https://wiki.libsdl.org/SDL3/SDL_SetWindowPosition) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c898a040f733c627"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L14646)
 
@@ -2662,7 +2778,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_21ed464e78fa040d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowResizable](https://wiki.libsdl.org/SDL3/SDL_SetWindowResizable) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_21ed464e78fa040d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14490)
 
@@ -2728,7 +2846,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c9520de41834a2f3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowSize](https://wiki.libsdl.org/SDL3/SDL_SetWindowSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c9520de41834a2f3"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 <a id="purpose-properties"></a>
 ## Properties, title and decoration
@@ -2772,7 +2892,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0a1b1b4ad2988a0b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EGL_GetWindowSurface](https://wiki.libsdl.org/SDL3/SDL_EGL_GetWindowSurface) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0a1b1b4ad2988a0b"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`ui\window\GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L14905)
 
@@ -2801,7 +2923,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90e5604348a9e346).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSystemTheme](https://wiki.libsdl.org/SDL3/SDL_GetSystemTheme) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_90e5604348a9e346"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L15086)
 
@@ -2839,7 +2963,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8584ef9c2878d3fc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowFlags](https://wiki.libsdl.org/SDL3/SDL_GetWindowFlags) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8584ef9c2878d3fc"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L15127)
 
@@ -2874,7 +3000,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f8234fb42b6b755).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowOpacity](https://wiki.libsdl.org/SDL3/SDL_GetWindowOpacity) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6f8234fb42b6b755"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L15064)
 
@@ -2904,7 +3032,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_826320b2e9fe1c91).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowProgressState](https://wiki.libsdl.org/SDL3/SDL_GetWindowProgressState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_826320b2e9fe1c91"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L15142)
 
@@ -2934,7 +3064,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dcb5a97fd6a402fa).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowProgressValue](https://wiki.libsdl.org/SDL3/SDL_GetWindowProgressValue) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_dcb5a97fd6a402fa"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L15075)
 
@@ -3080,7 +3212,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bef16e475916e914).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowProperties](https://wiki.libsdl.org/SDL3/SDL_GetWindowProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_bef16e475916e914"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15248)
 
@@ -3126,7 +3260,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_27279b020fe1b8e5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowSurface](https://wiki.libsdl.org/SDL3/SDL_GetWindowSurface) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_27279b020fe1b8e5"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`ui\window\GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14765)
 
@@ -3172,7 +3308,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ebc3e4c6c462dd1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowSurfaceVSync](https://wiki.libsdl.org/SDL3/SDL_GetWindowSurfaceVSync) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8ebc3e4c6c462dd1"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`ui\window\GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L15108)
 
@@ -3204,7 +3342,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ad7fc5d66b525a2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowTitle](https://wiki.libsdl.org/SDL3/SDL_GetWindowTitle) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8ad7fc5d66b525a2"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### Settings and callbacks
 
@@ -3258,7 +3398,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_44eebe73bcbbbac0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowIcon](https://wiki.libsdl.org/SDL3/SDL_SetWindowIcon) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_44eebe73bcbbbac0"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L14404)
 
@@ -3295,7 +3437,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_891b9ba628659153).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowOpacity](https://wiki.libsdl.org/SDL3/SDL_SetWindowOpacity) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_891b9ba628659153"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L14376)
 
@@ -3325,7 +3469,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc31e7632f2bc450).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowProgressState](https://wiki.libsdl.org/SDL3/SDL_SetWindowProgressState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_dc31e7632f2bc450"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L14418)
 
@@ -3355,7 +3501,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9350cb957ccaf223).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowProgressValue](https://wiki.libsdl.org/SDL3/SDL_SetWindowProgressValue) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9350cb957ccaf223"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L14687)
 
@@ -3398,7 +3546,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38c675e045efb8d0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowShape](https://wiki.libsdl.org/SDL3/SDL_SetWindowShape) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_38c675e045efb8d0"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14447)
 
@@ -3440,7 +3590,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b964f5595c0ea8a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowSurfaceVSync](https://wiki.libsdl.org/SDL3/SDL_SetWindowSurfaceVSync) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4b964f5595c0ea8a"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`ui\window\SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L14390)
 
@@ -3488,7 +3640,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c88436d0a89c7f8c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowTitle](https://wiki.libsdl.org/SDL3/SDL_SetWindowTitle) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c88436d0a89c7f8c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### Operations on working state
 
@@ -3535,7 +3689,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1a3a37802ea5bbb2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UpdateWindowSurface](https://wiki.libsdl.org/SDL3/SDL_UpdateWindowSurface) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1a3a37802ea5bbb2"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`ui\window\UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L14735)
 
@@ -3578,7 +3734,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_66b7a3606367d4e8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UpdateWindowSurfaceRects](https://wiki.libsdl.org/SDL3/SDL_UpdateWindowSurfaceRects) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_66b7a3606367d4e8"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`ui\window\WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L15237)
 
@@ -3624,7 +3782,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b42b46f466d7ec0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WindowHasSurface](https://wiki.libsdl.org/SDL3/SDL_WindowHasSurface) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4b42b46f466d7ec0"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="purpose-events"></a>
 ## Events and platform environment
@@ -3682,7 +3842,9 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5f7e30298aff23c2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DisableScreenSaver](https://wiki.libsdl.org/SDL3/SDL_DisableScreenSaver) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5f7e30298aff23c2"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14273)
 
@@ -3713,7 +3875,9 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_609bf7c5e3fe44b2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EGL_SetAttributeCallbacks](https://wiki.libsdl.org/SDL3/SDL_EGL_SetAttributeCallbacks) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_609bf7c5e3fe44b2"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L14942)
 
@@ -3746,7 +3910,9 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58bc677efcf4c2a1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EnableScreenSaver](https://wiki.libsdl.org/SDL3/SDL_EnableScreenSaver) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_58bc677efcf4c2a1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14287)
 
@@ -3785,7 +3951,9 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ded2a9d2bd1e1228).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_SetAttribute](https://wiki.libsdl.org/SDL3/SDL_GL_SetAttribute) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ded2a9d2bd1e1228"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`ui\window\GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L14196)
 
@@ -3844,7 +4012,9 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b81c4a5c435e9ca).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_SetSwapInterval](https://wiki.libsdl.org/SDL3/SDL_GL_SetSwapInterval) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0b81c4a5c435e9ca"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`ui\window\ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L14949)
 
@@ -3880,7 +4050,9 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_11554770d5bea874).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ScreenSaverEnabled](https://wiki.libsdl.org/SDL3/SDL_ScreenSaverEnabled) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_11554770d5bea874"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L14633)
 
@@ -3915,7 +4087,9 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8002cd5e2b4fe0c8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowAlwaysOnTop](https://wiki.libsdl.org/SDL3/SDL_SetWindowAlwaysOnTop) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8002cd5e2b4fe0c8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L14560)
 
@@ -3962,7 +4136,9 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_104edc2e65daf1c1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowFillDocument](https://wiki.libsdl.org/SDL3/SDL_SetWindowFillDocument) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_104edc2e65daf1c1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L14362)
 
@@ -4021,7 +4197,9 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d1177b1ff1001b4c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowHitTest](https://wiki.libsdl.org/SDL3/SDL_SetWindowHitTest) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d1177b1ff1001b4c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L14718)
 
@@ -4058,7 +4236,9 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4bb81d29e0a1ca4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowMouseRect](https://wiki.libsdl.org/SDL3/SDL_SetWindowMouseRect) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c4bb81d29e0a1ca4"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### State and parameter queries
 
@@ -4099,7 +4279,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2c6d1553b07caaba).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EGL_GetCurrentConfig](https://wiki.libsdl.org/SDL3/SDL_EGL_GetCurrentConfig) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2c6d1553b07caaba"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14164)
 
@@ -4135,7 +4317,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8628d86f9a1f5105).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EGL_GetProcAddress](https://wiki.libsdl.org/SDL3/SDL_EGL_GetProcAddress) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8628d86f9a1f5105"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14301)
 
@@ -4168,7 +4352,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90a4b122207659ea).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_GetAttribute](https://wiki.libsdl.org/SDL3/SDL_GL_GetAttribute) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_90a4b122207659ea"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`ui\window\GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L14895)
 
@@ -4200,7 +4386,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0169c8e48f0b40a4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_GetCurrentContext](https://wiki.libsdl.org/SDL3/SDL_GL_GetCurrentContext) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0169c8e48f0b40a4"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`ui\window\GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L14960)
 
@@ -4230,7 +4418,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce73d5d4f9e35ceb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_GetCurrentWindow](https://wiki.libsdl.org/SDL3/SDL_GL_GetCurrentWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ce73d5d4f9e35ceb"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`ui\window\GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14172)
 
@@ -4302,7 +4492,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3c4f5754bc13823).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_GetProcAddress](https://wiki.libsdl.org/SDL3/SDL_GL_GetProcAddress) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c3c4f5754bc13823"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`ui\window\GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L15343)
 
@@ -4351,7 +4543,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5b1d698fc2d70a54).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_GetSwapInterval](https://wiki.libsdl.org/SDL3/SDL_GL_GetSwapInterval) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5b1d698fc2d70a54"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`ui\window\GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14915)
 
@@ -4388,7 +4582,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_36829273fa2d2295).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCurrentVideoDriver](https://wiki.libsdl.org/SDL3/SDL_GetCurrentVideoDriver) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_36829273fa2d2295"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L14925)
 
@@ -4419,7 +4615,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5fc7f2d9f847bd3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetNumVideoDrivers](https://wiki.libsdl.org/SDL3/SDL_GetNumVideoDrivers) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c5fc7f2d9f847bd3"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14184)
 
@@ -4458,7 +4656,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_84f28b5566501b4a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetVideoDriver](https://wiki.libsdl.org/SDL3/SDL_GetVideoDriver) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_84f28b5566501b4a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L14129)
 
@@ -4493,7 +4693,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d24cf13e5e7c14b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowFromID](https://wiki.libsdl.org/SDL3/SDL_GetWindowFromID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6d24cf13e5e7c14b"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L14853)
 
@@ -4524,7 +4726,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_877ea54c41c6826c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowICCProfile](https://wiki.libsdl.org/SDL3/SDL_GetWindowICCProfile) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_877ea54c41c6826c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L15097)
 
@@ -4559,7 +4763,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b663f1d6ea172c94).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowID](https://wiki.libsdl.org/SDL3/SDL_GetWindowID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b663f1d6ea172c94"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15270)
 
@@ -4593,7 +4799,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02f0415607aac07e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowMouseRect](https://wiki.libsdl.org/SDL3/SDL_GetWindowMouseRect) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_02f0415607aac07e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L14660)
 
@@ -4630,7 +4838,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6348dcd7e8ad8df5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindowSafeArea](https://wiki.libsdl.org/SDL3/SDL_GetWindowSafeArea) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6348dcd7e8ad8df5"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L15330)
 
@@ -4662,7 +4872,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_501185f51fde4e7d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetWindows](https://wiki.libsdl.org/SDL3/SDL_GetWindows) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_501185f51fde4e7d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### Operations on working state
 
@@ -4702,7 +4914,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12e29b306a54150f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_FlashWindow](https://wiki.libsdl.org/SDL3/SDL_FlashWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_12e29b306a54150f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`ui\window\GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L14141)
 
@@ -4742,7 +4956,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_becfacc3e4b47719).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_ExtensionSupported](https://wiki.libsdl.org/SDL3/SDL_GL_ExtensionSupported) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_becfacc3e4b47719"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`ui\window\GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14152)
 
@@ -4796,7 +5012,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bee34dcccf7ecdf6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_LoadLibrary](https://wiki.libsdl.org/SDL3/SDL_GL_LoadLibrary) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_bee34dcccf7ecdf6"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`ui\window\GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L14346)
 
@@ -4830,7 +5048,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6a0e855ab20ac364).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_MakeCurrent](https://wiki.libsdl.org/SDL3/SDL_GL_MakeCurrent) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6a0e855ab20ac364"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`ui\window\GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L15160)
 
@@ -4867,7 +5087,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a39e7e961937190).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_SwapWindow](https://wiki.libsdl.org/SDL3/SDL_GL_SwapWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_3a39e7e961937190"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`ui\window\SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L15223)
 
@@ -4914,7 +5136,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea0c17ac0015abe6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SyncWindow](https://wiki.libsdl.org/SDL3/SDL_SyncWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ea0c17ac0015abe6"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### State preparation and reset
 
@@ -4963,7 +5187,9 @@ No arguments. Resets attributes for newly created OpenGL contexts to their defau
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c571ba5a39a02311).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_ResetAttributes](https://wiki.libsdl.org/SDL3/SDL_GL_ResetAttributes) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c571ba5a39a02311"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 ### Completion and release
 
@@ -5011,6 +5237,8 @@ No arguments. Releases the OpenGL library loaded by SDL_GL_LoadLibrary.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55c7e2612ae9e3ce).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GL_UnloadLibrary](https://wiki.libsdl.org/SDL3/SDL_GL_UnloadLibrary) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_55c7e2612ae9e3ce"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

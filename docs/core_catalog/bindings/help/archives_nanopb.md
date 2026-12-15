@@ -64,7 +64,7 @@ document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
 
 Source: [pb_decode.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-210) · [LMX adapter: document.lm2:8336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8336)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:210 (nanopb: pb_close_string_substream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-210) · [LMX adapter: document.lm2:8336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8336)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_eacca447bf380600"></a>
@@ -113,7 +113,7 @@ pb_decode(&stream, MyMessage_fields, &msg);
 
 Source: [pb_decode.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-81) · [LMX adapter: document.lm2:7957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7957) · [pb_decode.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-97) · [LMX adapter: document.lm2:7957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7957)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:97 (nanopb: pb_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-97) · [LMX adapter: document.lm2:7957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7957)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_d09f8c7bad46bb3c"></a>
@@ -167,7 +167,7 @@ Field decoders
 
 Source: [pb_decode.c:1448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1448) · [pb_decode.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-182) · [LMX adapter: document.lm2:8026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8026) · [pb_decode.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-183) · [LMX adapter: document.lm2:8026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8026)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:183 (nanopb: pb_decode_bool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-183) · [LMX adapter: document.lm2:8026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8026)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_ec49aebf299e2229"></a>
@@ -200,7 +200,7 @@ document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
 
 Source: [pb_decode.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-204) · [LMX adapter: document.lm2:7998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7998) · [pb_decode.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-205) · [LMX adapter: document.lm2:7998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7998)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:205 (nanopb: pb_decode_double_as_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-205) · [LMX adapter: document.lm2:7998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7998)
+[Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 
 <a id="method-capi_fa118257211c9d67"></a>
@@ -260,7 +260,7 @@ Multiple flags can be combined with bitwise or (| operator)
 
 Source: [pb_decode.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-99) · [LMX adapter: document.lm2:7977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7977) · [pb_decode.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-125) · [LMX adapter: document.lm2:7977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7977)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:125 (nanopb: pb_decode_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-125) · [LMX adapter: document.lm2:7977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7977)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_442a0972c3731f98"></a>
@@ -293,7 +293,7 @@ document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
 
 Source: [pb_decode.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-193) · [LMX adapter: document.lm2:7935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7935) · [pb_decode.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-195) · [LMX adapter: document.lm2:7935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7935)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:195 (nanopb: pb_decode_fixed32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-195) · [LMX adapter: document.lm2:7935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7935)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_840a79ecd2f52735"></a>
@@ -326,7 +326,7 @@ document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
 
 Source: [pb_decode.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-198) · [LMX adapter: document.lm2:7935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7935) · [pb_decode.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-200) · [LMX adapter: document.lm2:7935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7935)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:200 (nanopb: pb_decode_fixed64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-200) · [LMX adapter: document.lm2:7935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7935)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_d9aadb871499d889"></a>
@@ -359,7 +359,7 @@ document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
 
 Source: [pb_decode.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-185) · [LMX adapter: document.lm2:8012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8012) · [pb_decode.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-188) · [LMX adapter: document.lm2:8012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8012)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:188 (nanopb: pb_decode_svarint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-188) · [LMX adapter: document.lm2:8012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8012)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_bc02e1b443fd3ecf"></a>
@@ -394,7 +394,7 @@ document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag inpu
 
 Source: [pb_decode.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-163) · [LMX adapter: document.lm2:8071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8071) · [pb_decode.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-165) · [LMX adapter: document.lm2:8071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8071)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:165 (nanopb: pb_decode_tag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-165) · [LMX adapter: document.lm2:8071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8071)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_d4b0434a59cbbe38"></a>
@@ -427,7 +427,7 @@ document\binary\nanopb\pb_decode_varint(input_stream input_dest)
 
 Source: [pb_decode.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-170) · [LMX adapter: document.lm2:8104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8104) · [pb_decode.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-173) · [LMX adapter: document.lm2:8104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8104)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:173 (nanopb: pb_decode_varint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-173) · [LMX adapter: document.lm2:8104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8104)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_332269acbc6c4581"></a>
@@ -460,7 +460,7 @@ document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
 
 Source: [pb_decode.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-178) · [LMX adapter: document.lm2:8090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8090) · [pb_decode.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-180) · [LMX adapter: document.lm2:8090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8090)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:180 (nanopb: pb_decode_varint32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-180) · [LMX adapter: document.lm2:8090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8090)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_3eab66be499737ff"></a>
@@ -492,7 +492,7 @@ document\binary\nanopb\pb_default_field_callback(input_istream input_ostream inp
 
 Source: [pb.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb.h&lang=en#line-438) · [LMX adapter: document.lm2:8057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8057)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [Repository: nanopb](https://github.com/nanopb/nanopb)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_33f10b4ea11fed0d"></a>
@@ -544,7 +544,7 @@ Encode all fields *
 
 Source: [pb_encode.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-517) · [pb_encode.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-63) · [LMX adapter: document.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8232) · [pb_encode.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-77) · [LMX adapter: document.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8232)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:77 (nanopb: pb_encode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-77) · [LMX adapter: document.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8232)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_fd5681b3d8d2645f"></a>
@@ -593,7 +593,7 @@ is a better option for compatibility.
 
 Source: [pb_encode.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-79) · [LMX adapter: document.lm2:8265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8265) · [pb_encode.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-93) · [LMX adapter: document.lm2:8265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8265)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:93 (nanopb: pb_encode_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-93) · [LMX adapter: document.lm2:8265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8265)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_21725e27a32d82e2"></a>
@@ -626,7 +626,7 @@ document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
 
 Source: [pb_encode.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-168) · [LMX adapter: document.lm2:8118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8118) · [pb_encode.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-170) · [LMX adapter: document.lm2:8118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8118)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:170 (nanopb: pb_encode_fixed32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-170) · [LMX adapter: document.lm2:8118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8118)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_88816a066ece8c87"></a>
@@ -659,7 +659,7 @@ document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
 
 Source: [pb_encode.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-173) · [LMX adapter: document.lm2:8118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8118) · [pb_encode.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-175) · [LMX adapter: document.lm2:8118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8118)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:175 (nanopb: pb_encode_fixed64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-175) · [LMX adapter: document.lm2:8118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8118)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_4d8e57d91903814f"></a>
@@ -692,7 +692,7 @@ document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
 
 Source: [pb_encode.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-179) · [LMX adapter: document.lm2:8140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8140) · [pb_encode.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-181) · [LMX adapter: document.lm2:8140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8140)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Floating-point arithmetic](https://en.wikipedia.org/wiki/Floating-point_arithmetic) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:181 (nanopb: pb_encode_float_as_double)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-181) · [LMX adapter: document.lm2:8140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8140)
+[Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 
 <a id="method-capi_485f0b4ddeac7324"></a>
@@ -726,7 +726,7 @@ document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
 
 Source: [pb_encode.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-165) · [LMX adapter: document.lm2:8201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8201) · [pb_encode.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-166) · [LMX adapter: document.lm2:8201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8201)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:166 (nanopb: pb_encode_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-166) · [LMX adapter: document.lm2:8201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8201)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_59ee3ef668f7aa1b"></a>
@@ -760,7 +760,7 @@ document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_
 
 Source: [pb_encode.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-184) · [LMX adapter: document.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8232) · [pb_encode.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-189) · [LMX adapter: document.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8232)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:189 (nanopb: pb_encode_submessage)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-189) · [LMX adapter: document.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8232)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_80b46ca6f04d3e98"></a>
@@ -793,7 +793,7 @@ document\binary\nanopb\pb_encode_svarint(input_stream input_value)
 
 Source: [pb_encode.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-157) · [LMX adapter: document.lm2:8154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8154) · [pb_encode.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-160) · [LMX adapter: document.lm2:8154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8154)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:160 (nanopb: pb_encode_svarint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-160) · [LMX adapter: document.lm2:8154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8154)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_a54e4a7cd9436da1"></a>
@@ -827,7 +827,7 @@ document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_num
 
 Source: [pb_encode.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-145) · [LMX adapter: document.lm2:8168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8168) · [pb_encode.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-147) · [LMX adapter: document.lm2:8168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8168)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:147 (nanopb: pb_encode_tag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-147) · [LMX adapter: document.lm2:8168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8168)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 <a id="scenario-more_data_nanopb_varint"></a>
 **Encode a Protocol Buffers field explicitly**
@@ -896,7 +896,7 @@ document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
 
 Source: [pb_encode.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-141) · [LMX adapter: document.lm2:8217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8217) · [pb_encode.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-143) · [LMX adapter: document.lm2:8217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8217)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:143 (nanopb: pb_encode_tag_for_field)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-143) · [LMX adapter: document.lm2:8217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8217)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_c147d1fb808842eb"></a>
@@ -929,7 +929,7 @@ document\binary\nanopb\pb_encode_varint(input_stream input_value)
 
 Source: [pb_encode.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-149) · [LMX adapter: document.lm2:8285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8285) · [pb_encode.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-152) · [LMX adapter: document.lm2:8285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8285)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:152 (nanopb: pb_encode_varint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-152) · [LMX adapter: document.lm2:8285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8285)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_eb471c4867fb7323"></a>
@@ -963,7 +963,7 @@ document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
 
 Source: [pb_common.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-14) · [LMX adapter: document.lm2:7876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7876) · [pb_common.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-16) · [LMX adapter: document.lm2:7876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7876)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:16 (nanopb: pb_field_iter_begin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-16) · [LMX adapter: document.lm2:7876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7876)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_b893e321c12cd883"></a>
@@ -997,7 +997,7 @@ document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_mes
 
 Source: [pb_common.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-21) · [LMX adapter: document.lm2:7859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7859) · [pb_common.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-24) · [LMX adapter: document.lm2:7859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7859)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:24 (nanopb: pb_field_iter_begin_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-24) · [LMX adapter: document.lm2:7859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7859)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_578b259e10b59f75"></a>
@@ -1030,7 +1030,7 @@ document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
 
 Source: [pb_common.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-18) · [LMX adapter: document.lm2:7892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7892) · [pb_common.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-19) · [LMX adapter: document.lm2:7892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7892)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:19 (nanopb: pb_field_iter_begin_extension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-19) · [LMX adapter: document.lm2:7892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7892)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_3eb6e85baedeaa3d"></a>
@@ -1061,7 +1061,7 @@ document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_exte
 
 Source: [pb_common.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-25) · [LMX adapter: document.lm2:7845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7845)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:25 (nanopb: pb_field_iter_begin_extension_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-25) · [LMX adapter: document.lm2:7845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7845)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_9b9ee467dc069452"></a>
@@ -1094,7 +1094,7 @@ document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
 
 Source: [pb_common.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-31) · [LMX adapter: document.lm2:7907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7907) · [pb_common.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-33) · [LMX adapter: document.lm2:7907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7907)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:33 (nanopb: pb_field_iter_find)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-33) · [LMX adapter: document.lm2:7907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7907)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_0ce51e3e884ffe94"></a>
@@ -1126,7 +1126,7 @@ document\binary\nanopb\pb_field_iter_find_extension(input_iter)
 
 Source: [pb_common.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-35) · [LMX adapter: document.lm2:8316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8316) · [pb_common.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-37) · [LMX adapter: document.lm2:8316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8316)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:37 (nanopb: pb_field_iter_find_extension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-37) · [LMX adapter: document.lm2:8316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8316)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_b1fbdf1349b110c0"></a>
@@ -1158,7 +1158,7 @@ document\binary\nanopb\pb_field_iter_next(input_iter)
 
 Source: [pb_common.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-27) · [LMX adapter: document.lm2:8316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8316) · [pb_common.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-29) · [LMX adapter: document.lm2:8316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8316)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:29 (nanopb: pb_field_iter_next)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-29) · [LMX adapter: document.lm2:8316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8316)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_2c2de848b28f8979"></a>
@@ -1192,7 +1192,7 @@ document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_str
 
 Source: [pb_encode.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-99) · [LMX adapter: document.lm2:8299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8299) · [pb_encode.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-101) · [LMX adapter: document.lm2:8299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8299)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:101 (nanopb: pb_get_encoded_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-101) · [LMX adapter: document.lm2:8299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8299)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_749724f6a09cbfc0"></a>
@@ -1236,7 +1236,7 @@ a file or a network socket.
 
 Source: [pb_decode.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-143) · [LMX adapter: document.lm2:7803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7803) · [pb_decode.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-151) · [LMX adapter: document.lm2:7803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7803)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:151 (nanopb: pb_istream_from_buffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-151) · [LMX adapter: document.lm2:7803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7803)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_310818ad93097060"></a>
@@ -1277,7 +1277,7 @@ Remember to close the substream using pb_close_string_substream().
 
 Source: [pb_decode.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-362) · [pb_decode.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-208) · [LMX adapter: document.lm2:8336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8336) · [pb_decode.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-209) · [LMX adapter: document.lm2:8336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8336)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:209 (nanopb: pb_make_string_substream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-209) · [LMX adapter: document.lm2:8336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8336)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_8176051447849d37"></a>
@@ -1318,7 +1318,7 @@ a file or a network socket.
 
 Source: [pb_encode.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-107) · [LMX adapter: document.lm2:7831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7831) · [pb_encode.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-114) · [LMX adapter: document.lm2:7831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7831)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:114 (nanopb: pb_ostream_from_buffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-114) · [LMX adapter: document.lm2:7831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7831)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_82670cb00e26698b"></a>
@@ -1352,7 +1352,7 @@ document\binary\nanopb\pb_read(input_stream input_buf input_count)
 
 Source: [pb_decode.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-153) · [LMX adapter: document.lm2:8040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8040) · [pb_decode.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-156) · [LMX adapter: document.lm2:8040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8040)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:156 (nanopb: pb_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-156) · [LMX adapter: document.lm2:8040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8040)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_e214601120be9049"></a>
@@ -1383,7 +1383,7 @@ document\binary\nanopb\pb_release(input_fields input_dest_struct)
 
 Source: [pb_decode.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-133) · [LMX adapter: document.lm2:7816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7816) · [pb_decode.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-137) · [LMX adapter: document.lm2:7816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7816)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:137 (nanopb: pb_release)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-137) · [LMX adapter: document.lm2:7816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7816)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_ce05218773a74065"></a>
@@ -1430,7 +1430,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [pb_decode.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-167) · [LMX adapter: document.lm2:7921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7921) · [pb_decode.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-168) · [LMX adapter: document.lm2:7921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7921)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_decode.h:168 (nanopb: pb_skip_field)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.h&lang=en#line-168) · [LMX adapter: document.lm2:7921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7921)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 
 <a id="method-capi_a91b7bd7b30e865e"></a>
@@ -1476,7 +1476,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [pb_common.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-40) · [LMX adapter: document.lm2:7792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7792) · [pb_common.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-41) · [LMX adapter: document.lm2:7792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7792)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_common.h:41 (nanopb: pb_validate_utf8)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.h&lang=en#line-41) · [LMX adapter: document.lm2:7792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-7792)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_7cbc287123f968c0"></a>
@@ -1510,4 +1510,4 @@ document\binary\nanopb\pb_write(input_stream input_buf input_count)
 
 Source: [pb_encode.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-131) · [LMX adapter: document.lm2:8185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8185) · [pb_encode.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-134) · [LMX adapter: document.lm2:8185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8185)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Protocol Buffers](https://en.wikipedia.org/wiki/Protocol_Buffers) · [C source: pb_encode.h:134 (nanopb: pb_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=en#line-134) · [LMX adapter: document.lm2:8185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8185)
+[Explore: How compact binary messages carry records and arrays](../../../../html/read.html?doc=html/reading/binary-messages.en.md&lang=en)

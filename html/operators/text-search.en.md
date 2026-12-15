@@ -58,7 +58,9 @@ Repeated searches can reuse a precompiled pattern. APR stores the prepared repre
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3e7359a2f60634b1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_3e7359a2f60634b1"></a>
+
+  [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 <a id="purpose-search"></a>
 ## Match searching
@@ -98,7 +100,9 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_43bcca599d1a80e1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_43bcca599d1a80e1"></a>
+
+  [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 - [`text\search\sa_search`](../../docs/core_catalog/bindings/text.lm2#L9141)
 
@@ -118,7 +122,9 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_c8c7c525f1a33517).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_c8c7c525f1a33517"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 - [`text\search\sa_search64`](../../docs/core_catalog/bindings/text.lm2#L9093)
 
@@ -138,7 +144,9 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_83779f30125c1d5e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_83779f30125c1d5e"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 - [`text\search\sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L9116)
 
@@ -158,7 +166,9 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_c2391992e9bd7f39).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_c2391992e9bd7f39"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 - [`text\search\sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L9068)
 
@@ -178,7 +188,9 @@ Suffix-array searching uses a prebuilt index of the source string. Results ident
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_f6362690546d82d9).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_f6362690546d82d9"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 <a id="example-capi_c8c7c525f1a33517"></a>
 ### LMX example · `sa_search`
@@ -241,7 +253,9 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_af48fd6d7626511a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_af48fd6d7626511a"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 - [`text\search\bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8969)
 
@@ -261,7 +275,9 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_2957d5a498a53626).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_2957d5a498a53626"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 - [`text\search\divbwt`](../../docs/core_catalog/bindings/text.lm2#L9006)
 
@@ -281,7 +297,9 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_1a7b6b762be13f3c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_1a7b6b762be13f3c"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 - [`text\search\divbwt64`](../../docs/core_catalog/bindings/text.lm2#L8949)
 
@@ -301,7 +319,9 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_9648ae06163225a7).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_9648ae06163225a7"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 - [`text\search\divsufsort`](../../docs/core_catalog/bindings/text.lm2#L8931)
 
@@ -328,7 +348,9 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_f6d85bd795f8a2c5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_f6d85bd795f8a2c5"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
   <a id="scenario-more_data_divsufsort_search"></a>
   **Find repeated text through a suffix array**
@@ -378,7 +400,9 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_f5d2f2b48925b702).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_f5d2f2b48925b702"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 - [`text\search\divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L9152)
 
@@ -398,7 +422,9 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_0866815a9cada866).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_0866815a9cada866"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 - [`text\search\divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L9159)
 
@@ -430,7 +456,9 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_9125061f60b06864).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_9125061f60b06864"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 - [`text\search\inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9045)
 
@@ -457,7 +485,9 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_4738d10ac93df67e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_4738d10ac93df67e"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 - [`text\search\inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8988)
 
@@ -477,7 +507,9 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_4f695560a8afe151).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_4f695560a8afe151"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 - [`text\search\sufcheck`](../../docs/core_catalog/bindings/text.lm2#L8899)
 
@@ -504,7 +536,9 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_7ac751ca212a143e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_7ac751ca212a143e"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 - [`text\search\sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L8881)
 
@@ -524,6 +558,8 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.md#method-capi_4307fdc3ed19ce63).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_4307fdc3ed19ce63"></a>
+
+  [Explore: How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

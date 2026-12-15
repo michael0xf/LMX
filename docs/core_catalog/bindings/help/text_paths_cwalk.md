@@ -84,7 +84,7 @@ path may be the same memory address as the buffer.
 
 Source: [cwalk.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-231) · [LMX adapter: os.lm2:6086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6086) · [cwalk.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-249) · [LMX adapter: os.lm2:6086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6086)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:249 (cwalk: cwk_path_change_basename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-249) · [LMX adapter: os.lm2:6086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6086)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_a8bd7373d7c02b53"></a>
@@ -134,7 +134,7 @@ path may be the same memory address as the buffer.
 
 Source: [cwalk.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-294) · [LMX adapter: os.lm2:6102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6102) · [cwalk.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-315) · [LMX adapter: os.lm2:6102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6102)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:315 (cwalk: cwk_path_change_extension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-315) · [LMX adapter: os.lm2:6102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6102)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 <a id="scenario-data_path_extension"></a>
 **Change an output file extension**
@@ -216,7 +216,7 @@ characters which the resulting path would take if it was not truncated
 
 Source: [cwalk.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-171) · [LMX adapter: os.lm2:6118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6118) · [cwalk.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-188) · [LMX adapter: os.lm2:6118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6118)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:188 (cwalk: cwk_path_change_root)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-188) · [LMX adapter: os.lm2:6118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6118)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_8ee943a741172dff"></a>
@@ -264,7 +264,7 @@ the segment and the submitted buffer may be the same.
 
 Source: [cwalk.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-426) · [LMX adapter: os.lm2:6208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6208) · [cwalk.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-443) · [LMX adapter: os.lm2:6208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6208)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:443 (cwalk: cwk_path_change_segment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-443) · [LMX adapter: os.lm2:6208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6208)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_216201e0298dc98c"></a>
@@ -313,7 +313,7 @@ null-terminating character).
 
 Source: [cwalk.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-74) · [LMX adapter: os.lm2:6054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6054) · [cwalk.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-93) · [LMX adapter: os.lm2:6054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6054)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:93 (cwalk: cwk_path_get_absolute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-93) · [LMX adapter: os.lm2:6054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6054)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_f6ccd4486c2de713"></a>
@@ -357,7 +357,7 @@ available.
 
 Source: [cwalk.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-213) · [LMX adapter: os.lm2:6009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6009) · [cwalk.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-228) · [LMX adapter: os.lm2:6009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6009)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:228 (cwalk: cwk_path_get_basename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-228) · [LMX adapter: os.lm2:6009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6009)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_1c7dbb91c503421f"></a>
@@ -398,7 +398,7 @@ always equal to the submitted path pointer.
 
 Source: [cwalk.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-252) · [LMX adapter: os.lm2:6167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6167) · [cwalk.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-263) · [LMX adapter: os.lm2:6167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6167)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:263 (cwalk: cwk_path_get_dirname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-263) · [LMX adapter: os.lm2:6167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6167)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_490390dac14bebc0"></a>
@@ -444,7 +444,7 @@ won't be touched and false will be returned.
 
 Source: [cwalk.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-265) · [LMX adapter: os.lm2:6022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6022) · [cwalk.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-280) · [LMX adapter: os.lm2:6022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6022)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:280 (cwalk: cwk_path_get_extension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-280) · [LMX adapter: os.lm2:6022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6022)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_a3ed9c04ac6e8da5"></a>
@@ -486,7 +486,7 @@ counts all characters until the next separator (excluding the separator).
 
 Source: [cwalk.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-357) · [LMX adapter: os.lm2:6186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6186) · [cwalk.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-368) · [LMX adapter: os.lm2:6186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6186)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:368 (cwalk: cwk_path_get_first_segment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-368) · [LMX adapter: os.lm2:6186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6186)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_4a01ef7cfcfaeab9"></a>
@@ -528,7 +528,7 @@ path.
 
 Source: [cwalk.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-343) · [LMX adapter: os.lm2:5939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5939) · [cwalk.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-354) · [LMX adapter: os.lm2:5939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5939)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:354 (cwalk: cwk_path_get_intersection)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-354) · [LMX adapter: os.lm2:5939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5939)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_d21933e8977a4e19"></a>
@@ -572,7 +572,7 @@ characters until the end of the path (excluding the separator).
 
 Source: [cwalk.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-371) · [LMX adapter: os.lm2:6186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6186) · [cwalk.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-384) · [LMX adapter: os.lm2:6186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6186)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:384 (cwalk: cwk_path_get_last_segment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-384) · [LMX adapter: os.lm2:6186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6186)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_6cdac48814727d0f"></a>
@@ -613,7 +613,7 @@ unchanged and false is returned.
 
 Source: [cwalk.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-387) · [LMX adapter: os.lm2:6249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6249) · [cwalk.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-397) · [LMX adapter: os.lm2:6249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6249)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:397 (cwalk: cwk_path_get_next_segment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-397) · [LMX adapter: os.lm2:6249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6249)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_a367a53e0140b6f9"></a>
@@ -655,7 +655,7 @@ unchanged and false is returned.
 
 Source: [cwalk.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-399) · [LMX adapter: os.lm2:6249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6249) · [cwalk.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-410) · [LMX adapter: os.lm2:6249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6249)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:410 (cwalk: cwk_path_get_previous_segment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-410) · [LMX adapter: os.lm2:6249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6249)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_8bdafbb7f8f05bcb"></a>
@@ -703,7 +703,7 @@ truncated (excluding the null-terminating character).
 
 Source: [cwalk.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-96) · [LMX adapter: os.lm2:6038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6038) · [cwalk.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-114) · [LMX adapter: os.lm2:6038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6038)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:114 (cwalk: cwk_path_get_relative)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-114) · [LMX adapter: os.lm2:6038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6038)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 <a id="scenario-data_path_relative"></a>
 **Construct a relative link**
@@ -779,7 +779,7 @@ length will be set to zero.
 
 Source: [cwalk.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-159) · [LMX adapter: os.lm2:6167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6167) · [cwalk.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-169) · [LMX adapter: os.lm2:6167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6167)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:169 (cwalk: cwk_path_get_root)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-169) · [LMX adapter: os.lm2:6167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6167)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_ba6c3f7205f18531"></a>
@@ -821,7 +821,7 @@ CWK_CURRENT is a "./" and a CWK_BACK a "../" segment.
 
 Source: [cwalk.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-412) · [LMX adapter: os.lm2:6237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6237) · [cwalk.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-423) · [LMX adapter: os.lm2:6237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6237)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:423 (cwalk: cwk_path_get_segment_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-423) · [LMX adapter: os.lm2:6237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6237)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_825eaee5cbc088aa"></a>
@@ -859,7 +859,7 @@ paths. This configuration determines how paths are parsed and generated.
 
 Source: [cwalk.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-484) · [LMX adapter: os.lm2:6225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6225) · [cwalk.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-492) · [LMX adapter: os.lm2:6225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6225)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:492 (cwalk: cwk_path_get_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-492) · [LMX adapter: os.lm2:6225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6225)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_3c35b8300cc05418"></a>
@@ -900,7 +900,7 @@ path and return the style which is more likely used in the path.
 
 Source: [cwalk.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-459) · [LMX adapter: os.lm2:5951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5951) · [cwalk.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-469) · [LMX adapter: os.lm2:5951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5951)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:469 (cwalk: cwk_path_guess_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-469) · [LMX adapter: os.lm2:5951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5951)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_3b21db6a7aba0a1a"></a>
@@ -954,7 +954,7 @@ This will evaluate to true if the last segment of the path contains a dot.
 
 Source: [cwalk.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-283) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962) · [cwalk.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-292) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:292 (cwalk: cwk_path_has_extension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-292) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_57429dc8c975e83d"></a>
@@ -1008,7 +1008,7 @@ considered to be absolute if the root ends with a separator.
 
 Source: [cwalk.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-191) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962) · [cwalk.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-200) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:200 (cwalk: cwk_path_is_absolute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-200) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_373e6cb7184a409a"></a>
@@ -1048,7 +1048,7 @@ considered to be relative if the root does not end with a separator.
 
 Source: [cwalk.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-202) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962) · [cwalk.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-211) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:211 (cwalk: cwk_path_is_relative)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-211) · [LMX adapter: os.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5962)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_670ea66024d36ce0"></a>
@@ -1104,7 +1104,7 @@ otherwise.
 
 Source: [cwalk.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-446) · [LMX adapter: os.lm2:5987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5987) · [cwalk.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-457) · [LMX adapter: os.lm2:5987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:457 (cwalk: cwk_path_is_separator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-457) · [LMX adapter: os.lm2:5987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5987)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_56b69d2109e12f89"></a>
@@ -1153,7 +1153,7 @@ null-terminating character).
 
 Source: [cwalk.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-117) · [LMX adapter: os.lm2:6070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6070) · [cwalk.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-135) · [LMX adapter: os.lm2:6070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6070)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:135 (cwalk: cwk_path_join)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-135) · [LMX adapter: os.lm2:6070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6070)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_981e5c75a2c15d7d"></a>
@@ -1202,7 +1202,7 @@ null-terminating character).
 
 Source: [cwalk.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-138) · [LMX adapter: os.lm2:6135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6135) · [cwalk.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-156) · [LMX adapter: os.lm2:6135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6135)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:156 (cwalk: cwk_path_join_multiple)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-156) · [LMX adapter: os.lm2:6135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6135)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_1470bbef0221734d"></a>
@@ -1255,7 +1255,7 @@ The following will be true for the normalized path:
 
 Source: [cwalk.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-318) · [LMX adapter: os.lm2:6151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6151) · [cwalk.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-340) · [LMX adapter: os.lm2:6151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6151)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:340 (cwalk: cwk_path_normalize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-340) · [LMX adapter: os.lm2:6151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6151)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 <a id="scenario-data_path_normalize"></a>
 **Normalize a path**
@@ -1325,4 +1325,4 @@ CWK_STYLE_UNIX: Use slashes as a separator and a slash for the root.
 
 Source: [cwalk.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-471) · [LMX adapter: os.lm2:5999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5999) · [cwalk.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-482) · [LMX adapter: os.lm2:5999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5999)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [C source: cwalk.h:482 (cwalk: cwk_path_set_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=en#line-482) · [LMX adapter: os.lm2:5999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5999)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)

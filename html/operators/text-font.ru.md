@@ -55,7 +55,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_7ce163514c6fa80a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:749 (stb: stbtt_FindGlyphIndex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-749) · [Адаптер LMX: text.lm2:1996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1996)
+  <a id="reading-method-capi_7ce163514c6fa80a"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetCodepointBitmap`](../../docs/core_catalog/bindings/text.lm2#L1900)
 
@@ -73,7 +75,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_b2fcb8f5df8f3f61).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:891 (stb: stbtt_GetCodepointBitmap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-891) · [Адаптер LMX: text.lm2:1884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1884)
+  <a id="reading-method-capi_b2fcb8f5df8f3f61"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetCodepointBitmapBox`](../../docs/core_catalog/bindings/text.lm2#L2098)
 
@@ -91,7 +95,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0fa04ae3cf9e49ac).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:918 (stb: stbtt_GetCodepointBitmapBox)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-918) · [Адаптер LMX: text.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2083)
+  <a id="reading-method-capi_0fa04ae3cf9e49ac"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetCodepointBitmapBoxSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2058)
 
@@ -109,7 +115,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_abc6931c06e702cc).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:925 (stb: stbtt_GetCodepointBitmapBoxSubpixel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-925) · [Адаптер LMX: text.lm2:2039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2039)
+  <a id="reading-method-capi_abc6931c06e702cc"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetCodepointBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1858)
 
@@ -134,7 +142,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_45c81b55e7b4835b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:900 (stb: stbtt_GetCodepointBitmapSubpixel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-900) · [Адаптер LMX: text.lm2:1838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1838)
+  <a id="reading-method-capi_45c81b55e7b4835b"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetCodepointBox`](../../docs/core_catalog/bindings/text.lm2#L2204)
 
@@ -152,7 +162,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9aac3fcb8f60a71b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:812 (stb: stbtt_GetCodepointBox)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-812) · [Адаптер LMX: text.lm2:2191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2191)
+  <a id="reading-method-capi_9aac3fcb8f60a71b"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetCodepointHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2159)
 
@@ -177,7 +189,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a9204f079e2ed5f9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:804 (stb: stbtt_GetCodepointHMetrics)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-804) · [Адаптер LMX: text.lm2:2149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2149)
+  <a id="reading-method-capi_a9204f079e2ed5f9"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetCodepointKernAdvance`](../../docs/core_catalog/bindings/text.lm2#L2132)
 
@@ -195,7 +209,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_113d407437c1314f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:809 (stb: stbtt_GetCodepointKernAdvance)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-809) · [Адаптер LMX: text.lm2:2121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2121)
+  <a id="reading-method-capi_113d407437c1314f"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetCodepointSDF`](../../docs/core_catalog/bindings/text.lm2#L1944)
 
@@ -211,7 +227,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_c81c40eb31d4d962).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:966 (stb: stbtt_GetCodepointSDF)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-966) · [Адаптер LMX: text.lm2:1925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1925)
+  <a id="reading-method-capi_c81c40eb31d4d962"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetCodepointSVG`](../../docs/core_catalog/bindings/text.lm2#L2034)
 
@@ -227,7 +245,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_3307e57ef7bbf927).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:878 (stb: stbtt_GetCodepointSVG)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-878) · [Адаптер LMX: text.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2025)
+  <a id="reading-method-capi_3307e57ef7bbf927"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetCodepointShape`](../../docs/core_catalog/bindings/text.lm2#L2248)
 
@@ -245,7 +265,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9a6724ce88b93923).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:862 (stb: stbtt_GetCodepointShape)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-862) · [Адаптер LMX: text.lm2:2238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2238)
+  <a id="reading-method-capi_9a6724ce88b93923"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetFontHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2341)
 
@@ -263,7 +285,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_3e5fd449fa1ed91d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:787 (stb: stbtt_GetFontHMetrics)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-787) · [Адаптер LMX: text.lm2:2329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2329)
+  <a id="reading-method-capi_3e5fd449fa1ed91d"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetFontUnderlineMetrics`](../../docs/core_catalog/bindings/text.lm2#L2297)
 
@@ -281,7 +305,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a8c582c985c251ae).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:799 (stb: stbtt_GetFontUnderlineMetrics)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-799) · [Адаптер LMX: text.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2288)
+  <a id="reading-method-capi_a8c582c985c251ae"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetFontVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2312)
 
@@ -299,7 +325,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_b0a4056c7052fe65).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:779 (stb: stbtt_GetFontVMetrics)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-779) · [Адаптер LMX: text.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2302)
+  <a id="reading-method-capi_b0a4056c7052fe65"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetFontVMetricsOS2`](../../docs/core_catalog/bindings/text.lm2#L2325)
 
@@ -315,7 +343,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_013af1b2b2453109).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:790 (stb: stbtt_GetFontVMetricsOS2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-790) · [Адаптер LMX: text.lm2:2316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2316)
+  <a id="reading-method-capi_013af1b2b2453109"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetGlyphBitmap`](../../docs/core_catalog/bindings/text.lm2#L1920)
 
@@ -340,7 +370,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_fa89d79d6f8641eb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:931 (stb: stbtt_GetGlyphBitmap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-931) · [Адаптер LMX: text.lm2:1904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1904)
+  <a id="reading-method-capi_fa89d79d6f8641eb"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetGlyphBitmapBox`](../../docs/core_catalog/bindings/text.lm2#L2116)
 
@@ -356,7 +388,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_83c3387019b897ff).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:936 (stb: stbtt_GetGlyphBitmapBox)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-936) · [Адаптер LMX: text.lm2:2102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2102)
+  <a id="reading-method-capi_83c3387019b897ff"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetGlyphBitmapBoxSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2078)
 
@@ -372,7 +406,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0b33d68b6dea4f41).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:937 (stb: stbtt_GetGlyphBitmapBoxSubpixel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-937) · [Адаптер LMX: text.lm2:2062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2062)
+  <a id="reading-method-capi_0b33d68b6dea4f41"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetGlyphBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1879)
 
@@ -388,7 +424,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0e477a172496d271).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:932 (stb: stbtt_GetGlyphBitmapSubpixel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-932) · [Адаптер LMX: text.lm2:1862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1862)
+  <a id="reading-method-capi_0e477a172496d271"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetGlyphBox`](../../docs/core_catalog/bindings/text.lm2#L2220)
 
@@ -404,7 +442,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_92af9fea25f18ebb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:818 (stb: stbtt_GetGlyphBox)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-818) · [Адаптер LMX: text.lm2:2208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2208)
+  <a id="reading-method-capi_92af9fea25f18ebb"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetGlyphHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2186)
 
@@ -422,7 +462,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_489d9036355a66ef).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:815 (stb: stbtt_GetGlyphHMetrics)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-815) · [Адаптер LMX: text.lm2:2176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2176)
+  <a id="reading-method-capi_489d9036355a66ef"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetGlyphKernAdvance`](../../docs/core_catalog/bindings/text.lm2#L2144)
 
@@ -438,7 +480,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_c72f68e197285ca7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:817 (stb: stbtt_GetGlyphKernAdvance)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-817) · [Адаптер LMX: text.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2136)
+  <a id="reading-method-capi_c72f68e197285ca7"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetGlyphSDF`](../../docs/core_catalog/bindings/text.lm2#L1968)
 
@@ -456,7 +500,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_46c1e3194b691975).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:965 (stb: stbtt_GetGlyphSDF)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-965) · [Адаптер LMX: text.lm2:1948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1948)
+  <a id="reading-method-capi_46c1e3194b691975"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetGlyphSVG`](../../docs/core_catalog/bindings/text.lm2#L2021)
 
@@ -472,7 +518,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_796693376c813002).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:879 (stb: stbtt_GetGlyphSVG)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-879) · [Адаптер LMX: text.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2012)
+  <a id="reading-method-capi_796693376c813002"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetGlyphShape`](../../docs/core_catalog/bindings/text.lm2#L2234)
 
@@ -488,7 +536,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_9a81821d53cfb931).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:863 (stb: stbtt_GetGlyphShape)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-863) · [Адаптер LMX: text.lm2:2225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2225)
+  <a id="reading-method-capi_9a81821d53cfb931"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetGlyphVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2172)
 
@@ -504,7 +554,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_461d6ab56b748f98).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:816 (stb: stbtt_GetGlyphVMetrics)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-816) · [Адаптер LMX: text.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2163)
+  <a id="reading-method-capi_461d6ab56b748f98"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetKerningTable`](../../docs/core_catalog/bindings/text.lm2#L2371)
 
@@ -520,7 +572,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_005b33f77b8b2ad4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:829 (stb: stbtt_GetKerningTable)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-829) · [Адаптер LMX: text.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2362)
+  <a id="reading-method-capi_005b33f77b8b2ad4"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetKerningTableLength`](../../docs/core_catalog/bindings/text.lm2#L2746)
 
@@ -549,7 +603,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_188da48024c3241a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:828 (stb: stbtt_GetKerningTableLength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-828) · [Адаптер LMX: text.lm2:2741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2741)
+  <a id="reading-method-capi_188da48024c3241a"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetScaledFontVMetrics`](../../docs/core_catalog/bindings/text.lm2#L1756)
 
@@ -565,7 +621,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_e8233bff2977512d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:568 (stb: stbtt_GetScaledFontVMetrics)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-568) · [Адаптер LMX: text.lm2:1744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1744)
+  <a id="reading-method-capi_e8233bff2977512d"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_IsGlyphEmpty`](../../docs/core_catalog/bindings/text.lm2#L1992)
 
@@ -581,7 +639,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_734526c0ee35157a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:859 (stb: stbtt_IsGlyphEmpty)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-859) · [Адаптер LMX: text.lm2:1985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1985)
+  <a id="reading-method-capi_734526c0ee35157a"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_MakeCodepointBitmap`](../../docs/core_catalog/bindings/text.lm2#L2506)
 
@@ -599,7 +659,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_63faa20bd83e533c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:904 (stb: stbtt_MakeCodepointBitmap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-904) · [Адаптер LMX: text.lm2:2490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2490)
+  <a id="reading-method-capi_63faa20bd83e533c"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_MakeCodepointBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2464)
 
@@ -617,7 +679,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_680ed38b98edbeed).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:910 (stb: stbtt_MakeCodepointBitmapSubpixel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-910) · [Адаптер LMX: text.lm2:2444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2444)
+  <a id="reading-method-capi_680ed38b98edbeed"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_MakeCodepointBitmapSubpixelPrefilter`](../../docs/core_catalog/bindings/text.lm2#L2439)
 
@@ -635,7 +699,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a0a81f19afa31936).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:914 (stb: stbtt_MakeCodepointBitmapSubpixelPrefilter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-914) · [Адаптер LMX: text.lm2:2415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2415)
+  <a id="reading-method-capi_a0a81f19afa31936"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_MakeGlyphBitmap`](../../docs/core_catalog/bindings/text.lm2#L2525)
 
@@ -651,7 +717,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_031a6f26cb84b557).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:933 (stb: stbtt_MakeGlyphBitmap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-933) · [Адаптер LMX: text.lm2:2510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2510)
+  <a id="reading-method-capi_031a6f26cb84b557"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_MakeGlyphBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2485)
 
@@ -667,7 +735,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a52be9f9ed95f5f4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:934 (stb: stbtt_MakeGlyphBitmapSubpixel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-934) · [Адаптер LMX: text.lm2:2468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2468)
+  <a id="reading-method-capi_a52be9f9ed95f5f4"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_MakeGlyphBitmapSubpixelPrefilter`](../../docs/core_catalog/bindings/text.lm2#L2411)
 
@@ -683,7 +753,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_c082555542385f1f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:935 (stb: stbtt_MakeGlyphBitmapSubpixelPrefilter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-935) · [Адаптер LMX: text.lm2:2388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2388)
+  <a id="reading-method-capi_c082555542385f1f"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_PackSetSkipMissingCodepoints`](../../docs/core_catalog/bindings/text.lm2#L2644)
 
@@ -711,7 +783,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_ee76426260126798).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:655 (stb: stbtt_PackSetSkipMissingCodepoints)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-655) · [Адаптер LMX: text.lm2:2636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2636)
+  <a id="reading-method-capi_ee76426260126798"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 <a id="purpose-rasterization"></a>
 ## Растеризация и bitmap
@@ -739,7 +813,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_31c1b15144c8f4fd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:537 (stb: stbtt_BakeFontBitmap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-537) · [Адаптер LMX: text.lm2:1761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761)
+  <a id="reading-method-capi_31c1b15144c8f4fd"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_FreeBitmap`](../../docs/core_catalog/bindings/text.lm2#L2730)
 
@@ -766,7 +842,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_54f6f7d976b3da29).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:888 (stb: stbtt_FreeBitmap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-888) · [Адаптер LMX: text.lm2:2723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723)
+  <a id="reading-method-capi_54f6f7d976b3da29"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_FreeSDF`](../../docs/core_catalog/bindings/text.lm2#L2736)
 
@@ -782,7 +860,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_b83cb527a23b4f75).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:962 (stb: stbtt_FreeSDF)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-962) · [Адаптер LMX: text.lm2:2723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723)
+  <a id="reading-method-capi_b83cb527a23b4f75"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetBakedQuad`](../../docs/core_catalog/bindings/text.lm2#L1800)
 
@@ -798,7 +878,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_76c8c0417902bfe2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:553 (stb: stbtt_GetBakedQuad)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-553) · [Адаптер LMX: text.lm2:1784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784)
+  <a id="reading-method-capi_76c8c0417902bfe2"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetPackedQuad`](../../docs/core_catalog/bindings/text.lm2#L2549)
 
@@ -816,7 +898,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_08a4515e10f25499).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:661 (stb: stbtt_GetPackedQuad)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-661) · [Адаптер LMX: text.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530)
+  <a id="reading-method-capi_08a4515e10f25499"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_PackBegin`](../../docs/core_catalog/bindings/text.lm2#L2703)
 
@@ -832,7 +916,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_fe01a7618666fb74).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:592 (stb: stbtt_PackBegin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-592) · [Адаптер LMX: text.lm2:2689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2689)
+  <a id="reading-method-capi_fe01a7618666fb74"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_PackEnd`](../../docs/core_catalog/bindings/text.lm2#L2759)
 
@@ -870,7 +956,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f5a045ed7289a027).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:603 (stb: stbtt_PackEnd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-603) · [Адаптер LMX: text.lm2:2751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2751)
+  <a id="reading-method-capi_f5a045ed7289a027"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_PackFontRange`](../../docs/core_catalog/bindings/text.lm2#L2613)
 
@@ -888,7 +976,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_c040ced8deb7e132).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:608 (stb: stbtt_PackFontRange)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-608) · [Адаптер LMX: text.lm2:2595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2595)
+  <a id="reading-method-capi_c040ced8deb7e132"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_PackFontRanges`](../../docs/core_catalog/bindings/text.lm2#L2631)
 
@@ -904,7 +994,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_953f8a6f064acbd9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:633 (stb: stbtt_PackFontRanges)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-633) · [Адаптер LMX: text.lm2:2618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2618)
+  <a id="reading-method-capi_953f8a6f064acbd9"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_PackFontRangesGatherRects`](../../docs/core_catalog/bindings/text.lm2#L2662)
 
@@ -920,7 +1012,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f1aabfbcccd96c88).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:667 (stb: stbtt_PackFontRangesGatherRects)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-667) · [Адаптер LMX: text.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649)
+  <a id="reading-method-capi_f1aabfbcccd96c88"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_PackFontRangesPackRects`](../../docs/core_catalog/bindings/text.lm2#L2684)
 
@@ -936,7 +1030,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8280e185506b6a15).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:668 (stb: stbtt_PackFontRangesPackRects)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-668) · [Адаптер LMX: text.lm2:2676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2676)
+  <a id="reading-method-capi_8280e185506b6a15"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_PackFontRangesRenderIntoRects`](../../docs/core_catalog/bindings/text.lm2#L2671)
 
@@ -952,7 +1048,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_e594ce634eeed8a3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:669 (stb: stbtt_PackFontRangesRenderIntoRects)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-669) · [Адаптер LMX: text.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649)
+  <a id="reading-method-capi_e594ce634eeed8a3"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_PackSetOversampling`](../../docs/core_catalog/bindings/text.lm2#L2718)
 
@@ -970,7 +1068,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_cf3483946d7657a4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:639 (stb: stbtt_PackSetOversampling)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-639) · [Адаптер LMX: text.lm2:2708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2708)
+  <a id="reading-method-capi_cf3483946d7657a4"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_Rasterize`](../../docs/core_catalog/bindings/text.lm2#L2576)
 
@@ -988,7 +1088,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_fb7dd1bb3b3e8b53).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:948 (stb: stbtt_Rasterize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-948) · [Адаптер LMX: text.lm2:2554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554)
+  <a id="reading-method-capi_fb7dd1bb3b3e8b53"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 <a id="purpose-font"></a>
 ## Шрифты и параметры
@@ -1014,7 +1116,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_ba1ec8be22fdecc7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:1049 (stb: stbtt_CompareUTF8toUTF16_bigendian)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1049) · [Адаптер LMX: text.lm2:1694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1694)
+  <a id="reading-method-capi_ba1ec8be22fdecc7"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_FindMatchingFont`](../../docs/core_catalog/bindings/text.lm2#L1723)
 
@@ -1071,7 +1175,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1d388d4ec20cd9ff).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:1038 (stb: stbtt_FindMatchingFont)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1038) · [Адаптер LMX: text.lm2:1710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1710)
+  <a id="reading-method-capi_1d388d4ec20cd9ff"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_FindSVGDoc`](../../docs/core_catalog/bindings/text.lm2#L1981)
 
@@ -1089,7 +1195,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_34837e5b78113425).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:877 (stb: stbtt_FindSVGDoc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-877) · [Адаптер LMX: text.lm2:1973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1973)
+  <a id="reading-method-capi_34837e5b78113425"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_FreeShape`](../../docs/core_catalog/bindings/text.lm2#L2383)
 
@@ -1114,7 +1222,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a1664a7c19edeba7).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:874 (stb: stbtt_FreeShape)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-874) · [Адаптер LMX: text.lm2:2376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2376)
+  <a id="reading-method-capi_a1664a7c19edeba7"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetFontBoundingBox`](../../docs/core_catalog/bindings/text.lm2#L2357)
 
@@ -1139,7 +1249,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_0f3421ec8b0096aa).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:796 (stb: stbtt_GetFontBoundingBox)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-796) · [Адаптер LMX: text.lm2:2346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2346)
+  <a id="reading-method-capi_0f3421ec8b0096aa"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetFontNameDefault`](../../docs/core_catalog/bindings/text.lm2#L2264)
 
@@ -1166,7 +1278,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_b7d3d3b0e0ccc2fa).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:1061 (stb: stbtt_GetFontNameDefault)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1061) · [Адаптер LMX: text.lm2:2253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2253)
+  <a id="reading-method-capi_b7d3d3b0e0ccc2fa"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetFontNameString`](../../docs/core_catalog/bindings/text.lm2#L2283)
 
@@ -1184,7 +1298,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a7978dd191a94fd7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:1053 (stb: stbtt_GetFontNameString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1053) · [Адаптер LMX: text.lm2:2269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2269)
+  <a id="reading-method-capi_a7978dd191a94fd7"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetFontOffsetForIndex`](../../docs/core_catalog/bindings/text.lm2#L1739)
 
@@ -1202,7 +1318,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_a63cb12e8e481b00).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:708 (stb: stbtt_GetFontOffsetForIndex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-708) · [Адаптер LMX: text.lm2:1728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1728)
+  <a id="reading-method-capi_a63cb12e8e481b00"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_GetNumberOfFonts`](../../docs/core_catalog/bindings/text.lm2#L1689)
 
@@ -1238,7 +1356,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_2b0769f198608214).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:701 (stb: stbtt_GetNumberOfFonts)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-701) · [Адаптер LMX: text.lm2:1683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1683)
+  <a id="reading-method-capi_2b0769f198608214"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_InitFont`](../../docs/core_catalog/bindings/text.lm2#L2590)
 
@@ -1254,7 +1374,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_064eb1312e950004).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:737 (stb: stbtt_InitFont)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-737) · [Адаптер LMX: text.lm2:2581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2581)
+  <a id="reading-method-capi_064eb1312e950004"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_ScaleForMappingEmToPixels`](../../docs/core_catalog/bindings/text.lm2#L1814)
 
@@ -1272,7 +1394,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_24bd89dac92d4325).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:774 (stb: stbtt_ScaleForMappingEmToPixels)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-774) · [Адаптер LMX: text.lm2:1805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
+  <a id="reading-method-capi_24bd89dac92d4325"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_ScaleForPixelHeight`](../../docs/core_catalog/bindings/text.lm2#L1823)
 
@@ -1299,7 +1423,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_949ec7b55761d7bc).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:762 (stb: stbtt_ScaleForPixelHeight)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-762) · [Адаптер LMX: text.lm2:1805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
+  <a id="reading-method-capi_949ec7b55761d7bc"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 - [`text\font\stbtt_ScaleForPixelWidth`](../../docs/core_catalog/bindings/text.lm2#L1833)
 
@@ -1317,6 +1443,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_424663d9156b1df2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TrueType](https://ru.wikipedia.org/wiki/TrueType) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Исходник C: stb_truetype.h:770 (stb: stbtt_ScaleForPixelWidth)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-770) · [Адаптер LMX: text.lm2:1805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
+  <a id="reading-method-capi_424663d9156b1df2"></a>
+
+  [По теме: Как fonts и glyphs превращают символы в строки на экране](../read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md)

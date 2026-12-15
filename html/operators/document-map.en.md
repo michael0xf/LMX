@@ -38,7 +38,9 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_e09e1a54bf4a5f1f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_e09e1a54bf4a5f1f"></a>
+
+  [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 - [`document\map\cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L66111)
 
@@ -69,7 +71,9 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_b46b2bb3d9a209b6).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_b46b2bb3d9a209b6"></a>
+
+  [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 - [`document\map\cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L66100)
 
@@ -87,7 +91,9 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_0a9c35c8175b407f).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_0a9c35c8175b407f"></a>
+
+  [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 - [`document\map\cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66056)
 
@@ -114,7 +120,9 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_bacd8d415d2c5c6e).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_bacd8d415d2c5c6e"></a>
+
+  [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 - [`document\map\cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66085)
 
@@ -141,7 +149,9 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_f7d52b32b7b8e664).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_f7d52b32b7b8e664"></a>
+
+  [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 - [`document\map\cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L66043)
 
@@ -159,7 +169,9 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_30a34d217c53af01).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_30a34d217c53af01"></a>
+
+  [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 - [`document\map\cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66071)
 
@@ -177,7 +189,9 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_597aeaa91faaf2d4).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_597aeaa91faaf2d4"></a>
+
+  [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
   <a id="scenario-more_systems_tiled_map"></a>
   **Read a tile layer from a Tiled map**
@@ -222,7 +236,9 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_62d9235ce830da8d).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_62d9235ce830da8d"></a>
+
+  [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 - [`document\map\cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L66029)
 
@@ -248,7 +264,9 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_1ff8f679298e1845).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_1ff8f679298e1845"></a>
+
+  [Explore: How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 <a id="example-capi_1ff8f679298e1845"></a>
 ### LMX example · `cute_tiled_unset_flags`

@@ -44,7 +44,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_6c112a4d19b29c3e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_6c112a4d19b29c3e"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6232)
 
@@ -58,7 +60,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_27a1ccc3c5d43a84).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_27a1ccc3c5d43a84"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L6289)
 
@@ -72,7 +76,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_d846925604349a1c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_d846925604349a1c"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6772)
 
@@ -88,7 +94,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_8059e7128a56d11b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_8059e7128a56d11b"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6778)
 
@@ -115,7 +123,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_df1b693f0808e2ca).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_df1b693f0808e2ca"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5125)
 
@@ -131,7 +141,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_bc446e375607c66a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_bc446e375607c66a"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
   <a id="scenario-more_data_lzma_delta"></a>
   **Подготовить отсчёты дельта-фильтром**
@@ -219,7 +231,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_6d7e0d1c4c02c5e9).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4frame.h:412 (lz4: LZ4F_compressBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-412) · [Адаптер LMX: archive.lm2:2592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2592)
+  <a id="reading-method-capi_6d7e0d1c4c02c5e9"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2588)
 
@@ -246,7 +260,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_edec6f0d099544d1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4frame.h:294 (lz4: LZ4F_compressFrameBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-294) · [Адаптер LMX: archive.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2576)
+  <a id="reading-method-capi_edec6f0d099544d1"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L1243)
 
@@ -274,7 +290,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_0ee85d15bc2c0093).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4.h:233 (lz4: LZ4_compressBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-233) · [Адаптер LMX: archive.lm2:1233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1233)
+  <a id="reading-method-capi_0ee85d15bc2c0093"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2016)
 
@@ -296,7 +314,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_2ecfc1ead01a8e0b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_2ecfc1ead01a8e0b"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2395)
 
@@ -324,7 +344,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_1da1619925921289).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_1da1619925921289"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1491)
 
@@ -361,7 +383,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_d81facf8a6b1433c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4.h:281 (lz4: LZ4_compress_destSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-281) · [Адаптер LMX: archive.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1468)
+  <a id="reading-method-capi_d81facf8a6b1433c"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L2417)
 
@@ -379,7 +403,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_8515a2519fe9eb72).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4.h:634 (lz4: LZ4_compress_destSize_extState)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-634) · [Адаптер LMX: archive.lm2:2399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2399)
+  <a id="reading-method-capi_8515a2519fe9eb72"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6916)
 
@@ -393,7 +419,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e2b0589698563d9d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_e2b0589698563d9d"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L6922)
 
@@ -407,7 +435,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_51f8e6813c822bd5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_51f8e6813c822bd5"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4355)
 
@@ -421,7 +451,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_151d319bdff3ecf1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_151d319bdff3ecf1"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4368)
 
@@ -435,7 +467,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ca29934f029a232d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_ca29934f029a232d"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4130)
 
@@ -449,7 +483,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ebd4f68894271d78).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_ebd4f68894271d78"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L7426)
 
@@ -463,7 +499,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_aa6ea01878db3f15).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_aa6ea01878db3f15"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6941)
 
@@ -477,7 +515,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_34172ad2da898484).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_34172ad2da898484"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L6947)
 
@@ -491,7 +531,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_d33cd1e66e3ff8dd).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_d33cd1e66e3ff8dd"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L4148)
 
@@ -505,7 +547,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b51c9756c01df2e8).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_b51c9756c01df2e8"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4410)
 
@@ -519,7 +563,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_00806b834bf773df).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_00806b834bf773df"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4462)
 
@@ -533,7 +579,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_edbef6ce52337374).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_edbef6ce52337374"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4424)
 
@@ -547,7 +595,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e44bc8909a8ba438).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_e44bc8909a8ba438"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4518)
 
@@ -561,7 +611,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_5eae06bea828ca52).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_5eae06bea828ca52"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4531)
 
@@ -575,7 +627,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_d0a72de0f62d9f8f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_d0a72de0f62d9f8f"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7329)
 
@@ -589,7 +643,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_96735bd0cda0115f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_96735bd0cda0115f"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7339)
 
@@ -603,7 +659,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a35956fddf606937).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_a35956fddf606937"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L7437)
 
@@ -617,7 +675,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b39f2d9f97fe21f0).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_b39f2d9f97fe21f0"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14499)
 
@@ -644,7 +704,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_ec358fa1f7ee7801).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3048 (zstd: ZSTD_CCtxParams_registerSequenceProducer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3048) · [Адаптер LMX: archive.lm2:14487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14487)
+  <a id="reading-method-capi_ec358fa1f7ee7801"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\zstd\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L16119)
 
@@ -682,7 +744,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_c8501e55fe98b393).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:272 (zstd: ZSTD_compressBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-272) · [Адаптер LMX: archive.lm2:16113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16113)
+  <a id="reading-method-capi_c8501e55fe98b393"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14051)
 
@@ -715,7 +779,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_aa79a7c76921c349).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:227 (zstd: ZSTD_findFrameCompressedSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-227) · [Адаптер LMX: archive.lm2:14021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14021)
+  <a id="reading-method-capi_aa79a7c76921c349"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L16127)
 
@@ -737,7 +803,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_7dbefc9b47df67de).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1663 (zstd: ZSTD_sequenceBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1663) · [Адаптер LMX: archive.lm2:16113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16113)
+  <a id="reading-method-capi_7dbefc9b47df67de"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13032)
 
@@ -755,7 +823,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_c30b04673b66d467).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_c30b04673b66d467"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L12945)
 
@@ -786,7 +856,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_e2879a1aa3425556).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_e2879a1aa3425556"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L12765)
 
@@ -811,7 +883,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_dac5e153fedd9bb1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_dac5e153fedd9bb1"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L12784)
 
@@ -846,7 +920,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_6a181ca348b0264d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_6a181ca348b0264d"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\miniz\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L9909)
 
@@ -862,7 +938,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_176c324ae8a006ed).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:534 (miniz: compressBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-534) · [Адаптер LMX: archive.lm2:9904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9904)
+  <a id="reading-method-capi_176c324ae8a006ed"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8678)
 
@@ -878,7 +956,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_d3d8d8ba3bad46b9).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:522 (miniz: deflateBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-522) · [Адаптер LMX: archive.lm2:8671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8671)
+  <a id="reading-method-capi_d3d8d8ba3bad46b9"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L9916)
 
@@ -896,7 +976,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_f3b4f0cf04ba26ce).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:406 (miniz: mz_compressBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-406) · [Адаптер LMX: archive.lm2:9904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9904)
+  <a id="reading-method-capi_f3b4f0cf04ba26ce"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8686)
 
@@ -914,7 +996,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_05b18431bedbddd3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:398 (miniz: mz_deflateBound)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-398) · [Адаптер LMX: archive.lm2:8671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8671)
+  <a id="reading-method-capi_05b18431bedbddd3"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\zlib\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L13000)
 
@@ -939,7 +1023,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_c96172ff21b7735e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_c96172ff21b7735e"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\zlib\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L12930)
 
@@ -964,7 +1050,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_2f397ebbe75c4840).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_2f397ebbe75c4840"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 <a id="example-capi_0ee85d15bc2c0093"></a>
 #### Пример на LMX · `LZ4_compressBound`
@@ -1064,7 +1152,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_5f4bfc960aab214d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4frame.h:354 (lz4: LZ4F_createCompressionContext)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-354) · [Адаптер LMX: archive.lm2:2472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2472)
+  <a id="reading-method-capi_5f4bfc960aab214d"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1288)
 
@@ -1082,7 +1172,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_cc52dedfe58be919).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4frame.h:898 (lz4: LZ4F_createCompressionContext_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-898) · [Адаптер LMX: archive.lm2:1279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1279)
+  <a id="reading-method-capi_cc52dedfe58be919"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2744)
 
@@ -1098,7 +1190,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_f5c52f591f5cb304).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4frame.h:355 (lz4: LZ4F_freeCompressionContext)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-355) · [Адаптер LMX: archive.lm2:2738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2738)
+  <a id="reading-method-capi_f5c52f591f5cb304"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2370)
 
@@ -1125,7 +1219,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_45470915828328f6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_45470915828328f6"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2351)
 
@@ -1157,7 +1253,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_96bf5921acdc9697).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4.h:628 (lz4: LZ4_compress_fast_extState_fastReset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-628) · [Адаптер LMX: archive.lm2:2325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2325)
+  <a id="reading-method-capi_96bf5921acdc9697"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4208)
 
@@ -1173,7 +1271,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_756b24afadc650b9).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_756b24afadc650b9"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4138)
 
@@ -1187,7 +1287,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c0d11dec3f9aa958).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_c0d11dec3f9aa958"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4250)
 
@@ -1203,7 +1305,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_94339ddec32d49c6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_94339ddec32d49c6"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4399)
 
@@ -1217,7 +1321,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_932e9d642a4e8b86).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_932e9d642a4e8b86"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4219)
 
@@ -1233,7 +1339,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e4e67b2a14f85836).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_e4e67b2a14f85836"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4166)
 
@@ -1247,7 +1355,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_838816b18ad119c8).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_838816b18ad119c8"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8605)
 
@@ -1265,7 +1375,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_3ee4f2b0d810cc13).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:502 (miniz: deflateInit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-502) · [Адаптер LMX: archive.lm2:8595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8595)
+  <a id="reading-method-capi_3ee4f2b0d810cc13"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8652)
 
@@ -1281,7 +1393,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_4e91f329c21442f9).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:506 (miniz: deflateInit2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-506) · [Адаптер LMX: archive.lm2:8638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8638)
+  <a id="reading-method-capi_4e91f329c21442f9"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12805)
 
@@ -1297,7 +1411,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_c302209dfbb81ea5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_c302209dfbb81ea5"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12707)
 
@@ -1315,7 +1431,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_db085480176c5ee7).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_db085480176c5ee7"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13042)
 
@@ -1331,7 +1449,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_d4317138babdac47).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_d4317138babdac47"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L233)
 
@@ -1349,7 +1469,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_fd628a7f774b29bc).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Исходник C: heatshrink_encoder.h:83 (heatshrink: heatshrink_encoder_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=ru#line-83) · [Адаптер LMX: archive.lm2:226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-226)
+  <a id="reading-method-capi_fd628a7f774b29bc"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L214)
 
@@ -1367,7 +1489,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_8d6e64b00066c6c1).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Исходник C: heatshrink_encoder.h:87 (heatshrink: heatshrink_encoder_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=ru#line-87) · [Адаптер LMX: archive.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-208)
+  <a id="reading-method-capi_8d6e64b00066c6c1"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L221)
 
@@ -1385,7 +1509,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_4f059dbaf5fcefb3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Исходник C: heatshrink_encoder.h:91 (heatshrink: heatshrink_encoder_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=ru#line-91) · [Адаптер LMX: archive.lm2:208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-208)
+  <a id="reading-method-capi_4f059dbaf5fcefb3"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9851)
 
@@ -1401,7 +1527,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_9d26dff42507450a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:510 (miniz: deflateReset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-510) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
+  <a id="reading-method-capi_9d26dff42507450a"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8614)
 
@@ -1419,7 +1547,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_8b160baf0bceddbb).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:367 (miniz: mz_deflateInit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-367) · [Адаптер LMX: archive.lm2:8595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8595)
+  <a id="reading-method-capi_8b160baf0bceddbb"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8666)
 
@@ -1437,7 +1567,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_09a1b5e3c4e812f4).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:374 (miniz: mz_deflateInit2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-374) · [Адаптер LMX: archive.lm2:8638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8638)
+  <a id="reading-method-capi_09a1b5e3c4e812f4"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9880)
 
@@ -1455,7 +1587,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_98558f4f5728cb97).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:377 (miniz: mz_deflateReset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-377) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
+  <a id="reading-method-capi_98558f4f5728cb97"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9945)
 
@@ -1473,7 +1607,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_3322e95e25579dd6).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz_tdef.h:191 (miniz: tdefl_compressor_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=ru#line-191) · [Адаптер LMX: archive.lm2:9939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9939)
+  <a id="reading-method-capi_3322e95e25579dd6"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10144)
 
@@ -1489,7 +1625,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_ee4ddda6c61f487b).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz_tdef.h:192 (miniz: tdefl_compressor_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=ru#line-192) · [Адаптер LMX: archive.lm2:10139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10139)
+  <a id="reading-method-capi_ee4ddda6c61f487b"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L9715)
 
@@ -1505,7 +1643,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_50d50212ecf3a801).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz_tdef.h:169 (miniz: tdefl_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=ru#line-169) · [Адаптер LMX: archive.lm2:9702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9702)
+  <a id="reading-method-capi_50d50212ecf3a801"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\zlib\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13105)
 
@@ -1543,7 +1683,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_0199d8daa46d846b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_0199d8daa46d846b"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 ### Словари и подготовленные состояния
 
@@ -1575,7 +1717,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_6e734cddaa8451e5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4frame.h:740 (lz4: LZ4F_compressBegin_usingCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-740) · [Адаптер LMX: archive.lm2:1658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1658)
+  <a id="reading-method-capi_6e734cddaa8451e5"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1653)
 
@@ -1598,7 +1742,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_bf973f07b73f3eb5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4frame.h:672 (lz4: LZ4F_compressBegin_usingDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-672) · [Адаптер LMX: archive.lm2:1626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1626)
+  <a id="reading-method-capi_bf973f07b73f3eb5"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1591)
 
@@ -1637,7 +1783,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_315fd6294166b280).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4frame.h:725 (lz4: LZ4F_compressFrame_usingCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-725) · [Адаптер LMX: archive.lm2:1563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1563)
+  <a id="reading-method-capi_315fd6294166b280"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressBegin_usingCDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bbbbd21d58448763)
 
@@ -1651,7 +1799,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_bbbbd21d58448763).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3104 (zstd: ZSTD_compressBegin_usingCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3104) · [Описание LMX: archives_zstd.lmx:120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-120)
+  <a id="reading-method-capi_bbbbd21d58448763"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressBegin_usingCDict_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c233b9717fb39d2c)
 
@@ -1665,7 +1815,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_c233b9717fb39d2c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3117 (zstd: ZSTD_compressBegin_usingCDict_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3117) · [Описание LMX: archives_zstd.lmx:121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-121)
+  <a id="reading-method-capi_c233b9717fb39d2c"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressBegin_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0186d65c5b0142f6)
 
@@ -1677,7 +1829,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_0186d65c5b0142f6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3102 (zstd: ZSTD_compressBegin_usingDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3102) · [Описание LMX: archives_zstd.lmx:122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-122)
+  <a id="reading-method-capi_0186d65c5b0142f6"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L14643)
 
@@ -1715,7 +1869,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_6769cf30a5489526).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1047 (zstd: ZSTD_compress_usingCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1047) · [Адаптер LMX: archive.lm2:14625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14625)
+  <a id="reading-method-capi_6769cf30a5489526"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_usingCDict_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_21ea11cd55880e80)
 
@@ -1727,7 +1883,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_21ea11cd55880e80).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2079 (zstd: ZSTD_compress_usingCDict_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2079) · [Описание LMX: archives_zstd.lmx:135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-135)
+  <a id="reading-method-capi_21ea11cd55880e80"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14597)
 
@@ -1745,7 +1903,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_7a8d2bfc173590cd).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:997 (zstd: ZSTD_compress_usingDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-997) · [Адаптер LMX: archive.lm2:14574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14574)
+  <a id="reading-method-capi_7a8d2bfc173590cd"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14546)
 
@@ -1777,7 +1937,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_0204a01127fc15e3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3032 (zstd: ZSTD_registerSequenceProducer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3032) · [Адаптер LMX: archive.lm2:14536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14536)
+  <a id="reading-method-capi_0204a01127fc15e3"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12844)
 
@@ -1810,7 +1972,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_d8ae9843d9ba0e0a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_d8ae9843d9ba0e0a"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12871)
 
@@ -1872,7 +2036,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_0c48af9d462f9377).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Метод сжатия с использованием словаря](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D1%81%D0%B6%D0%B0%D1%82%D0%B8%D1%8F_%D1%81_%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%D0%BC_%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D1%8F) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_0c48af9d462f9377"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 ### Обработка последовательных порций
 
@@ -1907,7 +2073,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_2e464b35b2defd0e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4frame.h:386 (lz4: LZ4F_compressBegin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-386) · [Адаптер LMX: archive.lm2:1726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1726)
+  <a id="reading-method-capi_2e464b35b2defd0e"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1703)
 
@@ -1946,7 +2114,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_956619cc8a84e6e8).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4frame.h:466 (lz4: LZ4F_compressEnd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-466) · [Адаптер LMX: archive.lm2:1684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1684)
+  <a id="reading-method-capi_956619cc8a84e6e8"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1621)
 
@@ -1989,7 +2159,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_5b4eef8c2c74fc46).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4frame.h:429 (lz4: LZ4F_compressUpdate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-429) · [Адаптер LMX: archive.lm2:1596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1596)
+  <a id="reading-method-capi_5b4eef8c2c74fc46"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LZ4F_uncompressedUpdate`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_cdd2c47964ea3cd7)
 
@@ -2003,7 +2175,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_cdd2c47964ea3cd7).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4frame.h:841 (lz4: LZ4F_uncompressedUpdate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-841) · [Описание LMX: systems_lz4.lmx:105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=ru#line-105)
+  <a id="reading-method-capi_cdd2c47964ea3cd7"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L1991)
 
@@ -2019,7 +2193,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_a4504e2aa87b25fe).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_a4504e2aa87b25fe"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2153)
 
@@ -2063,7 +2239,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_cc10d850e9ac99a4).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4.h:450 (lz4: LZ4_compress_fast_continue)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-450) · [Адаптер LMX: archive.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2128)
+  <a id="reading-method-capi_cc10d850e9ac99a4"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressBegin`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e7c80db3af5ed6a9)
 
@@ -2075,7 +2253,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_e7c80db3af5ed6a9).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3100 (zstd: ZSTD_compressBegin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3100) · [Описание LMX: archives_zstd.lmx:118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-118)
+  <a id="reading-method-capi_e7c80db3af5ed6a9"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressBegin_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ed54e9830079d9da)
 
@@ -2089,7 +2269,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_ed54e9830079d9da).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3114 (zstd: ZSTD_compressBegin_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3114) · [Описание LMX: archives_zstd.lmx:119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-119)
+  <a id="reading-method-capi_ed54e9830079d9da"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressContinue`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5ce93dc50fcf0be6)
 
@@ -2101,7 +2283,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_5ce93dc50fcf0be6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3107 (zstd: ZSTD_compressContinue)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3107) · [Описание LMX: archives_zstd.lmx:126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-126)
+  <a id="reading-method-capi_5ce93dc50fcf0be6"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressEnd`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_f1da51615ff14a8d)
 
@@ -2113,7 +2297,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_f1da51615ff14a8d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3109 (zstd: ZSTD_compressEnd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3109) · [Описание LMX: archives_zstd.lmx:127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-127)
+  <a id="reading-method-capi_f1da51615ff14a8d"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressStream`](../../docs/core_catalog/bindings/archive.lm2#L14834)
 
@@ -2131,7 +2317,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_3f70e5f5fba5fa85).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:899 (zstd: ZSTD_compressStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-899) · [Адаптер LMX: archive.lm2:14822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14822)
+  <a id="reading-method-capi_3f70e5f5fba5fa85"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L14519)
 
@@ -2184,7 +2372,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9f378ce5eb81d8eb).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:853 (zstd: ZSTD_compressStream2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-853) · [Адаптер LMX: archive.lm2:14504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14504)
+  <a id="reading-method-capi_9f378ce5eb81d8eb"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L14727)
 
@@ -2202,7 +2392,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_1324394bcea9a01a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2507 (zstd: ZSTD_compressStream2_simpleArgs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2507) · [Адаптер LMX: archive.lm2:14706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14706)
+  <a id="reading-method-capi_1324394bcea9a01a"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13079)
 
@@ -2232,7 +2424,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_e82eb228d2f5d3e6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_e82eb228d2f5d3e6"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L12914)
 
@@ -2261,7 +2455,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_c9b9bfdb872fe6a4).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_c9b9bfdb872fe6a4"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12738)
 
@@ -2286,7 +2482,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_5b4cc48e2fc4e58c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_5b4cc48e2fc4e58c"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12589)
 
@@ -2311,7 +2509,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_b5680217daa75adf).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_b5680217daa75adf"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L12897)
 
@@ -2336,7 +2536,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_892497a51e2ef979).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_892497a51e2ef979"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L204)
 
@@ -2354,7 +2556,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_b8588be1a24e967b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Исходник C: heatshrink_encoder.h:107 (heatshrink: heatshrink_encoder_finish)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=ru#line-107) · [Адаптер LMX: archive.lm2:196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-196)
+  <a id="reading-method-capi_b8588be1a24e967b"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L145)
 
@@ -2372,7 +2576,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_856c4373ec4ffde1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Исходник C: heatshrink_encoder.h:101 (heatshrink: heatshrink_encoder_poll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=ru#line-101) · [Адаптер LMX: archive.lm2:131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-131)
+  <a id="reading-method-capi_856c4373ec4ffde1"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L127)
 
@@ -2390,7 +2596,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_658a875594e807c2).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZSS](https://ru.wikipedia.org/wiki/LZSS) · [Исходник C: heatshrink_encoder.h:96 (heatshrink: heatshrink_encoder_sink)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_encoder.h&lang=ru#line-96) · [Адаптер LMX: archive.lm2:113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-113)
+  <a id="reading-method-capi_658a875594e807c2"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
   <a id="scenario-more_data_heatshrink_roundtrip"></a>
   **Сжать повторяющиеся данные потоком heatshrink**
@@ -2461,7 +2669,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_39dd0fd99208c9a9).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:518 (miniz: deflateEnd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-518) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
+  <a id="reading-method-capi_39dd0fd99208c9a9"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9873)
 
@@ -2490,7 +2700,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_fd55cfad963f3f8e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:395 (miniz: mz_deflateEnd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-395) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
+  <a id="reading-method-capi_fd55cfad963f3f8e"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\zlib\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13099)
 
@@ -2552,7 +2764,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_1ffcad38347ab4e5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_1ffcad38347ab4e5"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 ### Обработка готового блока
 
@@ -2611,7 +2825,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_4c9e983d4377eba2).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4frame.h:284 (lz4: LZ4F_compressFrame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-284) · [Адаптер LMX: archive.lm2:2449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2449)
+  <a id="reading-method-capi_4c9e983d4377eba2"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2632)
 
@@ -2640,7 +2856,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_519ff7bfd8138dc3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4frame.h:300 (lz4: LZ4F_compressionLevel_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-300) · [Адаптер LMX: archive.lm2:2626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2626)
+  <a id="reading-method-capi_519ff7bfd8138dc3"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1411)
 
@@ -2671,7 +2889,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_5cf766a8517df0ea).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_5cf766a8517df0ea"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
   <a id="scenario-lz4-high-compression"></a>
   **Выбрать более тщательный поиск повторов LZ4**
@@ -2727,7 +2947,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_c15dbbceb7724a9e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_c15dbbceb7724a9e"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1349)
 
@@ -2747,7 +2969,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_0ca034a42c30754a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4.h:195 (lz4: LZ4_compress_default)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-195) · [Адаптер LMX: archive.lm2:1332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1332)
+  <a id="reading-method-capi_0ca034a42c30754a"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
   <a id="scenario-lz4-block-roundtrip"></a>
   **Передать сжатый блок LZ4 с его длиной**
@@ -2806,7 +3030,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_b1e0a8d65957c079).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4.h:243 (lz4: LZ4_compress_fast)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-243) · [Адаптер LMX: archive.lm2:1377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1377)
+  <a id="reading-method-capi_b1e0a8d65957c079"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L2339)
 
@@ -2822,7 +3048,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_88d9eb840c3b84e6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Исходник C: lz4.h:253 (lz4: LZ4_compress_fast_extState)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-253) · [Адаптер LMX: archive.lm2:2325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2325)
+  <a id="reading-method-capi_88d9eb840c3b84e6"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L2030)
 
@@ -2840,7 +3068,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_b22312df03c82294).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_b22312df03c82294"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L4344)
 
@@ -2854,7 +3084,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_bbff482c048867b0).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_bbff482c048867b0"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5100)
 
@@ -2868,7 +3100,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_85de16af4b40dca2).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_85de16af4b40dca2"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L6503)
 
@@ -2947,7 +3181,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_dbb5fe3d0f1a2708).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_dbb5fe3d0f1a2708"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4387)
 
@@ -2961,7 +3197,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_3c868520d8d317e5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_3c868520d8d317e5"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L4449)
 
@@ -2975,7 +3213,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_20ac83f2ab6dd867).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_20ac83f2ab6dd867"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L4996)
 
@@ -2989,7 +3229,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_93b2bea978caf310).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_93b2bea978caf310"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4507)
 
@@ -3003,7 +3245,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_180a177dbb38e2f1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_180a177dbb38e2f1"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4636)
 
@@ -3017,7 +3261,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_31b9667a45821fde).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_31b9667a45821fde"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L4196)
 
@@ -3031,7 +3277,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c69014159b831da0).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_c69014159b831da0"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\zstd\compress`](../../docs/core_catalog/bindings/archive.lm2#L15546)
 
@@ -3071,7 +3319,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_401975d9a2ff1e21).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:160 (zstd: ZSTD_compress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-160) · [Адаптер LMX: archive.lm2:15528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15528)
+  <a id="reading-method-capi_401975d9a2ff1e21"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\zstd\compress2`](../../docs/core_catalog/bindings/archive.lm2#L14569)
 
@@ -3098,7 +3348,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_3168cdfe9fad46f0).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:649 (zstd: ZSTD_compress2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-649) · [Адаптер LMX: archive.lm2:14551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14551)
+  <a id="reading-method-capi_3168cdfe9fad46f0"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressBlock`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fa9b04f6f2324929)
 
@@ -3110,7 +3362,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_fa9b04f6f2324929).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:3285 (zstd: ZSTD_compressBlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3285) · [Описание LMX: archives_zstd.lmx:123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-123)
+  <a id="reading-method-capi_fa9b04f6f2324929"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L14620)
 
@@ -3128,7 +3382,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4d2b4f8b1c29abc9).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:314 (zstd: ZSTD_compressCCtx)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-314) · [Адаптер LMX: archive.lm2:14602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14602)
+  <a id="reading-method-capi_4d2b4f8b1c29abc9"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
   <a id="scenario-zstd-reuse-context"></a>
   **Использовать один контекст для разных сообщений**
@@ -3223,7 +3479,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_6f432648a70fbf44).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1749 (zstd: ZSTD_compressSequences)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1749) · [Адаптер LMX: archive.lm2:14678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14678)
+  <a id="reading-method-capi_6f432648a70fbf44"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L14673)
 
@@ -3254,7 +3512,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_35a5ef2b5d261329).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1776 (zstd: ZSTD_compressSequencesAndLiterals)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1776) · [Адаптер LMX: archive.lm2:14648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14648)
+  <a id="reading-method-capi_35a5ef2b5d261329"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c95e85baefd4e85b)
 
@@ -3266,7 +3526,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_c95e85baefd4e85b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:2067 (zstd: ZSTD_compress_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2067) · [Описание LMX: archives_zstd.lmx:133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-133)
+  <a id="reading-method-capi_c95e85baefd4e85b"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\generateSequences`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_90803b6c8419d2ee)
 
@@ -3278,7 +3540,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_90803b6c8419d2ee).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Исходник C: zstd.h:1695 (zstd: ZSTD_generateSequences)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1695) · [Описание LMX: archives_zstd.lmx:196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=ru#line-196)
+  <a id="reading-method-capi_90803b6c8419d2ee"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12416)
 
@@ -3305,7 +3569,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_8efb72d423249d2d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_8efb72d423249d2d"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress_z`](../../docs/core_catalog/bindings/archive.lm2#L12386)
 
@@ -3321,7 +3587,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_a9a44b5bf4e2afda).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_a9a44b5bf4e2afda"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress`](../../docs/core_catalog/bindings/archive.lm2#L9757)
 
@@ -3337,7 +3605,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_bc952607fe3b0677).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:526 (miniz: compress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-526) · [Адаптер LMX: archive.lm2:9746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9746)
+  <a id="reading-method-capi_bc952607fe3b0677"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\compress2`](../../docs/core_catalog/bindings/archive.lm2#L9802)
 
@@ -3353,7 +3623,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_a4ba37a309eadc2d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:530 (miniz: compress2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-530) · [Адаптер LMX: archive.lm2:9788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9788)
+  <a id="reading-method-capi_a4ba37a309eadc2d"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\deflate`](../../docs/core_catalog/bindings/archive.lm2#L8555)
 
@@ -3369,7 +3641,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_c49669106104b040).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:514 (miniz: deflate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-514) · [Адаптер LMX: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8546)
+  <a id="reading-method-capi_c49669106104b040"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9783)
 
@@ -3385,7 +3659,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_604230d50754f693).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:567 (miniz: uncompress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-567) · [Адаптер LMX: archive.lm2:9746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9746)
+  <a id="reading-method-capi_604230d50754f693"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9836)
 
@@ -3401,7 +3677,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_33dafdf976016d37).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:572 (miniz: uncompress2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-572) · [Адаптер LMX: archive.lm2:9817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9817)
+  <a id="reading-method-capi_33dafdf976016d37"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L9766)
 
@@ -3419,7 +3697,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_72023918e9f80a10).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:402 (miniz: mz_compress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-402) · [Адаптер LMX: archive.lm2:9746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9746)
+  <a id="reading-method-capi_72023918e9f80a10"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L9812)
 
@@ -3435,7 +3715,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_555c2ee30d704c4f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:403 (miniz: mz_compress2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-403) · [Адаптер LMX: archive.lm2:9788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9788)
+  <a id="reading-method-capi_555c2ee30d704c4f"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L8577)
 
@@ -3453,7 +3735,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_40d79121165e2875).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:389 (miniz: mz_deflate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-389) · [Адаптер LMX: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8546)
+  <a id="reading-method-capi_40d79121165e2875"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9775)
 
@@ -3471,7 +3755,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_a6632eacde0ce3b4).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:443 (miniz: mz_uncompress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-443) · [Адаптер LMX: archive.lm2:9746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9746)
+  <a id="reading-method-capi_a6632eacde0ce3b4"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9828)
 
@@ -3487,7 +3773,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_7b92bb30ed781088).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz.h:444 (miniz: mz_uncompress2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-444) · [Адаптер LMX: archive.lm2:9817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9817)
+  <a id="reading-method-capi_7b92bb30ed781088"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L9678)
 
@@ -3505,7 +3793,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_0b5571d1266fa001).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz_tdef.h:172 (miniz: tdefl_compress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=ru#line-172) · [Адаптер LMX: archive.lm2:9659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9659)
+  <a id="reading-method-capi_0b5571d1266fa001"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L9697)
 
@@ -3523,7 +3813,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_d0fc3ca227724ffa).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz_tdef.h:176 (miniz: tdefl_compress_buffer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=ru#line-176) · [Адаптер LMX: archive.lm2:9683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9683)
+  <a id="reading-method-capi_d0fc3ca227724ffa"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8507)
 
@@ -3541,7 +3833,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_62a1477e58e0e8d6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz_tdef.h:56 (miniz: tdefl_compress_mem_to_heap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=ru#line-56) · [Адаптер LMX: archive.lm2:8492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8492)
+  <a id="reading-method-capi_62a1477e58e0e8d6"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
   <a id="scenario-miniz-raw-deflate"></a>
   **Сжать поток DEFLATE без контейнера**
@@ -3594,7 +3888,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_ac070b74ea31a6c0).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz_tdef.h:60 (miniz: tdefl_compress_mem_to_mem)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=ru#line-60) · [Адаптер LMX: archive.lm2:8752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8752)
+  <a id="reading-method-capi_ac070b74ea31a6c0"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L8541)
 
@@ -3612,7 +3908,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_f3be2dd189ecc18e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz_tdef.h:79 (miniz: tdefl_compress_mem_to_output)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=ru#line-79) · [Адаптер LMX: archive.lm2:8524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8524)
+  <a id="reading-method-capi_f3be2dd189ecc18e"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L10135)
 
@@ -3628,7 +3926,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_cb94c40d311a2973).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Исходник C: miniz_tdef.h:178 (miniz: tdefl_get_prev_return_status)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.h&lang=ru#line-178) · [Адаптер LMX: archive.lm2:10129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10129)
+  <a id="reading-method-capi_cb94c40d311a2973"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12370)
 
@@ -3657,7 +3957,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_20877c6265cc66a2).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_20877c6265cc66a2"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L12394)
 
@@ -3673,7 +3975,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_dbaa616433522d1d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_dbaa616433522d1d"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4954)
 
@@ -3687,7 +3991,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b3f194cd65c394fe).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_b3f194cd65c394fe"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4832)
 
@@ -3701,7 +4007,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a2cf273a70493174).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_a2cf273a70493174"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4848)
 
@@ -3715,7 +4023,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_1e5db40db9c4326a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_1e5db40db9c4326a"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4864)
 
@@ -3729,7 +4039,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_6af1ada2d827e494).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_6af1ada2d827e494"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4880)
 
@@ -3743,7 +4055,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c5f45196498a6485).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_c5f45196498a6485"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4896)
 
@@ -3757,7 +4071,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_28c433a141d7c620).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_28c433a141d7c620"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4912)
 
@@ -3771,7 +4087,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_10658db91cc58661).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_10658db91cc58661"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L4928)
 
@@ -3785,7 +4103,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_eaa9173fe6d60cde).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZMA](https://ru.wikipedia.org/wiki/LZMA) · [Репозиторий: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_eaa9173fe6d60cde"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\zlib\compress`](../../docs/core_catalog/bindings/archive.lm2#L12317)
 
@@ -3803,7 +4123,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_f8a226c7916c7675).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_f8a226c7916c7675"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\zlib\compress2`](../../docs/core_catalog/bindings/archive.lm2#L12350)
 
@@ -3828,7 +4150,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_0732eecb50673d02).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_0732eecb50673d02"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
   <a id="scenario-zlib-message-roundtrip"></a>
   **Сжать сообщение и восстановить каждый байт**
@@ -3898,7 +4222,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_7ab0247d4e073e7f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Deflate](https://ru.wikipedia.org/wiki/Deflate) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_7ab0247d4e073e7f"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\zlib\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L12327)
 
@@ -3916,7 +4242,9 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_1b2367fd3fbb099e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_1b2367fd3fbb099e"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 - [`archive\zlib\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L12297)
 
@@ -3941,6 +4269,8 @@ CompressionMargin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_fd975ff62d3200b7).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_fd975ff62d3200b7"></a>
+
+  [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md) · [Архивы и сжатие](archive.ru.md)

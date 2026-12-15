@@ -60,7 +60,7 @@ document\markup\expat\XML_DefaultCurrent(input_parser)
 
 Источник: [expat.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-685) · [Адаптер LMX: document.lm2:66562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66562)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_47aa5b7890ac2eb4"></a>
@@ -110,7 +110,7 @@ document\markup\expat\XML_ErrorString(input_code)
 
 Источник: [expat.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1035) · [Адаптер LMX: document.lm2:66581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66581) · [elements.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-110)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_580f9c57f65d092f"></a>
@@ -138,7 +138,7 @@ document\markup\expat\XML_ExpatVersion()
 
 Источник: [expat.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1039) · [Адаптер LMX: document.lm2:67335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67335)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_0206c199f66d1c0f"></a>
@@ -166,7 +166,7 @@ document\markup\expat\XML_ExpatVersionInfo()
 
 Источник: [expat.h:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1051) · [Адаптер LMX: document.lm2:67319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67319)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_c0746902cd2ae0dd"></a>
@@ -198,7 +198,7 @@ document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context 
 
 Источник: [expat.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-887) · [Адаптер LMX: document.lm2:67215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67215)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_87474315b2bf15c3"></a>
@@ -247,7 +247,7 @@ document\markup\expat\XML_FreeContentModel(input_parser input_model)
 
 Источник: [expat.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1014) · [Адаптер LMX: document.lm2:67157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67157) · [element_declarations.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-183)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_373d980f444c88ae"></a>
@@ -277,7 +277,7 @@ document\markup\expat\XML_GetBase(input_parser)
 
 Источник: [expat.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-761) · [Адаптер LMX: document.lm2:66534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66534)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_bb3ecd4e78be4eec"></a>
@@ -328,7 +328,7 @@ document\markup\expat\XML_GetBuffer(input_parser input_len)
 
 Источник: [expat.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-793) · [Адаптер LMX: document.lm2:67101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67101) · [elements.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-90)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_98c2d91e795620fc"></a>
@@ -359,7 +359,7 @@ document\markup\expat\XML_GetBuffer64(input_parser input_len)
 
 Источник: [expat.h:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-797) · [Адаптер LMX: document.lm2:67244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67244)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_3c8b73831a16ce0a"></a>
@@ -385,7 +385,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) XMLPARSEA
 
 Источник: [xmlparse.c:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2969) · [expat.h:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-987) · [Описание LMX: xlsxio_expat.lmx:76](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-76)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_fa19884b4c447a37"></a>
@@ -427,7 +427,7 @@ atLeast16 :int (measured >= 16)
 
 Источник: [expat.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-989) · [Адаптер LMX: document.lm2:66543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66543)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_2e5126f02e2cb4ea"></a>
@@ -453,7 +453,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XMLPARSEA
 
 Источник: [xmlparse.c:2948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2948) · [expat.h:979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-979) · [Описание LMX: xlsxio_expat.lmx:78](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-78)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_dd08d162f8255bfd"></a>
@@ -483,7 +483,7 @@ document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
 
 Источник: [expat.h:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-980) · [Адаптер LMX: document.lm2:66525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66525)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_8f61b7318e3fdeca"></a>
@@ -509,7 +509,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XMLPAR
 
 Источник: [xmlparse.c:3066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3066) · [expat.h:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-976) · [Описание LMX: xlsxio_expat.lmx:80](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-80)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_c03f745c58a8484e"></a>
@@ -539,7 +539,7 @@ document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
 
 Источник: [expat.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-977) · [Адаптер LMX: document.lm2:66543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66543)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_1ad544854b5b006b"></a>
@@ -565,7 +565,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XMLPARSE
 
 Источник: [xmlparse.c:3043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3043) · [expat.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-973) · [Описание LMX: xlsxio_expat.lmx:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-82)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_34b7ef32abb4b031"></a>
@@ -615,7 +615,7 @@ document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
 
 Источник: [expat.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-974) · [Адаптер LMX: document.lm2:66543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66543) · [elements.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-109)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_73a8f7b613882994"></a>
@@ -665,7 +665,7 @@ document\markup\expat\XML_GetErrorCode(input_parser)
 
 Источник: [expat.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-950) · [Адаптер LMX: document.lm2:66493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66493) · [elements.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-110)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_11b025eec4a97283"></a>
@@ -693,7 +693,7 @@ document\markup\expat\XML_GetFeatureList()
 
 Источник: [expat.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1088) · [Адаптер LMX: document.lm2:67327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67327)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_85a480f05b1d394b"></a>
@@ -723,7 +723,7 @@ document\markup\expat\XML_GetIdAttributeIndex(input_parser)
 
 Источник: [expat.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-779) · [Адаптер LMX: document.lm2:66511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66511)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_bac70aff323f748c"></a>
@@ -751,7 +751,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI (
 
 Источник: [xmlparse.c:2998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2998) · [expat.h:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1003) · [Описание LMX: xlsxio_expat.lmx:90](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-90)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_dd8288bf54fed455"></a>
@@ -783,7 +783,7 @@ document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size
 
 Источник: [expat.h:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1005) · [Адаптер LMX: document.lm2:67230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67230)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_e4b7490eea144f01"></a>
@@ -812,7 +812,7 @@ document\markup\expat\XML_GetParsingStatus(input_parser input_status)
 
 Источник: [expat.h:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-868) · [Адаптер LMX: document.lm2:67168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67168)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_714bed509313ae45"></a>
@@ -844,7 +844,7 @@ document\markup\expat\XML_GetPropertyBool(input_parser input_property input_valu
 
 Источник: [expat.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1107) · [Адаптер LMX: document.lm2:67016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67016)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_10a19c4c3251c35f"></a>
@@ -876,7 +876,7 @@ document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_va
 
 Источник: [expat.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1110) · [Адаптер LMX: document.lm2:67030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67030)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_165a7bd9809470a1"></a>
@@ -908,7 +908,7 @@ document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_va
 
 Источник: [expat.h:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1113) · [Адаптер LMX: document.lm2:67044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67044)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_7ecae66ef4559ba7"></a>
@@ -951,7 +951,7 @@ int:
 
 Источник: [expat.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-770) · [Адаптер LMX: document.lm2:66511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66511)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_7704fc04908fea29"></a>
@@ -980,7 +980,7 @@ document\markup\expat\XML_MemFree(input_parser input_ptr)
 
 Источник: [expat.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1027) · [Адаптер LMX: document.lm2:67136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67136)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_d7a9b4b51bc49ae8"></a>
@@ -1005,7 +1005,7 @@ XMLPARSEAPI ( void * ) XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 ) XML_MemMalloc (
 
 Источник: [expat.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1020) · [Описание LMX: xlsxio_expat.lmx:99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-99)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_7bd378b9cde779d8"></a>
@@ -1031,7 +1031,7 @@ XMLPARSEAPI ( void * ) XML_ATTR_ALLOC_SIZE ( 3 ) XML_MemRealloc ( XML_Parser par
 
 Источник: [expat.h:1024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1024) · [Описание LMX: xlsxio_expat.lmx:100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-100)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_05824a9ffe42e3ee"></a>
@@ -1064,7 +1064,7 @@ document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
 
 Источник: [expat.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-786) · [Адаптер LMX: document.lm2:66932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66932)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 <a id="scenario-more_data_expat_events"></a>
 **Читать XML событиями Expat**
@@ -1129,7 +1129,7 @@ document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
 
 Источник: [expat.h:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-790) · [Адаптер LMX: document.lm2:66947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66947)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_0b4f821583baddb2"></a>
@@ -1161,7 +1161,7 @@ document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
 
 Источник: [expat.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-800) · [Адаптер LMX: document.lm2:67113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67113)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_49d7a904d935c5d9"></a>
@@ -1213,7 +1213,7 @@ document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
 
 Источник: [expat.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-804) · [Адаптер LMX: document.lm2:67256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67256) · [elements.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-107)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_4ee9f74c4d42665e"></a>
@@ -1263,7 +1263,7 @@ document\markup\expat\XML_ParserCreate(input_encoding)
 
 Источник: [expat.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:67345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67345) · [elements.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-77)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_86661bd30cfac284"></a>
@@ -1294,7 +1294,7 @@ document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator
 
 Источник: [expat.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-287) · [Адаптер LMX: document.lm2:67290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67290)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_62bc54b9f78c93c4"></a>
@@ -1326,7 +1326,7 @@ document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_na
 
 Источник: [expat.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:67304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67304)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_f0c0f3421de2450d"></a>
@@ -1374,7 +1374,7 @@ document\markup\expat\XML_ParserFree(input_parser)
 
 Источник: [expat.h:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1031) · [Адаптер LMX: document.lm2:66562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66562) · [elements.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-93)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_4d8855cb3ef63ed4"></a>
@@ -1405,7 +1405,7 @@ document\markup\expat\XML_ParserReset(input_parser input_encoding)
 
 Источник: [expat.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:67190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67190)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_fb0a37ff6a66a134"></a>
@@ -1435,7 +1435,7 @@ document\markup\expat\XML_ResumeParser(input_parser)
 
 Источник: [expat.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-853) · [Адаптер LMX: document.lm2:66502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66502)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_a767b61602670e98"></a>
@@ -1466,7 +1466,7 @@ document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_
 
 Источник: [expat.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1145) · [Адаптер LMX: document.lm2:67270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67270)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_2592bf059f378030"></a>
@@ -1497,7 +1497,7 @@ document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input
 
 Источник: [expat.h:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1140) · [Адаптер LMX: document.lm2:67072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67072)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_e8787e17092ed803"></a>
@@ -1526,7 +1526,7 @@ document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
 
 Источник: [expat.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-234) · [Адаптер LMX: document.lm2:66591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66591)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_aaffce21d516dc3e"></a>
@@ -1557,7 +1557,7 @@ document\markup\expat\XML_SetBase(input_parser input_base)
 
 Источник: [expat.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-758) · [Адаптер LMX: document.lm2:67179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67179)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_48901735b112caa2"></a>
@@ -1588,7 +1588,7 @@ document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(in
 
 Источник: [expat.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1135) · [Адаптер LMX: document.lm2:67270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67270)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_40989275a185221d"></a>
@@ -1619,7 +1619,7 @@ document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(i
 
 Источник: [expat.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1129) · [Адаптер LMX: document.lm2:67072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67072)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_728d60d2550eb950"></a>
@@ -1649,7 +1649,7 @@ document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_
 
 Источник: [expat.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-599) · [Адаптер LMX: document.lm2:66810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66810)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_c6799fae3f8c5fa1"></a>
@@ -1678,7 +1678,7 @@ document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
 
 Источник: [expat.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-589) · [Адаптер LMX: document.lm2:66638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66638)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_be0afb9d2301c46f"></a>
@@ -1707,7 +1707,7 @@ document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
 
 Источник: [expat.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-596) · [Адаптер LMX: document.lm2:66649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66649)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_dd25818782d71bf5"></a>
@@ -1736,7 +1736,7 @@ document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
 
 Источник: [expat.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-616) · [Адаптер LMX: document.lm2:66660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66660)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_1336f1937a8971c3"></a>
@@ -1765,7 +1765,7 @@ document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
 
 Источник: [expat.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-623) · [Адаптер LMX: document.lm2:66660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66660)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_7ebb3ba4a5a246bc"></a>
@@ -1795,7 +1795,7 @@ document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_e
 
 Источник: [expat.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-626) · [Адаптер LMX: document.lm2:66834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66834)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_3bfa2aea74fd02d2"></a>
@@ -1844,7 +1844,7 @@ document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
 
 Источник: [expat.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-219) · [Адаптер LMX: document.lm2:66677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66677) · [element_declarations.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-200)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_2e2aa41854eb3787"></a>
@@ -1894,7 +1894,7 @@ document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
 
 Источник: [expat.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-579) · [Адаптер LMX: document.lm2:66858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66858) · [elements.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-87)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_f6690b77df546973"></a>
@@ -1925,7 +1925,7 @@ document\markup\expat\XML_SetEncoding(input_parser input_encoding)
 
 Источник: [expat.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-718) · [Адаптер LMX: document.lm2:67202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67202)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_dee98d1c89ec874d"></a>
@@ -1954,7 +1954,7 @@ document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
 
 Источник: [expat.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-608) · [Адаптер LMX: document.lm2:66688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66688)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_a6c38536e31815c5"></a>
@@ -1983,7 +1983,7 @@ document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
 
 Источник: [expat.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-634) · [Адаптер LMX: document.lm2:66699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66699)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_0d0ec409060bdff5"></a>
@@ -2012,7 +2012,7 @@ document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
 
 Источник: [expat.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-586) · [Адаптер LMX: document.lm2:66710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66710)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_484ddf04e0aaf05d"></a>
@@ -2041,7 +2041,7 @@ document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
 
 Источник: [expat.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-653) · [Адаптер LMX: document.lm2:66721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66721)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_965075ee6f9785fd"></a>
@@ -2070,7 +2070,7 @@ document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
 
 Источник: [expat.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-396) · [Адаптер LMX: document.lm2:66732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66732)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_b25eff3919e44acf"></a>
@@ -2099,7 +2099,7 @@ document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler
 
 Источник: [expat.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-661) · [Адаптер LMX: document.lm2:66743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66743)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_1c22ae0285a72254"></a>
@@ -2128,7 +2128,7 @@ document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
 
 Источник: [expat.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-669) · [Адаптер LMX: document.lm2:67126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67126)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_e3adcb4782dc1a7e"></a>
@@ -2155,7 +2155,7 @@ XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI 
 
 Источник: [xmlparse.c:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2309) · [expat.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-934) · [Описание LMX: xlsxio_expat.lmx:136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_expat.lmx&lang=ru#line-136)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_b6cc821d0286eb16"></a>
@@ -2202,7 +2202,7 @@ ReadXMLSetHashSalt16Bytes:
 
 Источник: [expat.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-944) · [Адаптер LMX: document.lm2:66963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66963)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_b250b4e07ab4975a"></a>
@@ -2232,7 +2232,7 @@ document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input
 
 Источник: [expat.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-644) · [Адаптер LMX: document.lm2:66882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66882)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_efdc3dc869b1a84d"></a>
@@ -2261,7 +2261,7 @@ document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
 
 Источник: [expat.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-657) · [Адаптер LMX: document.lm2:66754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66754)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_ce7de13d8d9cda3a"></a>
@@ -2290,7 +2290,7 @@ document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
 
 Источник: [expat.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-641) · [Адаптер LMX: document.lm2:66766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66766)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_62c9b326f1331e78"></a>
@@ -2321,7 +2321,7 @@ document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
 
 Источник: [expat.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-921) · [Адаптер LMX: document.lm2:66975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66975)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_eabd178e02e3e11f"></a>
@@ -2350,7 +2350,7 @@ document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_han
 
 Источник: [expat.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-593) · [Адаптер LMX: document.lm2:66777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66777)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_f7993c84d3164ab8"></a>
@@ -2382,7 +2382,7 @@ document\markup\expat\XML_SetPropertyBool(input_parser input_property input_valu
 
 Источник: [expat.h:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1116) · [Адаптер LMX: document.lm2:66988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66988)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_47372c1b3b48b66b"></a>
@@ -2414,7 +2414,7 @@ document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_va
 
 Источник: [expat.h:1119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1119) · [Адаптер LMX: document.lm2:67002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67002)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_b64ff9a5959b8413"></a>
@@ -2446,7 +2446,7 @@ document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_va
 
 Источник: [expat.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1122) · [Адаптер LMX: document.lm2:67058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67058)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_8bf773e1af9d9c4d"></a>
@@ -2477,7 +2477,7 @@ document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
 
 Источник: [expat.h:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1151) · [Адаптер LMX: document.lm2:66602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66602)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_1eeb86dc0a90d0ba"></a>
@@ -2506,7 +2506,7 @@ document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
 
 Источник: [expat.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-702) · [Адаптер LMX: document.lm2:67091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67091)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_ffeabc04a4a77d5b"></a>
@@ -2535,7 +2535,7 @@ document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
 
 Источник: [expat.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-672) · [Адаптер LMX: document.lm2:66788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66788)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_08500afb4606471b"></a>
@@ -2564,7 +2564,7 @@ document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
 
 Источник: [expat.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-604) · [Адаптер LMX: document.lm2:66799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66799)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_854408799efbcc16"></a>
@@ -2593,7 +2593,7 @@ document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
 
 Источник: [expat.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-630) · [Адаптер LMX: document.lm2:66823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66823)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_28d1d33903a48ba3"></a>
@@ -2622,7 +2622,7 @@ document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
 
 Источник: [expat.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-583) · [Адаптер LMX: document.lm2:66847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66847)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_a8d752857e97365f"></a>
@@ -2651,7 +2651,7 @@ document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
 
 Источник: [expat.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-649) · [Адаптер LMX: document.lm2:66871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66871)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_ffa691af2a3a42cc"></a>
@@ -2681,7 +2681,7 @@ document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler i
 
 Источник: [expat.h:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-676) · [Адаптер LMX: document.lm2:66895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66895)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_5ea75af69220e706"></a>
@@ -2710,7 +2710,7 @@ document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handle
 
 Источник: [expat.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-637) · [Адаптер LMX: document.lm2:66909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66909)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_80fe0daacd35fea2"></a>
@@ -2759,7 +2759,7 @@ document\markup\expat\XML_SetUserData(input_parser input_userData)
 
 Источник: [expat.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-706) · [Адаптер LMX: document.lm2:67146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67146) · [elements.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-86)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_ef0ebe7d44df20aa"></a>
@@ -2788,7 +2788,7 @@ document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
 
 Источник: [expat.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-250) · [Адаптер LMX: document.lm2:66920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66920)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_0295af201fc02376"></a>
@@ -2839,7 +2839,7 @@ document\markup\expat\XML_StopParser(input_parser input_resumable)
 
 Источник: [expat.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-838) · [Адаптер LMX: document.lm2:66614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66614) · [element_declarations.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-185)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_b343026eaf45adf0"></a>
@@ -2870,7 +2870,7 @@ document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
 
 Источник: [expat.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-747) · [Адаптер LMX: document.lm2:66625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66625)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)
 
 
 <a id="method-capi_e8720628062353ae"></a>
@@ -2898,4 +2898,4 @@ document\markup\expat\XML_UseParserAsHandlerArg(input_parser)
 
 Источник: [expat.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-725) · [Адаптер LMX: document.lm2:66562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66562)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Expat](https://ru.wikipedia.org/wiki/Expat) · [Репозиторий: expat](https://github.com/libexpat/libexpat)
+[По теме: Как XML хранит document tree и выбирает нужные nodes](../../../../html/read.html?doc=html/reading/xml.ru.md&lang=ru)

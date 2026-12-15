@@ -62,7 +62,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8393bec132e885e2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_8393bec132e885e2"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61940)
 
@@ -89,7 +91,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5c226153d6de3468).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_5c226153d6de3468"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62257)
 
@@ -117,7 +121,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d8af7ab2f6a3d1dd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d8af7ab2f6a3d1dd"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L62732)
 
@@ -142,7 +148,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b9a749a3cfdd86f8).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_b9a749a3cfdd86f8"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L62200)
 
@@ -172,7 +180,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_54666ed822a6148a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_54666ed822a6148a"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L62208)
 
@@ -209,7 +219,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fc747a640127d44a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_fc747a640127d44a"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62738)
 
@@ -227,7 +239,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9ad7ae0db4d717ae).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_9ad7ae0db4d717ae"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62616)
 
@@ -261,7 +275,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9d8fb9ada012a8a9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_9d8fb9ada012a8a9"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62119)
 
@@ -293,7 +309,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_59fef8f394eab9e5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_59fef8f394eab9e5"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L61653)
 
@@ -316,7 +334,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_86a323297ca71ae4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: parser.h:67 (libhubbub: hubbub_parser_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-67) · [LMX adapter: document.lm2:61641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61641)
+  <a id="reading-method-capi_86a323297ca71ae4"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L61727)
 
@@ -351,7 +371,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_8d1840bcbefef2a3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: parser.h:70 (libhubbub: hubbub_parser_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-70) · [LMX adapter: document.lm2:61713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61713)
+  <a id="reading-method-capi_8d1840bcbefef2a3"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L61708)
 
@@ -371,7 +393,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_e2784a553a9c62f1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: parser.h:102 (libhubbub: hubbub_parser_read_charset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-102) · [LMX adapter: document.lm2:61699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61699)
+  <a id="reading-method-capi_e2784a553a9c62f1"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L61694)
 
@@ -391,7 +415,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_53e6c2b008cdd53d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: parser.h:73 (libhubbub: hubbub_parser_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-73) · [LMX adapter: document.lm2:61683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61683)
+  <a id="reading-method-capi_53e6c2b008cdd53d"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 ### Parsing documents and chunks
 
@@ -426,7 +452,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_11f1ae941b26a5e2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_11f1ae941b26a5e2"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62547)
 
@@ -453,7 +481,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ed04e8707b462b55).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_ed04e8707b462b55"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L62528)
 
@@ -483,7 +513,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bb909daa38e0818c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_bb909daa38e0818c"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L62488)
 
@@ -510,7 +542,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1b903145c34b1de2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_1b903145c34b1de2"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L62570)
 
@@ -537,7 +571,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_31f4aada4be6f0d2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_31f4aada4be6f0d2"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L62509)
 
@@ -564,7 +600,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e8940987c859ecda).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_e8940987c859ecda"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L62186)
 
@@ -602,7 +640,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_672df058f269aa56).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_672df058f269aa56"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62133)
 
@@ -631,7 +671,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_81286061657f6dc4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_81286061657f6dc4"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62723)
 
@@ -651,7 +693,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ad5b75884791da72).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_ad5b75884791da72"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L62711)
 
@@ -676,7 +720,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1dd78901faf0e1aa).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_1dd78901faf0e1aa"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L61878)
 
@@ -708,7 +754,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_63fb2f2c9da20a24).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_63fb2f2c9da20a24"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62150)
 
@@ -735,7 +783,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_87eccb35e77d2c9f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_87eccb35e77d2c9f"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L62025)
 
@@ -765,7 +815,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c3bd21c478838235).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c3bd21c478838235"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L61906)
 
@@ -792,7 +844,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_34acf63c3ecc1941).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_34acf63c3ecc1941"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L62591)
 
@@ -819,7 +873,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e7a3144acdb46a0d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_e7a3144acdb46a0d"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L61960)
 
@@ -846,7 +902,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8de8fd71e53ca73c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_8de8fd71e53ca73c"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62169)
 
@@ -874,7 +932,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4bb4b6c3b7f9c1d9).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_4bb4b6c3b7f9c1d9"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L61925)
 
@@ -902,7 +962,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a7c7622ba7fcaac8).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_a7c7622ba7fcaac8"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L61720)
 
@@ -922,7 +984,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_4cd886a8d69706ad).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: parser.h:99 (libhubbub: hubbub_parser_completed)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-99) · [LMX adapter: document.lm2:61713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61713)
+  <a id="reading-method-capi_4cd886a8d69706ad"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L61669)
 
@@ -959,7 +1023,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_08a5921e4bfab31c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: parser.h:96 (libhubbub: hubbub_parser_insert_chunk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-96) · [LMX adapter: document.lm2:61658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61658)
+  <a id="reading-method-capi_08a5921e4bfab31c"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L61678)
 
@@ -986,7 +1052,9 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_23415260c32947c8).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: parser.h:79 (libhubbub: hubbub_parser_parse_chunk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=en#line-79) · [LMX adapter: document.lm2:61658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61658)
+  <a id="reading-method-capi_23415260c32947c8"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
   <a id="scenario-more_data_hubbub_chunks"></a>
   **Parse an HTML entity across a chunk boundary**
@@ -1066,7 +1134,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d290060082c8b3e9).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d290060082c8b3e9"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L62347)
 
@@ -1093,7 +1163,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f853e8ad985646c8).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_f853e8ad985646c8"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L62086)
 
@@ -1109,7 +1181,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f28a22cf311da822).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_f28a22cf311da822"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L62629)
 
@@ -1125,7 +1199,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b25acf0a3821f4ab).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_b25acf0a3821f4ab"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L62299)
 
@@ -1155,7 +1231,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0c524fcd50efe970).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_0c524fcd50efe970"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L62679)
 
@@ -1184,7 +1262,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_16d58fa24bc5d4dd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_16d58fa24bc5d4dd"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L62762)
 
@@ -1225,7 +1305,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2e79d9d41fda12bb).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_2e79d9d41fda12bb"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L61890)
 
@@ -1252,7 +1334,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4468d0dba82a2fb5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_4468d0dba82a2fb5"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L62606)
 
@@ -1277,7 +1361,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_051ff4681a148e3e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_051ff4681a148e3e"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L62394)
 
@@ -1304,7 +1390,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_db9c43b7f028951b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_db9c43b7f028951b"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L62668)
 
@@ -1331,7 +1419,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c0b2f5e39c4f7b3b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c0b2f5e39c4f7b3b"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L62407)
 
@@ -1347,7 +1437,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5eb083bf48cb1e56).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_5eb083bf48cb1e56"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L62701)
 
@@ -1363,7 +1455,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eb45d178916ffdae).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_eb45d178916ffdae"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L62221)
 
@@ -1379,7 +1473,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e1b998525c62ee99).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_e1b998525c62ee99"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L62690)
 
@@ -1406,7 +1502,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_34f49b53634b8f84).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_34f49b53634b8f84"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L62277)
 
@@ -1436,7 +1534,9 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5c11e7de2ea85a2a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_5c11e7de2ea85a2a"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 <a id="purpose-serialization"></a>
 ## HTML output
@@ -1462,7 +1562,9 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c731cf166741cf73).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c731cf166741cf73"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62421)
 
@@ -1478,7 +1580,9 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_efccc1b94bd67996).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_efccc1b94bd67996"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L62039)
 
@@ -1514,7 +1618,9 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3a5bf4c89e476eb2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_3a5bf4c89e476eb2"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L62362)
 
@@ -1532,7 +1638,9 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_32961f78c865db65).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_32961f78c865db65"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L62379)
 
@@ -1560,7 +1668,9 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12cfd49e6d4a9b15).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_12cfd49e6d4a9b15"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L62315)
 
@@ -1580,7 +1690,9 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3af4115cfda5bbee).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_3af4115cfda5bbee"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L62054)
 
@@ -1598,7 +1710,9 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_14ee6c5bfc4105f4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_14ee6c5bfc4105f4"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62072)
 
@@ -1614,7 +1728,9 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c3d54f6a39afe1df).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c3d54f6a39afe1df"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62471)
 
@@ -1630,7 +1746,9 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bca5c497b46a5686).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_bca5c497b46a5686"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62453)
 
@@ -1646,7 +1764,9 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8b4eb78c9f6bff90).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_8b4eb78c9f6bff90"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L61974)
 
@@ -1690,7 +1810,9 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ed6778065df8e8b0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_ed6778065df8e8b0"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L61990)
 
@@ -1719,7 +1841,9 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d0119b3a4c861ae0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d0119b3a4c861ae0"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62008)
 
@@ -1753,7 +1877,9 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_59a27fc74244c192).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_59a27fc74244c192"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 <a id="purpose-tree"></a>
 ## Tree, elements and properties
@@ -1787,7 +1913,9 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3037e19b85c044a6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_3037e19b85c044a6"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62750)
 
@@ -1828,7 +1956,9 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_988e44ca2edb0836).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_988e44ca2edb0836"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L62661)
 
@@ -1855,7 +1985,9 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_30d6fec7ef74dd90).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_30d6fec7ef74dd90"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L62642)
 
@@ -1875,7 +2007,9 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ae9c41d03439067e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_ae9c41d03439067e"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L62650)
 
@@ -1895,7 +2029,9 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_768c5290e505c981).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_768c5290e505c981"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62330)
 
@@ -1923,7 +2059,9 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1889663e66243c7c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_1889663e66243c7c"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\html\hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L61636)
 
@@ -1950,6 +2088,8 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_17cca74c4d6d4e21).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: errors.h:35 (libhubbub: hubbub_error_to_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Ferrors.h&lang=en#line-35) · [LMX adapter: document.lm2:61629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-61629)
+  <a id="reading-method-capi_17cca74c4d6d4e21"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

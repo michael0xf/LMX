@@ -1,0 +1,12 @@
+{
+  "status": "SCOPED_READING_METADATA_PASS",
+  "compact_files": 518,
+  "full_help_files": 362,
+  "full_help_hashes_changed_from_retained_render": 362,
+  "projection_inputs_checked": 12,
+  "generated_file_hashes_checked": 573,
+  "translation_output_hashes_checked": 365,
+  "binding_contracts": "UNCHANGED",
+  "historical_source_scans": "NOT_RERUN",
+  "ordinary_full_render_check": "NOT_CLAIMED"
+}

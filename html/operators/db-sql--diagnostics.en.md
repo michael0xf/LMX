@@ -52,7 +52,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c6fb27c4eff24317).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelErrorMessage](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_c6fb27c4eff24317"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQcancelStatus`](../../docs/core_catalog/bindings/db.lm2#L23631)
 
@@ -77,7 +79,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_977960365a229020).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelStatus](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_977960365a229020"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQerrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23752)
 
@@ -113,7 +117,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_54127c46fd5b2190).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQerrorMessage](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_54127c46fd5b2190"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQpipelineStatus`](../../docs/core_catalog/bindings/db.lm2#L23679)
 
@@ -129,7 +135,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a1726c6d25f486d3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQpipelineStatus](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_a1726c6d25f486d3"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQresStatus`](../../docs/core_catalog/bindings/db.lm2#L21764)
 
@@ -145,7 +153,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_531a7731b7f2a7e5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_531a7731b7f2a7e5"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsetErrorContextVisibility`](../../docs/core_catalog/bindings/db.lm2#L22135)
 
@@ -163,7 +173,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d6ef48a0451aaa70).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetErrorContextVisibility](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_d6ef48a0451aaa70"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsetErrorVerbosity`](../../docs/core_catalog/bindings/db.lm2#L22180)
 
@@ -181,7 +193,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_07be57f94f2e4840).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetErrorVerbosity](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_07be57f94f2e4840"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsetNoticeProcessor`](../../docs/core_catalog/bindings/db.lm2#L22194)
 
@@ -197,7 +211,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9d0efff01db42379).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetNoticeProcessor](https://www.postgresql.org/docs/18/libpq-notice-processing.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_9d0efff01db42379"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsetNoticeReceiver`](../../docs/core_catalog/bindings/db.lm2#L22209)
 
@@ -215,7 +231,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7052b33d44523309).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetNoticeReceiver](https://www.postgresql.org/docs/18/libpq-notice-processing.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_7052b33d44523309"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\dbd_error`](../../docs/core_catalog/bindings/db.lm2#L21102)
 
@@ -236,7 +254,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3deef951a4aaabff).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_3deef951a4aaabff"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\errcode`](../../docs/core_catalog/bindings/db.lm2#L28549)
 
@@ -285,7 +305,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3a41c2c7a2bb8ef4).
 
-  **Further reading:** [DevDocs: sqlite3_errcode](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_errcode](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_3a41c2c7a2bb8ef4"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\errmsg`](../../docs/core_catalog/bindings/db.lm2#L28337)
 
@@ -303,7 +325,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_47f0e635e097b535).
 
-  **Further reading:** [DevDocs: sqlite3_errmsg](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_errmsg](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_47f0e635e097b535"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\errmsg16`](../../docs/core_catalog/bindings/db.lm2#L28348)
 
@@ -321,7 +345,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d3234185f038b2b5).
 
-  **Further reading:** [DevDocs: sqlite3_errmsg16](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_errmsg16](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_d3234185f038b2b5"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\error_offset`](../../docs/core_catalog/bindings/db.lm2#L28556)
 
@@ -339,7 +365,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f81c9edd8e5ea845).
 
-  **Further reading:** [DevDocs: sqlite3_error_offset](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_error_offset](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f81c9edd8e5ea845"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\errstr`](../../docs/core_catalog/bindings/db.lm2#L24384)
 
@@ -369,7 +397,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bc0dd4055d49cc95).
 
-  **Further reading:** [DevDocs: sqlite3_errstr](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_errstr](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_bc0dd4055d49cc95"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\extended_errcode`](../../docs/core_catalog/bindings/db.lm2#L28562)
 
@@ -385,7 +415,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_185486f46934c531).
 
-  **Further reading:** [DevDocs: sqlite3_extended_errcode](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_extended_errcode](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_185486f46934c531"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\set_errmsg`](../../docs/core_catalog/bindings/db.lm2#L26479)
 
@@ -424,7 +456,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_203900cc7807ae42).
 
-  **Further reading:** [DevDocs: sqlite3_set_errmsg](https://devdocs.io/sqlite/c3ref/set_errmsg) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_errmsg](https://www.sqlite.org/c3ref/set_errmsg.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_203900cc7807ae42"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\status`](../../docs/core_catalog/bindings/db.lm2#L24665)
 
@@ -459,7 +493,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_38a71dea6fe37e55).
 
-  **Further reading:** [DevDocs: sqlite3_status](https://devdocs.io/sqlite/c3ref/status) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_status](https://www.sqlite.org/c3ref/status.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_38a71dea6fe37e55"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\status64`](../../docs/core_catalog/bindings/db.lm2#L24681)
 
@@ -477,7 +513,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4bdc0b2d47500fa6).
 
-  **Further reading:** [DevDocs: sqlite3_status64](https://devdocs.io/sqlite/c3ref/status) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_status64](https://www.sqlite.org/c3ref/status.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_4bdc0b2d47500fa6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\str_errcode`](../../docs/core_catalog/bindings/db.lm2#L29068)
 
@@ -512,7 +550,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_64b99ade2e223050).
 
-  **Further reading:** [DevDocs: sqlite3_str_errcode](https://devdocs.io/sqlite/c3ref/str_errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_errcode](https://www.sqlite.org/c3ref/str_errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_64b99ade2e223050"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 ### Cancellation and query completion
 
@@ -562,7 +602,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fa9c4e69f0a819e8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_fa9c4e69f0a819e8"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQcancelBlocking`](../../docs/core_catalog/bindings/db.lm2#L23357)
 
@@ -590,7 +632,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_70eae5f8c63379e6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelBlocking](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_70eae5f8c63379e6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQcancelCreate`](../../docs/core_catalog/bindings/db.lm2#L23532)
 
@@ -621,7 +665,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9f97df9e67db915e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelCreate](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_9f97df9e67db915e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQcancelFinish`](../../docs/core_catalog/bindings/db.lm2#L23372)
 
@@ -646,7 +692,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3e0829bd7543e63f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelFinish](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_3e0829bd7543e63f"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQcancelPoll`](../../docs/core_catalog/bindings/db.lm2#L23347)
 
@@ -673,7 +721,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8994332913ba2743).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelPoll](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_8994332913ba2743"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQcancelSocket`](../../docs/core_catalog/bindings/db.lm2#L23641)
 
@@ -698,7 +748,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4968037a8dbc9cbd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelSocket](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_4968037a8dbc9cbd"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQcancelStart`](../../docs/core_catalog/bindings/db.lm2#L23363)
 
@@ -726,7 +778,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fa5e0b3a6fa019d3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelStart](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_fa5e0b3a6fa019d3"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQconsumeInput`](../../docs/core_catalog/bindings/db.lm2#L23414)
 
@@ -764,7 +818,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_821206aeb06f01c3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconsumeInput](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_821206aeb06f01c3"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQflush`](../../docs/core_catalog/bindings/db.lm2#L23440)
 
@@ -789,7 +845,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_ce7407ccb78bc59e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQflush](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_ce7407ccb78bc59e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQfreeCancel`](../../docs/core_catalog/bindings/db.lm2#L23336)
 
@@ -814,7 +872,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_36b664606c5510c8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfreeCancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_36b664606c5510c8"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQrequestCancel`](../../docs/core_catalog/bindings/db.lm2#L23464)
 
@@ -848,7 +908,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_24f9f58d02f19d73).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQrequestCancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_24f9f58d02f19d73"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsendFlushRequest`](../../docs/core_catalog/bindings/db.lm2#L23477)
 
@@ -866,7 +928,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_dc3d7031404d37d9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendFlushRequest](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_dc3d7031404d37d9"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\interrupt`](../../docs/core_catalog/bindings/db.lm2#L28535)
 
@@ -905,7 +969,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e23d23fe7429275d).
 
-  **Further reading:** [DevDocs: sqlite3_interrupt](https://devdocs.io/sqlite/c3ref/interrupt) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_interrupt](https://www.sqlite.org/c3ref/interrupt.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_e23d23fe7429275d"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\is_interrupted`](../../docs/core_catalog/bindings/db.lm2#L28415)
 
@@ -936,7 +1002,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f89fc10dad26500b).
 
-  **Further reading:** [DevDocs: sqlite3_is_interrupted](https://devdocs.io/sqlite/c3ref/interrupt) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_is_interrupted](https://www.sqlite.org/c3ref/interrupt.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f89fc10dad26500b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 ### Memory and allocators
 
@@ -990,7 +1058,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_0deeb3a8e58729c6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfreemem](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_0deeb3a8e58729c6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\free`](../../docs/core_catalog/bindings/db.lm2#L28274)
 
@@ -1008,7 +1078,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5fa4c9e1cc5ba41b).
 
-  **Further reading:** [DevDocs: sqlite3_free](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_free](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_5fa4c9e1cc5ba41b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\free_table`](../../docs/core_catalog/bindings/db.lm2#L28298)
 
@@ -1024,7 +1096,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0008331f4a3a97e8).
 
-  **Further reading:** [DevDocs: sqlite3_free_table](https://devdocs.io/sqlite/c3ref/free_table) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_free_table](https://www.sqlite.org/c3ref/free_table.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_0008331f4a3a97e8"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\malloc`](../../docs/core_catalog/bindings/db.lm2#L24397)
 
@@ -1075,7 +1149,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_05fedbb2254059fa).
 
-  **Further reading:** [DevDocs: sqlite3_malloc](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_malloc](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_05fedbb2254059fa"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\malloc64`](../../docs/core_catalog/bindings/db.lm2#L29366)
 
@@ -1091,7 +1167,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_956c26367beba6a0).
 
-  **Further reading:** [DevDocs: sqlite3_malloc64](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_malloc64](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_956c26367beba6a0"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\memory_alarm`](../../docs/core_catalog/bindings/db.lm2#L28062)
 
@@ -1107,7 +1185,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4f3044ac5f1062a1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_4f3044ac5f1062a1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\memory_highwater`](../../docs/core_catalog/bindings/db.lm2#L24421)
 
@@ -1140,7 +1220,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0b8d7127c8a2e91e).
 
-  **Further reading:** [DevDocs: sqlite3_memory_highwater](https://devdocs.io/sqlite/c3ref/memory_highwater) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_memory_highwater](https://www.sqlite.org/c3ref/memory_highwater.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_0b8d7127c8a2e91e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\memory_used`](../../docs/core_catalog/bindings/db.lm2#L28238)
 
@@ -1173,7 +1255,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_18e4c749ed01b616).
 
-  **Further reading:** [DevDocs: sqlite3_memory_used](https://devdocs.io/sqlite/c3ref/memory_highwater) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_memory_used](https://www.sqlite.org/c3ref/memory_highwater.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_18e4c749ed01b616"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\mprintf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4f38b9ae2f16c987)
 
@@ -1206,7 +1290,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4f38b9ae2f16c987).
 
-  **Further reading:** [DevDocs: sqlite3_mprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_4f38b9ae2f16c987"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\mutex_alloc`](../../docs/core_catalog/bindings/db.lm2#L24410)
 
@@ -1278,7 +1364,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_07e943bfa74782ac).
 
-  **Further reading:** [DevDocs: sqlite3_mutex_alloc](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_alloc](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_07e943bfa74782ac"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\mutex_free`](../../docs/core_catalog/bindings/db.lm2#L28769)
 
@@ -1296,7 +1384,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d944ff9d9ec14f13).
 
-  **Further reading:** [DevDocs: sqlite3_mutex_free](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_free](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_d944ff9d9ec14f13"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\realloc`](../../docs/core_catalog/bindings/db.lm2#L24695)
 
@@ -1314,7 +1404,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5f9bd8c04dbb2111).
 
-  **Further reading:** [DevDocs: sqlite3_realloc](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_realloc](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_5f9bd8c04dbb2111"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\realloc64`](../../docs/core_catalog/bindings/db.lm2#L24707)
 
@@ -1330,7 +1422,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_26a3861a95beba40).
 
-  **Further reading:** [DevDocs: sqlite3_realloc64](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_realloc64](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_26a3861a95beba40"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\release_memory`](../../docs/core_catalog/bindings/db.lm2#L24364)
 
@@ -1363,7 +1457,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6078821d134b391c).
 
-  **Further reading:** [DevDocs: sqlite3_release_memory](https://devdocs.io/sqlite/c3ref/release_memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_release_memory](https://www.sqlite.org/c3ref/release_memory.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_6078821d134b391c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\snprintf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_24d6f413dadf776f)
 
@@ -1375,7 +1471,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_24d6f413dadf776f).
 
-  **Further reading:** [DevDocs: sqlite3_snprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_24d6f413dadf776f"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\str_free`](../../docs/core_catalog/bindings/db.lm2#L29102)
 
@@ -1393,7 +1491,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_67e7d477d35c9e83).
 
-  **Further reading:** [DevDocs: sqlite3_str_free](https://devdocs.io/sqlite/c3ref/str_finish) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_free](https://www.sqlite.org/c3ref/str_finish.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_67e7d477d35c9e83"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\vmprintf`](../../docs/core_catalog/bindings/db.lm2#L24526)
 
@@ -1411,7 +1511,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7a3c58c033aa14f8).
 
-  **Further reading:** [DevDocs: sqlite3_vmprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vmprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_7a3c58c033aa14f8"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L24646)
 
@@ -1429,7 +1531,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_118ed25e2588b8df).
 
-  **Further reading:** [DevDocs: sqlite3_vsnprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vsnprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_118ed25e2588b8df"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 ### File subsystem and synchronization
 
@@ -1470,7 +1574,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7a475eb64559b47d).
 
-  **Further reading:** [DevDocs: sqlite3_file_control](https://devdocs.io/sqlite/c3ref/file_control) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_file_control](https://www.sqlite.org/c3ref/file_control.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_7a475eb64559b47d"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\mutex_enter`](../../docs/core_catalog/bindings/db.lm2#L28763)
 
@@ -1488,7 +1594,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_525e7e1d3ff5956c).
 
-  **Further reading:** [DevDocs: sqlite3_mutex_enter](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_enter](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_525e7e1d3ff5956c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\mutex_held`](../../docs/core_catalog/bindings/db.lm2#L28742)
 
@@ -1527,7 +1635,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_33262f6be9ec88ef).
 
-  **Further reading:** [DevDocs: sqlite3_mutex_held](https://devdocs.io/sqlite/c3ref/mutex_held) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_held](https://www.sqlite.org/c3ref/mutex_held.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_33262f6be9ec88ef"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\mutex_leave`](../../docs/core_catalog/bindings/db.lm2#L28777)
 
@@ -1545,7 +1655,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4c739c9ac7f9538e).
 
-  **Further reading:** [DevDocs: sqlite3_mutex_leave](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_leave](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_4c739c9ac7f9538e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\mutex_notheld`](../../docs/core_catalog/bindings/db.lm2#L28747)
 
@@ -1561,7 +1673,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f43ff774c78bd957).
 
-  **Further reading:** [DevDocs: sqlite3_mutex_notheld](https://devdocs.io/sqlite/c3ref/mutex_held) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_notheld](https://www.sqlite.org/c3ref/mutex_held.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f43ff774c78bd957"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\mutex_try`](../../docs/core_catalog/bindings/db.lm2#L28754)
 
@@ -1592,7 +1706,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9ef1e98e3456d537).
 
-  **Further reading:** [DevDocs: sqlite3_mutex_try](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_try](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_9ef1e98e3456d537"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sleep`](../../docs/core_catalog/bindings/db.lm2#L24373)
 
@@ -1627,7 +1743,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b45cd7caf11ab39b).
 
-  **Further reading:** [DevDocs: sqlite3_sleep](https://devdocs.io/sqlite/c3ref/sleep) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_sleep](https://www.sqlite.org/c3ref/sleep.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_b45cd7caf11ab39b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 ### Preparing, describing and executing queries
 
@@ -1665,7 +1783,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_32b4f45076d1bcd4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQdescribePortal](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_32b4f45076d1bcd4"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQfn`](../../docs/core_catalog/bindings/db.lm2#L22813)
 
@@ -1701,7 +1821,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1ed84f44e7849762).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfn](https://www.postgresql.org/docs/18/libpq-fastpath.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_1ed84f44e7849762"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsendDescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22277)
 
@@ -1735,7 +1857,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5769a7bbf6a50c23).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendDescribePortal](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_5769a7bbf6a50c23"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\dbd_pbquery`](../../docs/core_catalog/bindings/db.lm2#L21328)
 
@@ -1755,7 +1879,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4da9dde6840d4781).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_4da9dde6840d4781"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_pbselect`](../../docs/core_catalog/bindings/db.lm2#L21370)
 
@@ -1775,7 +1901,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6758ed56751e4344).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_6758ed56751e4344"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_pvbquery`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6de3d6ed4849493a)
 
@@ -1798,7 +1926,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6de3d6ed4849493a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_6de3d6ed4849493a"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_pvbselect`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c66a9a5a109a231a)
 
@@ -1821,7 +1951,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_c66a9a5a109a231a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_c66a9a5a109a231a"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_pvquery`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6be10522cff7f7dd)
 
@@ -1844,7 +1976,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6be10522cff7f7dd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_6be10522cff7f7dd"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_pvselect`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_dad671ab628af7bd)
 
@@ -1867,7 +2001,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_dad671ab628af7bd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_dad671ab628af7bd"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_select`](../../docs/core_catalog/bindings/db.lm2#L21393)
 
@@ -1887,7 +2023,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_62a68b8865d915f3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_62a68b8865d915f3"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\complete`](../../docs/core_catalog/bindings/db.lm2#L24249)
 
@@ -1928,7 +2066,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a5057cd117b3f1fc).
 
-  **Further reading:** [DevDocs: sqlite3_complete](https://devdocs.io/sqlite/c3ref/complete) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_complete](https://www.sqlite.org/c3ref/complete.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_a5057cd117b3f1fc"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\complete16`](../../docs/core_catalog/bindings/db.lm2#L24320)
 
@@ -1946,7 +2086,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_45f24887f6ed43a0).
 
-  **Further reading:** [DevDocs: sqlite3_complete16](https://devdocs.io/sqlite/c3ref/complete) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_complete16](https://www.sqlite.org/c3ref/complete.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_45f24887f6ed43a0"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\expanded_sql`](../../docs/core_catalog/bindings/db.lm2#L29055)
 
@@ -1964,7 +2106,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_feeaf216fc5af292).
 
-  **Further reading:** [DevDocs: sqlite3_expanded_sql](https://devdocs.io/sqlite/c3ref/expanded_sql) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_expanded_sql](https://www.sqlite.org/c3ref/expanded_sql.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_feeaf216fc5af292"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\expired`](../../docs/core_catalog/bindings/db.lm2#L28911)
 
@@ -1982,7 +2126,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9ef8928b7940590f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_9ef8928b7940590f"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\get_table`](../../docs/core_catalog/bindings/db.lm2#L25705)
 
@@ -2031,7 +2177,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5e720f9210298225).
 
-  **Further reading:** [DevDocs: sqlite3_get_table](https://devdocs.io/sqlite/c3ref/free_table) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_get_table](https://www.sqlite.org/c3ref/free_table.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_5e720f9210298225"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\incomplete`](../../docs/core_catalog/bindings/db.lm2#L24262)
 
@@ -2056,7 +2204,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bf38139f7645ccb5).
 
-  **Further reading:** [DevDocs: sqlite3_incomplete](https://devdocs.io/sqlite/c3ref/complete) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_incomplete](https://www.sqlite.org/c3ref/complete.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_bf38139f7645ccb5"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\normalized_sql`](../../docs/core_catalog/bindings/db.lm2#L28968)
 
@@ -2074,7 +2224,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9915dad03d3c7fbb).
 
-  **Further reading:** [DevDocs: sqlite3_normalized_sql](https://devdocs.io/sqlite/c3ref/expanded_sql) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_normalized_sql](https://www.sqlite.org/c3ref/expanded_sql.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_9915dad03d3c7fbb"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sql`](../../docs/core_catalog/bindings/db.lm2#L28978)
 
@@ -2113,7 +2265,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_63ca093592dff3fb).
 
-  **Further reading:** [DevDocs: sqlite3_sql](https://devdocs.io/sqlite/c3ref/expanded_sql) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_sql](https://www.sqlite.org/c3ref/expanded_sql.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_63ca093592dff3fb"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 ### String buffers, encodings and output
 
@@ -2138,7 +2292,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_edd8067cef09edd5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_edd8067cef09edd5"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQdsplen`](../../docs/core_catalog/bindings/db.lm2#L21951)
 
@@ -2164,7 +2320,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_05556c4ba271a7d9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_05556c4ba271a7d9"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQenv2encoding`](../../docs/core_catalog/bindings/db.lm2#L23275)
 
@@ -2189,7 +2347,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_420d04f9146dce18).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_420d04f9146dce18"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQmblen`](../../docs/core_catalog/bindings/db.lm2#L21958)
 
@@ -2216,7 +2376,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_167abcbd36f69441).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_167abcbd36f69441"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQmblenBounded`](../../docs/core_catalog/bindings/db.lm2#L21965)
 
@@ -2243,7 +2405,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4f8444466ea33269).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_4f8444466ea33269"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQprint`](../../docs/core_catalog/bindings/db.lm2#L22039)
 
@@ -2278,7 +2442,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2014a73354f65f9c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQprint](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_2014a73354f65f9c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQprintTuples`](../../docs/core_catalog/bindings/db.lm2#L23248)
 
@@ -2294,7 +2460,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_de477fb6bc7fe76f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_de477fb6bc7fe76f"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\pg_char_to_encoding`](../../docs/core_catalog/bindings/db.lm2#L21824)
 
@@ -2321,7 +2489,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_b00b64568a124534).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_b00b64568a124534"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\pg_encoding_to_char`](../../docs/core_catalog/bindings/db.lm2#L21889)
 
@@ -2337,7 +2507,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8efc0e1eb3dfa629).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_8efc0e1eb3dfa629"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\pg_valid_server_encoding_id`](../../docs/core_catalog/bindings/db.lm2#L21880)
 
@@ -2353,7 +2525,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3db551cead9666fa).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_3db551cead9666fa"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\str_append`](../../docs/core_catalog/bindings/db.lm2#L27873)
 
@@ -2371,7 +2545,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ad943f5f079f01b0).
 
-  **Further reading:** [DevDocs: sqlite3_str_append](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_append](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ad943f5f079f01b0"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\str_appendall`](../../docs/core_catalog/bindings/db.lm2#L27858)
 
@@ -2389,7 +2565,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1dc886e4920d8459).
 
-  **Further reading:** [DevDocs: sqlite3_str_appendall](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_appendall](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_1dc886e4920d8459"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\str_appendchar`](../../docs/core_catalog/bindings/db.lm2#L27912)
 
@@ -2407,7 +2585,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9cd9a5b19e181814).
 
-  **Further reading:** [DevDocs: sqlite3_str_appendchar](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_appendchar](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_9cd9a5b19e181814"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\str_appendf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_06b177fcd89cf251)
 
@@ -2444,7 +2624,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_06b177fcd89cf251).
 
-  **Further reading:** [DevDocs: sqlite3_str_appendf](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_appendf](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_06b177fcd89cf251"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\str_finish`](../../docs/core_catalog/bindings/db.lm2#L29087)
 
@@ -2475,7 +2657,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_dbb08f54fc5762e7).
 
-  **Further reading:** [DevDocs: sqlite3_str_finish](https://devdocs.io/sqlite/c3ref/str_finish) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_finish](https://www.sqlite.org/c3ref/str_finish.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_dbb08f54fc5762e7"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\str_length`](../../docs/core_catalog/bindings/db.lm2#L29074)
 
@@ -2504,7 +2688,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3608b178d2c569a1).
 
-  **Further reading:** [DevDocs: sqlite3_str_length](https://devdocs.io/sqlite/c3ref/str_errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_length](https://www.sqlite.org/c3ref/str_errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_3608b178d2c569a1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\str_new`](../../docs/core_catalog/bindings/db.lm2#L28495)
 
@@ -2537,7 +2723,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7f65c1ee63409164).
 
-  **Further reading:** [DevDocs: sqlite3_str_new](https://devdocs.io/sqlite/c3ref/str_new) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_new](https://www.sqlite.org/c3ref/str_new.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_7f65c1ee63409164"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\str_truncate`](../../docs/core_catalog/bindings/db.lm2#L27898)
 
@@ -2555,7 +2743,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ee1d2526dd9feec2).
 
-  **Further reading:** [DevDocs: sqlite3_str_truncate](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_truncate](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ee1d2526dd9feec2"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\str_vappendf`](../../docs/core_catalog/bindings/db.lm2#L27886)
 
@@ -2571,7 +2761,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_641e25bec56e7658).
 
-  **Further reading:** [DevDocs: sqlite3_str_vappendf](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_vappendf](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_641e25bec56e7658"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\strglob`](../../docs/core_catalog/bindings/db.lm2#L24273)
 
@@ -2613,7 +2805,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_20ad0f89442680c7).
 
-  **Further reading:** [DevDocs: sqlite3_strglob](https://devdocs.io/sqlite/c3ref/strglob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_strglob](https://www.sqlite.org/c3ref/strglob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_20ad0f89442680c7"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\stricmp`](../../docs/core_catalog/bindings/db.lm2#L24222)
 
@@ -2649,7 +2843,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3e40f2f0ada8ddf6).
 
-  **Further reading:** [DevDocs: sqlite3_stricmp](https://devdocs.io/sqlite/c3ref/stricmp) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stricmp](https://www.sqlite.org/c3ref/stricmp.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_3e40f2f0ada8ddf6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\strlike`](../../docs/core_catalog/bindings/db.lm2#L24468)
 
@@ -2697,7 +2893,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ea04d06b8b29dfa3).
 
-  **Further reading:** [DevDocs: sqlite3_strlike](https://devdocs.io/sqlite/c3ref/strlike) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_strlike](https://www.sqlite.org/c3ref/strlike.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ea04d06b8b29dfa3"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\strnicmp`](../../docs/core_catalog/bindings/db.lm2#L24454)
 
@@ -2713,7 +2911,9 @@ Read error codes and messages from the object that performed the operation. Quer
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2841b43ff93c2bf7).
 
-  **Further reading:** [DevDocs: sqlite3_strnicmp](https://devdocs.io/sqlite/c3ref/stricmp) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_strnicmp](https://www.sqlite.org/c3ref/stricmp.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_2841b43ff93c2bf7"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 <a id="example-capi_167abcbd36f69441"></a>
 #### LMX example · `PQmblen`
@@ -2759,7 +2959,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fa7bfa6a51611c31).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_fa7bfa6a51611c31"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQinstanceData`](../../docs/core_catalog/bindings/db.lm2#L23032)
 
@@ -2784,7 +2986,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_93f307338fee5218).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQinstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_93f307338fee5218"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQnotifies`](../../docs/core_catalog/bindings/db.lm2#L23542)
 
@@ -2851,7 +3055,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1c54b57dc0028e9e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQnotifies](https://www.postgresql.org/docs/18/libpq-notify.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_1c54b57dc0028e9e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQregisterEventProc`](../../docs/core_catalog/bindings/db.lm2#L22152)
 
@@ -2891,7 +3097,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a6ab7031e747b0a8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQregisterEventProc](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_a6ab7031e747b0a8"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21774)
 
@@ -2907,7 +3115,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4862c38c91fee26c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetAuthDataHook](https://www.postgresql.org/docs/18/libpq-oauth.html#LIBPQ-OAUTH-AUTHDATA-HOOKS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_4862c38c91fee26c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22167)
 
@@ -2933,7 +3143,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_dae8f0e0d686e8d4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetInstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_dae8f0e0d686e8d4"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsetTraceFlags`](../../docs/core_catalog/bindings/db.lm2#L22697)
 
@@ -2958,7 +3170,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1c5cd23286110e49).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetTraceFlags](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_1c5cd23286110e49"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQtrace`](../../docs/core_catalog/bindings/db.lm2#L22840)
 
@@ -2983,7 +3197,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9c441e6a6aa680d9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQtrace](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_9c441e6a6aa680d9"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQuntrace`](../../docs/core_catalog/bindings/db.lm2#L23584)
 
@@ -3001,7 +3217,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_b020f1a8a3c32deb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQuntrace](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_b020f1a8a3c32deb"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\get_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26173)
 
@@ -3057,7 +3275,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c787e9bf28572eb1).
 
-  **Further reading:** [DevDocs: sqlite3_get_auxdata](https://devdocs.io/sqlite/c3ref/get_auxdata) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_get_auxdata](https://www.sqlite.org/c3ref/get_auxdata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_c787e9bf28572eb1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\get_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25201)
 
@@ -3106,7 +3326,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bee6be10fc6ea36e).
 
-  **Further reading:** [DevDocs: sqlite3_get_clientdata](https://devdocs.io/sqlite/c3ref/get_clientdata) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_get_clientdata](https://www.sqlite.org/c3ref/get_clientdata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_bee6be10fc6ea36e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\preupdate_hook`](../../docs/core_catalog/bindings/db.lm2#L27061)
 
@@ -3157,7 +3379,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_57b3f46da3dc78fe).
 
-  **Further reading:** [DevDocs: sqlite3_preupdate_hook](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_hook](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_57b3f46da3dc78fe"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\profile`](../../docs/core_catalog/bindings/db.lm2#L27077)
 
@@ -3173,7 +3397,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_145a7bd014926cf6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_145a7bd014926cf6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\progress_handler`](../../docs/core_catalog/bindings/db.lm2#L26681)
 
@@ -3214,7 +3440,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1dcf9b2523cf7046).
 
-  **Further reading:** [DevDocs: sqlite3_progress_handler](https://devdocs.io/sqlite/c3ref/progress_handler) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_progress_handler](https://www.sqlite.org/c3ref/progress_handler.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_1dcf9b2523cf7046"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\rtree_geometry_callback`](../../docs/core_catalog/bindings/db.lm2#L25864)
 
@@ -3232,7 +3460,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e38ac8e358bae14f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_e38ac8e358bae14f"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\set_authorizer`](../../docs/core_catalog/bindings/db.lm2#L27111)
 
@@ -3329,7 +3559,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a63dd1bfb65d2ed0).
 
-  **Further reading:** [DevDocs: sqlite3_set_authorizer](https://devdocs.io/sqlite/c3ref/set_authorizer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_authorizer](https://www.sqlite.org/c3ref/set_authorizer.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_a63dd1bfb65d2ed0"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\set_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26239)
 
@@ -3347,7 +3579,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_11a921a8d8fe752e).
 
-  **Further reading:** [DevDocs: sqlite3_set_auxdata](https://devdocs.io/sqlite/c3ref/get_auxdata) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_auxdata](https://www.sqlite.org/c3ref/get_auxdata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_11a921a8d8fe752e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\set_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25645)
 
@@ -3363,7 +3597,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_56147eb3200577f2).
 
-  **Further reading:** [DevDocs: sqlite3_set_clientdata](https://devdocs.io/sqlite/c3ref/get_clientdata) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_clientdata](https://www.sqlite.org/c3ref/get_clientdata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_56147eb3200577f2"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\trace`](../../docs/core_catalog/bindings/db.lm2#L27130)
 
@@ -3405,7 +3641,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2f75708a205ba65e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_2f75708a205ba65e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\trace_v2`](../../docs/core_catalog/bindings/db.lm2#L27932)
 
@@ -3440,7 +3678,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_81c77d997f16dfd1).
 
-  **Further reading:** [DevDocs: sqlite3_trace_v2](https://devdocs.io/sqlite/c3ref/trace_v2) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_trace_v2](https://www.sqlite.org/c3ref/trace_v2.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_81c77d997f16dfd1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\unlock_notify`](../../docs/core_catalog/bindings/db.lm2#L27148)
 
@@ -3503,7 +3743,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fd4a7633271393c9).
 
-  **Further reading:** [DevDocs: sqlite3_unlock_notify](https://devdocs.io/sqlite/c3ref/unlock_notify) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_unlock_notify](https://www.sqlite.org/c3ref/unlock_notify.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_fd4a7633271393c9"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\update_hook`](../../docs/core_catalog/bindings/db.lm2#L27168)
 
@@ -3548,7 +3790,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_91317f692dd5b388).
 
-  **Further reading:** [DevDocs: sqlite3_update_hook](https://devdocs.io/sqlite/c3ref/update_hook) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_update_hook](https://www.sqlite.org/c3ref/update_hook.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_91317f692dd5b388"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\user_data`](../../docs/core_catalog/bindings/db.lm2#L28678)
 
@@ -3580,7 +3824,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0f5215826561f752).
 
-  **Further reading:** [DevDocs: sqlite3_user_data](https://devdocs.io/sqlite/c3ref/user_data) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_user_data](https://www.sqlite.org/c3ref/user_data.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_0f5215826561f752"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 ### Protocol, pipelines and transfer mode
 
@@ -3616,7 +3862,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a9b3bd3df47a365c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQendcopy](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_a9b3bd3df47a365c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQenterPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23428)
 
@@ -3657,7 +3905,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_ffdc75db7ebfe1a4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQenterPipelineMode](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_ffdc75db7ebfe1a4"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQexitPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23434)
 
@@ -3686,7 +3936,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_70379624e079ade6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQexitPipelineMode](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_70379624e079ade6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQftable`](../../docs/core_catalog/bindings/db.lm2#L23096)
 
@@ -3702,7 +3954,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_ab2114117f8cbff1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQftable](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_ab2114117f8cbff1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQftablecol`](../../docs/core_catalog/bindings/db.lm2#L23131)
 
@@ -3718,7 +3972,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2c16cd2c65ad2d13).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQftablecol](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_2c16cd2c65ad2d13"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQfullProtocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23713)
 
@@ -3747,7 +4003,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_020b185303706717).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfullProtocolVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_020b185303706717"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQisnonblocking`](../../docs/core_catalog/bindings/db.lm2#L23719)
 
@@ -3765,7 +4023,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a8465bd2557f87b1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQisnonblocking](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_a8465bd2557f87b1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQpipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23458)
 
@@ -3783,7 +4043,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6eba9f66de093279).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQpipelineSync](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_6eba9f66de093279"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQputnbytes`](../../docs/core_catalog/bindings/db.lm2#L22490)
 
@@ -3801,7 +4063,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_bb0dc4c26c535b9a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQputnbytes](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_bb0dc4c26c535b9a"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsendPipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23483)
 
@@ -3819,7 +4083,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_500ec2cf085a9f76).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendPipelineSync](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_500ec2cf085a9f76"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsetnonblocking`](../../docs/core_catalog/bindings/db.lm2#L22642)
 
@@ -3848,7 +4114,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e2ff0b29dce9a641).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetnonblocking](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_e2ff0b29dce9a641"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 ### Serialization, files and transaction state
 
@@ -3894,7 +4162,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7a0bd18455d85d0d).
 
-  **Further reading:** [DevDocs: sqlite3_autovacuum_pages](https://devdocs.io/sqlite/c3ref/autovacuum_pages) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_autovacuum_pages](https://www.sqlite.org/c3ref/autovacuum_pages.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_7a0bd18455d85d0d"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\database_file_object`](../../docs/core_catalog/bindings/db.lm2#L24236)
 
@@ -3939,7 +4209,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3b728c6261415403).
 
-  **Further reading:** [DevDocs: sqlite3_database_file_object](https://devdocs.io/sqlite/c3ref/database_file_object) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_database_file_object](https://www.sqlite.org/c3ref/database_file_object.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_3b728c6261415403"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\deserialize`](../../docs/core_catalog/bindings/db.lm2#L25822)
 
@@ -3984,7 +4256,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_255be25652faa9ad).
 
-  **Further reading:** [DevDocs: sqlite3_deserialize](https://devdocs.io/sqlite/c3ref/deserialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_deserialize](https://www.sqlite.org/c3ref/deserialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_255be25652faa9ad"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\serialize`](../../docs/core_catalog/bindings/db.lm2#L25780)
 
@@ -4023,7 +4297,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_21963b4fe6f427d7).
 
-  **Further reading:** [DevDocs: sqlite3_serialize](https://devdocs.io/sqlite/c3ref/serialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_serialize](https://www.sqlite.org/c3ref/serialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_21963b4fe6f427d7"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\txn_state`](../../docs/core_catalog/bindings/db.lm2#L25232)
 
@@ -4059,7 +4335,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bb556cbb09b13990).
 
-  **Further reading:** [DevDocs: sqlite3_txn_state](https://devdocs.io/sqlite/c3ref/txn_state) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_txn_state](https://www.sqlite.org/c3ref/txn_state.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_bb556cbb09b13990"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\win32_set_directory`](../../docs/core_catalog/bindings/db.lm2#L28145)
 
@@ -4090,7 +4368,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_da662ed5374069b1).
 
-  **Further reading:** [DevDocs: sqlite3_win32_set_directory](https://devdocs.io/sqlite/c3ref/win32_set_directory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_win32_set_directory](https://www.sqlite.org/c3ref/win32_set_directory.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_da662ed5374069b1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\win32_set_directory16`](../../docs/core_catalog/bindings/db.lm2#L28129)
 
@@ -4106,7 +4386,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ce2543d7f21944af).
 
-  **Further reading:** [DevDocs: sqlite3_win32_set_directory16](https://devdocs.io/sqlite/c3ref/win32_set_directory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_win32_set_directory16](https://www.sqlite.org/c3ref/win32_set_directory.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ce2543d7f21944af"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\win32_set_directory8`](../../docs/core_catalog/bindings/db.lm2#L28117)
 
@@ -4122,7 +4404,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_244c77aa1bf150a4).
 
-  **Further reading:** [DevDocs: sqlite3_win32_set_directory8](https://devdocs.io/sqlite/c3ref/win32_set_directory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_win32_set_directory8](https://www.sqlite.org/c3ref/win32_set_directory.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_244c77aa1bf150a4"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 ### Passwords and TLS initialization
 
@@ -4174,7 +4458,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e10be9994d432cd9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQchangePassword](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_e10be9994d432cd9"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQencryptPassword`](../../docs/core_catalog/bindings/db.lm2#L21835)
 
@@ -4202,7 +4488,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5023225378f32410).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQencryptPassword](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_5023225378f32410"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQencryptPasswordConn`](../../docs/core_catalog/bindings/db.lm2#L22429)
 
@@ -4246,7 +4534,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1d7460c4d5ff70c6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQencryptPasswordConn](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_1d7460c4d5ff70c6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQinitSSL`](../../docs/core_catalog/bindings/db.lm2#L21861)
 
@@ -4287,7 +4577,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6c1fe25e5e449290).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQinitSSL](https://www.postgresql.org/docs/18/libpq-ssl.html#LIBPQ-SSL-INITIALIZE) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_6c1fe25e5e449290"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 ### Version, initialization and capabilities
 
@@ -4311,7 +4603,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5107febc49b524a0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQbackendPID](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_5107febc49b524a0"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQisthreadsafe`](../../docs/core_catalog/bindings/db.lm2#L23281)
 
@@ -4329,7 +4623,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_552ba7505e6ffeff).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQisthreadsafe](https://www.postgresql.org/docs/18/libpq-threading.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_552ba7505e6ffeff"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQlibVersion`](../../docs/core_catalog/bindings/db.lm2#L23287)
 
@@ -4354,7 +4650,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_51a6709113661bd7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQlibVersion](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_51a6709113661bd7"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQregisterThreadLock`](../../docs/core_catalog/bindings/db.lm2#L23316)
 
@@ -4370,7 +4668,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_972d55051d9c385c).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_972d55051d9c385c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\dbd_get_driver`](../../docs/core_catalog/bindings/db.lm2#L20984)
 
@@ -4393,7 +4693,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7b3340a9777762f7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_7b3340a9777762f7"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_get_name`](../../docs/core_catalog/bindings/db.lm2#L21022)
 
@@ -4413,7 +4715,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_68a6a19f0d5a349b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_68a6a19f0d5a349b"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_init`](../../docs/core_catalog/bindings/db.lm2#L21445)
 
@@ -4431,7 +4735,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b5a20d7783e3a70d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_b5a20d7783e3a70d"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_name`](../../docs/core_catalog/bindings/db.lm2#L21457)
 
@@ -4451,7 +4757,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ecdcc3ba5f672b2d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_ecdcc3ba5f672b2d"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_native_handle`](../../docs/core_catalog/bindings/db.lm2#L21085)
 
@@ -4471,7 +4779,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3913aa85c9090c39).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_3913aa85c9090c39"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\activate_cerod`](../../docs/core_catalog/bindings/db.lm2#L24295)
 
@@ -4487,7 +4797,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_26bc3456e01e54cb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_26bc3456e01e54cb"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\global_recover`](../../docs/core_catalog/bindings/db.lm2#L28172)
 
@@ -4505,7 +4817,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_185bb9f6d8abe17a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_185bb9f6d8abe17a"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\initialize`](../../docs/core_catalog/bindings/db.lm2#L28181)
 
@@ -4554,7 +4868,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_48d7b0e6e0f41b55).
 
-  **Further reading:** [DevDocs: sqlite3_initialize](https://devdocs.io/sqlite/c3ref/initialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_initialize](https://www.sqlite.org/c3ref/initialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_48d7b0e6e0f41b55"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\keyword_check`](../../docs/core_catalog/bindings/db.lm2#L24480)
 
@@ -4570,7 +4886,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_64d03244817062dc).
 
-  **Further reading:** [DevDocs: sqlite3_keyword_check](https://devdocs.io/sqlite/c3ref/keyword_check) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_keyword_check](https://www.sqlite.org/c3ref/keyword_check.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_64d03244817062dc"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\keyword_count`](../../docs/core_catalog/bindings/db.lm2#L28189)
 
@@ -4612,7 +4930,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7ade3f57c6a7b376).
 
-  **Further reading:** [DevDocs: sqlite3_keyword_count](https://devdocs.io/sqlite/c3ref/keyword_check) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_keyword_count](https://www.sqlite.org/c3ref/keyword_check.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_7ade3f57c6a7b376"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\keyword_name`](../../docs/core_catalog/bindings/db.lm2#L24553)
 
@@ -4628,7 +4948,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b196f5b13addebd0).
 
-  **Further reading:** [DevDocs: sqlite3_keyword_name](https://devdocs.io/sqlite/c3ref/keyword_check) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_keyword_name](https://www.sqlite.org/c3ref/keyword_check.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_b196f5b13addebd0"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\libversion`](../../docs/core_catalog/bindings/db.lm2#L28156)
 
@@ -4646,7 +4968,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ddd759b981d420d6).
 
-  **Further reading:** [DevDocs: sqlite3_libversion](https://devdocs.io/sqlite/c3ref/libversion) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_libversion](https://www.sqlite.org/c3ref/libversion.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ddd759b981d420d6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\libversion_number`](../../docs/core_catalog/bindings/db.lm2#L28196)
 
@@ -4672,7 +4996,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_606884d65faa1050).
 
-  **Further reading:** [DevDocs: sqlite3_libversion_number](https://devdocs.io/sqlite/c3ref/libversion) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_libversion_number](https://www.sqlite.org/c3ref/libversion.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_606884d65faa1050"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\log`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fa80c4e4839a61cb)
 
@@ -4701,7 +5027,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fa80c4e4839a61cb).
 
-  **Further reading:** [DevDocs: sqlite3_log](https://devdocs.io/sqlite/c3ref/log) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_log](https://www.sqlite.org/c3ref/log.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_fa80c4e4839a61cb"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\msize`](../../docs/core_catalog/bindings/db.lm2#L28265)
 
@@ -4732,7 +5060,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e6a958b8348191a0).
 
-  **Further reading:** [DevDocs: sqlite3_msize](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_msize](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_e6a958b8348191a0"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\os_end`](../../docs/core_catalog/bindings/db.lm2#L28203)
 
@@ -4750,7 +5080,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ce974760397ae970).
 
-  **Further reading:** [DevDocs: sqlite3_os_end](https://devdocs.io/sqlite/c3ref/initialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_os_end](https://www.sqlite.org/c3ref/initialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ce974760397ae970"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\os_init`](../../docs/core_catalog/bindings/db.lm2#L28208)
 
@@ -4766,7 +5098,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d87f4e49e3926c30).
 
-  **Further reading:** [DevDocs: sqlite3_os_init](https://devdocs.io/sqlite/c3ref/initialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_os_init](https://www.sqlite.org/c3ref/initialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_d87f4e49e3926c30"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\preupdate_count`](../../docs/core_catalog/bindings/db.lm2#L28430)
 
@@ -4784,7 +5118,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_506c032abb7f761c).
 
-  **Further reading:** [DevDocs: sqlite3_preupdate_count](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_count](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_506c032abb7f761c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\preupdate_depth`](../../docs/core_catalog/bindings/db.lm2#L28440)
 
@@ -4802,7 +5138,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f6fce9a960dab316).
 
-  **Further reading:** [DevDocs: sqlite3_preupdate_depth](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_depth](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f6fce9a960dab316"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\preupdate_new`](../../docs/core_catalog/bindings/db.lm2#L26633)
 
@@ -4820,7 +5158,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_82bcf2d104be1615).
 
-  **Further reading:** [DevDocs: sqlite3_preupdate_new](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_new](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_82bcf2d104be1615"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\preupdate_old`](../../docs/core_catalog/bindings/db.lm2#L26644)
 
@@ -4838,7 +5178,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5732b4aad6daf597).
 
-  **Further reading:** [DevDocs: sqlite3_preupdate_old](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_old](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_5732b4aad6daf597"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\randomness`](../../docs/core_catalog/bindings/db.lm2#L24588)
 
@@ -4871,7 +5213,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_94e8ae985ba712ca).
 
-  **Further reading:** [DevDocs: sqlite3_randomness](https://devdocs.io/sqlite/c3ref/randomness) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_randomness](https://www.sqlite.org/c3ref/randomness.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_94e8ae985ba712ca"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\shutdown`](../../docs/core_catalog/bindings/db.lm2#L28217)
 
@@ -4889,7 +5233,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a241bc744d048a90).
 
-  **Further reading:** [DevDocs: sqlite3_shutdown](https://devdocs.io/sqlite/c3ref/initialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_shutdown](https://www.sqlite.org/c3ref/initialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_a241bc744d048a90"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sourceid`](../../docs/core_catalog/bindings/db.lm2#L28162)
 
@@ -4907,7 +5253,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d1f41cb0d76adb67).
 
-  **Further reading:** [DevDocs: sqlite3_sourceid](https://devdocs.io/sqlite/c3ref/libversion) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_sourceid](https://www.sqlite.org/c3ref/libversion.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_d1f41cb0d76adb67"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\system_errno`](../../docs/core_catalog/bindings/db.lm2#L28449)
 
@@ -4934,7 +5282,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_be40c48c9e581b5c).
 
-  **Further reading:** [DevDocs: sqlite3_system_errno](https://devdocs.io/sqlite/c3ref/system_errno) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_system_errno](https://www.sqlite.org/c3ref/system_errno.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_be40c48c9e581b5c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\test_control`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3621e8f42a778bb4)
 
@@ -4961,7 +5311,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3621e8f42a778bb4).
 
-  **Further reading:** [DevDocs: sqlite3_test_control](https://devdocs.io/sqlite/c3ref/test_control) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_test_control](https://www.sqlite.org/c3ref/test_control.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_3621e8f42a778bb4"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\thread_cleanup`](../../docs/core_catalog/bindings/db.lm2#L28255)
 
@@ -4979,7 +5331,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7e5d7b46288fb594).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_7e5d7b46288fb594"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\threadsafe`](../../docs/core_catalog/bindings/db.lm2#L28226)
 
@@ -5020,7 +5374,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a59156859c2773f6).
 
-  **Further reading:** [DevDocs: sqlite3_threadsafe](https://devdocs.io/sqlite/c3ref/threadsafe) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_threadsafe](https://www.sqlite.org/c3ref/threadsafe.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_a59156859c2773f6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 <a id="example-capi_606884d65faa1050"></a>
 #### LMX example · `sqlite3_libversion_number`

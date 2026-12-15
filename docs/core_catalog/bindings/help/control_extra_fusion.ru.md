@@ -63,7 +63,7 @@ sensor\fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
 
 Источник: [FusionAhrs.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-506) · [FusionAhrs.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-127) · [Адаптер LMX: sensor.lm2:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-195)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:127 (fusion: FusionAhrsGetEarthAcceleration)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-127) · [Адаптер LMX: sensor.lm2:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-195)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_8e43735e0344f0a3"></a>
@@ -110,7 +110,7 @@ ReadFusionAhrsGetFlags:
 
 Источник: [FusionAhrs.c:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-553) · [FusionAhrs.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-131) · [Адаптер LMX: sensor.lm2:162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-162)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:131 (fusion: FusionAhrsGetFlags)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-131) · [Адаптер LMX: sensor.lm2:162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-162)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_be1318cb7cc1a833"></a>
@@ -142,7 +142,7 @@ sensor\fusion\FusionAhrsGetGravity(input_ahrs)
 
 Источник: [FusionAhrs.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-488) · [FusionAhrs.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-123) · [Адаптер LMX: sensor.lm2:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-195)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:123 (fusion: FusionAhrsGetGravity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-123) · [Адаптер LMX: sensor.lm2:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-195)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_31623832b395a578"></a>
@@ -174,7 +174,7 @@ sensor\fusion\FusionAhrsGetInternalStates(input_ahrs)
 
 Источник: [FusionAhrs.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-536) · [FusionAhrs.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-129) · [Адаптер LMX: sensor.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-173)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:129 (fusion: FusionAhrsGetInternalStates)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-129) · [Адаптер LMX: sensor.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-173)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_3271a64aea65db7a"></a>
@@ -206,7 +206,7 @@ sensor\fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
 
 Источник: [FusionAhrs.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-497) · [FusionAhrs.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-125) · [Адаптер LMX: sensor.lm2:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-195)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:125 (fusion: FusionAhrsGetLinearAcceleration)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-125) · [Адаптер LMX: sensor.lm2:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-195)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_5e37f6e3b0ff843b"></a>
@@ -238,7 +238,7 @@ sensor\fusion\FusionAhrsGetQuaternion(input_ahrs)
 
 Источник: [FusionAhrs.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-470) · [FusionAhrs.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-119) · [Адаптер LMX: sensor.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-184)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:119 (fusion: FusionAhrsGetQuaternion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-119) · [Адаптер LMX: sensor.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-184)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_c67c71481b79fcca"></a>
@@ -268,7 +268,7 @@ sensor\fusion\FusionAhrsInitialise(input_ahrs)
 
 Источник: [FusionAhrs.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-65) · [FusionAhrs.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-103) · [Адаптер LMX: sensor.lm2:129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-129)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:103 (fusion: FusionAhrsInitialise)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-103) · [Адаптер LMX: sensor.lm2:129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-129)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_7ff3f79cec07aebb"></a>
@@ -298,7 +298,7 @@ sensor\fusion\FusionAhrsRestart(input_ahrs)
 
 Источник: [FusionAhrs.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-113) · [FusionAhrs.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-109) · [Адаптер LMX: sensor.lm2:129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-129)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:109 (fusion: FusionAhrsRestart)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-109) · [Адаптер LMX: sensor.lm2:129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-129)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_f5c7bea81bbc53e6"></a>
@@ -329,7 +329,7 @@ sensor\fusion\FusionAhrsSetHeading(input_ahrs input_heading)
 
 Источник: [FusionAhrs.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-568) · [FusionAhrs.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-133) · [Адаптер LMX: sensor.lm2:564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-564)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:133 (fusion: FusionAhrsSetHeading)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-133) · [Адаптер LMX: sensor.lm2:564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-564)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_9fa27daae68e38bf"></a>
@@ -360,7 +360,7 @@ sensor\fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
 
 Источник: [FusionAhrs.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-479) · [FusionAhrs.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-121) · [Адаптер LMX: sensor.lm2:510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-510)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:121 (fusion: FusionAhrsSetQuaternion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-121) · [Адаптер LMX: sensor.lm2:510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-510)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_e44944b8c962200d"></a>
@@ -391,7 +391,7 @@ sensor\fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
 
 Источник: [FusionAhrs.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-102) · [FusionAhrs.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-107) · [Адаптер LMX: sensor.lm2:575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-575)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:107 (fusion: FusionAhrsSetSamplePeriod)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-107) · [Адаптер LMX: sensor.lm2:575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-575)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_59fca9fc6c8a3e2f"></a>
@@ -422,7 +422,7 @@ sensor\fusion\FusionAhrsSetSettings(input_ahrs input_settings)
 
 Источник: [FusionAhrs.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-74) · [FusionAhrs.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-105) · [Адаптер LMX: sensor.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-498)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:105 (fusion: FusionAhrsSetSettings)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-105) · [Адаптер LMX: sensor.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-498)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_78a42c12935d4572"></a>
@@ -452,7 +452,7 @@ sensor\fusion\FusionAhrsSkipStartup(input_ahrs)
 
 Источник: [FusionAhrs.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-137) · [FusionAhrs.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-111) · [Адаптер LMX: sensor.lm2:129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-129)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:111 (fusion: FusionAhrsSkipStartup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-111) · [Адаптер LMX: sensor.lm2:129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-129)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_1cd9124b3ec908f2"></a>
@@ -485,7 +485,7 @@ sensor\fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer in
 
 Источник: [FusionAhrs.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-147) · [FusionAhrs.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-113) · [Адаптер LMX: sensor.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-535)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:113 (fusion: FusionAhrsUpdate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-113) · [Адаптер LMX: sensor.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-535)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_8c2330c4add6a873"></a>
@@ -518,7 +518,7 @@ sensor\fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_a
 
 Источник: [FusionAhrs.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-442) · [FusionAhrs.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-117) · [Адаптер LMX: sensor.lm2:549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-549)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:117 (fusion: FusionAhrsUpdateExternalHeading)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-117) · [Адаптер LMX: sensor.lm2:549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-549)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_54055d5cdb39db85"></a>
@@ -550,7 +550,7 @@ sensor\fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_ac
 
 Источник: [FusionAhrs.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=ru#line-427) · [FusionAhrs.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-115) · [Адаптер LMX: sensor.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-522)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionAhrs.h:115 (fusion: FusionAhrsUpdateNoMagnetometer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=ru#line-115) · [Адаптер LMX: sensor.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-522)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_b18000eeb1985988"></a>
@@ -582,7 +582,7 @@ sensor\fusion\FusionArcSin(input_value)
 
 Источник: [FusionMath.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-139) · [Адаптер LMX: sensor.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-474) · [FusionMath.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-145) · [Адаптер LMX: sensor.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-474)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:145 (fusion: FusionArcSin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-145) · [Адаптер LMX: sensor.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-474)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_be0112f7c0cc6633"></a>
@@ -614,7 +614,7 @@ sensor\fusion\FusionBiasGetOffset(input_bias)
 
 Источник: [FusionBias.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-85) · [FusionBias.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-53) · [Адаптер LMX: sensor.lm2:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-221)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionBias.h:53 (fusion: FusionBiasGetOffset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-53) · [Адаптер LMX: sensor.lm2:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-221)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_34fbc5f6932b6c23"></a>
@@ -644,7 +644,7 @@ sensor\fusion\FusionBiasInitialise(input_bias)
 
 Источник: [FusionBias.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-33) · [FusionBias.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-47) · [Адаптер LMX: sensor.lm2:152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-152)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionBias.h:47 (fusion: FusionBiasInitialise)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-47) · [Адаптер LMX: sensor.lm2:152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-152)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_9162f777b693ce80"></a>
@@ -675,7 +675,7 @@ sensor\fusion\FusionBiasSetOffset(input_bias input_offset)
 
 Источник: [FusionBias.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-94) · [FusionBias.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-55) · [Адаптер LMX: sensor.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-615)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionBias.h:55 (fusion: FusionBiasSetOffset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-55) · [Адаптер LMX: sensor.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-615)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_dbfb7945985828c5"></a>
@@ -706,7 +706,7 @@ sensor\fusion\FusionBiasSetSettings(input_bias input_settings)
 
 Источник: [FusionBias.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-43) · [FusionBias.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-49) · [Адаптер LMX: sensor.lm2:603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-603)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionBias.h:49 (fusion: FusionBiasSetSettings)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-49) · [Адаптер LMX: sensor.lm2:603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-603)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_59c9f5d3e31cdfd0"></a>
@@ -739,7 +739,7 @@ sensor\fusion\FusionBiasUpdate(input_bias input_gyroscope)
 
 Источник: [FusionBias.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=ru#line-54) · [FusionBias.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-51) · [Адаптер LMX: sensor.lm2:588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-588)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionBias.h:51 (fusion: FusionBiasUpdate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=ru#line-51) · [Адаптер LMX: sensor.lm2:588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-588)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_6a728d8d6d52e9bc"></a>
@@ -773,7 +773,7 @@ sensor\fusion\FusionCompass(input_accelerometer input_magnetometer input_convent
 
 Источник: [FusionCompass.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionCompass.c&lang=ru#line-16) · [FusionCompass.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionCompass.h&lang=ru#line-19) · [Адаптер LMX: sensor.lm2:730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-730)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Репозиторий: fusion](https://github.com/xioTechnologies/Fusion)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_05764c99e17b0f39"></a>
@@ -817,7 +817,7 @@ hasAddress :int (address != 0)
 
 Источник: [FusionConvention.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionConvention.c&lang=ru#line-15) · [FusionConvention.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionConvention.h&lang=ru#line-26) · [Адаптер LMX: sensor.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-233)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Репозиторий: fusion](https://github.com/xioTechnologies/Fusion)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_dfee8ba25a523c7d"></a>
@@ -857,7 +857,7 @@ sensor\fusion\FusionDegreesToRadians(input_degrees)
 
 Источник: [FusionMath.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-118) · [Адаптер LMX: sensor.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-452) · [FusionMath.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-123) · [Адаптер LMX: sensor.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-452)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:123 (fusion: FusionDegreesToRadians)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-123) · [Адаптер LMX: sensor.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-452)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_ec8de1bb8135359f"></a>
@@ -889,7 +889,7 @@ sensor\fusion\FusionFastInverseSqrt(input_x)
 
 Источник: [FusionMath.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-160) · [Адаптер LMX: sensor.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-485) · [FusionMath.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-166) · [Адаптер LMX: sensor.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-485)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:166 (fusion: FusionFastInverseSqrt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-166) · [Адаптер LMX: sensor.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-485)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_759132bf635fd23f"></a>
@@ -922,7 +922,7 @@ sensor\fusion\FusionMatrixMultiply(input_m input_v)
 
 Источник: [FusionMath.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-506) · [Адаптер LMX: sensor.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-627) · [FusionMath.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-512) · [Адаптер LMX: sensor.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-627)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:512 (fusion: FusionMatrixMultiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-512) · [Адаптер LMX: sensor.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-627)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_4d7830d7412f265f"></a>
@@ -955,7 +955,7 @@ sensor\fusion\FusionMatrixScale(input_m input_s)
 
 Источник: [FusionMath.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-483) · [Адаптер LMX: sensor.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-641) · [FusionMath.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-489) · [Адаптер LMX: sensor.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-641)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:489 (fusion: FusionMatrixScale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-489) · [Адаптер LMX: sensor.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-641)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_aa61c5d1e387690f"></a>
@@ -990,7 +990,7 @@ sensor\fusion\FusionModelInertial(input_uncalibrated input_misalignment input_se
 
 Источник: [FusionModel.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-19) · [Адаптер LMX: sensor.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-699) · [FusionModel.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-27) · [Адаптер LMX: sensor.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-699)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Репозиторий: fusion](https://github.com/xioTechnologies/Fusion)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_4771c47c4edbc4f7"></a>
@@ -1024,7 +1024,7 @@ sensor\fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_
 
 Источник: [FusionModel.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-31) · [Адаптер LMX: sensor.lm2:683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-683) · [FusionModel.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=ru#line-38) · [Адаптер LMX: sensor.lm2:683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-683)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Репозиторий: fusion](https://github.com/xioTechnologies/Fusion)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_b4c472f1e46a1b36"></a>
@@ -1057,7 +1057,7 @@ sensor\fusion\FusionQuaternionAdd(input_a input_b)
 
 Источник: [FusionMath.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-341) · [Адаптер LMX: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245) · [FusionMath.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-347) · [Адаптер LMX: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:347 (fusion: FusionQuaternionAdd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-347) · [Адаптер LMX: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_72c8501d62a919ac"></a>
@@ -1090,7 +1090,7 @@ sensor\fusion\FusionQuaternionHadamard(input_a input_b)
 
 Источник: [FusionMath.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-386) · [Адаптер LMX: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245) · [FusionMath.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-392) · [Адаптер LMX: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:392 (fusion: FusionQuaternionHadamard)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-392) · [Адаптер LMX: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_201b67b38aa81548"></a>
@@ -1122,7 +1122,7 @@ sensor\fusion\FusionQuaternionNorm(input_q)
 
 Источник: [FusionMath.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-458) · [Адаптер LMX: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306) · [FusionMath.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-463) · [Адаптер LMX: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:463 (fusion: FusionQuaternionNorm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-463) · [Адаптер LMX: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_75befd6da64c69ed"></a>
@@ -1154,7 +1154,7 @@ sensor\fusion\FusionQuaternionNormSquared(input_q)
 
 Источник: [FusionMath.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-449) · [Адаптер LMX: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306) · [FusionMath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-454) · [Адаптер LMX: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:454 (fusion: FusionQuaternionNormSquared)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-454) · [Адаптер LMX: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_57cacfb8e74f78b1"></a>
@@ -1186,7 +1186,7 @@ sensor\fusion\FusionQuaternionNormalise(input_q)
 
 Источник: [FusionMath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-467) · [Адаптер LMX: sensor.lm2:295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-295) · [FusionMath.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-472) · [Адаптер LMX: sensor.lm2:295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-295)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:472 (fusion: FusionQuaternionNormalise)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-472) · [Адаптер LMX: sensor.lm2:295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-295)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_6ae9c3e734513099"></a>
@@ -1219,7 +1219,7 @@ sensor\fusion\FusionQuaternionProduct(input_a input_b)
 
 Источник: [FusionMath.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-404) · [Адаптер LMX: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245) · [FusionMath.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-410) · [Адаптер LMX: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:410 (fusion: FusionQuaternionProduct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-410) · [Адаптер LMX: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_9555842eeb11ffbf"></a>
@@ -1252,7 +1252,7 @@ sensor\fusion\FusionQuaternionScale(input_q input_s)
 
 Источник: [FusionMath.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-359) · [Адаптер LMX: sensor.lm2:669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-669) · [FusionMath.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-365) · [Адаптер LMX: sensor.lm2:669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-669)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:365 (fusion: FusionQuaternionScale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-365) · [Адаптер LMX: sensor.lm2:669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-669)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_2cf6f6c42310e9ac"></a>
@@ -1284,7 +1284,7 @@ sensor\fusion\FusionQuaternionSum(input_q)
 
 Источник: [FusionMath.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-377) · [Адаптер LMX: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306) · [FusionMath.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-382) · [Адаптер LMX: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:382 (fusion: FusionQuaternionSum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-382) · [Адаптер LMX: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_03c4e193bdcaf6ff"></a>
@@ -1324,7 +1324,7 @@ sensor\fusion\FusionQuaternionToEuler(input_q)
 
 Источник: [FusionMath.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-562) · [Адаптер LMX: sensor.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-273) · [FusionMath.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-571) · [Адаптер LMX: sensor.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-273)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:571 (fusion: FusionQuaternionToEuler)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-571) · [Адаптер LMX: sensor.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-273)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 <a id="scenario-more_science_quaternion_heading"></a>
 **Курс из кватерниона ориентации**
@@ -1394,7 +1394,7 @@ sensor\fusion\FusionQuaternionToMatrix(input_q)
 
 Источник: [FusionMath.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-530) · [Адаптер LMX: sensor.lm2:284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-284) · [FusionMath.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-539) · [Адаптер LMX: sensor.lm2:284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-284)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:539 (fusion: FusionQuaternionToMatrix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-539) · [Адаптер LMX: sensor.lm2:284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-284)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_be35048c3fefb59e"></a>
@@ -1427,7 +1427,7 @@ sensor\fusion\FusionQuaternionVectorProduct(input_q input_v)
 
 Источник: [FusionMath.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-426) · [Адаптер LMX: sensor.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-655) · [FusionMath.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-433) · [Адаптер LMX: sensor.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-655)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:433 (fusion: FusionQuaternionVectorProduct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-433) · [Адаптер LMX: sensor.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-655)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_35c7a1c25d1d4f6d"></a>
@@ -1459,7 +1459,7 @@ sensor\fusion\FusionRadiansToDegrees(input_radians)
 
 Источник: [FusionMath.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-127) · [Адаптер LMX: sensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-463) · [FusionMath.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-132) · [Адаптер LMX: sensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-463)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:132 (fusion: FusionRadiansToDegrees)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-132) · [Адаптер LMX: sensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-463)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_2f13d24f58d1e3fa"></a>
@@ -1492,7 +1492,7 @@ sensor\fusion\FusionRemap(input_sensor input_alignment)
 
 Источник: [FusionRemap.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-60) · [Адаптер LMX: sensor.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-716) · [FusionRemap.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-66) · [Адаптер LMX: sensor.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-716)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Репозиторий: fusion](https://github.com/xioTechnologies/Fusion)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_6b842cf432c65c1e"></a>
@@ -1524,7 +1524,7 @@ sensor\fusion\FusionRemapAlignmentToString(input_alignment)
 
 Источник: [FusionRemap.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.c&lang=ru#line-15) · [FusionRemap.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=ru#line-55) · [Адаптер LMX: sensor.lm2:332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-332)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Репозиторий: fusion](https://github.com/xioTechnologies/Fusion)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_c7ea014fad2437f9"></a>
@@ -1557,7 +1557,7 @@ sensor\fusion\FusionVectorAdd(input_a input_b)
 
 Источник: [FusionMath.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-203) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344) · [FusionMath.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-209) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:209 (fusion: FusionVectorAdd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-209) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_7889087a92396a4d"></a>
@@ -1590,7 +1590,7 @@ sensor\fusion\FusionVectorCross(input_a input_b)
 
 Источник: [FusionMath.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-280) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344) · [FusionMath.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-286) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:286 (fusion: FusionVectorCross)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-286) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_b6b28cbf2b9567e5"></a>
@@ -1623,7 +1623,7 @@ sensor\fusion\FusionVectorDot(input_a input_b)
 
 Источник: [FusionMath.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-297) · [Адаптер LMX: sensor.lm2:380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-380) · [FusionMath.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-303) · [Адаптер LMX: sensor.lm2:380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-380)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:303 (fusion: FusionVectorDot)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-303) · [Адаптер LMX: sensor.lm2:380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-380)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_44f740c921eef6bc"></a>
@@ -1656,7 +1656,7 @@ sensor\fusion\FusionVectorEqual(input_a input_b)
 
 Источник: [FusionMath.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-191) · [Адаптер LMX: sensor.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-392) · [FusionMath.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-197) · [Адаптер LMX: sensor.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-392)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:197 (fusion: FusionVectorEqual)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-197) · [Адаптер LMX: sensor.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-392)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_20d9d586701c5734"></a>
@@ -1689,7 +1689,7 @@ sensor\fusion\FusionVectorHadamard(input_a input_b)
 
 Источник: [FusionMath.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-263) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344) · [FusionMath.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-269) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:269 (fusion: FusionVectorHadamard)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-269) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_dae2363464d74ddf"></a>
@@ -1735,7 +1735,7 @@ if: flag
 
 Источник: [FusionMath.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-182) · [Адаптер LMX: sensor.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-440) · [FusionMath.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-187) · [Адаптер LMX: sensor.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-440)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:187 (fusion: FusionVectorIsZero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-187) · [Адаптер LMX: sensor.lm2:440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-440)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_a9bea39014c06d51"></a>
@@ -1767,7 +1767,7 @@ sensor\fusion\FusionVectorNorm(input_v)
 
 Источник: [FusionMath.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-316) · [Адаптер LMX: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415) · [FusionMath.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-321) · [Адаптер LMX: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:321 (fusion: FusionVectorNorm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-321) · [Адаптер LMX: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_a94df8d27e4f179c"></a>
@@ -1799,7 +1799,7 @@ sensor\fusion\FusionVectorNormSquared(input_v)
 
 Источник: [FusionMath.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-307) · [Адаптер LMX: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415) · [FusionMath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-312) · [Адаптер LMX: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:312 (fusion: FusionVectorNormSquared)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-312) · [Адаптер LMX: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_0b84d7006acb1d6e"></a>
@@ -1831,7 +1831,7 @@ sensor\fusion\FusionVectorNormalise(input_v)
 
 Источник: [FusionMath.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-325) · [Адаптер LMX: sensor.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-404) · [FusionMath.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-330) · [Адаптер LMX: sensor.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-404)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:330 (fusion: FusionVectorNormalise)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-330) · [Адаптер LMX: sensor.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-404)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_be8af8241c0f719e"></a>
@@ -1864,7 +1864,7 @@ sensor\fusion\FusionVectorScale(input_v input_s)
 
 Источник: [FusionMath.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-237) · [Адаптер LMX: sensor.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-745) · [FusionMath.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-243) · [Адаптер LMX: sensor.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-745)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:243 (fusion: FusionVectorScale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-243) · [Адаптер LMX: sensor.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-745)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_76a3850b6af6b646"></a>
@@ -1897,7 +1897,7 @@ sensor\fusion\FusionVectorSubtract(input_a input_b)
 
 Источник: [FusionMath.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-220) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344) · [FusionMath.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-226) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:226 (fusion: FusionVectorSubtract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-226) · [Адаптер LMX: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)
 
 
 <a id="method-capi_c46b4c0d52f40eed"></a>
@@ -1929,4 +1929,4 @@ sensor\fusion\FusionVectorSum(input_v)
 
 Источник: [FusionMath.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-254) · [Адаптер LMX: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415) · [FusionMath.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-259) · [Адаптер LMX: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Sensor fusion (англ.)](https://en.wikipedia.org/wiki/Sensor_fusion) · [Википедия: Датчик](https://ru.wikipedia.org/wiki/%D0%94%D0%B0%D1%82%D1%87%D0%B8%D0%BA) · [Исходник C: FusionMath.h:259 (fusion: FusionVectorSum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-259) · [Адаптер LMX: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
+[По теме: Как sensor fusion объединяет измерения в оценку состояния](../../../../html/read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru)

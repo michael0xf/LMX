@@ -46,7 +46,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_50ba181697b2e286).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1194 (dr_wav: drwav_alaw_to_f32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1194) · [LMX adapter: audio.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4204)
+  <a id="reading-method-capi_50ba181697b2e286"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3824)
 
@@ -64,7 +66,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_ab16f5d45c205097).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1159 (dr_wav: drwav_alaw_to_s16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1159) · [LMX adapter: audio.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3815)
+  <a id="reading-method-capi_ab16f5d45c205097"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3905)
 
@@ -82,7 +86,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_f88f3b8907790d75).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1229 (dr_wav: drwav_alaw_to_s32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1229) · [LMX adapter: audio.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
+  <a id="reading-method-capi_f88f3b8907790d75"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4323)
 
@@ -98,7 +104,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_a879fc2356f232b2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1337 (dr_wav: drwav_bytes_to_f32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1337) · [LMX adapter: audio.lm2:4318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4318)
+  <a id="reading-method-capi_a879fc2356f232b2"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L4268)
 
@@ -114,7 +122,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_019ad58396e9b129).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1332 (dr_wav: drwav_bytes_to_s16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1332) · [LMX adapter: audio.lm2:4263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4263)
+  <a id="reading-method-capi_019ad58396e9b129"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4277)
 
@@ -130,7 +140,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_d3ac8e0380cf3b81).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1334 (dr_wav: drwav_bytes_to_s32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1334) · [LMX adapter: audio.lm2:4272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4272)
+  <a id="reading-method-capi_d3ac8e0380cf3b81"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L4286)
 
@@ -146,7 +158,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_282be5d5b487e620).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1336 (dr_wav: drwav_bytes_to_s64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1336) · [LMX adapter: audio.lm2:4281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4281)
+  <a id="reading-method-capi_282be5d5b487e620"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L4296)
 
@@ -179,7 +193,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_2a94760335a88863).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1331 (dr_wav: drwav_bytes_to_u16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1331) · [LMX adapter: audio.lm2:4290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4290)
+  <a id="reading-method-capi_2a94760335a88863"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L4305)
 
@@ -195,7 +211,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_b21078314434359a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1333 (dr_wav: drwav_bytes_to_u32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1333) · [LMX adapter: audio.lm2:4300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4300)
+  <a id="reading-method-capi_b21078314434359a"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L4314)
 
@@ -211,7 +229,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_a30e011ce2be5874).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1335 (dr_wav: drwav_bytes_to_u64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1335) · [LMX adapter: audio.lm2:4309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4309)
+  <a id="reading-method-capi_a30e011ce2be5874"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3796)
 
@@ -229,7 +249,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_5cb3d4533bf79bda).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1153 (dr_wav: drwav_f32_to_s16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1153) · [LMX adapter: audio.lm2:3787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3787)
+  <a id="reading-method-capi_5cb3d4533bf79bda"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3877)
 
@@ -247,7 +269,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_57774f7e9170ec67).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1223 (dr_wav: drwav_f32_to_s32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1223) · [LMX adapter: audio.lm2:3868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3868)
+  <a id="reading-method-capi_57774f7e9170ec67"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4171)
 
@@ -265,7 +289,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_489b6061adc0fe7f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1191 (dr_wav: drwav_f64_to_f32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1191) · [LMX adapter: audio.lm2:4162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4162)
+  <a id="reading-method-capi_489b6061adc0fe7f"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3782)
 
@@ -283,7 +309,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_68c40252bc7395a7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1156 (dr_wav: drwav_f64_to_s16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1156) · [LMX adapter: audio.lm2:3773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3773)
+  <a id="reading-method-capi_68c40252bc7395a7"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3863)
 
@@ -301,7 +329,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_d1769036ef2fabe2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1226 (dr_wav: drwav_f64_to_s32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1226) · [LMX adapter: audio.lm2:3854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3854)
+  <a id="reading-method-capi_d1769036ef2fabe2"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L4258)
 
@@ -317,7 +347,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_889c7ea4839bccac).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:381 (dr_wav: drwav_fmt_get_format)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-381) · [LMX adapter: audio.lm2:4252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4252)
+  <a id="reading-method-capi_889c7ea4839bccac"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L3204)
 
@@ -335,7 +367,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_001fdb51ec9c13d9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1343 (dr_wav: drwav_fourcc_equal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1343) · [LMX adapter: audio.lm2:3196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3196)
+  <a id="reading-method-capi_001fdb51ec9c13d9"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L3170)
 
@@ -353,7 +387,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_4a4b1f85831acf7e).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1328 (dr_wav: drwav_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1328) · [LMX adapter: audio.lm2:3162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3162)
+  <a id="reading-method-capi_4a4b1f85831acf7e"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4045)
 
@@ -371,7 +407,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_68d4c98938a7aa04).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1100 (dr_wav: drwav_get_cursor_in_pcm_frames)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1100) · [LMX adapter: audio.lm2:4036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4036)
+  <a id="reading-method-capi_68d4c98938a7aa04"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4057)
 
@@ -389,7 +427,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_f215a85078f5a346).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1105 (dr_wav: drwav_get_length_in_pcm_frames)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1105) · [LMX adapter: audio.lm2:4049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4049)
+  <a id="reading-method-capi_f215a85078f5a346"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L2916)
 
@@ -407,7 +447,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_38e735d69d31ee59).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1340 (dr_wav: drwav_guid_equal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1340) · [LMX adapter: audio.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2909)
+  <a id="reading-method-capi_38e735d69d31ee59"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L3579)
 
@@ -456,7 +498,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_bf92eed806b5b001).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:996 (dr_wav: drwav_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-996) · [LMX adapter: audio.lm2:3560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3560)
+  <a id="reading-method-capi_bf92eed806b5b001"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L3529)
 
@@ -472,7 +516,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_664a01799b441110).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:997 (dr_wav: drwav_init_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-997) · [LMX adapter: audio.lm2:3504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3504)
+  <a id="reading-method-capi_664a01799b441110"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L3261)
 
@@ -499,7 +545,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_1d78958808f43284).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1247 (dr_wav: drwav_init_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1247) · [LMX adapter: audio.lm2:3250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3250)
+  <a id="reading-method-capi_1d78958808f43284"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L3227)
 
@@ -515,7 +563,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_bdb4ba251bae1f39).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1248 (dr_wav: drwav_init_file_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1248) · [LMX adapter: audio.lm2:3209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3209)
+  <a id="reading-method-capi_bdb4ba251bae1f39"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3407)
 
@@ -531,7 +581,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_0dbcb2b914e434eb).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1250 (dr_wav: drwav_init_file_ex_w)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1250) · [LMX adapter: audio.lm2:3389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3389)
+  <a id="reading-method-capi_0dbcb2b914e434eb"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3440)
 
@@ -547,7 +599,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_ae6952e90e5b4c19).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1249 (dr_wav: drwav_init_file_w)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1249) · [LMX adapter: audio.lm2:3430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3430)
+  <a id="reading-method-capi_ae6952e90e5b4c19"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3245)
 
@@ -563,7 +617,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_2f4312725931e61f).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1251 (dr_wav: drwav_init_file_with_metadata)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1251) · [LMX adapter: audio.lm2:3232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3232)
+  <a id="reading-method-capi_2f4312725931e61f"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3425)
 
@@ -579,7 +635,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_bc9efb2203fd2538).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1252 (dr_wav: drwav_init_file_with_metadata_w)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1252) · [LMX adapter: audio.lm2:3412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3412)
+  <a id="reading-method-capi_bc9efb2203fd2538"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3384)
 
@@ -607,7 +665,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_6ed06742887fccb8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1278 (dr_wav: drwav_init_memory)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1278) · [LMX adapter: audio.lm2:3371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3371)
+  <a id="reading-method-capi_6ed06742887fccb8"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3346)
 
@@ -623,7 +683,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_9bb5d557a237e455).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1279 (dr_wav: drwav_init_memory_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1279) · [LMX adapter: audio.lm2:3326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3326)
+  <a id="reading-method-capi_9bb5d557a237e455"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3366)
 
@@ -639,7 +701,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_f3e6635e89d45395).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1280 (dr_wav: drwav_init_memory_with_metadata)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1280) · [LMX adapter: audio.lm2:3351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3351)
+  <a id="reading-method-capi_f3e6635e89d45395"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3555)
 
@@ -655,7 +719,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_a4d5473131f1a8f2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:998 (dr_wav: drwav_init_with_metadata)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-998) · [LMX adapter: audio.lm2:3534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3534)
+  <a id="reading-method-capi_a4d5473131f1a8f2"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4221)
 
@@ -673,7 +739,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_d109876f7a7ed32f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1197 (dr_wav: drwav_mulaw_to_f32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1197) · [LMX adapter: audio.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4204)
+  <a id="reading-method-capi_d109876f7a7ed32f"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3832)
 
@@ -691,7 +759,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_76893a747d24d299).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1162 (dr_wav: drwav_mulaw_to_s16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1162) · [LMX adapter: audio.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3815)
+  <a id="reading-method-capi_76893a747d24d299"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3913)
 
@@ -709,7 +779,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_aa01665184b3d8e7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1232 (dr_wav: drwav_mulaw_to_s32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1232) · [LMX adapter: audio.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
+  <a id="reading-method-capi_aa01665184b3d8e7"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4185)
 
@@ -727,7 +799,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_ce6ed1c6f5da1a71).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1182 (dr_wav: drwav_s16_to_f32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1182) · [LMX adapter: audio.lm2:4176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4176)
+  <a id="reading-method-capi_ce6ed1c6f5da1a71"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3891)
 
@@ -745,7 +819,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_ff26cbd7a1b69c77).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1217 (dr_wav: drwav_s16_to_s32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1217) · [LMX adapter: audio.lm2:3882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3882)
+  <a id="reading-method-capi_ff26cbd7a1b69c77"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4230)
 
@@ -763,7 +839,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_d58252c9ef3ae40e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1185 (dr_wav: drwav_s24_to_f32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1185) · [LMX adapter: audio.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4204)
+  <a id="reading-method-capi_d58252c9ef3ae40e"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3841)
 
@@ -781,7 +859,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_9ad4e033e44ef42a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1147 (dr_wav: drwav_s24_to_s16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1147) · [LMX adapter: audio.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3815)
+  <a id="reading-method-capi_9ad4e033e44ef42a"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3922)
 
@@ -799,7 +879,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_bd1512e94bf85461).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1220 (dr_wav: drwav_s24_to_s32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1220) · [LMX adapter: audio.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
+  <a id="reading-method-capi_bd1512e94bf85461"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4199)
 
@@ -817,7 +899,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_5455c8aeab8280ee).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1188 (dr_wav: drwav_s32_to_f32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1188) · [LMX adapter: audio.lm2:4190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4190)
+  <a id="reading-method-capi_5455c8aeab8280ee"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3810)
 
@@ -835,7 +919,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_10f3c5c600bbb7b1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1150 (dr_wav: drwav_s32_to_s16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1150) · [LMX adapter: audio.lm2:3801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3801)
+  <a id="reading-method-capi_10f3c5c600bbb7b1"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L3593)
 
@@ -860,7 +946,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_820ca0f0465b43c5).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1095 (dr_wav: drwav_seek_to_pcm_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1095) · [LMX adapter: audio.lm2:3584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3584)
+  <a id="reading-method-capi_820ca0f0465b43c5"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4345)
 
@@ -887,7 +975,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_4871cdaee08a9380).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1047 (dr_wav: drwav_take_ownership_of_metadata)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1047) · [LMX adapter: audio.lm2:4338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4338)
+  <a id="reading-method-capi_4871cdaee08a9380"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4238)
 
@@ -905,7 +995,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_f698380d4dca2a05).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1179 (dr_wav: drwav_u8_to_f32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1179) · [LMX adapter: audio.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4204)
+  <a id="reading-method-capi_f698380d4dca2a05"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3849)
 
@@ -923,7 +1015,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_409274b761970e24).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1144 (dr_wav: drwav_u8_to_s16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1144) · [LMX adapter: audio.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3815)
+  <a id="reading-method-capi_409274b761970e24"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3930)
 
@@ -941,7 +1035,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_678a7efe1fc214b3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1214 (dr_wav: drwav_u8_to_s32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1214) · [LMX adapter: audio.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
+  <a id="reading-method-capi_678a7efe1fc214b3"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L4334)
 
@@ -966,7 +1062,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_ca3865903a08d756).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:1054 (dr_wav: drwav_uninit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1054) · [LMX adapter: audio.lm2:4328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4328)
+  <a id="reading-method-capi_ca3865903a08d756"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L4357)
 
@@ -984,7 +1082,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_4fc665aa28ce59d9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:294 (dr_wav: drwav_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-294) · [LMX adapter: audio.lm2:4350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4350)
+  <a id="reading-method-capi_4fc665aa28ce59d9"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L4247)
 
@@ -1000,7 +1100,9 @@ The file interface manages a container and read position. Audio lengths and posi
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_dr_wav.md#method-capi_79e3a0ca719132df).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: WAV](https://en.wikipedia.org/wiki/WAV) · [C source: dr_wav.h:295 (dr_wav: drwav_version_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-295) · [LMX adapter: audio.lm2:4242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4242)
+  <a id="reading-method-capi_79e3a0ca719132df"></a>
+
+  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 <a id="example-capi_019ad58396e9b129"></a>
 #### LMX example · `drwav_bytes_to_s16`
@@ -1047,7 +1149,9 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_78b66bd9d107d0c0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_78b66bd9d107d0c0"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L49377)
 
@@ -1079,7 +1183,9 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_deea74e2c4b8925c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_deea74e2c4b8925c"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L49447)
 
@@ -1095,7 +1201,9 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f05222c598e35c8f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_f05222c598e35c8f"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L49225)
 
@@ -1111,7 +1219,9 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_0bd70dd418dcc516).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_0bd70dd418dcc516"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L49307)
 
@@ -1127,7 +1237,9 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_77ce59f72ce1ad2b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_77ce59f72ce1ad2b"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L49325)
 
@@ -1143,7 +1255,9 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9abf3cec4a6c7ab9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_9abf3cec4a6c7ab9"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L49432)
 
@@ -1159,7 +1273,9 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_c3bc5073b5bff6e5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_c3bc5073b5bff6e5"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L49413)
 
@@ -1175,7 +1291,9 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_e35fceaaf42b58c0).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_e35fceaaf42b58c0"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L49462)
 
@@ -1191,7 +1309,9 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_98263fe2cefc4ba3).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_98263fe2cefc4ba3"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L49396)
 
@@ -1207,6 +1327,8 @@ The result is `0x1234`, or 4660, in a signed 16-bit sample.
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_3774d5b3b896801e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_3774d5b3b896801e"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Audio](audio.en.md)

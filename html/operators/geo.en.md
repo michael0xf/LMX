@@ -90,7 +90,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_18a4a69943cea89d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:364 (h3: radsToDegs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-364) · [LMX adapter: geo.lm2:2711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2711)
+  <a id="reading-method-capi_18a4a69943cea89d"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2707)
 
@@ -126,7 +128,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_3932e2695b69a859).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:356 (h3: degsToRads)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-356) · [LMX adapter: geo.lm2:2702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2702)
+  <a id="reading-method-capi_3932e2695b69a859"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3060)
 
@@ -161,7 +165,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_a55975fb79c71cfe).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:243 (h3: cellToLatLng)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-243) · [LMX adapter: geo.lm2:3053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3053)
+  <a id="reading-method-capi_a55975fb79c71cfe"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L2040)
 
@@ -210,7 +216,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_0c21c2a7b33f129b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:183 (geodesic: geod_direct)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-183) · [LMX adapter: geo.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2025)
+  <a id="reading-method-capi_0c21c2a7b33f129b"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2336)
 
@@ -228,7 +236,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_56093e955659ac4e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:375 (geodesic: geod_directline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-375) · [LMX adapter: geo.lm2:2317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2317)
+  <a id="reading-method-capi_56093e955659ac4e"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L2115)
 
@@ -264,7 +274,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_ff5d23aa23cd4fa2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:225 (geodesic: geod_gendirect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-225) · [LMX adapter: geo.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2089)
+  <a id="reading-method-capi_ff5d23aa23cd4fa2"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2388)
 
@@ -282,7 +294,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_a095513452939bb2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:406 (geodesic: geod_gendirectline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-406) · [LMX adapter: geo.lm2:2364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2364)
+  <a id="reading-method-capi_a095513452939bb2"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L2084)
 
@@ -313,7 +327,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_526003efb9fc7595).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:303 (geodesic: geod_geninverse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-303) · [LMX adapter: geo.lm2:2064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2064)
+  <a id="reading-method-capi_526003efb9fc7595"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2283)
 
@@ -373,7 +389,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_d523970b980f6516).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:550 (geodesic: geod_genposition)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-550) · [LMX adapter: geo.lm2:2253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2253)
+  <a id="reading-method-capi_d523970b980f6516"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2428)
 
@@ -391,7 +409,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_6d51b443b7581cfe).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:584 (geodesic: geod_gensetdistance)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-584) · [LMX adapter: geo.lm2:2414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2414)
+  <a id="reading-method-capi_6d51b443b7581cfe"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2297)
 
@@ -428,7 +448,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_aa25a8704ef3bb24).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:145 (geodesic: geod_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-145) · [LMX adapter: geo.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2288)
+  <a id="reading-method-capi_aa25a8704ef3bb24"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L2059)
 
@@ -479,7 +501,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_1ddf2392ac9cac68).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:271 (geodesic: geod_inverse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-271) · [LMX adapter: geo.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2044)
+  <a id="reading-method-capi_1ddf2392ac9cac68"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
   <a id="scenario-geodesic-equator-roundtrip"></a>
   **An equatorial distance and its reverse calculation**
@@ -532,7 +556,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_ca37107106eb5591).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:432 (geodesic: geod_inverseline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-432) · [LMX adapter: geo.lm2:2340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2340)
+  <a id="reading-method-capi_ca37107106eb5591"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2409)
 
@@ -581,7 +607,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_7596259e58406e18).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:349 (geodesic: geod_lineinit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-349) · [LMX adapter: geo.lm2:2393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2393)
+  <a id="reading-method-capi_7596259e58406e18"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L2214)
 
@@ -611,7 +639,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_27244952222eeab7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:653 (geodesic: geod_polygon_addedge)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-653) · [LMX adapter: geo.lm2:2203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2203)
+  <a id="reading-method-capi_27244952222eeab7"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L2229)
 
@@ -660,7 +690,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_80429e3911b491b0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:633 (geodesic: geod_polygon_addpoint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-633) · [LMX adapter: geo.lm2:2218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2218)
+  <a id="reading-method-capi_80429e3911b491b0"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L2460)
 
@@ -678,7 +710,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_d7459d3e8916986e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:613 (geodesic: geod_polygon_clear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-613) · [LMX adapter: geo.lm2:2453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2453)
+  <a id="reading-method-capi_d7459d3e8916986e"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L2198)
 
@@ -736,7 +770,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_3b3aaeb3065dffda).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:702 (geodesic: geod_polygon_compute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-702) · [LMX adapter: geo.lm2:2176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2176)
+  <a id="reading-method-capi_3b3aaeb3065dffda"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
   <a id="scenario-geodesic-spherical-triangle"></a>
   **The area of a spherical triangle**
@@ -812,7 +848,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_8080e962e56ab2a9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:606 (geodesic: geod_polygon_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-606) · [LMX adapter: geo.lm2:2433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2433)
+  <a id="reading-method-capi_8080e962e56ab2a9"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L2143)
 
@@ -833,7 +871,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_9f42006a5ac78ac8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:764 (geodesic: geod_polygon_testedge)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-764) · [LMX adapter: geo.lm2:2120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2120)
+  <a id="reading-method-capi_9f42006a5ac78ac8"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L2171)
 
@@ -861,7 +901,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_b1ad9400e99ac427).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:733 (geodesic: geod_polygon_testpoint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-733) · [LMX adapter: geo.lm2:2147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2147)
+  <a id="reading-method-capi_b1ad9400e99ac427"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2020)
 
@@ -910,7 +952,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_5d48fa951877e053).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:803 (geodesic: geod_polygonarea)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-803) · [LMX adapter: geo.lm2:2006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2006)
+  <a id="reading-method-capi_5d48fa951877e053"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2248)
 
@@ -958,7 +1002,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_d166686d72f355ea).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:483 (geodesic: geod_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-483) · [LMX adapter: geo.lm2:2234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2234)
+  <a id="reading-method-capi_d166686d72f355ea"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2312)
 
@@ -976,7 +1022,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_9ede2e257a1b2a28).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [C source: geodesic.h:567 (geodesic: geod_setdistance)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-567) · [LMX adapter: geo.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2302)
+  <a id="reading-method-capi_9ede2e257a1b2a28"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L3442)
 
@@ -1012,7 +1060,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_d81ed50642d3e02d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:234 (h3: latLngToCell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-234) · [LMX adapter: geo.lm2:3433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3433)
+  <a id="reading-method-capi_d81ed50642d3e02d"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L3897)
 
@@ -1050,7 +1100,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_d7ad54cddeb8a504).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:293 (minmea: minmea_tocoord)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293) · [LMX adapter: geo.lm2:3890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890)
+  <a id="reading-method-capi_d7ad54cddeb8a504"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3071)
 
@@ -1066,7 +1118,9 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_5f918e1cda055832).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:815 (h3: vertexToLatLng)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-815) · [LMX adapter: geo.lm2:3064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3064)
+  <a id="reading-method-capi_5f918e1cda055832"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 <a id="example-capi_3932e2695b69a859"></a>
 ### LMX example · `degsToRads`
@@ -1139,7 +1193,9 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_d3c56df7173035f8).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:372 (shapelib: SHPTreeFindLikelyShapes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-372) · [LMX description: geospatial_shapelib.lmx:130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-130)
+  <a id="reading-method-capi_d3c56df7173035f8"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPSearchDiskTreeEx`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1e152f7c09b5ebbe)
 
@@ -1151,7 +1207,9 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1e152f7c09b5ebbe).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:389 (shapelib: SHPSearchDiskTreeEx)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-389) · [LMX description: geospatial_shapelib.lmx:127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-127)
+  <a id="reading-method-capi_1e152f7c09b5ebbe"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f0a5bf44ffab8850)
 
@@ -1163,7 +1221,9 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f0a5bf44ffab8850).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:378 (shapelib: SHPSearchDiskTree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-378) · [LMX description: geospatial_shapelib.lmx:126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-126)
+  <a id="reading-method-capi_f0a5bf44ffab8850"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SBNSearchDiskTreeInteger`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_791a9652eb0b7669)
 
@@ -1175,7 +1235,9 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_791a9652eb0b7669).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:413 (shapelib: SBNSearchDiskTreeInteger)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-413) · [LMX description: geospatial_shapelib.lmx:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-101)
+  <a id="reading-method-capi_791a9652eb0b7669"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SBNSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f530265a350a0308)
 
@@ -1187,7 +1249,9 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f530265a350a0308).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:408 (shapelib: SBNSearchDiskTree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-408) · [LMX description: geospatial_shapelib.lmx:100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-100)
+  <a id="reading-method-capi_f530265a350a0308"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L4106)
 
@@ -1212,7 +1276,9 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_56aedb6d5e9b2e25).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:66 (rtree: rtree_search)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-66) · [LMX adapter: geo.lm2:4092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4092)
+  <a id="reading-method-capi_56aedb6d5e9b2e25"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
   <a id="scenario-more_science_rectangle_search"></a>
   **Finding objects in a rectangle**
@@ -1280,7 +1346,9 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_37a064636768b6f6).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:374 (shapelib: SHPCheckBoundsOverlap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-374) · [LMX adapter: geo.lm2:5066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5066)
+  <a id="reading-method-capi_37a064636768b6f6"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 <a id="purpose-shapes"></a>
 ## Shapes and bounds
@@ -1328,7 +1396,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_8a2a8688257b6f2e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:251 (h3: cellToBoundary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-251) · [LMX adapter: geo.lm2:2970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2970)
+  <a id="reading-method-capi_8a2a8688257b6f2e"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2729)
 
@@ -1364,7 +1434,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_bba38623cb312db4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:709 (h3: cellsToDirectedEdge)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-709) · [LMX adapter: geo.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2721)
+  <a id="reading-method-capi_bba38623cb312db4"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3414)
 
@@ -1380,7 +1452,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_753a9c285912854e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:343 (h3: cellsToLinkedMultiPolygon)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-343) · [LMX adapter: geo.lm2:3405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3405)
+  <a id="reading-method-capi_753a9c285912854e"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3476)
 
@@ -1396,7 +1470,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_9ee9eb243831f7d9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:348 (h3: destroyLinkedMultiPolygon)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-348) · [LMX adapter: geo.lm2:3471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3471)
+  <a id="reading-method-capi_9ee9eb243831f7d9"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2966)
 
@@ -1432,7 +1508,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_39b7c8592f8646ad).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:770 (h3: directedEdgeToBoundary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-770) · [LMX adapter: geo.lm2:2959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2959)
+  <a id="reading-method-capi_39b7c8592f8646ad"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L2990)
 
@@ -1448,7 +1526,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_221d20f1c61f282c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:750 (h3: directedEdgeToCells)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-750) · [LMX adapter: geo.lm2:2982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2982)
+  <a id="reading-method-capi_221d20f1c61f282c"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L3001)
 
@@ -1464,7 +1544,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_50729cf5a7c770b4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:739 (h3: getDirectedEdgeDestination)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-739) · [LMX adapter: geo.lm2:2994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2994)
+  <a id="reading-method-capi_50729cf5a7c770b4"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L3007)
 
@@ -1480,7 +1562,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_b0cec00ece02e716).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:729 (h3: getDirectedEdgeOrigin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-729) · [LMX adapter: geo.lm2:2994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2994)
+  <a id="reading-method-capi_b0cec00ece02e716"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L3487)
 
@@ -1496,7 +1580,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_76877a60f679d8ff).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:377 (h3: greatCircleDistanceKm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-377) · [LMX adapter: geo.lm2:3481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3481)
+  <a id="reading-method-capi_76877a60f679d8ff"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L3493)
 
@@ -1512,7 +1598,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_23d24954330c976f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:381 (h3: greatCircleDistanceM)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-381) · [LMX adapter: geo.lm2:3481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3481)
+  <a id="reading-method-capi_23d24954330c976f"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L3499)
 
@@ -1528,7 +1616,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_bee0d31ea285f2ba).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:372 (h3: greatCircleDistanceRads)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-372) · [LMX adapter: geo.lm2:3481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3481)
+  <a id="reading-method-capi_bee0d31ea285f2ba"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2654)
 
@@ -1544,7 +1634,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_ca90ebd573a554e3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:719 (h3: isValidDirectedEdge)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-719) · [LMX adapter: geo.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2649)
+  <a id="reading-method-capi_ca90ebd573a554e3"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3348)
 
@@ -1578,7 +1670,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_184917989a2e6a8e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:313 (h3: maxPolygonToCellsSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-313) · [LMX adapter: geo.lm2:3336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3336)
+  <a id="reading-method-capi_184917989a2e6a8e"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3364)
 
@@ -1594,7 +1688,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_c219833ef68684a4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:329 (h3: maxPolygonToCellsSizeExperimental)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-329) · [LMX adapter: geo.lm2:3352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3352)
+  <a id="reading-method-capi_c219833ef68684a4"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L3024)
 
@@ -1610,7 +1706,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_e0a76693bbd8bf53).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:761 (h3: originToDirectedEdges)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-761) · [LMX adapter: geo.lm2:3017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3017)
+  <a id="reading-method-capi_e0a76693bbd8bf53"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L3331)
 
@@ -1626,7 +1724,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_e050cc2764f77753).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:318 (h3: polygonToCells)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-318) · [LMX adapter: geo.lm2:3319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3319)
+  <a id="reading-method-capi_e050cc2764f77753"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3314)
 
@@ -1642,7 +1742,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_1db77bd830cba99e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:333 (h3: polygonToCellsExperimental)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-333) · [LMX adapter: geo.lm2:3300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3300)
+  <a id="reading-method-capi_1db77bd830cba99e"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L3013)
 
@@ -1658,7 +1760,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_fc3faceedced63bf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:780 (h3: reverseDirectedEdge)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-780) · [LMX adapter: geo.lm2:2994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2994)
+  <a id="reading-method-capi_fc3faceedced63bf"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L4197)
 
@@ -1676,7 +1780,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_2c0a805aa5987e82).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:102 (rtree: rtree_rect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-102) · [LMX adapter: geo.lm2:4189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4189)
+  <a id="reading-method-capi_2c0a805aa5987e82"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 <a id="purpose-mesh"></a>
 ## Grid-cell vertices
@@ -1701,7 +1807,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_3afc2e979db3e655).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:788 (h3: cellToVertex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-788) · [LMX adapter: geo.lm2:2872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2872)
+  <a id="reading-method-capi_3afc2e979db3e655"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3035)
 
@@ -1717,7 +1825,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_64e6a615579121e0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:797 (h3: cellToVertexes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-797) · [LMX adapter: geo.lm2:3028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3028)
+  <a id="reading-method-capi_64e6a615579121e0"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3048)
 
@@ -1733,7 +1843,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_72b0185b62bb82c8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:806 (h3: edgeToVertexes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-806) · [LMX adapter: geo.lm2:3040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3040)
+  <a id="reading-method-capi_72b0185b62bb82c8"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2697)
 
@@ -1760,7 +1872,9 @@ Grid operations use cell indexes and boundaries; shapefile operations use geomet
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_503af3039c6f7c7a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:823 (h3: isValidVertex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-823) · [LMX adapter: geo.lm2:2692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2692)
+  <a id="reading-method-capi_503af3039c6f7c7a"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 <a id="purpose-measures"></a>
 ## Distances, areas and orientation
@@ -1804,7 +1918,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_aea13d36c02cf902).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:419 (h3: getHexagonEdgeLengthAvgM)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-419) · [LMX adapter: geo.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3226)
+  <a id="reading-method-capi_aea13d36c02cf902"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3245)
 
@@ -1820,7 +1936,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_0ef3b135ec9247be).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:416 (h3: getHexagonEdgeLengthAvgKm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-416) · [LMX adapter: geo.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3226)
+  <a id="reading-method-capi_0ef3b135ec9247be"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L3125)
 
@@ -1836,7 +1954,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_7a345aaa22f0f387).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:427 (h3: edgeLengthRads)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-427) · [LMX adapter: geo.lm2:3106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3106)
+  <a id="reading-method-capi_7a345aaa22f0f387"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L3119)
 
@@ -1852,7 +1972,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_54ac056232976556).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:433 (h3: edgeLengthM)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-433) · [LMX adapter: geo.lm2:3106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3106)
+  <a id="reading-method-capi_54ac056232976556"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L3113)
 
@@ -1868,7 +1990,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_125de1f9af5be43f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:430 (h3: edgeLengthKm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-430) · [LMX adapter: geo.lm2:3106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3106)
+  <a id="reading-method-capi_125de1f9af5be43f"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L3136)
 
@@ -1884,7 +2008,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_3e51d32ced145ca7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:405 (h3: cellAreaKm2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-405) · [LMX adapter: geo.lm2:3129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3129)
+  <a id="reading-method-capi_3e51d32ced145ca7"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L3142)
 
@@ -1900,7 +2026,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_333076c0a581afb8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:408 (h3: cellAreaM2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-408) · [LMX adapter: geo.lm2:3129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3129)
+  <a id="reading-method-capi_333076c0a581afb8"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L3148)
 
@@ -1916,7 +2044,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2103ceac69c8bbee).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:401 (h3: cellAreaRads2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-401) · [LMX adapter: geo.lm2:3129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3129)
+  <a id="reading-method-capi_2103ceac69c8bbee"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3233)
 
@@ -1932,7 +2062,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_8ab747714572200e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:390 (h3: getHexagonAreaAvgKm2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-390) · [LMX adapter: geo.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3226)
+  <a id="reading-method-capi_8ab747714572200e"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3239)
 
@@ -1948,7 +2080,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_89ee8c7c1488fff2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:393 (h3: getHexagonAreaAvgM2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-393) · [LMX adapter: geo.lm2:3226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3226)
+  <a id="reading-method-capi_89ee8c7c1488fff2"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L2897)
 
@@ -1964,7 +2098,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_df231f6cd707e666).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:290 (h3: gridDiskDistances)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-290) · [LMX adapter: geo.lm2:2886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2886)
+  <a id="reading-method-capi_df231f6cd707e666"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L2905)
 
@@ -1980,7 +2116,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_b1ac80c3058d483a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:273 (h3: gridDiskDistancesSafe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-273) · [LMX adapter: geo.lm2:2886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2886)
+  <a id="reading-method-capi_b1ac80c3058d483a"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2913)
 
@@ -1996,7 +2134,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2f19d7530c33aa03).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:267 (h3: gridDiskDistancesUnsafe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-267) · [LMX adapter: geo.lm2:2886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2886)
+  <a id="reading-method-capi_2f19d7530c33aa03"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L2767)
 
@@ -2032,7 +2172,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_5baf05c450c4bb59).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:831 (h3: gridDistance)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-831) · [LMX adapter: geo.lm2:2759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2759)
+  <a id="reading-method-capi_5baf05c450c4bb59"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 <a id="purpose-support"></a>
 ## Files, spatial indexing and grid data
@@ -2071,7 +2213,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_e17f29fd21dfb122).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:28 (rtree: rtree_clone)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-28) · [LMX adapter: geo.lm2:4241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4241)
+  <a id="reading-method-capi_e17f29fd21dfb122"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L4236)
 
@@ -2089,7 +2233,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_d9aef1298360f406).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:78 (rtree: rtree_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-78) · [LMX adapter: geo.lm2:4229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4229)
+  <a id="reading-method-capi_d9aef1298360f406"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L4163)
 
@@ -2132,7 +2278,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_7a3095ca44af00de).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:87 (rtree: rtree_delete)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-87) · [LMX adapter: geo.lm2:4151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4151)
+  <a id="reading-method-capi_7a3095ca44af00de"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L4146)
 
@@ -2157,7 +2305,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_884a07bfa7f092bb).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:95 (rtree: rtree_delete_with_comparator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-95) · [LMX adapter: geo.lm2:4127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4127)
+  <a id="reading-method-capi_884a07bfa7f092bb"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L4256)
 
@@ -2175,7 +2325,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_249f3d97d609fe05).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:23 (rtree: rtree_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-23) · [LMX adapter: geo.lm2:4251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4251)
+  <a id="reading-method-capi_249f3d97d609fe05"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L4172)
 
@@ -2208,7 +2360,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_4d096ee227d83779).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:59 (rtree: rtree_insert)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-59) · [LMX adapter: geo.lm2:4151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4151)
+  <a id="reading-method-capi_4d096ee227d83779"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L4224)
 
@@ -2233,7 +2387,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_ccc9036738a89c4a).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:14 (rtree: rtree_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-14) · [LMX adapter: geo.lm2:4218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4218)
+  <a id="reading-method-capi_ccc9036738a89c4a"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L4087)
 
@@ -2258,7 +2414,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_5fe0027fb179e342).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:20 (rtree: rtree_new_with_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-20) · [LMX adapter: geo.lm2:4079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4079)
+  <a id="reading-method-capi_5fe0027fb179e342"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L4262)
 
@@ -2276,7 +2434,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_2a90151301899328).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:106 (rtree: rtree_opt_relaxed_atomics)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-106) · [LMX adapter: geo.lm2:4251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4251)
+  <a id="reading-method-capi_2a90151301899328"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L4122)
 
@@ -2301,7 +2461,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_06279c98eef81c4c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:73 (rtree: rtree_scan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-73) · [LMX adapter: geo.lm2:4111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4111)
+  <a id="reading-method-capi_06279c98eef81c4c"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L4214)
 
@@ -2330,7 +2492,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_28d05c0f42570c11).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:38 (rtree: rtree_set_item_callbacks)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-38) · [LMX adapter: geo.lm2:4202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4202)
+  <a id="reading-method-capi_28d05c0f42570c11"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L4184)
 
@@ -2356,7 +2520,9 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_rtree.md#method-capi_12f5649112263d49).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: R-tree](https://en.wikipedia.org/wiki/R-tree) · [C source: rtree.h:46 (rtree: rtree_set_udata)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.h&lang=en#line-46) · [LMX adapter: geo.lm2:4177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4177)
+  <a id="reading-method-capi_12f5649112263d49"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 <a id="example-capi_d9aef1298360f406"></a>
 #### LMX example · `rtree_count`
@@ -2404,7 +2570,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5972e37d939055b3).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:556 (shapelib: DBFWriteAttributeDirectly)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-556) · [LMX adapter: geo.lm2:4745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4745)
+  <a id="reading-method-capi_5972e37d939055b3"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L4860)
 
@@ -2420,7 +2588,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_118b2ecd01496d0c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:566 (shapelib: DBFCloneEmpty)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-566) · [LMX adapter: geo.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4853)
+  <a id="reading-method-capi_118b2ecd01496d0c"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L4570)
 
@@ -2456,7 +2626,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e62ed04d199d72a8).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:505 (shapelib: DBFAddField)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-505) · [LMX adapter: geo.lm2:4558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4558)
+  <a id="reading-method-capi_e62ed04d199d72a8"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4587)
 
@@ -2472,7 +2644,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_6311a53e49a54560).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:508 (shapelib: DBFAddNativeFieldType)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-508) · [LMX adapter: geo.lm2:4575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4575)
+  <a id="reading-method-capi_6311a53e49a54560"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L4640)
 
@@ -2488,7 +2662,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f2143ce33fd2ba06).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:516 (shapelib: DBFAlterFieldDefn)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-516) · [LMX adapter: geo.lm2:4626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4626)
+  <a id="reading-method-capi_f2143ce33fd2ba06"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L4459)
 
@@ -2524,7 +2700,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_69b74a21db160888).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:569 (shapelib: DBFClose)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-569) · [LMX adapter: geo.lm2:4455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4455)
+  <a id="reading-method-capi_69b74a21db160888"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L4542)
 
@@ -2560,7 +2738,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_43432f4ea6b843f3).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:496 (shapelib: DBFCreate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-496) · [LMX adapter: geo.lm2:4537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4537)
+  <a id="reading-method-capi_43432f4ea6b843f3"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L4533)
 
@@ -2576,7 +2756,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1f800c34a0e6a274).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:497 (shapelib: DBFCreateEx)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-497) · [LMX adapter: geo.lm2:4527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4527)
+  <a id="reading-method-capi_1f800c34a0e6a274"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4967)
 
@@ -2592,7 +2774,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bbbc9d39eeb277e8).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:499 (shapelib: DBFCreateLL)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-499) · [LMX adapter: geo.lm2:4958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4958)
+  <a id="reading-method-capi_bbbc9d39eeb277e8"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L4611)
 
@@ -2608,7 +2792,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e112e7e5653669c7).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:512 (shapelib: DBFDeleteField)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-512) · [LMX adapter: geo.lm2:4604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4604)
+  <a id="reading-method-capi_e112e7e5653669c7"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFGetCodePage`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9ad92e988e9cfd97)
 
@@ -2620,7 +2806,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9ad92e988e9cfd97).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:573 (shapelib: DBFGetCodePage)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-573) · [LMX description: geospatial_shapelib.lmx:58](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-58)
+  <a id="reading-method-capi_9ad92e988e9cfd97"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L4506)
 
@@ -2656,7 +2844,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_cf7b23ed3f7790a9).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:503 (shapelib: DBFGetFieldCount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-503) · [LMX adapter: geo.lm2:4501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4501)
+  <a id="reading-method-capi_cf7b23ed3f7790a9"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L4849)
 
@@ -2672,7 +2862,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_d524bfcb5be7ea8c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:524 (shapelib: DBFGetFieldIndex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-524) · [LMX adapter: geo.lm2:4842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4842)
+  <a id="reading-method-capi_d524bfcb5be7ea8c"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L4913)
 
@@ -2708,7 +2900,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_dd4e9e59dd08320b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:520 (shapelib: DBFGetFieldInfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-520) · [LMX adapter: geo.lm2:4901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4901)
+  <a id="reading-method-capi_dd4e9e59dd08320b"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4872)
 
@@ -2744,7 +2938,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_7dd94e292b6d6e8d).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:571 (shapelib: DBFGetNativeFieldType)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-571) · [LMX adapter: geo.lm2:4865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4865)
+  <a id="reading-method-capi_7dd94e292b6d6e8d"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L4511)
 
@@ -2791,7 +2987,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f8c7fffdff3fb2f1).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:504 (shapelib: DBFGetRecordCount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-504) · [LMX adapter: geo.lm2:4501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4501)
+  <a id="reading-method-capi_f8c7fffdff3fb2f1"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L4896)
 
@@ -2827,7 +3025,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1cd9ebcaca83029b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:537 (shapelib: DBFIsAttributeNULL)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-537) · [LMX adapter: geo.lm2:4888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4888)
+  <a id="reading-method-capi_1cd9ebcaca83029b"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4883)
 
@@ -2863,7 +3063,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_19f0b0ac9cd76dc8).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:562 (shapelib: DBFIsRecordDeleted)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-562) · [LMX adapter: geo.lm2:4876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4876)
+  <a id="reading-method-capi_19f0b0ac9cd76dc8"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4710)
 
@@ -2879,7 +3081,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_2ed6d5cb1774045e).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:563 (shapelib: DBFMarkRecordDeleted)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-563) · [LMX adapter: geo.lm2:4702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4702)
+  <a id="reading-method-capi_2ed6d5cb1774045e"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L4523)
 
@@ -2917,7 +3121,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5bac70c4629dca64).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:491 (shapelib: DBFOpen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-491) · [LMX adapter: geo.lm2:4516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4516)
+  <a id="reading-method-capi_5bac70c4629dca64"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4954)
 
@@ -2933,7 +3139,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_ed7a8a5e03b1f371).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:493 (shapelib: DBFOpenLL)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-493) · [LMX adapter: geo.lm2:4945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4945)
+  <a id="reading-method-capi_ed7a8a5e03b1f371"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4667)
 
@@ -2949,7 +3157,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bfa5338d8e437c00).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:535 (shapelib: DBFReadDateAttribute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-535) · [LMX adapter: geo.lm2:4659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4659)
+  <a id="reading-method-capi_bfa5338d8e437c00"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4679)
 
@@ -2985,7 +3195,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_3510e59544563123).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:529 (shapelib: DBFReadDoubleAttribute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-529) · [LMX adapter: geo.lm2:4671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4671)
+  <a id="reading-method-capi_3510e59544563123"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4691)
 
@@ -3021,7 +3233,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_716cc2a20e8c852a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:527 (shapelib: DBFReadIntegerAttribute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-527) · [LMX adapter: geo.lm2:4683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4683)
+  <a id="reading-method-capi_716cc2a20e8c852a"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFReadLogicalAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e6eb346035c2fa30)
 
@@ -3053,7 +3267,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e6eb346035c2fa30).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:534 (shapelib: DBFReadLogicalAttribute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-534) · [LMX description: geospatial_shapelib.lmx:72](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-72)
+  <a id="reading-method-capi_e6eb346035c2fa30"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFReadStringAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bbb4707e8936138d)
 
@@ -3085,7 +3301,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bbb4707e8936138d).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:532 (shapelib: DBFReadStringAttribute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-532) · [LMX description: geospatial_shapelib.lmx:73](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-73)
+  <a id="reading-method-capi_bbb4707e8936138d"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFReadTuple`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a6f5a02774453f3e)
 
@@ -3097,7 +3315,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a6f5a02774453f3e).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:558 (shapelib: DBFReadTuple)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-558) · [LMX description: geospatial_shapelib.lmx:74](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-74)
+  <a id="reading-method-capi_a6f5a02774453f3e"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L4599)
 
@@ -3113,7 +3333,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_0abc0284029bac60).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:514 (shapelib: DBFReorderFields)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-514) · [LMX adapter: geo.lm2:4592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4592)
+  <a id="reading-method-capi_0abc0284029bac60"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4796)
 
@@ -3129,7 +3351,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1f93d707183c4eb5).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:575 (shapelib: DBFSetLastModifiedDate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-575) · [LMX adapter: geo.lm2:4788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4788)
+  <a id="reading-method-capi_1f93d707183c4eb5"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L4621)
 
@@ -3145,7 +3369,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_623f678b414e0653).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:578 (shapelib: DBFSetWriteEndOfFileChar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-578) · [LMX adapter: geo.lm2:4615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4615)
+  <a id="reading-method-capi_623f678b414e0653"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L4464)
 
@@ -3161,7 +3387,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_3c5a2d8e9b7ed53a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:570 (shapelib: DBFUpdateHeader)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-570) · [LMX adapter: geo.lm2:4455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4455)
+  <a id="reading-method-capi_3c5a2d8e9b7ed53a"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4811)
 
@@ -3197,7 +3425,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b580c8c6eb4a9194).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:553 (shapelib: DBFWriteDateAttribute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-553) · [LMX adapter: geo.lm2:4801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4801)
+  <a id="reading-method-capi_b580c8c6eb4a9194"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4770)
 
@@ -3232,7 +3462,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e5c0acacfee7701e).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:542 (shapelib: DBFWriteDoubleAttribute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-542) · [LMX adapter: geo.lm2:4760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4760)
+  <a id="reading-method-capi_e5c0acacfee7701e"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
   <a id="scenario-more_science_attribute_table_roundtrip"></a>
   **Writing a Shapefile attribute table**
@@ -3279,7 +3511,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9293fdbbd018212a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:540 (shapelib: DBFWriteIntegerAttribute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-540) · [LMX adapter: geo.lm2:4775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4775)
+  <a id="reading-method-capi_9293fdbbd018212a"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4725)
 
@@ -3315,7 +3549,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a1fb3a21a8baaaf0).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:550 (shapelib: DBFWriteLogicalAttribute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-550) · [LMX adapter: geo.lm2:4715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4715)
+  <a id="reading-method-capi_a1fb3a21a8baaaf0"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4698)
 
@@ -3351,7 +3587,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e04316de78b858f3).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:547 (shapelib: DBFWriteNULLAttribute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-547) · [LMX adapter: geo.lm2:4683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4683)
+  <a id="reading-method-capi_e04316de78b858f3"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4740)
 
@@ -3387,7 +3625,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_3a6e4069fc0c46fe).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:544 (shapelib: DBFWriteStringAttribute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-544) · [LMX adapter: geo.lm2:4730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4730)
+  <a id="reading-method-capi_3a6e4069fc0c46fe"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L4654)
 
@@ -3403,7 +3643,9 @@ The count is 2. Each object contributes one entry regardless of its area.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5b96a251d6b58187).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:559 (shapelib: DBFWriteTuple)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-559) · [LMX adapter: geo.lm2:4645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4645)
+  <a id="reading-method-capi_5b96a251d6b58187"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 <a id="example-capi_cf7b23ed3f7790a9"></a>
 #### LMX example · `DBFGetFieldCount`
@@ -3451,7 +3693,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_47bba231084448d8).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:154 (shapelib: SASetupDefaultHooks)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-154) · [LMX adapter: geo.lm2:5120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5120)
+  <a id="reading-method-capi_47bba231084448d8"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L5129)
 
@@ -3467,7 +3711,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f8a996e87e68f258).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:156 (shapelib: SASetupUtf8Hooks)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-156) · [LMX adapter: geo.lm2:5120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5120)
+  <a id="reading-method-capi_f8a996e87e68f258"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4473)
 
@@ -3483,7 +3729,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_4c3a95578d51f3cf).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:405 (shapelib: SBNCloseDiskTree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-405) · [LMX adapter: geo.lm2:4469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4469)
+  <a id="reading-method-capi_4c3a95578d51f3cf"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5061)
 
@@ -3499,7 +3747,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_04ea363aa761df7f).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:402 (shapelib: SBNOpenDiskTree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-402) · [LMX adapter: geo.lm2:5053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5053)
+  <a id="reading-method-capi_04ea363aa761df7f"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L5166)
 
@@ -3515,7 +3765,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_fbd910666f5636af).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:417 (shapelib: SBNSearchFreeIds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-417) · [LMX adapter: geo.lm2:5162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5162)
+  <a id="reading-method-capi_fbd910666f5636af"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L4482)
 
@@ -3551,7 +3803,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_68ee366bec06b40a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:316 (shapelib: SHPClose)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-316) · [LMX adapter: geo.lm2:4478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4478)
+  <a id="reading-method-capi_68ee366bec06b40a"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4496)
 
@@ -3567,7 +3821,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_8f4de9ef3c1ecd4a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:386 (shapelib: SHPCloseDiskTree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-386) · [LMX adapter: geo.lm2:4492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4492)
+  <a id="reading-method-capi_8f4de9ef3c1ecd4a"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L5138)
 
@@ -3583,7 +3839,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b2ed158928c6df30).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:304 (shapelib: SHPComputeExtents)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-304) · [LMX adapter: geo.lm2:5134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5134)
+  <a id="reading-method-capi_b2ed158928c6df30"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L5021)
 
@@ -3619,7 +3877,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_11a4e0339e3e6710).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:292 (shapelib: SHPCreate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-292) · [LMX adapter: geo.lm2:5014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5014)
+  <a id="reading-method-capi_11a4e0339e3e6710"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5036)
 
@@ -3635,7 +3895,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_7eeca180b22e557a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:293 (shapelib: SHPCreateLL)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-293) · [LMX adapter: geo.lm2:5026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5026)
+  <a id="reading-method-capi_7eeca180b22e557a"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPCreateObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b3659026b8636f48)
 
@@ -3667,7 +3929,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b3659026b8636f48).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:306 (shapelib: SHPCreateObject)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-306) · [LMX description: geospatial_shapelib.lmx:112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-112)
+  <a id="reading-method-capi_b3659026b8636f48"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPCreateSimpleObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_0566945f89c56218)
 
@@ -3679,7 +3943,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_0566945f89c56218).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:311 (shapelib: SHPCreateSimpleObject)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-311) · [LMX description: geospatial_shapelib.lmx:113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-113)
+  <a id="reading-method-capi_0566945f89c56218"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPCreateTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_31ecc794d54302bf)
 
@@ -3691,7 +3957,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_31ecc794d54302bf).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:361 (shapelib: SHPCreateTree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-361) · [LMX description: geospatial_shapelib.lmx:114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-114)
+  <a id="reading-method-capi_31ecc794d54302bf"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L5143)
 
@@ -3727,7 +3995,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_7a08f69b99bbac8d).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:303 (shapelib: SHPDestroyObject)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-303) · [LMX adapter: geo.lm2:5134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5134)
+  <a id="reading-method-capi_7a08f69b99bbac8d"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L5152)
 
@@ -3743,7 +4013,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5b182e810949179a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:363 (shapelib: SHPDestroyTree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-363) · [LMX adapter: geo.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5148)
+  <a id="reading-method-capi_5b182e810949179a"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L4940)
 
@@ -3779,7 +4051,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9b7c26a8f172ed1b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:295 (shapelib: SHPGetInfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-295) · [LMX adapter: geo.lm2:4930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4930)
+  <a id="reading-method-capi_9b7c26a8f172ed1b"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L4553)
 
@@ -3833,7 +4107,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b18d30bf83dba872).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:273 (shapelib: SHPOpen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-273) · [LMX adapter: geo.lm2:4546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4546)
+  <a id="reading-method-capi_b18d30bf83dba872"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5049)
 
@@ -3849,7 +4125,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_8a06921562df298b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:383 (shapelib: SHPOpenDiskTree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-383) · [LMX adapter: geo.lm2:5041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5041)
+  <a id="reading-method-capi_8a06921562df298b"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4980)
 
@@ -3865,7 +4143,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_8937de5c81c6209b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:275 (shapelib: SHPOpenLL)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-275) · [LMX adapter: geo.lm2:4971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4971)
+  <a id="reading-method-capi_8937de5c81c6209b"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L5009)
 
@@ -3881,7 +4161,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_8c58646909f7a763).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:278 (shapelib: SHPOpenLLEx)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-278) · [LMX adapter: geo.lm2:4998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4998)
+  <a id="reading-method-capi_8c58646909f7a763"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPPartTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_991d29616347106a)
 
@@ -3913,7 +4195,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_991d29616347106a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:320 (shapelib: SHPPartTypeName)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-320) · [LMX description: geospatial_shapelib.lmx:122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-122)
+  <a id="reading-method-capi_991d29616347106a"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPReadObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_2fe98898c5771bee)
 
@@ -3945,7 +4229,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_2fe98898c5771bee).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:299 (shapelib: SHPReadObject)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-299) · [LMX description: geospatial_shapelib.lmx:123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-123)
+  <a id="reading-method-capi_2fe98898c5771bee"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L4993)
 
@@ -3961,7 +4247,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_55725f896c611139).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:282 (shapelib: SHPRestoreSHX)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-282) · [LMX adapter: geo.lm2:4984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4984)
+  <a id="reading-method-capi_55725f896c611139"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L4925)
 
@@ -3997,7 +4285,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_25914c3275f012fe).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:314 (shapelib: SHPRewindObject)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-314) · [LMX adapter: geo.lm2:4918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4918)
+  <a id="reading-method-capi_25914c3275f012fe"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L4823)
 
@@ -4015,7 +4305,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a0282fee59cb9890).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:290 (shapelib: SHPSetFastModeReadObject)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-290) · [LMX adapter: geo.lm2:4816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4816)
+  <a id="reading-method-capi_a0282fee59cb9890"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L5115)
 
@@ -4031,7 +4323,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_5f7510919ab37825).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:367 (shapelib: SHPTreeAddShapeId)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-367) · [LMX adapter: geo.lm2:5108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5108)
+  <a id="reading-method-capi_5f7510919ab37825"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L5157)
 
@@ -4047,7 +4341,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_85395151d9e10ae6).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:369 (shapelib: SHPTreeTrimExtraNodes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-369) · [LMX adapter: geo.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5148)
+  <a id="reading-method-capi_85395151d9e10ae6"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_613f2e10d654faa4)
 
@@ -4079,7 +4375,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_613f2e10d654faa4).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:319 (shapelib: SHPTypeName)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-319) · [LMX description: geospatial_shapelib.lmx:132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=en#line-132)
+  <a id="reading-method-capi_613f2e10d654faa4"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L4487)
 
@@ -4095,7 +4393,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_6f7d8482a9651d68).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:317 (shapelib: SHPWriteHeader)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-317) · [LMX adapter: geo.lm2:4478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4478)
+  <a id="reading-method-capi_6f7d8482a9651d68"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L4837)
 
@@ -4131,7 +4431,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_230f57fb958e9660).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:300 (shapelib: SHPWriteObject)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-300) · [LMX adapter: geo.lm2:4828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4828)
+  <a id="reading-method-capi_230f57fb958e9660"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L5088)
 
@@ -4147,7 +4449,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_4f9b22497cf685ed).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:365 (shapelib: SHPWriteTree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-365) · [LMX adapter: geo.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5081)
+  <a id="reading-method-capi_4f9b22497cf685ed"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 - [`geo\SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L5103)
 
@@ -4163,7 +4467,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_82676b43bf6f6f65).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Shapefile](https://en.wikipedia.org/wiki/Shapefile) · [C source: shapefil.h:393 (shapelib: SHPWriteTreeLL)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=en#line-393) · [LMX adapter: geo.lm2:5093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5093)
+  <a id="reading-method-capi_82676b43bf6f6f65"></a>
+
+  [Explore: How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en)
 
 <a id="family-grid"></a>
 ### Geographic grid cells
@@ -4190,7 +4496,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_f066040a58337ee6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:699 (h3: areNeighborCells)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-699) · [LMX adapter: geo.lm2:2746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2746)
+  <a id="reading-method-capi_f066040a58337ee6"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2808)
 
@@ -4206,7 +4514,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_24d3ff62be974c3b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:616 (h3: cellToCenterChild)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-616) · [LMX adapter: geo.lm2:2799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2799)
+  <a id="reading-method-capi_24d3ff62be974c3b"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L2941)
 
@@ -4222,7 +4532,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_af917a3d95a1071f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:626 (h3: cellToChildPos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-626) · [LMX adapter: geo.lm2:2932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2932)
+  <a id="reading-method-capi_af917a3d95a1071f"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2821)
 
@@ -4238,7 +4550,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_ce305b84260d8c92).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:606 (h3: cellToChildren)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-606) · [LMX adapter: geo.lm2:2812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2812)
+  <a id="reading-method-capi_ce305b84260d8c92"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L2954)
 
@@ -4254,7 +4568,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_35d29cbc456ab3eb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:602 (h3: cellToChildrenSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-602) · [LMX adapter: geo.lm2:2945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2945)
+  <a id="reading-method-capi_35d29cbc456ab3eb"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2794)
 
@@ -4270,7 +4586,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_44dcf5cef7bc75fa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:853 (h3: cellToLocalIj)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-853) · [LMX adapter: geo.lm2:2784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2784)
+  <a id="reading-method-capi_44dcf5cef7bc75fa"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2834)
 
@@ -4286,7 +4604,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_bd4a8e78ad46336b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:592 (h3: cellToParent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-592) · [LMX adapter: geo.lm2:2825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2825)
+  <a id="reading-method-capi_bd4a8e78ad46336b"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
   <a id="scenario-more_science_cell_parent_aggregation"></a>
   **Aggregating an H3 cell to its parent**
@@ -4330,7 +4650,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_dfe68878f3b85f2b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:636 (h3: childPosToCell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-636) · [LMX adapter: geo.lm2:3183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3183)
+  <a id="reading-method-capi_dfe68878f3b85f2b"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\compactCells`](../../docs/core_catalog/bindings/geo.lm2#L3428)
 
@@ -4366,7 +4688,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_f6eeb618b6eec915).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:645 (h3: compactCells)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-645) · [LMX adapter: geo.lm2:3419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3419)
+  <a id="reading-method-capi_f6eeb618b6eec915"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3209)
 
@@ -4382,7 +4706,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_266e7c3c6efa36af).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:545 (h3: constructCell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-545) · [LMX adapter: geo.lm2:3199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3199)
+  <a id="reading-method-capi_266e7c3c6efa36af"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2644)
 
@@ -4398,7 +4724,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_0a6b17b8e1d27366).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:121 (h3: describeH3Error)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-121) · [LMX adapter: geo.lm2:2639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2639)
+  <a id="reading-method-capi_0a6b17b8e1d27366"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2663)
 
@@ -4425,7 +4753,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_31873a8f9b583c71).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:524 (h3: getBaseCellNumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-524) · [LMX adapter: geo.lm2:2658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2658)
+  <a id="reading-method-capi_31873a8f9b583c71"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L3160)
 
@@ -4441,7 +4771,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_60cd446ca5aea357).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:691 (h3: getIcosahedronFaces)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-691) · [LMX adapter: geo.lm2:3153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3153)
+  <a id="reading-method-capi_60cd446ca5aea357"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L2927)
 
@@ -4457,7 +4789,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_51284a83e2fcf941).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:535 (h3: getIndexDigit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-535) · [LMX adapter: geo.lm2:2918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2918)
+  <a id="reading-method-capi_51284a83e2fcf941"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3280)
 
@@ -4473,7 +4807,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_956c9057ed34f8f3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:482 (h3: getNumCells)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-482) · [LMX adapter: geo.lm2:3273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3273)
+  <a id="reading-method-capi_956c9057ed34f8f3"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3221)
 
@@ -4489,7 +4825,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_4c8b23956a5abace).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:504 (h3: getPentagons)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-504) · [LMX adapter: geo.lm2:3214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3214)
+  <a id="reading-method-capi_4c8b23956a5abace"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3466)
 
@@ -4505,7 +4843,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_4f07fc1f9ab79720).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:493 (h3: getRes0Cells)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-493) · [LMX adapter: geo.lm2:3461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3461)
+  <a id="reading-method-capi_4f07fc1f9ab79720"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2668)
 
@@ -4521,7 +4861,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_8e6b9f63e55b313d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:513 (h3: getResolution)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-513) · [LMX adapter: geo.lm2:2658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2658)
+  <a id="reading-method-capi_8e6b9f63e55b313d"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L2847)
 
@@ -4557,7 +4899,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_fc3c954075692378).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:281 (h3: gridDisk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-281) · [LMX adapter: geo.lm2:2838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2838)
+  <a id="reading-method-capi_fc3c954075692378"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2854)
 
@@ -4573,7 +4917,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_f739fc4c8ebe7ee0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:262 (h3: gridDiskUnsafe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-262) · [LMX adapter: geo.lm2:2838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2838)
+  <a id="reading-method-capi_f739fc4c8ebe7ee0"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3295)
 
@@ -4589,7 +4935,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_575e3033f7fd3a21).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:277 (h3: gridDisksUnsafe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-277) · [LMX adapter: geo.lm2:3285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3285)
+  <a id="reading-method-capi_575e3033f7fd3a21"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2741)
 
@@ -4605,7 +4953,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_dd0aafced9f18e7d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:844 (h3: gridPathCells)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-844) · [LMX adapter: geo.lm2:2733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2733)
+  <a id="reading-method-capi_dd0aafced9f18e7d"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2779)
 
@@ -4621,7 +4971,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2c4d276507f722f1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:840 (h3: gridPathCellsSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-840) · [LMX adapter: geo.lm2:2771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2771)
+  <a id="reading-method-capi_2c4d276507f722f1"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2861)
 
@@ -4637,7 +4989,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_432ac1b89b76b0b2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:305 (h3: gridRing)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-305) · [LMX adapter: geo.lm2:2838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2838)
+  <a id="reading-method-capi_432ac1b89b76b0b2"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2868)
 
@@ -4653,7 +5007,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_68e10bdd4d951359).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:302 (h3: gridRingUnsafe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-302) · [LMX adapter: geo.lm2:2838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2838)
+  <a id="reading-method-capi_68e10bdd4d951359"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L3085)
 
@@ -4669,7 +5025,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_40e67fe347553716).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:562 (h3: h3ToString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-562) · [LMX adapter: geo.lm2:3076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3076)
+  <a id="reading-method-capi_40e67fe347553716"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2673)
 
@@ -4685,7 +5043,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_b10655bafa20744c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:680 (h3: isPentagon)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-680) · [LMX adapter: geo.lm2:2658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2658)
+  <a id="reading-method-capi_b10655bafa20744c"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2678)
 
@@ -4701,7 +5061,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_610d238030215e20).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:672 (h3: isResClassIII)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-672) · [LMX adapter: geo.lm2:2658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2658)
+  <a id="reading-method-capi_610d238030215e20"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2683)
 
@@ -4717,7 +5079,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_0aeaebae5977e899).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:572 (h3: isValidCell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-572) · [LMX adapter: geo.lm2:2658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2658)
+  <a id="reading-method-capi_0aeaebae5977e899"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2688)
 
@@ -4733,7 +5097,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_db4208d0f2ad0004).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:583 (h3: isValidIndex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-583) · [LMX adapter: geo.lm2:2658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2658)
+  <a id="reading-method-capi_db4208d0f2ad0004"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L3101)
 
@@ -4749,7 +5115,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_cf491c4731dbb942).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:862 (h3: localIjToCell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-862) · [LMX adapter: geo.lm2:3090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3090)
+  <a id="reading-method-capi_cf491c4731dbb942"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L3166)
 
@@ -4765,7 +5133,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_7856ce16ab390a59).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:688 (h3: maxFaceCount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-688) · [LMX adapter: geo.lm2:3153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3153)
+  <a id="reading-method-capi_7856ce16ab390a59"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L3263)
 
@@ -4801,7 +5171,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_cd976581dc68084a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:259 (h3: maxGridDiskSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-259) · [LMX adapter: geo.lm2:3256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3256)
+  <a id="reading-method-capi_cd976581dc68084a"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3269)
 
@@ -4817,7 +5189,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2e3d0bbfc419643b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:299 (h3: maxGridRingSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-299) · [LMX adapter: geo.lm2:3256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3256)
+  <a id="reading-method-capi_2e3d0bbfc419643b"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3451)
 
@@ -4833,7 +5207,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_b5117897b2caca08).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:501 (h3: pentagonCount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-501) · [LMX adapter: geo.lm2:3446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3446)
+  <a id="reading-method-capi_b5117897b2caca08"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3456)
 
@@ -4849,7 +5225,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_cb5557d3d9934e9a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:490 (h3: res0CellCount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-490) · [LMX adapter: geo.lm2:3446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3446)
+  <a id="reading-method-capi_cb5557d3d9934e9a"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3178)
 
@@ -4885,7 +5263,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_1e0c6888c45e6c9a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:554 (h3: stringToH3)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-554) · [LMX adapter: geo.lm2:3171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3171)
+  <a id="reading-method-capi_1e0c6888c45e6c9a"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L3400)
 
@@ -4921,7 +5301,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_2dc53834cea3e3c3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:661 (h3: uncompactCells)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-661) · [LMX adapter: geo.lm2:3386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3386)
+  <a id="reading-method-capi_2dc53834cea3e3c3"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 - [`geo\uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3381)
 
@@ -4957,7 +5339,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_h3.md#method-capi_24aa6b1d4314f7e9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Discrete global grid](https://en.wikipedia.org/wiki/Discrete_global_grid) · [Wikipedia: Geographic information system](https://en.wikipedia.org/wiki/Geographic_information_system) · [C source: h3api.h.in:656 (h3: uncompactCellsSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=en#line-656) · [LMX adapter: geo.lm2:3369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3369)
+  <a id="reading-method-capi_24aa6b1d4314f7e9"></a>
+
+  [Explore: How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en)
 
 <a id="family-navigation"></a>
 ### NMEA navigation messages
@@ -5000,7 +5384,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_ffe28c23608dfadc).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:207 (minmea: minmea_check)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-207) · [LMX adapter: geo.lm2:3704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3704)
+  <a id="reading-method-capi_ffe28c23608dfadc"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L3660)
 
@@ -5018,7 +5404,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_72612dea011e4473).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:202 (minmea: minmea_checksum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-202) · [LMX adapter: geo.lm2:3653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3653)
+  <a id="reading-method-capi_72612dea011e4473"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L3885)
 
@@ -5036,7 +5424,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_c1d1e5a55f0feeb5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:256 (minmea: minmea_getdatetime)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-256) · [LMX adapter: geo.lm2:3875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3875)
+  <a id="reading-method-capi_c1d1e5a55f0feeb5"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L3870)
 
@@ -5054,7 +5444,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_d2bd8ac8ffe0feae).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:261 (minmea: minmea_gettime)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-261) · [LMX adapter: geo.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3860)
+  <a id="reading-method-capi_d2bd8ac8ffe0feae"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L3648)
 
@@ -5072,7 +5464,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_a204273c8c74d68f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:310 (minmea: minmea_isfield)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310) · [LMX adapter: geo.lm2:3642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3642)
+  <a id="reading-method-capi_a204273c8c74d68f"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L3743)
 
@@ -5090,7 +5484,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_b16e16f90adabc8f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:243 (minmea: minmea_parse_gbs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-243) · [LMX adapter: geo.lm2:3733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3733)
+  <a id="reading-method-capi_b16e16f90adabc8f"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L3757)
 
@@ -5126,7 +5522,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_c3d5f3b2f957ecaa).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:245 (minmea: minmea_parse_gga)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-245) · [LMX adapter: geo.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3748)
+  <a id="reading-method-capi_c3d5f3b2f957ecaa"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3771)
 
@@ -5142,7 +5540,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_c0a964df13f1aeac).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:247 (minmea: minmea_parse_gll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-247) · [LMX adapter: geo.lm2:3762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3762)
+  <a id="reading-method-capi_c0a964df13f1aeac"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3785)
 
@@ -5158,7 +5558,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_7bfd3430e1f19f99).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:246 (minmea: minmea_parse_gsa)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-246) · [LMX adapter: geo.lm2:3776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3776)
+  <a id="reading-method-capi_7bfd3430e1f19f99"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L3799)
 
@@ -5194,7 +5596,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_7adef0d696e6d37a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:248 (minmea: minmea_parse_gst)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-248) · [LMX adapter: geo.lm2:3790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3790)
+  <a id="reading-method-capi_7adef0d696e6d37a"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L3813)
 
@@ -5230,7 +5634,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_57b96ee0349422e6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:249 (minmea: minmea_parse_gsv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-249) · [LMX adapter: geo.lm2:3804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3804)
+  <a id="reading-method-capi_57b96ee0349422e6"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L3827)
 
@@ -5266,7 +5672,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_22ea8328bbc6c294).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:244 (minmea: minmea_parse_rmc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-244) · [LMX adapter: geo.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3818)
+  <a id="reading-method-capi_22ea8328bbc6c294"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
   <a id="scenario-more_science_gps_position"></a>
   **Coordinates from a GPS message**
@@ -5330,7 +5738,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_802f6638a71ed755).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:250 (minmea: minmea_parse_vtg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-250) · [LMX adapter: geo.lm2:3832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3832)
+  <a id="reading-method-capi_802f6638a71ed755"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L3855)
 
@@ -5366,7 +5776,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_18931d033ad88495).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:251 (minmea: minmea_parse_zda)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-251) · [LMX adapter: geo.lm2:3846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3846)
+  <a id="reading-method-capi_18931d033ad88495"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L3728)
 
@@ -5404,7 +5816,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_2c74ad8341cd0418).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:266 (minmea: minmea_rescale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266) · [LMX adapter: geo.lm2:3719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3719)
+  <a id="reading-method-capi_2c74ad8341cd0418"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_scan`](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_22cb006ea8444816)
 
@@ -5418,7 +5832,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_22cb006ea8444816).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:238 (minmea: minmea_scan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-238) · [LMX description: geospatial_minmea.lmx:56](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=en#line-56)
+  <a id="reading-method-capi_22cb006ea8444816"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L3671)
 
@@ -5436,7 +5852,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_268fe564b358c56c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:217 (minmea: minmea_sentence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-217) · [LMX adapter: geo.lm2:3665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3665)
+  <a id="reading-method-capi_268fe564b358c56c"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L3700)
 
@@ -5474,7 +5892,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_a933f08abb88d77f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:222 (minmea: minmea_sentence_id)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-222) · [LMX adapter: geo.lm2:3690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3690)
+  <a id="reading-method-capi_a933f08abb88d77f"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L3685)
 
@@ -5492,7 +5912,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_567659d9bef60a12).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:212 (minmea: minmea_talker_id)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-212) · [LMX adapter: geo.lm2:3676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3676)
+  <a id="reading-method-capi_567659d9bef60a12"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 - [`geo\minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L3903)
 
@@ -5530,7 +5952,9 @@ The result is 2. Adding rows does not change the number of fields.
 
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_5c12e8e371fabc52).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:282 (minmea: minmea_tofloat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282) · [LMX adapter: geo.lm2:3890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890)
+  <a id="reading-method-capi_5c12e8e371fabc52"></a>
+
+  [Explore: How to measure distances and directions on the Earth](../read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 <a id="example-capi_5c12e8e371fabc52"></a>
 #### LMX example · `minmea_tofloat`

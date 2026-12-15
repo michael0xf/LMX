@@ -58,7 +58,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_3e7359a2f60634b1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_3e7359a2f60634b1"></a>
+
+  [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
 <a id="purpose-search"></a>
 ## Поиск совпадений
@@ -97,7 +99,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_43bcca599d1a80e1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_43bcca599d1a80e1"></a>
+
+  [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
 - [`text\search\sa_search`](../../docs/core_catalog/bindings/text.lm2#L9141)
 
@@ -117,7 +121,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_c8c7c525f1a33517).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_c8c7c525f1a33517"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 - [`text\search\sa_search64`](../../docs/core_catalog/bindings/text.lm2#L9093)
 
@@ -137,7 +143,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_83779f30125c1d5e).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_83779f30125c1d5e"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 - [`text\search\sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L9116)
 
@@ -157,7 +165,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_c2391992e9bd7f39).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_c2391992e9bd7f39"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 - [`text\search\sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L9068)
 
@@ -177,7 +187,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_f6362690546d82d9).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_f6362690546d82d9"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 <a id="example-capi_c8c7c525f1a33517"></a>
 ### Пример на LMX · `sa_search`
@@ -240,7 +252,9 @@ CountOccurrences:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_af48fd6d7626511a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_af48fd6d7626511a"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 - [`text\search\bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8969)
 
@@ -260,7 +274,9 @@ CountOccurrences:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_2957d5a498a53626).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_2957d5a498a53626"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 - [`text\search\divbwt`](../../docs/core_catalog/bindings/text.lm2#L9006)
 
@@ -280,7 +296,9 @@ CountOccurrences:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_1a7b6b762be13f3c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_1a7b6b762be13f3c"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 - [`text\search\divbwt64`](../../docs/core_catalog/bindings/text.lm2#L8949)
 
@@ -300,7 +318,9 @@ CountOccurrences:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_9648ae06163225a7).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_9648ae06163225a7"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 - [`text\search\divsufsort`](../../docs/core_catalog/bindings/text.lm2#L8931)
 
@@ -327,7 +347,9 @@ CountOccurrences:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_f6d85bd795f8a2c5).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_f6d85bd795f8a2c5"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
   <a id="scenario-more_data_divsufsort_search"></a>
   **Найти повторения через суффиксный массив**
@@ -377,7 +399,9 @@ CountOccurrences:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_f5d2f2b48925b702).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_f5d2f2b48925b702"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 - [`text\search\divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L9152)
 
@@ -397,7 +421,9 @@ CountOccurrences:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_0866815a9cada866).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_0866815a9cada866"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 - [`text\search\divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L9159)
 
@@ -429,7 +455,9 @@ CountOccurrences:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_9125061f60b06864).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_9125061f60b06864"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 - [`text\search\inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9045)
 
@@ -456,7 +484,9 @@ CountOccurrences:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_4738d10ac93df67e).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_4738d10ac93df67e"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 - [`text\search\inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8988)
 
@@ -476,7 +506,9 @@ CountOccurrences:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_4f695560a8afe151).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_4f695560a8afe151"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 - [`text\search\sufcheck`](../../docs/core_catalog/bindings/text.lm2#L8899)
 
@@ -503,7 +535,9 @@ CountOccurrences:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_7ac751ca212a143e).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_7ac751ca212a143e"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 - [`text\search\sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L8881)
 
@@ -523,6 +557,8 @@ CountOccurrences:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_4307fdc3ed19ce63).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Суффиксный массив](https://ru.wikipedia.org/wiki/%D0%A1%D1%83%D1%84%D1%84%D0%B8%D0%BA%D1%81%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Репозиторий: libdivsufsort](https://github.com/y-256/libdivsufsort)
+  <a id="reading-method-capi_4307fdc3ed19ce63"></a>
+
+  [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md)

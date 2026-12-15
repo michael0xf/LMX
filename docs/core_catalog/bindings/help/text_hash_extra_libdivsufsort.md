@@ -81,7 +81,7 @@ Burrows-Wheeler transform.
 
 Source: [utils.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-51) · [divsufsort.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-101) · [LMX adapter: text.lm2:9011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9011) · [divsufsort.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-112) · [LMX adapter: text.lm2:9011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9011)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 
 <a id="method-capi_2957d5a498a53626"></a>
@@ -117,7 +117,7 @@ text\search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_
 
 Source: [divsufsort64.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-101) · [LMX adapter: text.lm2:8954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8954) · [divsufsort64.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-112) · [LMX adapter: text.lm2:8954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8954)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 
 <a id="method-capi_1a7b6b762be13f3c"></a>
@@ -152,7 +152,7 @@ text\search\libdivsufsort\divbwt(input_T input_U input_A input_n)
 
 Source: [divsufsort.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-80) · [LMX adapter: text.lm2:8993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8993) · [divsufsort.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-90) · [LMX adapter: text.lm2:8993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8993)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 
 <a id="method-capi_9648ae06163225a7"></a>
@@ -187,7 +187,7 @@ text\search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
 
 Source: [divsufsort64.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-80) · [LMX adapter: text.lm2:8936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8936) · [divsufsort64.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-90) · [LMX adapter: text.lm2:8936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8936)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 
 <a id="method-capi_f6d85bd795f8a2c5"></a>
@@ -228,7 +228,7 @@ text\search\libdivsufsort\divsufsort(input_T input_SA input_n)
 
 Source: [divsufsort.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-329) · [divsufsort.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-69) · [LMX adapter: text.lm2:8920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8920) · [divsufsort.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-78) · [LMX adapter: text.lm2:8920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8920)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 <a id="scenario-more_data_divsufsort_search"></a>
 **Find repeated text through a suffix array**
@@ -292,7 +292,7 @@ text\search\libdivsufsort\divsufsort64(input_T input_SA input_n)
 
 Source: [divsufsort64.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-69) · [LMX adapter: text.lm2:8904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8904) · [divsufsort64.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-78) · [LMX adapter: text.lm2:8904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8904)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 
 <a id="method-capi_0866815a9cada866"></a>
@@ -322,7 +322,7 @@ text\search\libdivsufsort\divsufsort64_version()
 
 Source: [divsufsort64.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-92) · [LMX adapter: text.lm2:9145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9145) · [divsufsort64.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-98) · [LMX adapter: text.lm2:9145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9145)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 
 <a id="method-capi_9125061f60b06864"></a>
@@ -364,7 +364,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [divsufsort.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-92) · [LMX adapter: text.lm2:9145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9145) · [divsufsort.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-98) · [LMX adapter: text.lm2:9145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9145)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 
 <a id="method-capi_4738d10ac93df67e"></a>
@@ -407,7 +407,7 @@ Inverse Burrows-Wheeler transform.
 
 Source: [utils.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-110) · [divsufsort.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-116) · [LMX adapter: text.lm2:9031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9031) · [divsufsort.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-127) · [LMX adapter: text.lm2:9031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9031)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 
 <a id="method-capi_4f695560a8afe151"></a>
@@ -443,7 +443,7 @@ text\search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n
 
 Source: [divsufsort64.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-116) · [LMX adapter: text.lm2:8974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8974) · [divsufsort64.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-127) · [LMX adapter: text.lm2:8974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8974)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 
 <a id="method-capi_c8c7c525f1a33517"></a>
@@ -481,7 +481,7 @@ text\search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize inpu
 
 Source: [utils.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-257) · [divsufsort.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-143) · [LMX adapter: text.lm2:9121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9121) · [divsufsort.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-156) · [LMX adapter: text.lm2:9121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9121)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 
 <a id="method-capi_83779f30125c1d5e"></a>
@@ -519,7 +519,7 @@ text\search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize in
 
 Source: [divsufsort64.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-143) · [LMX adapter: text.lm2:9073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9073) · [divsufsort64.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-156) · [LMX adapter: text.lm2:9073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9073)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 
 <a id="method-capi_c2391992e9bd7f39"></a>
@@ -556,7 +556,7 @@ text\search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAs
 
 Source: [utils.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-327) · [divsufsort.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-161) · [LMX adapter: text.lm2:9098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9098) · [divsufsort.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-173) · [LMX adapter: text.lm2:9098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9098)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 
 <a id="method-capi_f6362690546d82d9"></a>
@@ -593,7 +593,7 @@ text\search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_S
 
 Source: [divsufsort64.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-161) · [LMX adapter: text.lm2:9050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9050) · [divsufsort64.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-173) · [LMX adapter: text.lm2:9050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9050)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 
 <a id="method-capi_7ac751ca212a143e"></a>
@@ -635,7 +635,7 @@ Checks the suffix array SA of the string T.
 
 Source: [utils.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-159) · [divsufsort.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-131) · [LMX adapter: text.lm2:8886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8886) · [divsufsort.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort.h&lang=en#line-141) · [LMX adapter: text.lm2:8886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8886)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)
 
 
 <a id="method-capi_4307fdc3ed19ce63"></a>
@@ -670,4 +670,4 @@ text\search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
 
 Source: [divsufsort64.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-131) · [LMX adapter: text.lm2:8868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8868) · [divsufsort64.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Ftext_hash_extra%2Finclude%2Fdivsufsort64.h&lang=en#line-141) · [LMX adapter: text.lm2:8868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8868)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Suffix array](https://en.wikipedia.org/wiki/Suffix_array) · [Repository: libdivsufsort](https://github.com/y-256/libdivsufsort)
+[Explore: How sequences, trees and searches organise a collection](../../../../html/read.html?doc=html/reading/arrays-lists.en.md&lang=en)

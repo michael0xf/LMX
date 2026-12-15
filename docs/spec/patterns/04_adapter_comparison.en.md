@@ -1,10 +1,12 @@
 # 04. Adapter: LMX and seven other languages
 
-Adapter reconciles two ways to call the same operation.
+An adapter fits an existing operation to the interface expected by its caller. Here it changes the order of two arguments.
 
 ## How the example works
 
-The old library takes the amount to subtract first. In `subtract(8 3)` the adapter receives `left = 8` and `right = 3`. It calls the library as `legacy\subtract(right left)`.
+The example already contains `legacy\subtract`. Its arguments are `right` followed by `left`, while its result is `left - right`. The name `legacy` identifies that existing implementation; no external library is involved.
+
+The caller expects `subtract(left right)`. The adapter therefore receives `8` and `3`, reverses their order, and calls `legacy\subtract(3 8)`. The function evaluates `8 - 3` and returns `5`.
 
 The call `adapter\demo()` returns **5**.
 

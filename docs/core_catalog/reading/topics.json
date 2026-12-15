@@ -1,0 +1,1883 @@
+{
+  "schema_version": 1,
+  "base_revision": "3e03f1beacd1da4599f61fc87031db9949a35085",
+  "selection": "Choose the first Wikipedia concept in a method external_references list, falling back to the first configured component topic. Retain every original source URL in its leaf source section, deduplicated. Retain all immediate documentation origins as explicit backlinks at both the top and bottom of each leaf; reading parent is its category/subcategory.",
+  "inventory": {
+    "components": 181,
+    "source_topic_keys": 286,
+    "help_files": 362,
+    "further_reading_blocks_bilingual": 66512,
+    "distinct_source_lists_bilingual": 7322,
+    "distinct_source_urls": 3485,
+    "full_help_blocks": 66512,
+    "compact_blocks": 66512,
+    "total_related_reading_blocks": 133024,
+    "documentation_pages_with_blocks": 860
+  },
+  "categories": [
+    {
+      "id": "systems",
+      "title_ru": "Программа, память и исполнение",
+      "title_en": "Programs, memory and execution"
+    },
+    {
+      "id": "text",
+      "title_ru": "Текст, документы и форматы",
+      "title_en": "Text, documents and formats"
+    },
+    {
+      "id": "data",
+      "title_ru": "Хранение, упаковка и поиск",
+      "title_en": "Storage, packaging and search"
+    },
+    {
+      "id": "networks",
+      "title_ru": "Сети и защищённая связь",
+      "title_en": "Networks and secure communication"
+    },
+    {
+      "id": "graphics",
+      "title_ru": "Изображения, интерфейсы и игры",
+      "title_en": "Images, interfaces and games"
+    },
+    {
+      "id": "signals",
+      "title_ru": "Звук, сигналы и передача",
+      "title_en": "Sound, signals and transmission"
+    },
+    {
+      "id": "math",
+      "title_ru": "Числа и вычислительные методы",
+      "title_en": "Numbers and numerical methods"
+    },
+    {
+      "id": "science",
+      "title_ru": "Измерения, пространство и обучение",
+      "title_en": "Measurements, space and learning"
+    }
+  ],
+  "subcategories": [
+    {
+      "id": "runtime",
+      "title_ru": "Основа программы",
+      "title_en": "Program foundations"
+    },
+    {
+      "id": "collections",
+      "title_ru": "Коллекции и поиск",
+      "title_en": "Collections and lookup"
+    },
+    {
+      "id": "execution",
+      "title_ru": "Параллельное исполнение",
+      "title_en": "Concurrent execution"
+    },
+    {
+      "id": "characters",
+      "title_ru": "Символы и языки",
+      "title_en": "Characters and languages"
+    },
+    {
+      "id": "structured",
+      "title_ru": "Структурированные документы",
+      "title_en": "Structured documents"
+    },
+    {
+      "id": "publishing",
+      "title_ru": "Документы для человека",
+      "title_en": "Documents for people"
+    },
+    {
+      "id": "packing",
+      "title_ru": "Сжатие и целостность",
+      "title_en": "Compression and integrity"
+    },
+    {
+      "id": "databases",
+      "title_ru": "Базы данных",
+      "title_en": "Databases"
+    },
+    {
+      "id": "filesystem",
+      "title_ru": "Файлы и носители",
+      "title_en": "Files and storage media"
+    },
+    {
+      "id": "transport",
+      "title_ru": "Сетевой обмен",
+      "title_en": "Network transport"
+    },
+    {
+      "id": "protocols",
+      "title_ru": "Прикладные протоколы",
+      "title_en": "Application protocols"
+    },
+    {
+      "id": "security",
+      "title_ru": "Криптографические механизмы",
+      "title_en": "Cryptographic mechanisms"
+    },
+    {
+      "id": "pictures",
+      "title_ru": "Пиксели и формы",
+      "title_en": "Pixels and shapes"
+    },
+    {
+      "id": "worlds",
+      "title_ru": "Геометрия и игровые миры",
+      "title_en": "Geometry and game worlds"
+    },
+    {
+      "id": "interaction",
+      "title_ru": "Диалог с пользователем",
+      "title_en": "User interaction"
+    },
+    {
+      "id": "audio",
+      "title_ru": "Цифровой звук",
+      "title_en": "Digital audio"
+    },
+    {
+      "id": "processing",
+      "title_ru": "Обработка сигналов",
+      "title_en": "Signal processing"
+    },
+    {
+      "id": "channels",
+      "title_ru": "Каналы связи",
+      "title_en": "Communication channels"
+    },
+    {
+      "id": "representation",
+      "title_ru": "Представление чисел",
+      "title_en": "Number representations"
+    },
+    {
+      "id": "functions",
+      "title_ru": "Функции и геометрия чисел",
+      "title_en": "Functions and numerical geometry"
+    },
+    {
+      "id": "algorithms",
+      "title_ru": "Численные алгоритмы",
+      "title_en": "Numerical algorithms"
+    },
+    {
+      "id": "earth",
+      "title_ru": "Карты и координаты",
+      "title_en": "Maps and coordinates"
+    },
+    {
+      "id": "measurements",
+      "title_ru": "Наблюдение и управление",
+      "title_en": "Observation and control"
+    },
+    {
+      "id": "learning",
+      "title_ru": "Машинное обучение",
+      "title_en": "Machine learning"
+    }
+  ],
+  "source_topic_to_leaf": {
+    "memory_management": "memory",
+    "c_standard_library": "portable-c",
+    "c11_c_standard_revision": "portable-c",
+    "apache_portable_runtime": "portable-c",
+    "library_computing": "portable-c",
+    "header_only": "portable-c",
+    "just_in_time_compilation": "jit-executables",
+    "executable": "jit-executables",
+    "array_data_structure": "arrays-lists",
+    "dynamic_array": "arrays-lists",
+    "linked_list": "arrays-lists",
+    "queue_abstract_data_type": "arrays-lists",
+    "data_structure": "arrays-lists",
+    "generic_programming": "arrays-lists",
+    "associative_array": "maps-hashes",
+    "hash_table": "maps-hashes",
+    "hash_function": "maps-hashes",
+    "search_tree": "arrays-lists",
+    "sorting_algorithm": "arrays-lists",
+    "suffix_array": "arrays-lists",
+    "thread_computing": "threads-locks",
+    "synchronization_computer_science": "threads-locks",
+    "concurrency_computer_science": "threads-locks",
+    "mutual_exclusion": "threads-locks",
+    "semaphore_programming": "threads-locks",
+    "monitor_synchronization": "threads-locks",
+    "atomicity_programming": "threads-locks",
+    "event_driven_programming": "events-async",
+    "asynchronous_i_o": "events-async",
+    "unicode": "unicode-text",
+    "utf_8": "unicode-text",
+    "utf_16": "unicode-text",
+    "grapheme": "unicode-text",
+    "string_computer_science": "unicode-text",
+    "line_wrap_and_word_wrap": "unicode-text",
+    "string_interning": "unicode-text",
+    "regular_expression": "patterns-parsing",
+    "perl_compatible_regular_expressions": "patterns-parsing",
+    "parsing": "patterns-parsing",
+    "json": "json",
+    "serialization": "binary-messages",
+    "messagepack": "binary-messages",
+    "protocol_buffers": "binary-messages",
+    "cbor": "binary-messages",
+    "bson": "binary-messages",
+    "ini_file": "configuration",
+    "toml": "configuration",
+    "yaml": "configuration",
+    "xml": "xml",
+    "libxml2": "xml",
+    "expat_library": "xml",
+    "simple_api_for_xml": "xml",
+    "xpath": "xml",
+    "xpointer": "xml",
+    "xml_schema_w3c": "xml",
+    "relax_ng": "xml",
+    "schematron": "xml",
+    "canonical_xml": "xml",
+    "html": "html-dom",
+    "document_object_model": "html-dom",
+    "dom_events": "html-dom",
+    "css": "html-dom",
+    "markdown": "markdown",
+    "pdf": "pdf-print",
+    "microsoft_excel": "spreadsheets",
+    "office_open_xml": "spreadsheets",
+    "data_compression": "compression",
+    "deflate": "compression",
+    "dictionary_coder": "compression",
+    "huffman_coding": "compression",
+    "lempel_ziv_markov_chain_algorithm": "compression",
+    "lempel_ziv_storer_szymanski": "compression",
+    "lz4_compression_algorithm": "compression",
+    "zlib": "compression",
+    "zstd": "compression",
+    "zip_file_format": "archives",
+    "tar_computing": "archives",
+    "adler_32": "checksums",
+    "cyclic_redundancy_check": "checksums",
+    "computer_file": "files-paths",
+    "directory_computing": "files-paths",
+    "path_computing": "files-paths",
+    "file_system": "files-paths",
+    "file_allocation_table": "files-paths",
+    "flash_file_system": "files-paths",
+    "sql": "sql",
+    "sqlite": "sql",
+    "postgresql": "sql",
+    "database": "sql",
+    "prepared_statement": "sql",
+    "binary_large_object": "sql",
+    "database_transaction": "sql",
+    "write_ahead_logging": "sql",
+    "backup": "sql",
+    "key_value_database": "key-value",
+    "redis": "key-value",
+    "mongodb": "document-database",
+    "document_oriented_database": "document-database",
+    "cursor_databases": "document-database",
+    "data_aggregation": "document-database",
+    "hierarchical_data_format": "scientific-arrays",
+    "netcdf": "scientific-arrays",
+    "multidimensional_array": "scientific-arrays",
+    "metadata": "scientific-arrays",
+    "data_type": "scientific-arrays",
+    "matlab": "scientific-arrays",
+    "message_passing_interface": "scientific-arrays",
+    "network_socket": "sockets",
+    "transmission_control_protocol": "sockets",
+    "user_datagram_protocol": "sockets",
+    "reliable_user_datagram_protocol": "sockets",
+    "lwip": "sockets",
+    "domain_name_system": "names-addresses",
+    "multicast_dns": "names-addresses",
+    "uniform_resource_identifier": "names-addresses",
+    "http": "http",
+    "curl": "http",
+    "secure_shell": "ssh-files",
+    "ssh_file_transfer_protocol": "ssh-files",
+    "secure_copy_protocol": "ssh-files",
+    "mqtt": "mqtt",
+    "can_bus": "fieldbus",
+    "cyphal": "fieldbus",
+    "modbus": "fieldbus",
+    "cryptography": "encryption",
+    "nacl_software": "encryption",
+    "mbed_tls": "encryption",
+    "advanced_encryption_standard": "encryption",
+    "chacha20_poly1305": "encryption",
+    "diffie_hellman_key_exchange": "public-key",
+    "curve25519": "public-key",
+    "rsa_cryptosystem": "public-key",
+    "eddsa": "public-key",
+    "elliptic_curve_digital_signature_algorithm": "public-key",
+    "cryptographic_hash_function": "hash-authentication",
+    "sha_1": "hash-authentication",
+    "sha_2": "hash-authentication",
+    "hmac": "hash-authentication",
+    "poly1305": "hash-authentication",
+    "cryptographically_secure_pseudorandom_number_generator": "keys-randomness",
+    "key_derivation_function": "keys-randomness",
+    "hkdf": "keys-randomness",
+    "pbkdf2": "keys-randomness",
+    "transport_layer_security": "ssh-files",
+    "x_509": "ssh-files",
+    "base64": "base64",
+    "raster_graphics": "pixels",
+    "image_scaling": "pixels",
+    "image_compression": "pixels",
+    "image_file_format": "pixels",
+    "png": "pixels",
+    "jpeg": "pixels",
+    "gif": "pixels",
+    "bmp_file_format": "pixels",
+    "tiff": "pixels",
+    "webp": "pixels",
+    "qoi_image_format": "pixels",
+    "rasterisation": "raster-vector",
+    "svg": "raster-vector",
+    "computer_graphics": "raster-vector",
+    "graphics_pipeline": "graphics-pipeline",
+    "opengl": "graphics-pipeline",
+    "vulkan": "graphics-pipeline",
+    "3d_computer_graphics": "graphics-pipeline",
+    "linear_algebra": "vectors-transforms",
+    "matrix_mathematics": "vectors-transforms",
+    "euclidean_vector": "vectors-transforms",
+    "dot_product": "vectors-transforms",
+    "cross_product": "vectors-transforms",
+    "euclidean_distance": "vectors-transforms",
+    "unit_vector": "vectors-transforms",
+    "quaternion": "vectors-transforms",
+    "3d_projection": "vectors-transforms",
+    "collision_detection": "collisions",
+    "polygon_triangulation": "collisions",
+    "sprite_computer_graphics": "sprites",
+    "tile_based_video_game": "tilemaps",
+    "video_game": "tilemaps",
+    "gltf": "vectors-transforms",
+    "wavefront_obj_file": "vectors-transforms",
+    "graphical_user_interface": "gui",
+    "immediate_mode_gui": "gui",
+    "window_computing": "gui",
+    "file_dialog": "gui",
+    "simple_directmedia_layer": "gui",
+    "computer_keyboard": "gui",
+    "computer_mouse": "gui",
+    "game_controller": "gui",
+    "touchscreen": "gui",
+    "clipboard_computing": "gui",
+    "typography": "fonts",
+    "truetype": "fonts",
+    "command_line_interface": "terminal",
+    "terminal_emulator": "terminal",
+    "qr_code": "barcodes",
+    "data_matrix": "barcodes",
+    "digital_audio": "digital-audio",
+    "digital_recording": "digital-audio",
+    "pulse_code_modulation": "digital-audio",
+    "stereophonic_sound": "digital-audio",
+    "wav": "audio-formats",
+    "flac": "audio-formats",
+    "mp3": "audio-formats",
+    "vorbis": "audio-formats",
+    "mpeg_1_audio_layer_i": "audio-formats",
+    "midi": "music-synthesis",
+    "soundfont": "music-synthesis",
+    "advanced_video_coding": "audio-formats",
+    "mpeg_1": "audio-formats",
+    "webm": "audio-formats",
+    "fast_fourier_transform": "fourier",
+    "digital_signal_processing": "fourier",
+    "window_function": "fourier",
+    "digital_filter": "filters",
+    "finite_impulse_response": "filters",
+    "infinite_impulse_response": "filters",
+    "automatic_gain_control": "filters",
+    "sample_rate_conversion": "filters",
+    "wavelet_transform": "fourier",
+    "modem": "modems",
+    "modulation": "modems",
+    "error_correction_code": "modems",
+    "floating_point_arithmetic": "floating-point",
+    "ieee_754": "floating-point",
+    "half_precision_floating_point_format": "floating-point",
+    "rounding": "floating-point",
+    "scientific_notation": "floating-point",
+    "decimal_floating_point": "floating-point",
+    "decimal_arithmetic": "floating-point",
+    "fixed_point_arithmetic": "floating-point",
+    "arbitrary_precision_arithmetic": "big-integers",
+    "modular_arithmetic": "big-integers",
+    "modular_multiplicative_inverse": "big-integers",
+    "greatest_common_divisor": "big-integers",
+    "least_common_multiple": "big-integers",
+    "primality_test": "big-integers",
+    "bitwise_operation": "big-integers",
+    "exponential_function": "elementary-functions",
+    "exponentiation": "elementary-functions",
+    "nth_root": "elementary-functions",
+    "trigonometric_functions": "elementary-functions",
+    "inverse_trigonometric_functions": "elementary-functions",
+    "hyperbolic_functions": "elementary-functions",
+    "special_functions": "special-functions",
+    "b_spline": "splines",
+    "numerical_integration": "integration",
+    "quadpack": "integration",
+    "sparse_grid": "integration",
+    "mathematical_optimization": "optimization",
+    "levenberg_marquardt_algorithm": "optimization",
+    "limited_memory_bfgs": "optimization",
+    "ordinary_differential_equation": "differential-equations",
+    "numerical_methods_for_ordinary_differential_equations": "differential-equations",
+    "pseudorandom_number_generator": "random-sampling",
+    "xorshift": "random-sampling",
+    "permuted_congruential_generator": "random-sampling",
+    "continuous_uniform_distribution": "random-sampling",
+    "normal_distribution": "random-sampling",
+    "sobol_sequence": "random-sampling",
+    "low_discrepancy_sequence": "random-sampling",
+    "perlin_noise": "random-sampling",
+    "geodesics_on_an_ellipsoid": "geodesy",
+    "nmea_0183": "geodesy",
+    "discrete_global_grid": "spatial-index",
+    "r_tree": "spatial-index",
+    "geographic_information_system": "geodata",
+    "shapefile": "geodata",
+    "astronomy": "astronomy",
+    "orbital_mechanics": "astronomy",
+    "simplified_perturbations_models": "astronomy",
+    "sensor": "sensor-fusion",
+    "sensor_fusion": "sensor-fusion",
+    "kalman_filter": "sensor-fusion",
+    "pid_controller": "feedback-control",
+    "artificial_neural_network": "neural-networks",
+    "backpropagation": "neural-networks",
+    "tensor_machine_learning": "neural-networks",
+    "convolutional_neural_network": "neural-networks",
+    "pooling_layer": "neural-networks",
+    "long_short_term_memory": "neural-networks",
+    "activation_function": "neural-networks",
+    "rectifier_neural_networks": "neural-networks",
+    "sigmoid_function": "neural-networks",
+    "softmax_function": "neural-networks",
+    "word_embedding": "embeddings",
+    "vector_database": "embeddings"
+  },
+  "component_to_leaf": {
+    "acoustic:jansson": "json",
+    "acoustic:liquid_dsp": "fourier",
+    "acoustic:quiet": "modems",
+    "archives:cmp": "binary-messages",
+    "archives:kuba_zip": "archives",
+    "archives:lzma_sdk": "compression",
+    "archives:mpack": "binary-messages",
+    "archives:nanopb": "binary-messages",
+    "archives:zstd": "compression",
+    "base:cephes": "special-functions",
+    "base:cmpfit": "optimization",
+    "base:cquadpack": "integration",
+    "base:curl": "http",
+    "base:decnumber": "floating-point",
+    "base:kissfft": "fourier",
+    "base:klib": "arrays-lists",
+    "base:libsodium": "encryption",
+    "base:libtommath": "big-integers",
+    "base:linmath": "vectors-transforms",
+    "base:mbedtls": "encryption",
+    "base:mpdecimal": "floating-point",
+    "base:sljit": "jit-executables",
+    "base:sobol": "random-sampling",
+    "base:sparse_grid_hw": "integration",
+    "base:sqlite3": "sql",
+    "base:stb": "portable-c",
+    "base:stc": "arrays-lists",
+    "base:stroud_rule": "integration",
+    "base:tinyspline": "splines",
+    "base:wavelib": "fourier",
+    "base:xoshiro": "random-sampling",
+    "base:zlib": "compression",
+    "bundles_extra:cute_aseprite": "sprites",
+    "bundles_extra:cute_c2": "collisions",
+    "bundles_extra:cute_net": "sockets",
+    "bundles_extra:cute_png": "pixels",
+    "bundles_extra:cute_sound": "digital-audio",
+    "bundles_extra:cute_spritebatch": "sprites",
+    "bundles_extra:cute_sync": "threads-locks",
+    "bundles_extra:cute_tiled": "tilemaps",
+    "bundles_extra:ea_libc": "portable-c",
+    "bundles_extra:gb": "portable-c",
+    "channel_codes:libcorrect": "modems",
+    "control_extra:coremqtt": "mqtt",
+    "control_extra:fixkalman": "sensor-fusion",
+    "control_extra:fusion": "sensor-fusion",
+    "control_extra:libcanard": "fieldbus",
+    "control_extra:lwip": "sockets",
+    "control_extra:nanomodbus": "fieldbus",
+    "control_extra:pid": "feedback-control",
+    "core_helpers:ryu": "floating-point",
+    "core_helpers:tlsf": "memory",
+    "databases:hiredis": "key-value",
+    "databases:mongo_c_driver": "document-database",
+    "documents:cgltf": "vectors-transforms",
+    "documents:ezxml": "xml",
+    "documents:fast_obj": "vectors-transforms",
+    "documents:gumbo": "html-dom",
+    "documents:libyaml": "configuration",
+    "documents:md4c": "markdown",
+    "documents:pdfgen": "pdf-print",
+    "documents:tomlc99": "configuration",
+    "documents:yxml": "xml",
+    "embeddings:static_embeddings": "embeddings",
+    "extras:cglm": "vectors-transforms",
+    "extras:qrcodegen": "barcodes",
+    "extras:quirc": "barcodes",
+    "extras:tiny_regex_c": "patterns-parsing",
+    "extras:tinyfiledialogs": "gui",
+    "extras:whereami": "jit-executables",
+    "genann:genann": "neural-networks",
+    "geospatial:geodesic": "geodesy",
+    "geospatial:h3": "spatial-index",
+    "geospatial:minmea": "geodesy",
+    "geospatial:rtree": "spatial-index",
+    "geospatial:shapelib": "geodata",
+    "graphics:gifdec": "pixels",
+    "graphics:libspng": "pixels",
+    "graphics:lodepng": "pixels",
+    "graphics:microui": "gui",
+    "graphics:msf_gif": "pixels",
+    "graphics:nanojpeg": "pixels",
+    "graphics:nuklear": "gui",
+    "graphics:olive": "raster-vector",
+    "graphics:qoi": "pixels",
+    "graphics:sokol": "graphics-pipeline",
+    "graphics:tjpgdec": "pixels",
+    "graphics:tpng": "pixels",
+    "http_parser:llhttp": "http",
+    "kann:kann": "neural-networks",
+    "knowledge_extra:libdmtx": "barcodes",
+    "knowledge_extra:liblbfgs": "optimization",
+    "knowledge_extra:libtiff": "pixels",
+    "knowledge_extra:libxls": "spreadsheets",
+    "knowledge_extra:matio": "scientific-arrays",
+    "knowledge_extra:pcre2": "patterns-parsing",
+    "media:TinySoundFont": "music-synthesis",
+    "media:dr_flac": "audio-formats",
+    "media:dr_mp3": "audio-formats",
+    "media:dr_wav": "audio-formats",
+    "media:h264bsd": "audio-formats",
+    "media:jo_gif": "pixels",
+    "media:jo_mp1": "audio-formats",
+    "media:jo_mpeg": "audio-formats",
+    "media:libwebp": "pixels",
+    "media:miniaudio": "digital-audio",
+    "media:minih264": "audio-formats",
+    "media:minimp3": "audio-formats",
+    "media:nestegg": "audio-formats",
+    "media:pl_mpeg": "audio-formats",
+    "micro_mlp:afan_neural_network": "neural-networks",
+    "micro_mlp:tinn": "neural-networks",
+    "netsurf_extra:libcss": "html-dom",
+    "netsurf_extra:libdom": "html-dom",
+    "netsurf_extra:libhubbub": "html-dom",
+    "netsurf_extra:libnsbmp": "pixels",
+    "netsurf_extra:libnsgif": "pixels",
+    "netsurf_extra:libparserutils": "unicode-text",
+    "netsurf_extra:libsvgtiny": "raster-vector",
+    "netsurf_extra:libwapcaplet": "unicode-text",
+    "network_extra:cares": "names-addresses",
+    "network_extra:libevent": "events-async",
+    "network_extra:mdns": "names-addresses",
+    "nnabla_c_runtime:nnabla_c_runtime": "neural-networks",
+    "nnom:nnom": "neural-networks",
+    "numeric_extra:cminpack": "optimization",
+    "numeric_extra:fp16": "floating-point",
+    "numeric_extra:imath": "big-integers",
+    "numeric_extra:libbf": "big-integers",
+    "numeric_extra:libfixmath": "floating-point",
+    "numeric_extra:libfixmatrix": "vectors-transforms",
+    "numeric_extra:libtomfloat": "big-integers",
+    "numeric_extra:pcg-c": "random-sampling",
+    "numeric_extra:pffft": "fourier",
+    "numeric_extra:softfloat": "floating-point",
+    "orbits:sgp4": "astronomy",
+    "pdf_extra:pdfio": "pdf-print",
+    "platform_extra:apr": "portable-c",
+    "platform_extra:apr_util": "portable-c",
+    "platform_extra:sdl3": "gui",
+    "postgresql:postgresql-libpq": "sql",
+    "science_extra:erfa": "astronomy",
+    "science_extra:liblsoda": "differential-equations",
+    "scientific_formats:hdf5": "scientific-arrays",
+    "scientific_formats:libxml2": "xml",
+    "scientific_formats:netcdf": "scientific-arrays",
+    "scientific_formats:pnetcdf": "scientific-arrays",
+    "sqlite_vec:sqlite_vec": "embeddings",
+    "storage_extra:fatfs": "files-paths",
+    "storage_extra:flashdb": "key-value",
+    "storage_extra:heatshrink": "compression",
+    "storage_extra:littlefs": "files-paths",
+    "storage_extra:qcbor": "binary-messages",
+    "storage_extra:spiffs": "files-paths",
+    "storage_extra:tinycbor": "binary-messages",
+    "systems:cjson": "json",
+    "systems:dyad": "events-async",
+    "systems:enet": "sockets",
+    "systems:jsmn": "json",
+    "systems:libssh2": "ssh-files",
+    "systems:libvterm": "terminal",
+    "systems:lz4": "compression",
+    "systems:microtar": "archives",
+    "systems:miniz": "compression",
+    "systems:monocypher": "encryption",
+    "systems:tinycthread": "portable-c",
+    "systems:tinydir": "files-paths",
+    "tensors:mint": "neural-networks",
+    "tensors:utensil": "neural-networks",
+    "text_hash_extra:inih": "configuration",
+    "text_hash_extra:isocline": "terminal",
+    "text_hash_extra:libccd": "collisions",
+    "text_hash_extra:libdivsufsort": "arrays-lists",
+    "text_hash_extra:libtess2": "collisions",
+    "text_hash_extra:libunibreak": "unicode-text",
+    "text_hash_extra:xxhash_modern": "maps-hashes",
+    "text_paths:cwalk": "files-paths",
+    "text_paths:utf8": "unicode-text",
+    "xlsxio:expat": "xml",
+    "xlsxio:minizip": "archives",
+    "xlsxio:xlsxio": "spreadsheets"
+  },
+  "leaves": [
+    {
+      "id": "memory",
+      "title_ru": "Как allocation и lifetime определяют работу с памятью",
+      "title_en": "How a program allocates memory and releases it after use",
+      "category": "systems",
+      "subcategory": "runtime",
+      "wiki_keys": [
+        "memory_management"
+      ],
+      "libraries": [
+        "core_helpers:tlsf"
+      ]
+    },
+    {
+      "id": "portable-c",
+      "title_ru": "Что даёт C standard library и как переносить программу между системами",
+      "title_en": "What the standard library provides and how programs stay portable",
+      "category": "systems",
+      "subcategory": "runtime",
+      "wiki_keys": [
+        "c_standard_library",
+        "c11_c_standard_revision",
+        "apache_portable_runtime",
+        "library_computing",
+        "header_only"
+      ],
+      "libraries": [
+        "base:stb",
+        "bundles_extra:ea_libc",
+        "bundles_extra:gb",
+        "platform_extra:apr",
+        "platform_extra:apr_util",
+        "systems:tinycthread"
+      ]
+    },
+    {
+      "id": "jit-executables",
+      "title_ru": "Как JIT превращает промежуточные операции в machine code",
+      "title_en": "How source operations become executable machine code",
+      "category": "systems",
+      "subcategory": "runtime",
+      "wiki_keys": [
+        "just_in_time_compilation",
+        "executable"
+      ],
+      "libraries": [
+        "base:sljit",
+        "extras:whereami"
+      ]
+    },
+    {
+      "id": "arrays-lists",
+      "title_ru": "Как выбирать между array, linked list, queue и tree",
+      "title_en": "How sequences, trees and searches organise a collection",
+      "category": "systems",
+      "subcategory": "collections",
+      "wiki_keys": [
+        "array_data_structure",
+        "dynamic_array",
+        "linked_list",
+        "queue_abstract_data_type",
+        "data_structure",
+        "generic_programming",
+        "search_tree",
+        "sorting_algorithm",
+        "suffix_array"
+      ],
+      "libraries": [
+        "base:klib",
+        "base:stc",
+        "text_hash_extra:libdivsufsort"
+      ]
+    },
+    {
+      "id": "maps-hashes",
+      "title_ru": "Как map и hash table находят value по key",
+      "title_en": "How keys, hash tables and hashes help find values",
+      "category": "systems",
+      "subcategory": "collections",
+      "wiki_keys": [
+        "associative_array",
+        "hash_table",
+        "hash_function"
+      ],
+      "libraries": [
+        "text_hash_extra:xxhash_modern"
+      ]
+    },
+    {
+      "id": "threads-locks",
+      "title_ru": "Как threads согласуют доступ к shared memory",
+      "title_en": "How threads share work and coordinate access to data",
+      "category": "systems",
+      "subcategory": "execution",
+      "wiki_keys": [
+        "thread_computing",
+        "synchronization_computer_science",
+        "concurrency_computer_science",
+        "mutual_exclusion",
+        "semaphore_programming",
+        "monitor_synchronization",
+        "atomicity_programming"
+      ],
+      "libraries": [
+        "bundles_extra:cute_sync"
+      ]
+    },
+    {
+      "id": "events-async",
+      "title_ru": "Как event loop и asynchronous I/O позволяют продолжать работу",
+      "title_en": "How event loops keep programs responsive while operations wait",
+      "category": "systems",
+      "subcategory": "execution",
+      "wiki_keys": [
+        "event_driven_programming",
+        "asynchronous_i_o"
+      ],
+      "libraries": [
+        "network_extra:libevent",
+        "systems:dyad"
+      ]
+    },
+    {
+      "id": "unicode-text",
+      "title_ru": "Чем bytes, code points и graphemes отличаются в Unicode",
+      "title_en": "Why a character, a byte and a visible letter have different lengths",
+      "category": "text",
+      "subcategory": "characters",
+      "wiki_keys": [
+        "unicode",
+        "utf_8",
+        "utf_16",
+        "grapheme",
+        "string_computer_science",
+        "line_wrap_and_word_wrap",
+        "string_interning"
+      ],
+      "libraries": [
+        "netsurf_extra:libparserutils",
+        "netsurf_extra:libwapcaplet",
+        "text_hash_extra:libunibreak",
+        "text_paths:utf8"
+      ]
+    },
+    {
+      "id": "patterns-parsing",
+      "title_ru": "Как regular expressions и parser раскрывают структуру текста",
+      "title_en": "How text patterns and parsers recognise structure",
+      "category": "text",
+      "subcategory": "characters",
+      "wiki_keys": [
+        "regular_expression",
+        "perl_compatible_regular_expressions",
+        "parsing"
+      ],
+      "libraries": [
+        "extras:tiny_regex_c",
+        "knowledge_extra:pcre2"
+      ]
+    },
+    {
+      "id": "json",
+      "title_ru": "Как JSON описывает вложенные objects и arrays",
+      "title_en": "How JSON represents nested data as readable text",
+      "category": "text",
+      "subcategory": "structured",
+      "wiki_keys": [
+        "json"
+      ],
+      "libraries": [
+        "acoustic:jansson",
+        "systems:cjson",
+        "systems:jsmn"
+      ]
+    },
+    {
+      "id": "binary-messages",
+      "title_ru": "Как serialization упаковывает записи в binary messages",
+      "title_en": "How compact binary messages carry records and arrays",
+      "category": "text",
+      "subcategory": "structured",
+      "wiki_keys": [
+        "serialization",
+        "messagepack",
+        "protocol_buffers",
+        "cbor",
+        "bson"
+      ],
+      "libraries": [
+        "archives:cmp",
+        "archives:mpack",
+        "archives:nanopb",
+        "storage_extra:qcbor",
+        "storage_extra:tinycbor"
+      ]
+    },
+    {
+      "id": "configuration",
+      "title_ru": "Как INI, TOML и YAML задают configuration",
+      "title_en": "How configuration files stay readable to people and programs",
+      "category": "text",
+      "subcategory": "structured",
+      "wiki_keys": [
+        "ini_file",
+        "toml",
+        "yaml"
+      ],
+      "libraries": [
+        "documents:libyaml",
+        "documents:tomlc99",
+        "text_hash_extra:inih"
+      ]
+    },
+    {
+      "id": "xml",
+      "title_ru": "Как XML хранит document tree и выбирает нужные nodes",
+      "title_en": "How XML stores a document tree and lets you select its parts",
+      "category": "text",
+      "subcategory": "structured",
+      "wiki_keys": [
+        "xml",
+        "libxml2",
+        "expat_library",
+        "simple_api_for_xml",
+        "xpath",
+        "xpointer",
+        "xml_schema_w3c",
+        "relax_ng",
+        "schematron",
+        "canonical_xml"
+      ],
+      "libraries": [
+        "documents:ezxml",
+        "documents:yxml",
+        "scientific_formats:libxml2",
+        "xlsxio:expat"
+      ]
+    },
+    {
+      "id": "html-dom",
+      "title_ru": "Как HTML, DOM и CSS создают web page",
+      "title_en": "How markup, document trees and styles create a web page",
+      "category": "text",
+      "subcategory": "structured",
+      "wiki_keys": [
+        "html",
+        "document_object_model",
+        "dom_events",
+        "css"
+      ],
+      "libraries": [
+        "documents:gumbo",
+        "netsurf_extra:libdom",
+        "netsurf_extra:libhubbub",
+        "netsurf_extra:libcss"
+      ]
+    },
+    {
+      "id": "markdown",
+      "title_ru": "Как Markdown помогает писать связные документы",
+      "title_en": "How lightweight markup helps write connected documents",
+      "category": "text",
+      "subcategory": "publishing",
+      "wiki_keys": [
+        "markdown"
+      ],
+      "libraries": [
+        "documents:md4c"
+      ]
+    },
+    {
+      "id": "pdf-print",
+      "title_ru": "Как PDF сохраняет layout, text и graphics страницы",
+      "title_en": "How PDF preserves the arrangement of text and pictures on a page",
+      "category": "text",
+      "subcategory": "publishing",
+      "wiki_keys": [
+        "pdf"
+      ],
+      "libraries": [
+        "documents:pdfgen",
+        "pdf_extra:pdfio"
+      ]
+    },
+    {
+      "id": "spreadsheets",
+      "title_ru": "Как spreadsheet хранит cells, formulas и их dependencies",
+      "title_en": "How spreadsheet files store cells, sheets and their relationships",
+      "category": "text",
+      "subcategory": "publishing",
+      "wiki_keys": [
+        "microsoft_excel",
+        "office_open_xml"
+      ],
+      "libraries": [
+        "knowledge_extra:libxls",
+        "xlsxio:xlsxio"
+      ]
+    },
+    {
+      "id": "compression",
+      "title_ru": "Как lossless и lossy compression уменьшают данные",
+      "title_en": "How repetition and probability help compress data",
+      "category": "data",
+      "subcategory": "packing",
+      "wiki_keys": [
+        "data_compression",
+        "deflate",
+        "dictionary_coder",
+        "huffman_coding",
+        "lempel_ziv_markov_chain_algorithm",
+        "lempel_ziv_storer_szymanski",
+        "lz4_compression_algorithm",
+        "zlib",
+        "zstd"
+      ],
+      "libraries": [
+        "archives:lzma_sdk",
+        "archives:zstd",
+        "base:zlib",
+        "storage_extra:heatshrink",
+        "systems:lz4",
+        "systems:miniz"
+      ]
+    },
+    {
+      "id": "archives",
+      "title_ru": "Как archive объединяет файлы и возвращает их при extraction",
+      "title_en": "How archives package many files and recover them again",
+      "category": "data",
+      "subcategory": "packing",
+      "wiki_keys": [
+        "zip_file_format",
+        "tar_computing"
+      ],
+      "libraries": [
+        "archives:kuba_zip",
+        "systems:microtar",
+        "xlsxio:minizip"
+      ]
+    },
+    {
+      "id": "checksums",
+      "title_ru": "Как checksum и CRC замечают повреждения данных",
+      "title_en": "How checksums help detect damaged data",
+      "category": "data",
+      "subcategory": "packing",
+      "wiki_keys": [
+        "adler_32",
+        "cyclic_redundancy_check"
+      ],
+      "libraries": []
+    },
+    {
+      "id": "files-paths",
+      "title_ru": "Как path, file handle и filesystem связывают имя с хранилищем",
+      "title_en": "How files, directories and storage media preserve program data",
+      "category": "data",
+      "subcategory": "filesystem",
+      "wiki_keys": [
+        "computer_file",
+        "directory_computing",
+        "path_computing",
+        "file_system",
+        "file_allocation_table",
+        "flash_file_system"
+      ],
+      "libraries": [
+        "systems:tinydir",
+        "text_paths:cwalk",
+        "storage_extra:fatfs",
+        "storage_extra:littlefs",
+        "storage_extra:spiffs"
+      ]
+    },
+    {
+      "id": "sql",
+      "title_ru": "Как SQL queries, indexes и transactions организуют базу данных",
+      "title_en": "How tables, queries and transactions organise a reliable database",
+      "category": "data",
+      "subcategory": "databases",
+      "wiki_keys": [
+        "sql",
+        "sqlite",
+        "postgresql",
+        "database",
+        "prepared_statement",
+        "binary_large_object",
+        "database_transaction",
+        "write_ahead_logging",
+        "backup"
+      ],
+      "libraries": [
+        "base:sqlite3",
+        "postgresql:postgresql-libpq"
+      ]
+    },
+    {
+      "id": "key-value",
+      "title_ru": "Как key–value store находит и обновляет записи по key",
+      "title_en": "How a key-value store finds data by name",
+      "category": "data",
+      "subcategory": "databases",
+      "wiki_keys": [
+        "key_value_database",
+        "redis"
+      ],
+      "libraries": [
+        "databases:hiredis",
+        "storage_extra:flashdb"
+      ]
+    },
+    {
+      "id": "document-database",
+      "title_ru": "Как document database хранит вложенные записи и выполняет query",
+      "title_en": "How document databases store and query flexible records",
+      "category": "data",
+      "subcategory": "databases",
+      "wiki_keys": [
+        "mongodb",
+        "document_oriented_database",
+        "cursor_databases",
+        "data_aggregation"
+      ],
+      "libraries": [
+        "databases:mongo_c_driver"
+      ]
+    },
+    {
+      "id": "scientific-arrays",
+      "title_ru": "Как HDF5 и NetCDF хранят datasets вместе с metadata",
+      "title_en": "How scientific datasets keep large arrays together with their meaning",
+      "category": "data",
+      "subcategory": "databases",
+      "wiki_keys": [
+        "hierarchical_data_format",
+        "netcdf",
+        "multidimensional_array",
+        "metadata",
+        "data_type",
+        "matlab",
+        "message_passing_interface"
+      ],
+      "libraries": [
+        "knowledge_extra:matio",
+        "scientific_formats:hdf5",
+        "scientific_formats:netcdf",
+        "scientific_formats:pnetcdf"
+      ]
+    },
+    {
+      "id": "sockets",
+      "title_ru": "Как sockets, TCP streams и UDP datagrams передают данные",
+      "title_en": "How sockets and packets carry bytes between programs",
+      "category": "networks",
+      "subcategory": "transport",
+      "wiki_keys": [
+        "network_socket",
+        "transmission_control_protocol",
+        "user_datagram_protocol",
+        "reliable_user_datagram_protocol",
+        "lwip"
+      ],
+      "libraries": [
+        "bundles_extra:cute_net",
+        "control_extra:lwip",
+        "systems:enet"
+      ]
+    },
+    {
+      "id": "names-addresses",
+      "title_ru": "Как DNS и mDNS связывают имена, addresses и services",
+      "title_en": "How DNS turns names into addresses and discovers nearby devices",
+      "category": "networks",
+      "subcategory": "transport",
+      "wiki_keys": [
+        "domain_name_system",
+        "multicast_dns",
+        "uniform_resource_identifier"
+      ],
+      "libraries": [
+        "network_extra:cares",
+        "network_extra:mdns"
+      ]
+    },
+    {
+      "id": "http",
+      "title_ru": "Как HTTP clients и servers обмениваются requests и responses",
+      "title_en": "How clients and servers exchange HTTP requests and responses",
+      "category": "networks",
+      "subcategory": "protocols",
+      "wiki_keys": [
+        "http",
+        "curl"
+      ],
+      "libraries": [
+        "base:curl",
+        "http_parser:llhttp"
+      ]
+    },
+    {
+      "id": "ssh-files",
+      "title_ru": "Как SSH и TLS проверяют identity и защищают обмен",
+      "title_en": "How secure connections authenticate peers and carry data",
+      "category": "networks",
+      "subcategory": "protocols",
+      "wiki_keys": [
+        "secure_shell",
+        "ssh_file_transfer_protocol",
+        "secure_copy_protocol",
+        "transport_layer_security",
+        "x_509"
+      ],
+      "libraries": [
+        "systems:libssh2"
+      ]
+    },
+    {
+      "id": "mqtt",
+      "title_ru": "Как MQTT связывает publishers и subscribers через topics",
+      "title_en": "How publish-subscribe messaging connects devices through topics",
+      "category": "networks",
+      "subcategory": "protocols",
+      "wiki_keys": [
+        "mqtt"
+      ],
+      "libraries": [
+        "control_extra:coremqtt"
+      ]
+    },
+    {
+      "id": "fieldbus",
+      "title_ru": "Как CAN, Cyphal и Modbus связывают controllers",
+      "title_en": "How controllers exchange compact messages over a shared bus",
+      "category": "networks",
+      "subcategory": "protocols",
+      "wiki_keys": [
+        "can_bus",
+        "cyphal",
+        "modbus"
+      ],
+      "libraries": [
+        "control_extra:libcanard",
+        "control_extra:nanomodbus"
+      ]
+    },
+    {
+      "id": "encryption",
+      "title_ru": "Как encryption и authentication защищают сообщение",
+      "title_en": "How encryption protects messages and why nonces matter",
+      "category": "networks",
+      "subcategory": "security",
+      "wiki_keys": [
+        "cryptography",
+        "nacl_software",
+        "mbed_tls",
+        "advanced_encryption_standard",
+        "chacha20_poly1305"
+      ],
+      "libraries": [
+        "base:libsodium",
+        "base:mbedtls",
+        "systems:monocypher"
+      ]
+    },
+    {
+      "id": "public-key",
+      "title_ru": "Как public-key cryptography получает shared secret и проверяет signature",
+      "title_en": "How public keys establish shared secrets and verify signatures",
+      "category": "networks",
+      "subcategory": "security",
+      "wiki_keys": [
+        "diffie_hellman_key_exchange",
+        "curve25519",
+        "rsa_cryptosystem",
+        "eddsa",
+        "elliptic_curve_digital_signature_algorithm"
+      ],
+      "libraries": []
+    },
+    {
+      "id": "hash-authentication",
+      "title_ru": "Чем cryptographic hash отличается от MAC",
+      "title_en": "How cryptographic hashes differ from message authentication codes",
+      "category": "networks",
+      "subcategory": "security",
+      "wiki_keys": [
+        "cryptographic_hash_function",
+        "sha_1",
+        "sha_2",
+        "hmac",
+        "poly1305"
+      ],
+      "libraries": []
+    },
+    {
+      "id": "keys-randomness",
+      "title_ru": "Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt",
+      "title_en": "Where keys come from and why security needs special randomness",
+      "category": "networks",
+      "subcategory": "security",
+      "wiki_keys": [
+        "cryptographically_secure_pseudorandom_number_generator",
+        "key_derivation_function",
+        "hkdf",
+        "pbkdf2"
+      ],
+      "libraries": []
+    },
+    {
+      "id": "base64",
+      "title_ru": "Как Base64 переносит binary data через текстовый канал",
+      "title_en": "How binary data travels through a text-only channel",
+      "category": "networks",
+      "subcategory": "transport",
+      "wiki_keys": [
+        "base64"
+      ],
+      "libraries": []
+    },
+    {
+      "id": "pixels",
+      "title_ru": "Как pixels, цвет и image formats образуют цифровое изображение",
+      "title_en": "How pixels, colour and file formats form a digital image",
+      "category": "graphics",
+      "subcategory": "pictures",
+      "wiki_keys": [
+        "raster_graphics",
+        "image_scaling",
+        "image_compression",
+        "image_file_format",
+        "png",
+        "jpeg",
+        "gif",
+        "bmp_file_format",
+        "tiff",
+        "webp",
+        "qoi_image_format"
+      ],
+      "libraries": [
+        "bundles_extra:cute_png",
+        "graphics:gifdec",
+        "graphics:libspng",
+        "graphics:lodepng",
+        "graphics:msf_gif",
+        "graphics:nanojpeg",
+        "graphics:qoi",
+        "graphics:tjpgdec",
+        "graphics:tpng",
+        "knowledge_extra:libtiff",
+        "media:jo_gif",
+        "media:libwebp",
+        "netsurf_extra:libnsbmp",
+        "netsurf_extra:libnsgif"
+      ]
+    },
+    {
+      "id": "raster-vector",
+      "title_ru": "Как rasterization превращает линии и фигуры в pixels",
+      "title_en": "How vector shapes turn into pixels on a screen",
+      "category": "graphics",
+      "subcategory": "pictures",
+      "wiki_keys": [
+        "rasterisation",
+        "svg",
+        "computer_graphics"
+      ],
+      "libraries": [
+        "graphics:olive",
+        "netsurf_extra:libsvgtiny"
+      ]
+    },
+    {
+      "id": "graphics-pipeline",
+      "title_ru": "Как graphics pipeline превращает geometry сцены в изображение",
+      "title_en": "How geometry moves through a graphics pipeline to the screen",
+      "category": "graphics",
+      "subcategory": "worlds",
+      "wiki_keys": [
+        "graphics_pipeline",
+        "opengl",
+        "vulkan",
+        "3d_computer_graphics"
+      ],
+      "libraries": [
+        "graphics:sokol"
+      ]
+    },
+    {
+      "id": "vectors-transforms",
+      "title_ru": "Как vectors, matrices и scene files описывают объекты в пространстве",
+      "title_en": "How vectors, matrices and scene files describe objects in space",
+      "category": "graphics",
+      "subcategory": "worlds",
+      "wiki_keys": [
+        "linear_algebra",
+        "matrix_mathematics",
+        "euclidean_vector",
+        "dot_product",
+        "cross_product",
+        "euclidean_distance",
+        "unit_vector",
+        "quaternion",
+        "3d_projection",
+        "gltf",
+        "wavefront_obj_file"
+      ],
+      "libraries": [
+        "base:linmath",
+        "extras:cglm",
+        "numeric_extra:libfixmatrix",
+        "documents:cgltf",
+        "documents:fast_obj"
+      ]
+    },
+    {
+      "id": "collisions",
+      "title_ru": "Как collision detection находит пересечения, а triangulation делит контуры",
+      "title_en": "How programs detect shape intersections and triangulate contours",
+      "category": "graphics",
+      "subcategory": "worlds",
+      "wiki_keys": [
+        "collision_detection",
+        "polygon_triangulation"
+      ],
+      "libraries": [
+        "bundles_extra:cute_c2",
+        "text_hash_extra:libccd",
+        "text_hash_extra:libtess2"
+      ]
+    },
+    {
+      "id": "sprites",
+      "title_ru": "Как sprites образуют движущуюся сцену и рисуются через batching",
+      "title_en": "How sprites form animated scenes and are drawn in batches",
+      "category": "graphics",
+      "subcategory": "worlds",
+      "wiki_keys": [
+        "sprite_computer_graphics"
+      ],
+      "libraries": [
+        "bundles_extra:cute_aseprite",
+        "bundles_extra:cute_spritebatch"
+      ]
+    },
+    {
+      "id": "tilemaps",
+      "title_ru": "Как tile map строит игровой мир из cells, layers и объектов",
+      "title_en": "How a tile map builds a game world from cells, layers and objects",
+      "category": "graphics",
+      "subcategory": "worlds",
+      "wiki_keys": [
+        "tile_based_video_game",
+        "video_game"
+      ],
+      "libraries": [
+        "bundles_extra:cute_tiled"
+      ]
+    },
+    {
+      "id": "gui",
+      "title_ru": "Как GUI, controls и устройства ввода связывают человека с программой",
+      "title_en": "How windows, controls and input devices connect people to programs",
+      "category": "graphics",
+      "subcategory": "interaction",
+      "wiki_keys": [
+        "graphical_user_interface",
+        "immediate_mode_gui",
+        "window_computing",
+        "file_dialog",
+        "simple_directmedia_layer",
+        "computer_keyboard",
+        "computer_mouse",
+        "game_controller",
+        "touchscreen",
+        "clipboard_computing"
+      ],
+      "libraries": [
+        "extras:tinyfiledialogs",
+        "graphics:microui",
+        "graphics:nuklear",
+        "platform_extra:sdl3"
+      ]
+    },
+    {
+      "id": "fonts",
+      "title_ru": "Как fonts и glyphs превращают символы в строки на экране",
+      "title_en": "How fonts turn characters into shapes and lines on the screen",
+      "category": "graphics",
+      "subcategory": "interaction",
+      "wiki_keys": [
+        "typography",
+        "truetype"
+      ],
+      "libraries": []
+    },
+    {
+      "id": "terminal",
+      "title_ru": "Как terminal и command-line interface ведут диалог с программой",
+      "title_en": "How terminals converse with programs through text and commands",
+      "category": "graphics",
+      "subcategory": "interaction",
+      "wiki_keys": [
+        "command_line_interface",
+        "terminal_emulator"
+      ],
+      "libraries": [
+        "systems:libvterm",
+        "text_hash_extra:isocline"
+      ]
+    },
+    {
+      "id": "barcodes",
+      "title_ru": "Как QR code и Data Matrix записывают сообщение в клетках",
+      "title_en": "How a square barcode stores a message in light and dark cells",
+      "category": "graphics",
+      "subcategory": "pictures",
+      "wiki_keys": [
+        "qr_code",
+        "data_matrix"
+      ],
+      "libraries": [
+        "extras:qrcodegen",
+        "extras:quirc",
+        "knowledge_extra:libdmtx"
+      ]
+    },
+    {
+      "id": "digital-audio",
+      "title_ru": "Как digital audio превращает звук в samples, channels и buffers",
+      "title_en": "How sound becomes samples, channels and buffers",
+      "category": "signals",
+      "subcategory": "audio",
+      "wiki_keys": [
+        "digital_audio",
+        "digital_recording",
+        "pulse_code_modulation",
+        "stereophonic_sound"
+      ],
+      "libraries": [
+        "bundles_extra:cute_sound",
+        "media:miniaudio"
+      ]
+    },
+    {
+      "id": "audio-formats",
+      "title_ru": "Как codecs и containers хранят звук и видео",
+      "title_en": "How audio and video formats store sequences of samples and frames",
+      "category": "signals",
+      "subcategory": "audio",
+      "wiki_keys": [
+        "wav",
+        "flac",
+        "mp3",
+        "vorbis",
+        "mpeg_1_audio_layer_i",
+        "advanced_video_coding",
+        "mpeg_1",
+        "webm"
+      ],
+      "libraries": [
+        "media:dr_flac",
+        "media:dr_mp3",
+        "media:dr_wav",
+        "media:jo_mp1",
+        "media:minimp3",
+        "media:h264bsd",
+        "media:jo_mpeg",
+        "media:minih264",
+        "media:nestegg",
+        "media:pl_mpeg"
+      ]
+    },
+    {
+      "id": "music-synthesis",
+      "title_ru": "Как MIDI events и sound banks превращаются в музыку",
+      "title_en": "How MIDI messages and sound banks turn into audible music",
+      "category": "signals",
+      "subcategory": "audio",
+      "wiki_keys": [
+        "midi",
+        "soundfont"
+      ],
+      "libraries": [
+        "media:TinySoundFont"
+      ]
+    },
+    {
+      "id": "fourier",
+      "title_ru": "Как Fourier transform и wavelets показывают частоты и масштабы сигнала",
+      "title_en": "How frequency and scale reveal the structure of a signal",
+      "category": "signals",
+      "subcategory": "processing",
+      "wiki_keys": [
+        "fast_fourier_transform",
+        "digital_signal_processing",
+        "window_function",
+        "wavelet_transform"
+      ],
+      "libraries": [
+        "acoustic:liquid_dsp",
+        "base:kissfft",
+        "numeric_extra:pffft",
+        "base:wavelib"
+      ]
+    },
+    {
+      "id": "filters",
+      "title_ru": "Как digital filters и resampling изменяют сигнал",
+      "title_en": "How filtering and resampling reshape signals and control unwanted components",
+      "category": "signals",
+      "subcategory": "processing",
+      "wiki_keys": [
+        "digital_filter",
+        "finite_impulse_response",
+        "infinite_impulse_response",
+        "automatic_gain_control",
+        "sample_rate_conversion"
+      ],
+      "libraries": []
+    },
+    {
+      "id": "modems",
+      "title_ru": "Как modem и error-correcting codes передают сообщение через шумный канал",
+      "title_en": "How messages travel through noisy channels and are recovered",
+      "category": "signals",
+      "subcategory": "channels",
+      "wiki_keys": [
+        "modem",
+        "modulation",
+        "error_correction_code"
+      ],
+      "libraries": [
+        "acoustic:quiet",
+        "channel_codes:libcorrect"
+      ]
+    },
+    {
+      "id": "floating-point",
+      "title_ru": "Как floating-point, decimal и fixed-point ограничивают точность",
+      "title_en": "How binary, decimal and fixed-point numbers limit precision",
+      "category": "math",
+      "subcategory": "representation",
+      "wiki_keys": [
+        "floating_point_arithmetic",
+        "ieee_754",
+        "half_precision_floating_point_format",
+        "rounding",
+        "scientific_notation",
+        "decimal_floating_point",
+        "decimal_arithmetic",
+        "fixed_point_arithmetic"
+      ],
+      "libraries": [
+        "core_helpers:ryu",
+        "numeric_extra:fp16",
+        "numeric_extra:softfloat",
+        "base:decnumber",
+        "base:mpdecimal",
+        "numeric_extra:libfixmath"
+      ]
+    },
+    {
+      "id": "big-integers",
+      "title_ru": "Как big integers и modular arithmetic расширяют возможности вычислений",
+      "title_en": "How large integers and modular arithmetic extend machine-word calculations",
+      "category": "math",
+      "subcategory": "representation",
+      "wiki_keys": [
+        "arbitrary_precision_arithmetic",
+        "modular_arithmetic",
+        "modular_multiplicative_inverse",
+        "greatest_common_divisor",
+        "least_common_multiple",
+        "primality_test",
+        "bitwise_operation"
+      ],
+      "libraries": [
+        "base:libtommath",
+        "numeric_extra:imath",
+        "numeric_extra:libbf",
+        "numeric_extra:libtomfloat"
+      ]
+    },
+    {
+      "id": "elementary-functions",
+      "title_ru": "Как elementary functions связывают рост, масштаб и углы",
+      "title_en": "How powers, roots and trigonometry connect numerical quantities",
+      "category": "math",
+      "subcategory": "functions",
+      "wiki_keys": [
+        "exponential_function",
+        "exponentiation",
+        "nth_root",
+        "trigonometric_functions",
+        "inverse_trigonometric_functions",
+        "hyperbolic_functions"
+      ],
+      "libraries": []
+    },
+    {
+      "id": "special-functions",
+      "title_ru": "Зачем нужны special functions и где они возникают",
+      "title_en": "Why numerical work needs special functions and where they appear",
+      "category": "math",
+      "subcategory": "functions",
+      "wiki_keys": [
+        "special_functions"
+      ],
+      "libraries": [
+        "base:cephes"
+      ]
+    },
+    {
+      "id": "splines",
+      "title_ru": "Как control points задают форму spline",
+      "title_en": "How control points shape a smooth spline curve",
+      "category": "math",
+      "subcategory": "functions",
+      "wiki_keys": [
+        "b_spline"
+      ],
+      "libraries": [
+        "base:tinyspline"
+      ]
+    },
+    {
+      "id": "integration",
+      "title_ru": "Как numerical integration вычисляет накопленную величину по точкам",
+      "title_en": "How sampling points approximate areas and multidimensional integrals",
+      "category": "math",
+      "subcategory": "algorithms",
+      "wiki_keys": [
+        "numerical_integration",
+        "quadpack",
+        "sparse_grid"
+      ],
+      "libraries": [
+        "base:cquadpack",
+        "base:sparse_grid_hw",
+        "base:stroud_rule"
+      ]
+    },
+    {
+      "id": "optimization",
+      "title_ru": "Как optimization подбирает параметры и уменьшает ошибку",
+      "title_en": "How optimisation fits parameters and reduces error step by step",
+      "category": "math",
+      "subcategory": "algorithms",
+      "wiki_keys": [
+        "mathematical_optimization",
+        "levenberg_marquardt_algorithm",
+        "limited_memory_bfgs"
+      ],
+      "libraries": [
+        "base:cmpfit",
+        "knowledge_extra:liblbfgs",
+        "numeric_extra:cminpack"
+      ]
+    },
+    {
+      "id": "differential-equations",
+      "title_ru": "Как ODE solver вычисляет изменение состояния системы",
+      "title_en": "How numerical solvers follow a system from its rate of change",
+      "category": "math",
+      "subcategory": "algorithms",
+      "wiki_keys": [
+        "ordinary_differential_equation",
+        "numerical_methods_for_ordinary_differential_equations"
+      ],
+      "libraries": [
+        "science_extra:liblsoda"
+      ]
+    },
+    {
+      "id": "random-sampling",
+      "title_ru": "Как PRNG и low-discrepancy sequences исследуют множество вариантов",
+      "title_en": "How random and low-discrepancy sequences explore possible outcomes",
+      "category": "math",
+      "subcategory": "algorithms",
+      "wiki_keys": [
+        "pseudorandom_number_generator",
+        "xorshift",
+        "permuted_congruential_generator",
+        "continuous_uniform_distribution",
+        "normal_distribution",
+        "sobol_sequence",
+        "low_discrepancy_sequence",
+        "perlin_noise"
+      ],
+      "libraries": [
+        "base:sobol",
+        "base:xoshiro",
+        "numeric_extra:pcg-c"
+      ]
+    },
+    {
+      "id": "geodesy",
+      "title_ru": "Как geodesics определяют расстояния и направления на Земле",
+      "title_en": "How to measure distances and directions on the Earth",
+      "category": "science",
+      "subcategory": "earth",
+      "wiki_keys": [
+        "geodesics_on_an_ellipsoid",
+        "nmea_0183"
+      ],
+      "libraries": [
+        "geospatial:geodesic",
+        "geospatial:minmea"
+      ]
+    },
+    {
+      "id": "spatial-index",
+      "title_ru": "Как spatial grids и R-trees находят близкие объекты",
+      "title_en": "How spatial grids and trees find nearby objects",
+      "category": "science",
+      "subcategory": "earth",
+      "wiki_keys": [
+        "discrete_global_grid",
+        "r_tree"
+      ],
+      "libraries": [
+        "geospatial:h3",
+        "geospatial:rtree"
+      ]
+    },
+    {
+      "id": "geodata",
+      "title_ru": "Как GIS связывает geometry объектов с attributes",
+      "title_en": "How geographic data connects object shapes with attributes",
+      "category": "science",
+      "subcategory": "earth",
+      "wiki_keys": [
+        "geographic_information_system",
+        "shapefile"
+      ],
+      "libraries": [
+        "geospatial:shapelib"
+      ]
+    },
+    {
+      "id": "astronomy",
+      "title_ru": "Как time scales, coordinates и orbit models описывают небо",
+      "title_en": "How time, coordinates and models describe the sky and satellite motion",
+      "category": "science",
+      "subcategory": "measurements",
+      "wiki_keys": [
+        "astronomy",
+        "orbital_mechanics",
+        "simplified_perturbations_models"
+      ],
+      "libraries": [
+        "science_extra:erfa",
+        "orbits:sgp4"
+      ]
+    },
+    {
+      "id": "sensor-fusion",
+      "title_ru": "Как sensor fusion объединяет измерения в оценку состояния",
+      "title_en": "How noisy measurements combine into a better state estimate",
+      "category": "science",
+      "subcategory": "measurements",
+      "wiki_keys": [
+        "sensor",
+        "sensor_fusion",
+        "kalman_filter"
+      ],
+      "libraries": [
+        "control_extra:fixkalman",
+        "control_extra:fusion"
+      ]
+    },
+    {
+      "id": "feedback-control",
+      "title_ru": "Как feedback и PID controller приближают систему к цели",
+      "title_en": "How feedback guides a system towards a target",
+      "category": "science",
+      "subcategory": "measurements",
+      "wiki_keys": [
+        "pid_controller"
+      ],
+      "libraries": [
+        "control_extra:pid"
+      ]
+    },
+    {
+      "id": "neural-networks",
+      "title_ru": "Как tensors, layers и learning формируют neural-network predictions",
+      "title_en": "How tensors, layers and learning turn examples into neural-network answers",
+      "category": "science",
+      "subcategory": "learning",
+      "wiki_keys": [
+        "artificial_neural_network",
+        "backpropagation",
+        "tensor_machine_learning",
+        "convolutional_neural_network",
+        "pooling_layer",
+        "long_short_term_memory",
+        "activation_function",
+        "rectifier_neural_networks",
+        "sigmoid_function",
+        "softmax_function"
+      ],
+      "libraries": [
+        "genann:genann",
+        "kann:kann",
+        "micro_mlp:afan_neural_network",
+        "micro_mlp:tinn",
+        "nnabla_c_runtime:nnabla_c_runtime",
+        "nnom:nnom",
+        "tensors:mint",
+        "tensors:utensil"
+      ]
+    },
+    {
+      "id": "embeddings",
+      "title_ru": "Как embeddings и vector search находят похожие слова и объекты",
+      "title_en": "How vector representations help find similar words and objects",
+      "category": "science",
+      "subcategory": "learning",
+      "wiki_keys": [
+        "word_embedding",
+        "vector_database"
+      ],
+      "libraries": [
+        "embeddings:static_embeddings",
+        "sqlite_vec:sqlite_vec"
+      ]
+    }
+  ]
+}

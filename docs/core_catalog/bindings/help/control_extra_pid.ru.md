@@ -74,7 +74,7 @@ if: settingsChanged
 
 Источник: [PID.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-36) · [Адаптер LMX: control.lm2:32](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-32)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: ПИД-регулятор](https://ru.wikipedia.org/wiki/%D0%9F%D0%98%D0%94-%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80) · [Исходник C: PID.h:36 (pid: PIDController_Init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-36) · [Адаптер LMX: control.lm2:32](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-32)
+[По теме: Как feedback и PID controller приближают систему к цели](../../../../html/read.html?doc=html/reading/feedback-control.ru.md&lang=ru)
 
 
 <a id="method-capi_939f3e869425716a"></a>
@@ -106,7 +106,7 @@ control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
 
 Источник: [PID.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-37) · [Адаптер LMX: control.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-18)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: ПИД-регулятор](https://ru.wikipedia.org/wiki/%D0%9F%D0%98%D0%94-%D1%80%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80) · [Исходник C: PID.h:37 (pid: PIDController_Update)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-37) · [Адаптер LMX: control.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-18)
+[По теме: Как feedback и PID controller приближают систему к цели](../../../../html/read.html?doc=html/reading/feedback-control.ru.md&lang=ru)
 
 <a id="scenario-more_science_bounded_heater_control"></a>
 **Ограниченный сигнал нагревателя**

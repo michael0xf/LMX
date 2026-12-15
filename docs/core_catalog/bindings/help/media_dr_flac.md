@@ -88,7 +88,7 @@ drflac_open_memory_with_metadata()
 
 Source: [dr_flac.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-877) · [LMX adapter: audio.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2002) · [dr_flac.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-903) · [LMX adapter: audio.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2002) · [dr_flac.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-883) · [LMX adapter: audio.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2002)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:903 (dr_flac: drflac_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-903) · [LMX adapter: audio.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2002)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_b8ac4e94f7c1f22e"></a>
@@ -126,7 +126,7 @@ Set pAllocationCallbacks to the same object that was passed to drflac_open_*_and
 
 Source: [dr_flac.h:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1201) · [LMX adapter: audio.lm2:1858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1858) · [dr_flac.h:1206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1206) · [LMX adapter: audio.lm2:1858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1858)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1206 (dr_flac: drflac_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1206) · [LMX adapter: audio.lm2:1858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1858)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_9a30ab5a82f773fb"></a>
@@ -158,7 +158,7 @@ audio\dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount i
 
 Source: [dr_flac.h:1255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1255) · [LMX adapter: audio.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1871) · [dr_flac.h:1259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1259) · [LMX adapter: audio.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1871)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1259 (dr_flac: drflac_init_cuesheet_track_iterator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1259) · [LMX adapter: audio.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1871)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_af1c823c0d985232"></a>
@@ -190,7 +190,7 @@ audio\dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount
 
 Source: [dr_flac.h:1216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1216) · [LMX adapter: audio.lm2:1961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1961) · [dr_flac.h:1220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1220) · [LMX adapter: audio.lm2:1961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1961)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1220 (dr_flac: drflac_init_vorbis_comment_iterator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1220) · [LMX adapter: audio.lm2:1961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1961)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_a992fafae4402adf"></a>
@@ -223,7 +223,7 @@ audio\dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
 
 Source: [dr_flac.h:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1261) · [LMX adapter: audio.lm2:1887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1887) · [dr_flac.h:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1262) · [LMX adapter: audio.lm2:1887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1887)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1262 (dr_flac: drflac_next_cuesheet_track)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1262) · [LMX adapter: audio.lm2:1887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1887)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_f8b08c531ffee621"></a>
@@ -256,7 +256,7 @@ audio\dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
 
 Source: [dr_flac.h:1222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1222) · [LMX adapter: audio.lm2:1977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1977) · [dr_flac.h:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1226) · [LMX adapter: audio.lm2:1977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1977)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1226 (dr_flac: drflac_next_vorbis_comment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1226) · [LMX adapter: audio.lm2:1977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1977)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_e55c01161d8af916"></a>
@@ -341,7 +341,7 @@ drflac_close()
 
 Source: [dr_flac.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-710) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1764) · [dr_flac.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-761) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1764) · [dr_flac.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-716) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1764) · [dr_flac.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-719) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1764) · [dr_flac.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-722) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1764) · [dr_flac.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-728) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1764) · [dr_flac.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-725) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1764)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:761 (dr_flac: drflac_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-761) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1764)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_89b4dc8f781f88b4"></a>
@@ -380,7 +380,7 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek inpu
 
 Source: [dr_flac.h:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1178) · [LMX adapter: audio.lm2:1833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1833) · [dr_flac.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1179) · [LMX adapter: audio.lm2:1833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1833)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1179 (dr_flac: drflac_open_and_read_pcm_frames_f32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1179) · [LMX adapter: audio.lm2:1833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1833)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_1100b14cd28755b1"></a>
@@ -419,7 +419,7 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek inpu
 
 Source: [dr_flac.h:1175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1175) · [LMX adapter: audio.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1784) · [dr_flac.h:1176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1176) · [LMX adapter: audio.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1784)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1176 (dr_flac: drflac_open_and_read_pcm_frames_s16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1176) · [LMX adapter: audio.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1784)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_d0eded0a34f584ee"></a>
@@ -471,7 +471,7 @@ Do not call this function on a broadcast type of stream (like internet radio str
 
 Source: [dr_flac.h:1161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1161) · [LMX adapter: audio.lm2:1808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1808) · [dr_flac.h:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1173) · [LMX adapter: audio.lm2:1808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1808)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1173 (dr_flac: drflac_open_and_read_pcm_frames_s32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1173) · [LMX adapter: audio.lm2:1808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1808)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_541b7bb70ab5f213"></a>
@@ -536,7 +536,7 @@ drflac_close()
 
 Source: [dr_flac.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1014) · [LMX adapter: audio.lm2:1494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1494) · [dr_flac.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1049) · [LMX adapter: audio.lm2:1494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1494) · [dr_flac.h:1023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1023) · [LMX adapter: audio.lm2:1494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1494) · [dr_flac.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1020) · [LMX adapter: audio.lm2:1494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1494)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1049 (dr_flac: drflac_open_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1049) · [LMX adapter: audio.lm2:1494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1494)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_7aaf991770aa51a3"></a>
@@ -572,7 +572,7 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_chan
 
 Source: [dr_flac.h:1188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1188) · [LMX adapter: audio.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1545) · [dr_flac.h:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1189) · [LMX adapter: audio.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1545)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1189 (dr_flac: drflac_open_file_and_read_pcm_frames_f32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1189) · [LMX adapter: audio.lm2:1545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1545)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_154eaa19d93be1fa"></a>
@@ -608,7 +608,7 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_chan
 
 Source: [dr_flac.h:1185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1185) · [LMX adapter: audio.lm2:1509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1509) · [dr_flac.h:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1186) · [LMX adapter: audio.lm2:1509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1509)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1186 (dr_flac: drflac_open_file_and_read_pcm_frames_s16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1186) · [LMX adapter: audio.lm2:1509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1509)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_494f31faa603ddb6"></a>
@@ -644,7 +644,7 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_s32(input_filename input_chan
 
 Source: [dr_flac.h:1182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1182) · [LMX adapter: audio.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1527) · [dr_flac.h:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1183) · [LMX adapter: audio.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1527)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1183 (dr_flac: drflac_open_file_and_read_pcm_frames_s32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1183) · [LMX adapter: audio.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1527)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_346e0280b5c335c6"></a>
@@ -675,7 +675,7 @@ audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
 
 Source: [dr_flac.h:1050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1050) · [LMX adapter: audio.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1679)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1050 (dr_flac: drflac_open_file_w)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1050) · [LMX adapter: audio.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1679)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_c8ef8cb4e9b58217"></a>
@@ -742,7 +742,7 @@ drflac_close()
 
 Source: [dr_flac.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1052) · [LMX adapter: audio.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1474) · [dr_flac.h:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1085) · [LMX adapter: audio.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1474) · [dr_flac.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1064) · [LMX adapter: audio.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1474) · [dr_flac.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1061) · [LMX adapter: audio.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1474) · [dr_flac.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1058) · [LMX adapter: audio.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1474) · [dr_flac.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1067) · [LMX adapter: audio.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1474)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1085 (dr_flac: drflac_open_file_with_metadata)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1085) · [LMX adapter: audio.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1474)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_a1f14027539b1d43"></a>
@@ -775,7 +775,7 @@ audio\dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta inpu
 
 Source: [dr_flac.h:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1086) · [LMX adapter: audio.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1662)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1086 (dr_flac: drflac_open_file_with_metadata_w)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1086) · [LMX adapter: audio.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1662)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_69054cdaa7adc713"></a>
@@ -838,7 +838,7 @@ drflac_close()
 
 Source: [dr_flac.h:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1089) · [LMX adapter: audio.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1585) · [dr_flac.h:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1120) · [LMX adapter: audio.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1585) · [dr_flac.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1098) · [LMX adapter: audio.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1585) · [dr_flac.h:1101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1101) · [LMX adapter: audio.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1585) · [dr_flac.h:1095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1095) · [LMX adapter: audio.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1585)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1120 (dr_flac: drflac_open_memory)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1120) · [LMX adapter: audio.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1585)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 <a id="scenario-more_systems_flac_samples"></a>
 **Restore four FLAC samples**
@@ -903,7 +903,7 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSi
 
 Source: [dr_flac.h:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1198) · [LMX adapter: audio.lm2:1641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1641) · [dr_flac.h:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1199) · [LMX adapter: audio.lm2:1641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1641)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1199 (dr_flac: drflac_open_memory_and_read_pcm_frames_f32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1199) · [LMX adapter: audio.lm2:1641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1641)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_379b9e7fbd87a999"></a>
@@ -940,7 +940,7 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSi
 
 Source: [dr_flac.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1195) · [LMX adapter: audio.lm2:1601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1601) · [dr_flac.h:1196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1196) · [LMX adapter: audio.lm2:1601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1601)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1196 (dr_flac: drflac_open_memory_and_read_pcm_frames_s16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1196) · [LMX adapter: audio.lm2:1601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1601)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_4675971f7bda25b4"></a>
@@ -977,7 +977,7 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s32(input_data input_dataSi
 
 Source: [dr_flac.h:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1192) · [LMX adapter: audio.lm2:1621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1621) · [dr_flac.h:1193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1193) · [LMX adapter: audio.lm2:1621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1621)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1193 (dr_flac: drflac_open_memory_and_read_pcm_frames_s32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1193) · [LMX adapter: audio.lm2:1621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1621)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_5d7ff0d83c29226a"></a>
@@ -1045,7 +1045,7 @@ drflac_close()
 
 Source: [dr_flac.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1122) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1564) · [dr_flac.h:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1155) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1564) · [dr_flac.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1131) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1564) · [dr_flac.h:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1134) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1564) · [dr_flac.h:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1140) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1564) · [dr_flac.h:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1128) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1564) · [dr_flac.h:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1137) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1564)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1155 (dr_flac: drflac_open_memory_with_metadata)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1155) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1564)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_c6d3b855e5f36436"></a>
@@ -1123,7 +1123,7 @@ Use `drflac_open_with_metadata_relaxed()` if you need access to metadata.
 
 Source: [dr_flac.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-763) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1692) · [dr_flac.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-805) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1692) · [dr_flac.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-778) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1692) · [dr_flac.h:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-769) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1692) · [dr_flac.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-772) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1692) · [dr_flac.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-775) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1692) · [dr_flac.h:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-784) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1692) · [dr_flac.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-781) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1692)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:805 (dr_flac: drflac_open_relaxed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-805) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1692)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_9705b14678078375"></a>
@@ -1216,7 +1216,7 @@ drflac_close()
 
 Source: [dr_flac.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-807) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1715) · [dr_flac.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-865) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1715) · [dr_flac.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-822) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1715) · [dr_flac.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-813) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1715) · [dr_flac.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-816) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1715) · [dr_flac.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-819) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1715) · [dr_flac.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-828) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1715) · [dr_flac.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-825) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1715)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:865 (dr_flac: drflac_open_with_metadata)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-865) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1715)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_5c14b0e462217f26"></a>
@@ -1264,7 +1264,7 @@ drflac_open_relaxed()
 
 Source: [dr_flac.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-867) · [LMX adapter: audio.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1738) · [dr_flac.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-875) · [LMX adapter: audio.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1738)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:875 (dr_flac: drflac_open_with_metadata_relaxed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-875) · [LMX adapter: audio.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1738)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_3be7058dbe806c2e"></a>
@@ -1324,7 +1324,7 @@ Note that this should be considered lossy due to the nature of floating point nu
 
 Source: [dr_flac.h:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-963) · [LMX adapter: audio.lm2:1946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1946) · [dr_flac.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-990) · [LMX adapter: audio.lm2:1946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1946) · [dr_flac.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-972) · [LMX adapter: audio.lm2:1946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1946) · [dr_flac.h:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-975) · [LMX adapter: audio.lm2:1946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1946) · [dr_flac.h:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-969) · [LMX adapter: audio.lm2:1946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1946)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:990 (dr_flac: drflac_read_pcm_frames_f32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-990) · [LMX adapter: audio.lm2:1946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1946)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_155ab251e562252f"></a>
@@ -1384,7 +1384,7 @@ Note that this is lossy for streams where the bits per sample is larger than 16.
 
 Source: [dr_flac.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-934) · [LMX adapter: audio.lm2:1916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1916) · [dr_flac.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-961) · [LMX adapter: audio.lm2:1916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1916) · [dr_flac.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-943) · [LMX adapter: audio.lm2:1916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1916) · [dr_flac.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-946) · [LMX adapter: audio.lm2:1916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1916) · [dr_flac.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-940) · [LMX adapter: audio.lm2:1916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1916)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:961 (dr_flac: drflac_read_pcm_frames_s16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-961) · [LMX adapter: audio.lm2:1916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1916)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_693467a90ba19824"></a>
@@ -1442,7 +1442,7 @@ pBufferOut can be null, in which case the call will act as a seek, and the retur
 
 Source: [dr_flac.h:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-906) · [LMX adapter: audio.lm2:1931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1931) · [dr_flac.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-931) · [LMX adapter: audio.lm2:1931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1931) · [dr_flac.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-915) · [LMX adapter: audio.lm2:1931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1931) · [dr_flac.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-918) · [LMX adapter: audio.lm2:1931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1931) · [dr_flac.h:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-912) · [LMX adapter: audio.lm2:1931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1931)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:931 (dr_flac: drflac_read_pcm_frames_s32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-931) · [LMX adapter: audio.lm2:1931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1931)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_f08afdc52770e901"></a>
@@ -1492,7 +1492,7 @@ Return Value
 
 Source: [dr_flac.h:992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-992) · [LMX adapter: audio.lm2:1903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1903) · [dr_flac.h:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1009) · [LMX adapter: audio.lm2:1903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1903) · [dr_flac.h:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-998) · [LMX adapter: audio.lm2:1903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1903) · [dr_flac.h:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1001) · [LMX adapter: audio.lm2:1903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1903)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:1009 (dr_flac: drflac_seek_to_pcm_frame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-1009) · [LMX adapter: audio.lm2:1903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1903)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_6c7fa1baa53efea3"></a>
@@ -1522,7 +1522,7 @@ audio\dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
 
 Source: [dr_flac.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-215) · [LMX adapter: audio.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2012)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:215 (dr_flac: drflac_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-215) · [LMX adapter: audio.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2012)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_c0e6c38a3e9ff2aa"></a>
@@ -1562,4 +1562,4 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [dr_flac.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-216) · [LMX adapter: audio.lm2:1992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1992)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: FLAC](https://en.wikipedia.org/wiki/FLAC) · [C source: dr_flac.h:216 (dr_flac: drflac_version_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-216) · [LMX adapter: audio.lm2:1992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1992)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)

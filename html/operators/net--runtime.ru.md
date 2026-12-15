@@ -39,7 +39,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_819d63a9f80afa8d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_819d63a9f80afa8d"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L4065)
 
@@ -55,7 +57,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_06b89b8b3690784a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_06b89b8b3690784a"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L3671)
 
@@ -71,7 +75,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.ru.md#method-capi_53e1bb4634ea748a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_53e1bb4634ea748a"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L9109)
 
@@ -105,7 +111,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_e9f8f3732a9cfb93).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:480 (enet: enet_linked_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-480) · [Адаптер LMX: net.lm2:9102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9102)
+  <a id="reading-method-capi_e9f8f3732a9cfb93"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L18777)
 
@@ -119,7 +127,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3e31f01f279eae09).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_3e31f01f279eae09"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L18768)
 
@@ -133,7 +143,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1e67ba3633783fca).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_1e67ba3633783fca"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 ### Подготовка и сброс состояния
 
@@ -163,7 +175,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_d687bcd92a334e83).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:474 (enet: enet_deinitialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-474) · [Адаптер LMX: net.lm2:9144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9144)
+  <a id="reading-method-capi_d687bcd92a334e83"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L9133)
 
@@ -183,7 +197,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_0999b4a7787886f9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:459 (enet: enet_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-459) · [Адаптер LMX: net.lm2:9126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9126)
+  <a id="reading-method-capi_0999b4a7787886f9"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8648)
 
@@ -203,7 +219,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_f2b4f130166b8ba7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:468 (enet: enet_initialize_with_callbacks)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-468) · [Адаптер LMX: net.lm2:8636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8636)
+  <a id="reading-method-capi_f2b4f130166b8ba7"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L23087)
 
@@ -219,7 +237,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9c006489c5b24766).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_9c006489c5b24766"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L23016)
 
@@ -233,7 +253,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fe891894cfd73e9e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_fe891894cfd73e9e"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L18706)
 
@@ -247,7 +269,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d280d3375f0e4b2d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_d280d3375f0e4b2d"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\lwip_init`](../../docs/core_catalog/bindings/net.lm2#L23197)
 
@@ -265,7 +289,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7a3848ee657db89c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_7a3848ee657db89c"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L19680)
 
@@ -283,7 +309,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a5ff621174d189d5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_a5ff621174d189d5"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L18892)
 
@@ -301,7 +329,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b7f012a70b2ead63).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_b7f012a70b2ead63"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L18900)
 
@@ -319,7 +349,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_53dca5ee3d28554f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_53dca5ee3d28554f"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L23700)
 
@@ -333,7 +365,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_eca6672811c8f4e1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_eca6672811c8f4e1"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L20314)
 
@@ -347,7 +381,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_962fee5476d1c7ff).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_962fee5476d1c7ff"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L23681)
 
@@ -361,7 +397,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b6580e29311a747d).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_b6580e29311a747d"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L23686)
 
@@ -375,7 +413,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_075ad22dedd9fce6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_075ad22dedd9fce6"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L23042)
 
@@ -391,7 +431,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f21d2c06975cb73a).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f21d2c06975cb73a"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L23673)
 
@@ -405,7 +447,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ec275e8d8faa3d80).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_ec275e8d8faa3d80"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L20300)
 
@@ -419,7 +463,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f685b13f3d0e5a82).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f685b13f3d0e5a82"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\stats_display`](../../docs/core_catalog/bindings/net.lm2#L23272)
 
@@ -437,7 +483,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_bd7f92798e4874c1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_bd7f92798e4874c1"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L22186)
 
@@ -453,7 +501,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d20c7c752dc413df).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_d20c7c752dc413df"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L24083)
 
@@ -469,7 +519,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_9a20318f3b938bea).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_9a20318f3b938bea"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\stats_init`](../../docs/core_catalog/bindings/net.lm2#L23278)
 
@@ -487,7 +539,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f3748e20a5b3694e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f3748e20a5b3694e"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L23078)
 
@@ -514,7 +568,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b01eb6845331da9e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_b01eb6845331da9e"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L22718)
 
@@ -534,7 +590,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_24ff033e527926f4).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_24ff033e527926f4"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L24314)
 
@@ -559,7 +617,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5e558bcc9f8ac685).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_5e558bcc9f8ac685"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_init`](../../docs/core_catalog/bindings/net.lm2#L23283)
 
@@ -575,7 +635,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_70f6adfc0f1d0923).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_70f6adfc0f1d0923"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_jiffies`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_db6dc9cb9846d4fb)
 
@@ -589,7 +651,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_db6dc9cb9846d4fb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_db6dc9cb9846d4fb"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L24336)
 
@@ -607,7 +671,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_80bd15115e920c42).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_80bd15115e920c42"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L24246)
 
@@ -623,7 +689,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3a1a17bd4483e701).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_3a1a17bd4483e701"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L24224)
 
@@ -655,7 +723,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_99239eb2c34ee346).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_99239eb2c34ee346"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24251)
 
@@ -669,7 +739,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_52b65579d984d10b).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_52b65579d984d10b"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L24256)
 
@@ -685,7 +757,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a72fac059250d58a).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_a72fac059250d58a"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L24233)
 
@@ -699,7 +773,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_209d7e1a46008e60).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_209d7e1a46008e60"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_now`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a863350c59bb80f6)
 
@@ -713,7 +789,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a863350c59bb80f6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_a863350c59bb80f6"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L22731)
 
@@ -731,7 +809,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2def166d35437e7a).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_2def166d35437e7a"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24279)
 
@@ -745,7 +825,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e1d0ceb7cdca95fa).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_e1d0ceb7cdca95fa"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L24284)
 
@@ -761,7 +843,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5053e23d837036d9).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_5053e23d837036d9"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L24266)
 
@@ -775,7 +859,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1d84b6040dc76b8d).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_1d84b6040dc76b8d"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 ### Выделение и изменение размера
 
@@ -802,7 +888,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_d538aad89a218910).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: callbacks.h:22 (enet: enet_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fcallbacks.h&lang=ru#line-22) · [Адаптер LMX: net.lm2:9154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9154)
+  <a id="reading-method-capi_d538aad89a218910"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L9291)
 
@@ -818,7 +906,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_6934a297d9649cfd).
 
-  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: callbacks.h:21 (enet: enet_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fcallbacks.h&lang=ru#line-21) · [Адаптер LMX: net.lm2:9286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9286)
+  <a id="reading-method-capi_6934a297d9649cfd"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L18843)
 
@@ -857,7 +947,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c6d6a60caddff84e).
 
-  **По теме:** [DevDocs: calloc (связанная операция C)](https://devdocs.io/c/memory/calloc) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_c6d6a60caddff84e"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\mem_free`](../../docs/core_catalog/bindings/net.lm2#L23329)
 
@@ -873,7 +965,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_439a7381a42e9d3b).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_439a7381a42e9d3b"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L23321)
 
@@ -887,7 +981,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e4f0f881c014efef).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_e4f0f881c014efef"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\mem_init`](../../docs/core_catalog/bindings/net.lm2#L23214)
 
@@ -903,7 +999,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a865ab7c4b82827b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_a865ab7c4b82827b"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L18852)
 
@@ -919,7 +1017,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_cbe7736a80237456).
 
-  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_cbe7736a80237456"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\mem_trim`](../../docs/core_catalog/bindings/net.lm2#L19594)
 
@@ -935,7 +1035,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1643c0af6b43b612).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_1643c0af6b43b612"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\memp_free`](../../docs/core_catalog/bindings/net.lm2#L19503)
 
@@ -953,7 +1055,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1ee5a71cf5d3ada7).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_1ee5a71cf5d3ada7"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\memp_init`](../../docs/core_catalog/bindings/net.lm2#L23220)
 
@@ -978,7 +1082,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0752c30bcd369819).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_0752c30bcd369819"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L18862)
 
@@ -992,7 +1098,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3c6ce8233a3e4a1c).
 
-  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_3c6ce8233a3e4a1c"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L19491)
 
@@ -1008,7 +1116,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c34b2a1a395fafed).
 
-  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_c34b2a1a395fafed"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L20326)
 
@@ -1022,7 +1132,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_7bd11d13b0541704).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_7bd11d13b0541704"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L23691)
 
@@ -1036,7 +1148,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3d15ad666277e384).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_3d15ad666277e384"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L22164)
 
@@ -1052,7 +1166,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_2c2cc174bd8ab8bc).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_2c2cc174bd8ab8bc"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L22175)
 
@@ -1068,7 +1184,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3e1c0bbbca1f3803).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_3e1c0bbbca1f3803"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L24241)
 
@@ -1084,7 +1202,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_49382c0187396a41).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_49382c0187396a41"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L24274)
 
@@ -1100,7 +1220,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_74dac9b2ba17e33b).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_74dac9b2ba17e33b"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 ### Очереди и обслуживание событий
 
@@ -1125,7 +1247,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_d53b4e0c569f3d19).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: list.h:23 (enet: enet_list_clear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=ru#line-23) · [Адаптер LMX: net.lm2:9220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9220)
+  <a id="reading-method-capi_d53b4e0c569f3d19"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L8462)
 
@@ -1141,7 +1265,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_a4023ab55bfbac26).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: list.h:25 (enet: enet_list_insert)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=ru#line-25) · [Адаптер LMX: net.lm2:8455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8455)
+  <a id="reading-method-capi_a4023ab55bfbac26"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L8475)
 
@@ -1157,7 +1283,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_12239a8a449f4f6a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: list.h:27 (enet: enet_list_move)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=ru#line-27) · [Адаптер LMX: net.lm2:8467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8467)
+  <a id="reading-method-capi_12239a8a449f4f6a"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L8411)
 
@@ -1173,7 +1301,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_a378d1f975619f59).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: list.h:26 (enet: enet_list_remove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=ru#line-26) · [Адаптер LMX: net.lm2:8406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8406)
+  <a id="reading-method-capi_a378d1f975619f59"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L9216)
 
@@ -1189,7 +1319,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_7c035c48814806b1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: list.h:29 (enet: enet_list_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Flist.h&lang=ru#line-29) · [Адаптер LMX: net.lm2:9211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9211)
+  <a id="reading-method-capi_7c035c48814806b1"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L22704)
 
@@ -1207,7 +1339,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_98852c67b43f6429).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_98852c67b43f6429"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L22689)
 
@@ -1225,7 +1359,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_38419793c2274e7f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_38419793c2274e7f"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L24207)
 
@@ -1241,7 +1377,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_c2f3868ad2a59d53).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_c2f3868ad2a59d53"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L22648)
 
@@ -1259,7 +1397,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_f37375bafa236685).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f37375bafa236685"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L22676)
 
@@ -1275,7 +1415,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_a6990bc9af7d707d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_a6990bc9af7d707d"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24212)
 
@@ -1289,7 +1431,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5afab5e4af7617e0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_5afab5e4af7617e0"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L22660)
 
@@ -1305,7 +1449,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1e72565c69fbb3e9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_1e72565c69fbb3e9"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L22666)
 
@@ -1321,7 +1467,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_cf19824a7ab09058).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_cf19824a7ab09058"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L24199)
 
@@ -1346,7 +1494,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0d88fc9c0d0eaf71).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_0d88fc9c0d0eaf71"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 <a id="example-capi_7c035c48814806b1"></a>
 #### Пример на LMX · `enet_list_size`
@@ -1408,7 +1558,9 @@ QueuedItems:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_ba04ff619bdb43b3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:490 (enet: enet_time_get)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-490) · [Адаптер LMX: net.lm2:9112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9112)
+  <a id="reading-method-capi_ba04ff619bdb43b3"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L8440)
 
@@ -1426,7 +1578,9 @@ QueuedItems:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_enet.ru.md#method-capi_c7933224b6c69530).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Википедия: RUDP](https://ru.wikipedia.org/wiki/RUDP) · [Исходник C: enet.h:494 (enet: enet_time_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=ru#line-494) · [Адаптер LMX: net.lm2:8435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8435)
+  <a id="reading-method-capi_c7933224b6c69530"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L23312)
 
@@ -1444,7 +1598,9 @@ QueuedItems:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_928f37af39f05c8d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_928f37af39f05c8d"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L19129)
 
@@ -1462,7 +1618,9 @@ QueuedItems:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5225f3cc3b280df5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_5225f3cc3b280df5"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23092)
 
@@ -1478,7 +1636,9 @@ QueuedItems:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_25626c6cddee5a1d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_25626c6cddee5a1d"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23290)
 
@@ -1496,7 +1656,9 @@ QueuedItems:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_fd04b7af1384e231).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_fd04b7af1384e231"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L22901)
 
@@ -1512,7 +1674,9 @@ QueuedItems:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_3d6ab7288210ac79).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_3d6ab7288210ac79"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L22916)
 
@@ -1526,7 +1690,9 @@ QueuedItems:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_5e2f5a19580707ce).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_5e2f5a19580707ce"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L23033)
 
@@ -1542,7 +1708,9 @@ QueuedItems:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_b3ff98232ccc4863).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_b3ff98232ccc4863"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L23296)
 
@@ -1560,7 +1728,9 @@ QueuedItems:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_e561a089aebeabfd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_e561a089aebeabfd"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L23098)
 
@@ -1578,7 +1748,9 @@ QueuedItems:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1c1b01f223e6cbe1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_1c1b01f223e6cbe1"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L22815)
 
@@ -1596,7 +1768,9 @@ QueuedItems:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_0441da45e245430f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_0441da45e245430f"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 ### Порядок байтов
 
@@ -1637,7 +1811,9 @@ QueuedItems:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_d95e7e07688ff430).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_d95e7e07688ff430"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L24326)
 
@@ -1657,6 +1833,8 @@ QueuedItems:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_ca767eec311ea079).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: LwIP](https://ru.wikipedia.org/wiki/LwIP) · [Репозиторий: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_ca767eec311ea079"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)

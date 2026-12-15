@@ -60,7 +60,7 @@ random\xoshiro\c99_gsl_rng_uniform(input_rng)
 
 Источник: [c99_gsl.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=ru#line-27) · [Адаптер LMX: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3458) · [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=ru#line-34) · [Адаптер LMX: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3458)
 
-**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Непрерывное равномерное распределение](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%BF%D1%80%D0%B5%D1%80%D1%8B%D0%B2%D0%BD%D0%BE%D0%B5_%D1%80%D0%B0%D0%B2%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
+[По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 
 <a id="method-capi_f2777f54811d33f3"></a>
@@ -88,7 +88,7 @@ random\xoshiro\lmx_rng_jump(input_rng)
 
 Источник: [lmx_rng.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-12) · [Адаптер LMX: random.lm2:3487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3487)
 
-**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
+[По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 
 <a id="method-capi_00e5ef6fcc01711f"></a>
@@ -118,7 +118,7 @@ random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
 
 Источник: [lmx_rng.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-14) · [Адаптер LMX: random.lm2:3444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3444)
 
-**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
+[По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 
 <a id="method-capi_6c3cf423212f5210"></a>
@@ -147,7 +147,7 @@ random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
 
 Источник: [lmx_rng.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-15) · [Адаптер LMX: random.lm2:3418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3418) · [scientific_rng.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-176)
 
-**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
+[По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 
 <a id="method-capi_ad1bf3aec6be9f2e"></a>
@@ -175,7 +175,7 @@ random\xoshiro\lmx_rng_long_jump(input_rng)
 
 Источник: [lmx_rng.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-13) · [Адаптер LMX: random.lm2:3487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3487)
 
-**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
+[По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 
 <a id="method-capi_7976a554554eb93e"></a>
@@ -205,7 +205,7 @@ random\xoshiro\lmx_rng_next(input_rng)
 
 Источник: [lmx_rng.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-11) · [Адаптер LMX: random.lm2:3477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3477)
 
-**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
+[По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 
 <a id="method-capi_57e95fda36331ea3"></a>
@@ -236,7 +236,7 @@ random\xoshiro\lmx_rng_seed(input_rng input_seed)
 
 Источник: [lmx_rng.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-9) · [Адаптер LMX: random.lm2:3431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3431) · [lmx_rng.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-10) · [Адаптер LMX: random.lm2:3431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3431)
 
-**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
+[По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 
 <a id="method-capi_134ad63c085e06c4"></a>
@@ -268,7 +268,7 @@ random\xoshiro\lmx_rng_uniform(input_rng)
 
 Источник: [lmx_rng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-16) · [Адаптер LMX: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3458) · [lmx_rng.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=ru#line-17) · [Адаптер LMX: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3458)
 
-**По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Непрерывное равномерное распределение](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%BF%D1%80%D0%B5%D1%80%D1%8B%D0%B2%D0%BD%D0%BE%D0%B5_%D1%80%D0%B0%D0%B2%D0%BD%D0%BE%D0%BC%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Xorshift](https://ru.wikipedia.org/wiki/Xorshift) · [Исходники автора: xoshiro](https://prng.di.unimi.it/)
+[По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 <a id="scenario-more_science_repeatable_uniform"></a>
 **Повторение случайных координат**

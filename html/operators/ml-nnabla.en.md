@@ -56,7 +56,9 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_36991db850eabe56).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2715 (nnabla_c_runtime: allocate_flip_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2715) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_36991db850eabe56"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2354)
 
@@ -81,7 +83,9 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_392539d46c2ad35a).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2260 (nnabla_c_runtime: allocate_identity_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2260) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_392539d46c2ad35a"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2372)
 
@@ -106,7 +110,9 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_acefa5d7f14cdfc5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2817 (nnabla_c_runtime: allocate_matrix_diag_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2817) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_acefa5d7f14cdfc5"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2378)
 
@@ -131,7 +137,9 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_52265642c0302fbe).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2830 (nnabla_c_runtime: allocate_matrix_diag_part_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2830) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_52265642c0302fbe"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2498)
 
@@ -156,7 +164,9 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_65b0fe3483d46ad5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2742 (nnabla_c_runtime: allocate_shift_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2742) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_65b0fe3483d46ad5"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3092)
 
@@ -186,7 +196,9 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b4aaf2256969bab9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2718 (nnabla_c_runtime: free_flip_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2718) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_b4aaf2256969bab9"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3098)
 
@@ -204,7 +216,9 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_60ed00a04facc59f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2263 (nnabla_c_runtime: free_identity_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2263) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_60ed00a04facc59f"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3116)
 
@@ -222,7 +236,9 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8b337257f9077ac3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2820 (nnabla_c_runtime: free_matrix_diag_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2820) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_8b337257f9077ac3"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3122)
 
@@ -240,7 +256,9 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ce4854e8aef1266e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2833 (nnabla_c_runtime: free_matrix_diag_part_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2833) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_ce4854e8aef1266e"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3242)
 
@@ -258,7 +276,9 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_2c523d04c5c03512).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2745 (nnabla_c_runtime: free_shift_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2745) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_2c523d04c5c03512"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2027)
 
@@ -274,7 +294,9 @@ Prepare the context, input tensors and storage before executing a network and re
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8c3c01553218f5c2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnabla_c_runtime](https://github.com/sony/nnabla-c-runtime)
+  <a id="reading-method-capi_8c3c01553218f5c2"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="purpose-training"></a>
 <a id="purpose-shape"></a>
@@ -300,7 +322,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_2d48eaa9a8a26d7b).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2575 (nnabla_c_runtime: free_slice_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2575) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_2d48eaa9a8a26d7b"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2516)
 
@@ -325,7 +349,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6ed5d0d6d85158e6).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2572 (nnabla_c_runtime: allocate_slice_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2572) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_6ed5d0d6d85158e6"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2294)
 
@@ -350,7 +376,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_93d71af56bc1c8e4).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2513 (nnabla_c_runtime: allocate_concatenate_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2513) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_93d71af56bc1c8e4"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2432)
 
@@ -375,7 +403,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_5494789656642022).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2601 (nnabla_c_runtime: allocate_pad_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2601) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_5494789656642022"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2480)
 
@@ -400,7 +430,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_7a936bd22f3e9ffe).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2784 (nnabla_c_runtime: allocate_reshape_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2784) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_7a936bd22f3e9ffe"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2528)
 
@@ -425,7 +457,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8d512ac152f0adff).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2532 (nnabla_c_runtime: allocate_split_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2532) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_8d512ac152f0adff"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2534)
 
@@ -450,7 +484,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_161513a1a42f5ec1).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2551 (nnabla_c_runtime: allocate_stack_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2551) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_161513a1a42f5ec1"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2570)
 
@@ -475,7 +511,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_840f13c0dc093370).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2620 (nnabla_c_runtime: allocate_transpose_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2620) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_840f13c0dc093370"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2666)
 
@@ -493,7 +531,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_7cc570286eb08c33).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2519 (nnabla_c_runtime: exec_concatenate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2519) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_7cc570286eb08c33"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L2852)
 
@@ -511,7 +551,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8c37f9962ab6d4f4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2790 (nnabla_c_runtime: exec_reshape)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2790) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_8c37f9962ab6d4f4"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L2888)
 
@@ -541,7 +583,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8b99bffc782babe6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2578 (nnabla_c_runtime: exec_slice)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2578) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_8b99bffc782babe6"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_split`](../../docs/core_catalog/bindings/ml.lm2#L2900)
 
@@ -559,7 +603,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_24f46ad650854baa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2538 (nnabla_c_runtime: exec_split)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2538) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_24f46ad650854baa"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L2906)
 
@@ -577,7 +623,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a684a1779518f0ae).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2557 (nnabla_c_runtime: exec_stack)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2557) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_a684a1779518f0ae"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L2942)
 
@@ -595,7 +643,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_0af84a6406c702bd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2626 (nnabla_c_runtime: exec_transpose)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2626) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_0af84a6406c702bd"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3038)
 
@@ -613,7 +663,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_540975d1520f0e66).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2516 (nnabla_c_runtime: free_concatenate_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2516) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_540975d1520f0e66"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3176)
 
@@ -631,7 +683,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_94f3c3a568f8127f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2604 (nnabla_c_runtime: free_pad_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2604) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_94f3c3a568f8127f"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3224)
 
@@ -649,7 +703,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a23c07afc8727176).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2787 (nnabla_c_runtime: free_reshape_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2787) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_a23c07afc8727176"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3272)
 
@@ -667,7 +723,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_894a4b745a7b23c4).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2535 (nnabla_c_runtime: free_split_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2535) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_894a4b745a7b23c4"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3278)
 
@@ -685,7 +743,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b8f18d0f0f8e3606).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2554 (nnabla_c_runtime: free_stack_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2554) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_b8f18d0f0f8e3606"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3314)
 
@@ -703,7 +763,9 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_748c575bd0a6336b).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2623 (nnabla_c_runtime: free_transpose_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2623) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_748c575bd0a6336b"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="purpose-arithmetic"></a>
 ## Elementwise and matrix calculations
@@ -739,7 +801,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_5053ff09decb8782).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2221 (nnabla_c_runtime: allocate_abs_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2221) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_5053ff09decb8782"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2216)
 
@@ -764,7 +828,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_9ec1a82c1083b50d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1415 (nnabla_c_runtime: allocate_add2_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1415) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_9ec1a82c1083b50d"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2222)
 
@@ -789,7 +855,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_3d0e2bc3ff24ae3e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1556 (nnabla_c_runtime: allocate_add_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1556) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_3d0e2bc3ff24ae3e"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2324)
 
@@ -814,7 +882,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_dd05833c327893a0).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1517 (nnabla_c_runtime: allocate_div2_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1517) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_dd05833c327893a0"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2342)
 
@@ -839,7 +909,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_435073533d505420).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2234 (nnabla_c_runtime: allocate_exp_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2234) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_435073533d505420"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2366)
 
@@ -864,7 +936,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_fc0494b0ecfa5eb2).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2247 (nnabla_c_runtime: allocate_log_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2247) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_fc0494b0ecfa5eb2"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2390)
 
@@ -889,7 +963,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8b02b6363d60098f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1704 (nnabla_c_runtime: allocate_maximum2_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1704) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_8b02b6363d60098f"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2396)
 
@@ -914,7 +990,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_5518bb03eb4b9013).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1742 (nnabla_c_runtime: allocate_maximum_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1742) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_5518bb03eb4b9013"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2408)
 
@@ -939,7 +1017,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_09ed25762606e064).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1691 (nnabla_c_runtime: allocate_minimum2_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1691) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_09ed25762606e064"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2414)
 
@@ -964,7 +1044,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d6f7942b84dfb584).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1723 (nnabla_c_runtime: allocate_minimum_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1723) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_d6f7942b84dfb584"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2420)
 
@@ -989,7 +1071,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a07566dda4c12aa2).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1485 (nnabla_c_runtime: allocate_mul2_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1485) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_a07566dda4c12aa2"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2426)
 
@@ -1014,7 +1098,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_123240844b994c0c).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1576 (nnabla_c_runtime: allocate_mul_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1576) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_123240844b994c0c"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2438)
 
@@ -1039,7 +1125,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1023a08d5cc1ee44).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1536 (nnabla_c_runtime: allocate_pow2_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1536) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_1023a08d5cc1ee44"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2444)
 
@@ -1064,7 +1152,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_3198bc7f2fe9668a).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1596 (nnabla_c_runtime: allocate_pow_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1596) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_3198bc7f2fe9668a"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2456)
 
@@ -1089,7 +1179,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d98103235d3fe925).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1634 (nnabla_c_runtime: allocate_r_div_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1634) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_d98103235d3fe925"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2462)
 
@@ -1114,7 +1206,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_00f287e4c6a37d88).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1653 (nnabla_c_runtime: allocate_r_pow_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1653) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_00f287e4c6a37d88"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2468)
 
@@ -1139,7 +1233,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_f6199dd4e96cd374).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1615 (nnabla_c_runtime: allocate_r_sub_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1615) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_f6199dd4e96cd374"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2486)
 
@@ -1164,7 +1260,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d0aaf1cdda55847f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2293 (nnabla_c_runtime: allocate_round_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2293) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_d0aaf1cdda55847f"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2510)
 
@@ -1189,7 +1287,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b54a518fb8afdbd1).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1678 (nnabla_c_runtime: allocate_sign_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1678) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_b54a518fb8afdbd1"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2540)
 
@@ -1214,7 +1314,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_99b20dbb724da28a).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1466 (nnabla_c_runtime: allocate_sub2_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1466) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_99b20dbb724da28a"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2582)
 
@@ -1244,7 +1346,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_7086e769364ea4bd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2227 (nnabla_c_runtime: exec_abs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2227) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_7086e769364ea4bd"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2588)
 
@@ -1262,7 +1366,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_282e273706882684).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1421 (nnabla_c_runtime: exec_add2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1421) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_282e273706882684"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2594)
 
@@ -1280,7 +1386,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1def07b87fadd859).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1562 (nnabla_c_runtime: exec_add_scalar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1562) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_1def07b87fadd859"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2696)
 
@@ -1298,7 +1406,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_449b35d5af6a5bfa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1523 (nnabla_c_runtime: exec_div2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1523) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_449b35d5af6a5bfa"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2714)
 
@@ -1316,7 +1426,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ced020ad915caba8).
 
-  **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2240 (nnabla_c_runtime: exec_exp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2240) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_ced020ad915caba8"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2738)
 
@@ -1334,7 +1446,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_23fbc208d4c2274d).
 
-  **Further reading:** [DevDocs: log (related C operation)](https://devdocs.io/c/numeric/math/log) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2253 (nnabla_c_runtime: exec_log)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2253) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_23fbc208d4c2274d"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2762)
 
@@ -1352,7 +1466,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_83ed4eaf01ca6c88).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1710 (nnabla_c_runtime: exec_maximum2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1710) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_83ed4eaf01ca6c88"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2768)
 
@@ -1370,7 +1486,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_734d8e4cf305d6a9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1748 (nnabla_c_runtime: exec_maximum_scalar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1748) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_734d8e4cf305d6a9"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2780)
 
@@ -1388,7 +1506,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_9bd220bceeb570ba).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1697 (nnabla_c_runtime: exec_minimum2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1697) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_9bd220bceeb570ba"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2786)
 
@@ -1406,7 +1526,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_eb5e6aa8b44ec3c5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1729 (nnabla_c_runtime: exec_minimum_scalar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1729) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_eb5e6aa8b44ec3c5"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2792)
 
@@ -1424,7 +1546,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1d897cd503289f85).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1491 (nnabla_c_runtime: exec_mul2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1491) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_1d897cd503289f85"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2798)
 
@@ -1442,7 +1566,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_bdc2e9efd03a3ebf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1582 (nnabla_c_runtime: exec_mul_scalar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1582) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_bdc2e9efd03a3ebf"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2810)
 
@@ -1460,7 +1586,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_698f22ad4c64d7a4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1542 (nnabla_c_runtime: exec_pow2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1542) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_698f22ad4c64d7a4"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2816)
 
@@ -1478,7 +1606,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_9f37e5d84d429d91).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1602 (nnabla_c_runtime: exec_pow_scalar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1602) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_9f37e5d84d429d91"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2828)
 
@@ -1496,7 +1626,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_63a0453383b93ed3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1640 (nnabla_c_runtime: exec_r_div_scalar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1640) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_63a0453383b93ed3"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2834)
 
@@ -1514,7 +1646,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6f7712bdf7003dea).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1659 (nnabla_c_runtime: exec_r_pow_scalar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1659) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_6f7712bdf7003dea"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2840)
 
@@ -1532,7 +1666,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_f4ec30306c760845).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1621 (nnabla_c_runtime: exec_r_sub_scalar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1621) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_f4ec30306c760845"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_round`](../../docs/core_catalog/bindings/ml.lm2#L2858)
 
@@ -1550,7 +1686,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_cddc7b815cbc124f).
 
-  **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2299 (nnabla_c_runtime: exec_round)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2299) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_cddc7b815cbc124f"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L2882)
 
@@ -1568,7 +1706,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6c991cfae0edf4e1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1684 (nnabla_c_runtime: exec_sign)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1684) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_6c991cfae0edf4e1"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L2912)
 
@@ -1586,7 +1726,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_9feffe6a98ea6562).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1472 (nnabla_c_runtime: exec_sub2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1472) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_9feffe6a98ea6562"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2954)
 
@@ -1604,7 +1746,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_be7be342afc396bc).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2224 (nnabla_c_runtime: free_abs_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2224) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_be7be342afc396bc"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2960)
 
@@ -1622,7 +1766,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ba21cadd59e5b13f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1418 (nnabla_c_runtime: free_add2_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1418) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_ba21cadd59e5b13f"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2966)
 
@@ -1640,7 +1786,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_87fc70b9849dbe57).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1559 (nnabla_c_runtime: free_add_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1559) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_87fc70b9849dbe57"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3068)
 
@@ -1658,7 +1806,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_5623847fdf52f4e7).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1520 (nnabla_c_runtime: free_div2_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1520) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_5623847fdf52f4e7"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3086)
 
@@ -1676,7 +1826,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d7291963c5aba664).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2237 (nnabla_c_runtime: free_exp_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2237) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_d7291963c5aba664"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3110)
 
@@ -1694,7 +1846,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1a15935e408397e4).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2250 (nnabla_c_runtime: free_log_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2250) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_1a15935e408397e4"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3134)
 
@@ -1712,7 +1866,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_cf18be5fa3d7e2b9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1707 (nnabla_c_runtime: free_maximum2_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1707) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_cf18be5fa3d7e2b9"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3140)
 
@@ -1730,7 +1886,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_be41390369c3d5c2).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1745 (nnabla_c_runtime: free_maximum_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1745) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_be41390369c3d5c2"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3152)
 
@@ -1748,7 +1906,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1237832555f3b29c).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1694 (nnabla_c_runtime: free_minimum2_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1694) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_1237832555f3b29c"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3158)
 
@@ -1766,7 +1926,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_839e38b1f7bf17a5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1726 (nnabla_c_runtime: free_minimum_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1726) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_839e38b1f7bf17a5"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3164)
 
@@ -1784,7 +1946,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_dd356a151a973a06).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1488 (nnabla_c_runtime: free_mul2_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1488) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_dd356a151a973a06"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3170)
 
@@ -1802,7 +1966,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_880b35d49d99e501).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1579 (nnabla_c_runtime: free_mul_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1579) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_880b35d49d99e501"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3182)
 
@@ -1820,7 +1986,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_319ff3bef1fe7167).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1539 (nnabla_c_runtime: free_pow2_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1539) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_319ff3bef1fe7167"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3188)
 
@@ -1838,7 +2006,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b216e78234a5273e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1599 (nnabla_c_runtime: free_pow_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1599) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_b216e78234a5273e"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3200)
 
@@ -1856,7 +2026,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_50a3385bcb5319c5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1637 (nnabla_c_runtime: free_r_div_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1637) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_50a3385bcb5319c5"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3206)
 
@@ -1874,7 +2046,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a859cc9c441bafff).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1656 (nnabla_c_runtime: free_r_pow_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1656) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_a859cc9c441bafff"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3212)
 
@@ -1892,7 +2066,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_08fad4a89d68eb14).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1618 (nnabla_c_runtime: free_r_sub_scalar_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1618) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_08fad4a89d68eb14"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3230)
 
@@ -1910,7 +2086,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_bc59c96fa6b796dc).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2296 (nnabla_c_runtime: free_round_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2296) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_bc59c96fa6b796dc"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3254)
 
@@ -1928,7 +2106,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_bda6fc2c0b3374dd).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1681 (nnabla_c_runtime: free_sign_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1681) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_bda6fc2c0b3374dd"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3284)
 
@@ -1946,7 +2126,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_e34038c0f71440c6).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1469 (nnabla_c_runtime: free_sub2_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1469) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_e34038c0f71440c6"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="family-nn-matrix"></a>
 ### Matrix products
@@ -1976,7 +2158,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_2e6de29dee3316fc).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2280 (nnabla_c_runtime: allocate_batch_matmul_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2280) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_2e6de29dee3316fc"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2612)
 
@@ -2006,7 +2190,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1af3c3f7fbccb42f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2286 (nnabla_c_runtime: exec_batch_matmul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2286) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_1af3c3f7fbccb42f"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2984)
 
@@ -2024,7 +2210,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1bfcfd49b8dc2e26).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2283 (nnabla_c_runtime: free_batch_matmul_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2283) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_1bfcfd49b8dc2e26"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="family-nn-normalize"></a>
 ### Normalization
@@ -2054,7 +2242,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_fa6fb2d6c48d434e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:926 (nnabla_c_runtime: allocate_batch_normalization_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-926) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_fa6fb2d6c48d434e"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2618)
 
@@ -2084,7 +2274,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1c38ae42c07e6d5a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:932 (nnabla_c_runtime: exec_batch_normalization)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-932) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_1c38ae42c07e6d5a"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2990)
 
@@ -2102,7 +2294,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d4d217e33bee609b).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:929 (nnabla_c_runtime: free_batch_normalization_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-929) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_d4d217e33bee609b"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="family-nn-context"></a>
 ### Functions and their contexts
@@ -2132,7 +2326,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_83381025bcfbee43).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1158 (nnabla_c_runtime: allocate_mean_subtraction_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1158) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_83381025bcfbee43"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2774)
 
@@ -2170,7 +2366,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b63a70e5b2148838).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1164 (nnabla_c_runtime: exec_mean_subtraction)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1164) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_b63a70e5b2148838"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3146)
 
@@ -2188,7 +2386,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_700199c3db683cfc).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1161 (nnabla_c_runtime: free_mean_subtraction_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1161) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_700199c3db683cfc"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="family-nn-reduce"></a>
 ### Axis reductions
@@ -2218,7 +2418,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_bafb130cca2e6e0b).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1217 (nnabla_c_runtime: allocate_sum_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1217) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_bafb130cca2e6e0b"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L2918)
 
@@ -2248,7 +2450,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a05a946e247687a2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1223 (nnabla_c_runtime: exec_sum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1223) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_a05a946e247687a2"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3290)
 
@@ -2266,7 +2470,9 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_7ef1d0dfc98b3224).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:1220 (nnabla_c_runtime: free_sum_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-1220) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_7ef1d0dfc98b3224"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="purpose-activation"></a>
 ## Activations
@@ -2306,7 +2512,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_19fb4dcc0e3a0dda).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:3934 (nnabla_c_runtime: allocate_binary_sigmoid_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-3934) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_19fb4dcc0e3a0dda"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2270)
 
@@ -2331,7 +2539,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_c84735183e4303a9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:3947 (nnabla_c_runtime: allocate_binary_tanh_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-3947) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_c84735183e4303a9"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2306)
 
@@ -2356,7 +2566,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_776cd883c107ccb1).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: functions.h:689 (nnabla_c_runtime: allocate_crelu_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-689) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_776cd883c107ccb1"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2360)
 
@@ -2381,7 +2593,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_9c57e20451a117c5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: functions.h:593 (nnabla_c_runtime: allocate_leaky_relu_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-593) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_9c57e20451a117c5"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2450)
 
@@ -2406,7 +2620,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ffb17441094d1876).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: functions.h:728 (nnabla_c_runtime: allocate_prelu_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-728) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_ffb17441094d1876"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2474)
 
@@ -2431,7 +2647,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_59c8d73901f148d4).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: functions.h:573 (nnabla_c_runtime: allocate_relu_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-573) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_59c8d73901f148d4"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2504)
 
@@ -2460,7 +2678,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_c73ba4d6c315c569).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:528 (nnabla_c_runtime: allocate_sigmoid_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-528) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_c73ba4d6c315c569"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2564)
 
@@ -2485,7 +2705,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_43c5d4ac7645850c).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:554 (nnabla_c_runtime: allocate_tanh_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-554) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_43c5d4ac7645850c"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2636)
 
@@ -2503,7 +2725,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_c87603918a2192b3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:3940 (nnabla_c_runtime: exec_binary_sigmoid)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-3940) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_c87603918a2192b3"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2642)
 
@@ -2521,7 +2745,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_80ac6c33a35b36e1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:3953 (nnabla_c_runtime: exec_binary_tanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-3953) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_80ac6c33a35b36e1"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2678)
 
@@ -2548,7 +2774,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_aeb08e320766394f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: functions.h:695 (nnabla_c_runtime: exec_crelu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-695) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_aeb08e320766394f"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2732)
 
@@ -2566,7 +2794,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1f267960f1fa1ea8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: functions.h:599 (nnabla_c_runtime: exec_leaky_relu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-599) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_1f267960f1fa1ea8"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2822)
 
@@ -2584,7 +2814,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_e270ea391425ce7e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: functions.h:734 (nnabla_c_runtime: exec_prelu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-734) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_e270ea391425ce7e"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2846)
 
@@ -2614,7 +2846,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_042a9c4f38cc5ef9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: functions.h:579 (nnabla_c_runtime: exec_relu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-579) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_042a9c4f38cc5ef9"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
   <a id="scenario-more_science_relu_tensor"></a>
   **Applying ReLU to a tensor**
@@ -2688,7 +2922,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6930e6513f04ad28).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:534 (nnabla_c_runtime: exec_sigmoid)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-534) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_6930e6513f04ad28"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2936)
 
@@ -2706,7 +2942,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_e39505f7d633c434).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:560 (nnabla_c_runtime: exec_tanh)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-560) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_e39505f7d633c434"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3008)
 
@@ -2724,7 +2962,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1f2865b968cc3bee).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:3937 (nnabla_c_runtime: free_binary_sigmoid_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-3937) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_1f2865b968cc3bee"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3014)
 
@@ -2742,7 +2982,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_5ecad27a81a689f9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:3950 (nnabla_c_runtime: free_binary_tanh_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-3950) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_5ecad27a81a689f9"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3050)
 
@@ -2760,7 +3002,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_0aea2e13a9fc07a1).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: functions.h:692 (nnabla_c_runtime: free_crelu_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-692) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_0aea2e13a9fc07a1"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3104)
 
@@ -2778,7 +3022,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_5fdf4b1547ba3f2c).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: functions.h:596 (nnabla_c_runtime: free_leaky_relu_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-596) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_5fdf4b1547ba3f2c"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3194)
 
@@ -2796,7 +3042,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_af0b10a3866a2e3e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: functions.h:731 (nnabla_c_runtime: free_prelu_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-731) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_af0b10a3866a2e3e"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3218)
 
@@ -2814,7 +3062,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_4bfb250ef919b4d7).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: functions.h:576 (nnabla_c_runtime: free_relu_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-576) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_4bfb250ef919b4d7"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3248)
 
@@ -2832,7 +3082,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d02eb93e3da8ffd8).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:531 (nnabla_c_runtime: free_sigmoid_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-531) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_d02eb93e3da8ffd8"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3308)
 
@@ -2850,7 +3102,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_7da2eec1b6672d88).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:557 (nnabla_c_runtime: free_tanh_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-557) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_7da2eec1b6672d88"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="family-nn-context-2"></a>
 ### Functions and their contexts
@@ -2880,7 +3134,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_27736f5621e9abb5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:709 (nnabla_c_runtime: allocate_celu_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-709) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_27736f5621e9abb5"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2336)
 
@@ -2898,7 +3154,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6931f941e795126e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:650 (nnabla_c_runtime: allocate_elu_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-650) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_6931f941e795126e"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2492)
 
@@ -2916,7 +3174,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_cf88b6116eb48b2e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:670 (nnabla_c_runtime: allocate_selu_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-670) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_cf88b6116eb48b2e"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2558)
 
@@ -2941,7 +3201,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_aaae92efb48a9079).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:541 (nnabla_c_runtime: allocate_swish_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-541) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_aaae92efb48a9079"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2660)
 
@@ -2968,7 +3230,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b3f07a8d2e83b1a3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:715 (nnabla_c_runtime: exec_celu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-715) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_b3f07a8d2e83b1a3"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2708)
 
@@ -2998,7 +3262,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_553420b88ae17257).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:656 (nnabla_c_runtime: exec_elu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-656) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_553420b88ae17257"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L2864)
 
@@ -3016,7 +3282,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6ed9bef827618b00).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:676 (nnabla_c_runtime: exec_selu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-676) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_6ed9bef827618b00"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L2930)
 
@@ -3034,7 +3302,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1604ca3d7fa0b3d0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:547 (nnabla_c_runtime: exec_swish)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-547) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_1604ca3d7fa0b3d0"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3032)
 
@@ -3052,7 +3322,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_aa7c9fe455e88bd6).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:712 (nnabla_c_runtime: free_celu_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-712) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_aa7c9fe455e88bd6"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3080)
 
@@ -3070,7 +3342,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_870ffe1ed0e4599d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:653 (nnabla_c_runtime: free_elu_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-653) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_870ffe1ed0e4599d"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3236)
 
@@ -3088,7 +3362,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_28ed0a7a4c290114).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:673 (nnabla_c_runtime: free_selu_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-673) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_28ed0a7a4c290114"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3302)
 
@@ -3106,7 +3382,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6b507c0e0df03c51).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:544 (nnabla_c_runtime: free_swish_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-544) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_6b507c0e0df03c51"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="family-nn-normalize-2"></a>
 ### Normalization
@@ -3129,7 +3407,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_dd58b140fae6efa8).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:612 (nnabla_c_runtime: allocate_softmax_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-612) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_dd58b140fae6efa8"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L2894)
 
@@ -3159,7 +3439,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_37a9350ce8f5a4e4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:618 (nnabla_c_runtime: exec_softmax)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-618) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_37a9350ce8f5a4e4"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3266)
 
@@ -3177,7 +3459,9 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_86062892295d5564).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:615 (nnabla_c_runtime: free_softmax_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-615) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_86062892295d5564"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="purpose-convolution"></a>
 ## Convolution and pooling
@@ -3202,7 +3486,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_94cb100905f18b80).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: functions.h:417 (nnabla_c_runtime: allocate_average_pooling_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-417) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_94cb100905f18b80"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2258)
 
@@ -3220,7 +3506,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_e2e3bb43d74776db).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:3993 (nnabla_c_runtime: allocate_binary_connect_convolution_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-3993) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_e2e3bb43d74776db"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2282)
 
@@ -3238,7 +3526,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_da2acd6ad9615584).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:4040 (nnabla_c_runtime: allocate_binary_weight_convolution_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-4040) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_da2acd6ad9615584"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2300)
 
@@ -3256,7 +3546,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_c801c84e1c7dd0a9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:205 (nnabla_c_runtime: allocate_convolution_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-205) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_c801c84e1c7dd0a9"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2312)
 
@@ -3281,7 +3573,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d3a6651e9f76a17c).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:304 (nnabla_c_runtime: allocate_deconvolution_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-304) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_d3a6651e9f76a17c"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2318)
 
@@ -3299,7 +3593,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b6599fcf28bc6a07).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:279 (nnabla_c_runtime: allocate_depthwise_convolution_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-279) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_b6599fcf28bc6a07"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2384)
 
@@ -3317,7 +3613,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6219b501b40f60ee).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: functions.h:393 (nnabla_c_runtime: allocate_max_pooling_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-393) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_6219b501b40f60ee"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2552)
 
@@ -3335,7 +3633,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_70a43997e00a24a6).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: functions.h:454 (nnabla_c_runtime: allocate_sum_pooling_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-454) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_70a43997e00a24a6"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2576)
 
@@ -3353,7 +3653,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1fd3b66a0b72e0d0).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: functions.h:474 (nnabla_c_runtime: allocate_unpooling_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-474) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_1fd3b66a0b72e0d0"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2606)
 
@@ -3371,7 +3673,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1c74c741a4cf3ecb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: functions.h:423 (nnabla_c_runtime: exec_average_pooling)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-423) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_1c74c741a4cf3ecb"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2630)
 
@@ -3389,7 +3693,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_db6daca4fa240ad8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:4000 (nnabla_c_runtime: exec_binary_connect_convolution)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-4000) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_db6daca4fa240ad8"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2654)
 
@@ -3407,7 +3713,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_e9f270b5743180a7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:4047 (nnabla_c_runtime: exec_binary_weight_convolution)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-4047) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_e9f270b5743180a7"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2672)
 
@@ -3425,7 +3733,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_02ccca4aec0d4641).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:211 (nnabla_c_runtime: exec_convolution)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-211) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_02ccca4aec0d4641"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2684)
 
@@ -3443,7 +3753,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_22428a19631acee5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:310 (nnabla_c_runtime: exec_deconvolution)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-310) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_22428a19631acee5"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2690)
 
@@ -3473,7 +3785,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_f4615defc46f9b8a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:285 (nnabla_c_runtime: exec_depthwise_convolution)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-285) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_f4615defc46f9b8a"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2756)
 
@@ -3491,7 +3805,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b530a8ad3d9cbf62).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: functions.h:399 (nnabla_c_runtime: exec_max_pooling)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-399) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_b530a8ad3d9cbf62"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2924)
 
@@ -3509,7 +3825,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_db7231f3c9d87072).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: functions.h:460 (nnabla_c_runtime: exec_sum_pooling)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-460) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_db7231f3c9d87072"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L2948)
 
@@ -3527,7 +3845,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d9343089e08687dd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: functions.h:480 (nnabla_c_runtime: exec_unpooling)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-480) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_d9343089e08687dd"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2978)
 
@@ -3545,7 +3865,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_2353530d2f62e9c9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: functions.h:420 (nnabla_c_runtime: free_average_pooling_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-420) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_2353530d2f62e9c9"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3002)
 
@@ -3563,7 +3885,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_f026de18208aed2d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:3997 (nnabla_c_runtime: free_binary_connect_convolution_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-3997) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_f026de18208aed2d"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3026)
 
@@ -3581,7 +3905,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_4b3d2f16b774a84b).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:4044 (nnabla_c_runtime: free_binary_weight_convolution_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-4044) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_4b3d2f16b774a84b"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3044)
 
@@ -3599,7 +3925,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_9d2e1539bfc71796).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:208 (nnabla_c_runtime: free_convolution_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-208) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_9d2e1539bfc71796"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3056)
 
@@ -3617,7 +3945,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_82f07069f2a35148).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:307 (nnabla_c_runtime: free_deconvolution_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-307) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_82f07069f2a35148"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3062)
 
@@ -3635,7 +3965,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d8cd9e12b8403932).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:282 (nnabla_c_runtime: free_depthwise_convolution_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-282) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_d8cd9e12b8403932"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3128)
 
@@ -3653,7 +3985,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_7a0cb2c764214d2d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: functions.h:396 (nnabla_c_runtime: free_max_pooling_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-396) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_7a0cb2c764214d2d"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3296)
 
@@ -3671,7 +4005,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_7742a0cef16ba174).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: functions.h:457 (nnabla_c_runtime: free_sum_pooling_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-457) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_7742a0cef16ba174"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3320)
 
@@ -3689,7 +4025,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_399f79d4e4e2fe49).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [C source: functions.h:477 (nnabla_c_runtime: free_unpooling_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-477) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_399f79d4e4e2fe49"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="purpose-model"></a>
 ## Model construction and execution
@@ -3719,7 +4057,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_0cbb6064365e6d3c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:164 (nnabla_c_runtime: rt_add_callback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-164) · [LMX adapter: ml.lm2:2001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2001)
+  <a id="reading-method-capi_0cbb6064365e6d3c"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2228)
 
@@ -3744,7 +4084,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_2c27f6f45e1ca536).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:107 (nnabla_c_runtime: allocate_affine_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-107) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_2c27f6f45e1ca536"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2252)
 
@@ -3769,7 +4111,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_1ee0eaf67601c714).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:3968 (nnabla_c_runtime: allocate_binary_connect_affine_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-3968) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_1ee0eaf67601c714"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2276)
 
@@ -3794,7 +4138,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_9b1aee2d1821ef7f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:4015 (nnabla_c_runtime: allocate_binary_weight_affine_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-4015) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_9b1aee2d1821ef7f"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2330)
 
@@ -3819,7 +4165,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_aa03fb2f4583d043).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:3348 (nnabla_c_runtime: allocate_dropout_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-3348) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_aa03fb2f4583d043"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2600)
 
@@ -3837,7 +4185,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_0a5ae4b46a0a9063).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:113 (nnabla_c_runtime: exec_affine)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-113) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_0a5ae4b46a0a9063"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2624)
 
@@ -3855,7 +4205,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_c7ea6674a7229b3b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:3974 (nnabla_c_runtime: exec_binary_connect_affine)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-3974) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_c7ea6674a7229b3b"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2648)
 
@@ -3873,7 +4225,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_e7e3a6fbbb715b27).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:4021 (nnabla_c_runtime: exec_binary_weight_affine)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-4021) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_e7e3a6fbbb715b27"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2702)
 
@@ -3891,7 +4245,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_f861907d1a7d3a43).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:3354 (nnabla_c_runtime: exec_dropout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-3354) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_f861907d1a7d3a43"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2972)
 
@@ -3909,7 +4265,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_e08d11b10c30164e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:110 (nnabla_c_runtime: free_affine_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-110) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_e08d11b10c30164e"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2996)
 
@@ -3927,7 +4285,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ab8a604b82a2efcc).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:3971 (nnabla_c_runtime: free_binary_connect_affine_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-3971) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_ab8a604b82a2efcc"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3020)
 
@@ -3945,7 +4305,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ed052ea6117ec483).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:4018 (nnabla_c_runtime: free_binary_weight_affine_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-4018) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_ed052ea6117ec483"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3074)
 
@@ -3963,7 +4325,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_68eb6829d1eec359).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:3351 (nnabla_c_runtime: free_dropout_local_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-3351) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_68eb6829d1eec359"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2192)
 
@@ -3983,7 +4347,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a053ee6d3dfef8cb).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:157 (nnabla_c_runtime: rt_allocate_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-157) · [LMX adapter: ml.lm2:2184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2184)
+  <a id="reading-method-capi_a053ee6d3dfef8cb"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2158)
 
@@ -4001,7 +4367,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_32da5c15bfc12106).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:317 (nnabla_c_runtime: rt_c_runtime_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-317) · [LMX adapter: ml.lm2:2152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2152)
+  <a id="reading-method-capi_32da5c15bfc12106"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L3350)
 
@@ -4021,7 +4389,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_6fd75676788467ad).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:295 (nnabla_c_runtime: rt_forward)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-295) · [LMX adapter: ml.lm2:3343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-3343)
+  <a id="reading-method-capi_6fd75676788467ad"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2199)
 
@@ -4041,7 +4411,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_abc7864c9fbe511f).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:208 (nnabla_c_runtime: rt_free_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-208) · [LMX adapter: ml.lm2:2184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2184)
+  <a id="reading-method-capi_abc7864c9fbe511f"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L2042)
 
@@ -4089,7 +4461,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_995b1cfa76d1d63b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:202 (nnabla_c_runtime: rt_initialize_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-202) · [LMX adapter: ml.lm2:2032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2032)
+  <a id="reading-method-capi_995b1cfa76d1d63b"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2093)
 
@@ -4109,7 +4483,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_2808dfbd7aa994bd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:240 (nnabla_c_runtime: rt_input_buffer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-240) · [LMX adapter: ml.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2084)
+  <a id="reading-method-capi_2808dfbd7aa994bd"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2056)
 
@@ -4129,7 +4505,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_04972c92424587f8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:225 (nnabla_c_runtime: rt_input_dimension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-225) · [LMX adapter: ml.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2047)
+  <a id="reading-method-capi_04972c92424587f8"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2139)
 
@@ -4149,7 +4527,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_f458dc82f69b2b94).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:232 (nnabla_c_runtime: rt_input_shape)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-232) · [LMX adapter: ml.lm2:2129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2129)
+  <a id="reading-method-capi_f458dc82f69b2b94"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2064)
 
@@ -4182,7 +4562,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8687f6f531099ef7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:219 (nnabla_c_runtime: rt_input_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-219) · [LMX adapter: ml.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2047)
+  <a id="reading-method-capi_8687f6f531099ef7"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2115)
 
@@ -4202,7 +4584,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_b5bcd6010ee364d7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:281 (nnabla_c_runtime: rt_input_variable)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-281) · [LMX adapter: ml.lm2:2105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2105)
+  <a id="reading-method-capi_b5bcd6010ee364d7"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2164)
 
@@ -4220,7 +4604,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_13c3614275336dfe).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:314 (nnabla_c_runtime: rt_nnabla_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-314) · [LMX adapter: ml.lm2:2152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2152)
+  <a id="reading-method-capi_13c3614275336dfe"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2170)
 
@@ -4238,7 +4624,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_bc04d706a56fdb1a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:323 (nnabla_c_runtime: rt_nnb_revision)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-323) · [LMX adapter: ml.lm2:2152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2152)
+  <a id="reading-method-capi_bc04d706a56fdb1a"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2179)
 
@@ -4264,7 +4652,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ba13fbc7a4db6d45).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:320 (nnabla_c_runtime: rt_nnb_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-320) · [LMX adapter: ml.lm2:2173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2173)
+  <a id="reading-method-capi_ba13fbc7a4db6d45"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L3332)
 
@@ -4284,7 +4674,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_94f0e8bd75b127bf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:213 (nnabla_c_runtime: rt_num_of_input)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-213) · [LMX adapter: ml.lm2:3325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-3325)
+  <a id="reading-method-capi_94f0e8bd75b127bf"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L3339)
 
@@ -4304,7 +4696,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_26cec71d738841ee).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:245 (nnabla_c_runtime: rt_num_of_output)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-245) · [LMX adapter: ml.lm2:3325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-3325)
+  <a id="reading-method-capi_26cec71d738841ee"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2101)
 
@@ -4324,7 +4718,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_971e85d3d56dbe3c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:272 (nnabla_c_runtime: rt_output_buffer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-272) · [LMX adapter: ml.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2084)
+  <a id="reading-method-capi_971e85d3d56dbe3c"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2072)
 
@@ -4344,7 +4740,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_a987b954dca43e9b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:257 (nnabla_c_runtime: rt_output_dimension)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-257) · [LMX adapter: ml.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2047)
+  <a id="reading-method-capi_a987b954dca43e9b"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2148)
 
@@ -4364,7 +4762,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_833c153b1de6df78).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:264 (nnabla_c_runtime: rt_output_shape)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-264) · [LMX adapter: ml.lm2:2129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2129)
+  <a id="reading-method-capi_833c153b1de6df78"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2080)
 
@@ -4384,7 +4784,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_28f5bf46de8a0dfb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:251 (nnabla_c_runtime: rt_output_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-251) · [LMX adapter: ml.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2047)
+  <a id="reading-method-capi_28f5bf46de8a0dfb"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2124)
 
@@ -4404,7 +4806,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ca20214b674c778e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:290 (nnabla_c_runtime: rt_output_variable)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-290) · [LMX adapter: ml.lm2:2105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2105)
+  <a id="reading-method-capi_ca20214b674c778e"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L1953)
 
@@ -4422,7 +4826,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_8553347ed4ad0f7f).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:311 (nnabla_c_runtime: rt_set_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-311) · [LMX adapter: ml.lm2:1948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1948)
+  <a id="reading-method-capi_8553347ed4ad0f7f"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1963)
 
@@ -4440,7 +4846,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_c43222506a7d1d2f).
 
-  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:307 (nnabla_c_runtime: rt_set_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-307) · [LMX adapter: ml.lm2:1958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1958)
+  <a id="reading-method-capi_c43222506a7d1d2f"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L1973)
 
@@ -4458,7 +4866,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_d6bb4ddce729a7a3).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:303 (nnabla_c_runtime: rt_set_variable_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-303) · [LMX adapter: ml.lm2:1968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1968)
+  <a id="reading-method-capi_d6bb4ddce729a7a3"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1983)
 
@@ -4476,7 +4886,9 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_dd8fe2de86e79c30).
 
-  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: runtime.h:299 (nnabla_c_runtime: rt_set_variable_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Fruntime.h&lang=en#line-299) · [LMX adapter: ml.lm2:1978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-1978)
+  <a id="reading-method-capi_dd8fe2de86e79c30"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="example-capi_ba13fbc7a4db6d45"></a>
 ### LMX example · `rt_nnb_version`
@@ -4523,7 +4935,9 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_aef941bbf596908e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2721 (nnabla_c_runtime: exec_flip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2721) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_aef941bbf596908e"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2726)
 
@@ -4541,7 +4955,9 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_3028934063a2c1c5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2266 (nnabla_c_runtime: exec_identity)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2266) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_3028934063a2c1c5"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2744)
 
@@ -4559,7 +4975,9 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_5e1738fc705217f3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2823 (nnabla_c_runtime: exec_matrix_diag)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2823) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_5e1738fc705217f3"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2750)
 
@@ -4577,7 +4995,9 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_426f22462c2d059c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2836 (nnabla_c_runtime: exec_matrix_diag_part)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2836) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_426f22462c2d059c"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2804)
 
@@ -4607,7 +5027,9 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_4d1bf3072e26bec3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2607 (nnabla_c_runtime: exec_pad)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2607) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_4d1bf3072e26bec3"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L2870)
 
@@ -4625,7 +5047,9 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_04792bd241baacfe).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: functions.h:2748 (nnabla_c_runtime: exec_shift)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Finclude%2Fnnablart%2Ffunctions.h&lang=en#line-2748) · [LMX adapter: ml.lm2:2204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-2204)
+  <a id="reading-method-capi_04792bd241baacfe"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 - [`ml\nnabla\lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1996)
 
@@ -4641,6 +5065,8 @@ Both versions are 3 here. The reader must still check the model dimensions and c
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_bf6ef0a2670a7b10).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: nnabla_c_runtime](https://github.com/sony/nnabla-c-runtime)
+  <a id="reading-method-capi_bf6ef0a2670a7b10"></a>
+
+  [Explore: How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

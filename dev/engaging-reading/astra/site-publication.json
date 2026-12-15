@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "files": 4821,
+  "bytes": 421933167,
+  "search_documents": 4263,
+  "search_files": 258,
+  "search_bytes": 38126026,
+  "producer": "tools/build_site_index.py --publish-to <temporary-stage> --publish-committed",
+  "source_tree": "Complete docs tree materialized; current authored working-tree changes included",
+  "limit_bytes": 440401920,
+  "generated_outputs_sha256_verified": 1306,
+  "sitemap_included": true
+}

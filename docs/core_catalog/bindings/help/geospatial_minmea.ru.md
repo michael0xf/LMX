@@ -79,7 +79,7 @@ if: flag
 
 Источник: [minmea.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-204) · [Адаптер LMX: geo.lm2:3704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3704) · [minmea.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-207) · [Адаптер LMX: geo.lm2:3704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3704)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:207 (minmea: minmea_check)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-207) · [Адаптер LMX: geo.lm2:3704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3704)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_72612dea011e4473"></a>
@@ -111,7 +111,7 @@ geo\minmea\minmea_checksum(input_sentence)
 
 Источник: [minmea.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-199) · [Адаптер LMX: geo.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3653) · [minmea.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-202) · [Адаптер LMX: geo.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3653)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:202 (minmea: minmea_checksum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-202) · [Адаптер LMX: geo.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3653)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_c1d1e5a55f0feeb5"></a>
@@ -145,7 +145,7 @@ geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
 
 Источник: [minmea.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-253) · [Адаптер LMX: geo.lm2:3875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3875) · [minmea.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-256) · [Адаптер LMX: geo.lm2:3875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3875)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:256 (minmea: minmea_getdatetime)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-256) · [Адаптер LMX: geo.lm2:3875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3875)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_d2bd8ac8ffe0feae"></a>
@@ -179,7 +179,7 @@ geo\minmea\minmea_gettime(input_ts input_date input_time_)
 
 Источник: [minmea.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-258) · [Адаптер LMX: geo.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3860) · [minmea.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-261) · [Адаптер LMX: geo.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3860)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:261 (minmea: minmea_gettime)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-261) · [Адаптер LMX: geo.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3860)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_a204273c8c74d68f"></a>
@@ -211,7 +211,7 @@ geo\minmea\minmea_isfield(input_c)
 
 Источник: [minmea.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-306) · [Адаптер LMX: geo.lm2:3642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3642) · [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-310) · [Адаптер LMX: geo.lm2:3642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3642)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:310 (minmea: minmea_isfield)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-310) · [Адаптер LMX: geo.lm2:3642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3642)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_b16e16f90adabc8f"></a>
@@ -244,7 +244,7 @@ geo\minmea\minmea_parse_gbs(input_frame input_sentence)
 
 Источник: [minmea.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-240) · [Адаптер LMX: geo.lm2:3733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3733) · [minmea.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-243) · [Адаптер LMX: geo.lm2:3733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3733)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:243 (minmea: minmea_parse_gbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-243) · [Адаптер LMX: geo.lm2:3733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3733)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_c3d5f3b2f957ecaa"></a>
@@ -295,7 +295,7 @@ geo\minmea\minmea_parse_gga(input_frame input_sentence)
 
 Источник: [minmea.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-245) · [Адаптер LMX: geo.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3748) · [example.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-45)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:245 (minmea: minmea_parse_gga)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-245) · [Адаптер LMX: geo.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3748)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_c0a964df13f1aeac"></a>
@@ -326,7 +326,7 @@ geo\minmea\minmea_parse_gll(input_frame input_sentence)
 
 Источник: [minmea.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-247) · [Адаптер LMX: geo.lm2:3762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3762)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:247 (minmea: minmea_parse_gll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-247) · [Адаптер LMX: geo.lm2:3762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3762)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_7bfd3430e1f19f99"></a>
@@ -357,7 +357,7 @@ geo\minmea\minmea_parse_gsa(input_frame input_sentence)
 
 Источник: [minmea.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-246) · [Адаптер LMX: geo.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3776)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:246 (minmea: minmea_parse_gsa)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-246) · [Адаптер LMX: geo.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3776)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_7adef0d696e6d37a"></a>
@@ -408,7 +408,7 @@ geo\minmea\minmea_parse_gst(input_frame input_sentence)
 
 Источник: [minmea.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-248) · [Адаптер LMX: geo.lm2:3790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3790) · [example.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-55)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:248 (minmea: minmea_parse_gst)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-248) · [Адаптер LMX: geo.lm2:3790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3790)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_57b96ee0349422e6"></a>
@@ -459,7 +459,7 @@ geo\minmea\minmea_parse_gsv(input_frame input_sentence)
 
 Источник: [minmea.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-249) · [Адаптер LMX: geo.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3804) · [example.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-77)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:249 (minmea: minmea_parse_gsv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-249) · [Адаптер LMX: geo.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3804)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_22ea8328bbc6c294"></a>
@@ -510,7 +510,7 @@ geo\minmea\minmea_parse_rmc(input_frame input_sentence)
 
 Источник: [minmea.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-244) · [Адаптер LMX: geo.lm2:3818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3818) · [example.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-24)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:244 (minmea: minmea_parse_rmc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-244) · [Адаптер LMX: geo.lm2:3818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3818)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 <a id="scenario-more_science_gps_position"></a>
 **Координаты из сообщения GPS**
@@ -589,7 +589,7 @@ geo\minmea\minmea_parse_vtg(input_frame input_sentence)
 
 Источник: [minmea.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-250) · [Адаптер LMX: geo.lm2:3832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3832) · [example.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-94)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:250 (minmea: minmea_parse_vtg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-250) · [Адаптер LMX: geo.lm2:3832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3832)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_18931d033ad88495"></a>
@@ -640,7 +640,7 @@ geo\minmea\minmea_parse_zda(input_frame input_sentence)
 
 Источник: [minmea.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-251) · [Адаптер LMX: geo.lm2:3846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3846) · [example.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-111)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:251 (minmea: minmea_parse_zda)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-251) · [Адаптер LMX: geo.lm2:3846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3846)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_2c74ad8341cd0418"></a>
@@ -693,7 +693,7 @@ geo\minmea\minmea_rescale(input_f input_new_scale)
 
 Источник: [minmea.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-263) · [Адаптер LMX: geo.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3719) · [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-266) · [Адаптер LMX: geo.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3719) · [example.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-30)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:266 (minmea: minmea_rescale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-266) · [Адаптер LMX: geo.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3719)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_22cb006ea8444816"></a>
@@ -725,7 +725,7 @@ bool minmea_scan ( const char * sentence , const char * format , ... )
 
 Источник: [minmea.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-224) · [Описание LMX: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=ru#line-56) · [minmea.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-238) · [Описание LMX: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=ru#line-56)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:238 (minmea: minmea_scan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-238) · [Описание LMX: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=ru#line-56)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_268fe564b358c56c"></a>
@@ -757,7 +757,7 @@ geo\minmea\minmea_sentence(input_id)
 
 Источник: [minmea.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-214) · [Адаптер LMX: geo.lm2:3665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3665) · [minmea.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-217) · [Адаптер LMX: geo.lm2:3665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3665)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:217 (minmea: minmea_sentence)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-217) · [Адаптер LMX: geo.lm2:3665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3665)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_a933f08abb88d77f"></a>
@@ -810,7 +810,7 @@ geo\minmea\minmea_sentence_id(input_sentence input_strict)
 
 Источник: [minmea.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-219) · [Адаптер LMX: geo.lm2:3690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3690) · [minmea.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-222) · [Адаптер LMX: geo.lm2:3690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3690) · [example.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-21)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:222 (minmea: minmea_sentence_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-222) · [Адаптер LMX: geo.lm2:3690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3690)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_567659d9bef60a12"></a>
@@ -843,7 +843,7 @@ geo\minmea\minmea_talker_id(input_talker input_sentence)
 
 Источник: [minmea.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-209) · [Адаптер LMX: geo.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3676) · [minmea.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-212) · [Адаптер LMX: geo.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3676)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:212 (minmea: minmea_talker_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-212) · [Адаптер LMX: geo.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3676)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_d7ad54cddeb8a504"></a>
@@ -895,7 +895,7 @@ geo\minmea\minmea_tocoord(input_f)
 
 Источник: [minmea.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-289) · [Адаптер LMX: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890) · [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-293) · [Адаптер LMX: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890) · [example.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-34)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:293 (minmea: minmea_tocoord)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-293) · [Адаптер LMX: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
 
 <a id="method-capi_5c12e8e371fabc52"></a>
@@ -947,4 +947,4 @@ geo\minmea\minmea_tofloat(input_f)
 
 Источник: [minmea.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-278) · [Адаптер LMX: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890) · [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-282) · [Адаптер LMX: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-36)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:282 (minmea: minmea_tofloat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-282) · [Адаптер LMX: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890)
+[По теме: Как geodesics определяют расстояния и направления на Земле](../../../../html/read.html?doc=html/reading/geodesy.ru.md&lang=ru)

@@ -75,7 +75,7 @@ as required.
 
 Source: [bn_mp_2expt.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_2expt.c&lang=en#line-6) · [tommath.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-417) · [LMX adapter: number.lm2:2494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2494) · [tommath.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-418) · [LMX adapter: number.lm2:2494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2494)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="scenario-more_science_hundred_bit_integer"></a>
 **An integer wider than 64 bits**
@@ -144,7 +144,7 @@ Simple function copies the input and fixes the sign to positive
 
 Source: [bn_mp_abs.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_abs.c&lang=en#line-6) · [tommath.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-474) · [LMX adapter: number.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2294) · [tommath.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-475) · [LMX adapter: number.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2294)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_03a2cbfe161da319"></a>
@@ -185,7 +185,7 @@ high level addition (handles signs)
 
 Source: [bn_mp_add.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_add.c&lang=en#line-6) · [tommath.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-483) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079) · [tommath.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-484) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_6c2c62ecfa3479fe"></a>
@@ -226,7 +226,7 @@ single digit addition
 
 Source: [bn_mp_add_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_add_d.c&lang=en#line-6) · [tommath.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-512) · [LMX adapter: number.lm2:1929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1929) · [tommath.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-513) · [LMX adapter: number.lm2:1929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1929)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_9255715cc5162f3a"></a>
@@ -261,7 +261,7 @@ number\bigint\libtommath\addmod(input_a input_b input_c input_d)
 
 Source: [bn_mp_addmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_addmod.c&lang=en#line-6) · [tommath.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-529) · [LMX adapter: number.lm2:2010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2010) · [tommath.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-530) · [LMX adapter: number.lm2:2010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2010)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_a961e3c61cc8ca81"></a>
@@ -295,7 +295,7 @@ number\bigint\libtommath\and(input_a input_b input_c)
 
 Source: [bn_mp_and.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_and.c&lang=en#line-6) · [tommath.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-460) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_f8d948a89afb2526"></a>
@@ -337,7 +337,7 @@ are no more leading digits
 
 Source: [bn_mp_clamp.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_clamp.c&lang=en#line-6) · [tommath.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-369) · [LMX adapter: number.lm2:3051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3051) · [tommath.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-370) · [LMX adapter: number.lm2:3051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3051)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_b2d0947fc601d6d9"></a>
@@ -374,7 +374,7 @@ clear one (frees)
 
 Source: [bn_mp_clear.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_clear.c&lang=en#line-6) · [tommath.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-270) · [LMX adapter: number.lm2:3051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3051) · [tommath.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-271) · [LMX adapter: number.lm2:3051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3051)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_b740e224d8a03aea"></a>
@@ -403,7 +403,7 @@ void mp_clear_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED
 
 Source: [tommath.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-276) · [LMX description: base_libtommath.lmx:72](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-72) · [tommath.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-277) · [LMX description: base_libtommath.lmx:72](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-72)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_704cd97626f0a092"></a>
@@ -443,7 +443,7 @@ compare two ints (signed)
 
 Source: [bn_mp_cmp.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp.c&lang=en#line-6) · [tommath.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-477) · [LMX adapter: number.lm2:3004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3004) · [tommath.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-478) · [LMX adapter: number.lm2:3004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3004)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_534f0222676992be"></a>
@@ -483,7 +483,7 @@ compare a digit
 
 Source: [bn_mp_cmp_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp_d.c&lang=en#line-6) · [tommath.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-509) · [LMX adapter: number.lm2:1901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1901) · [tommath.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-510) · [LMX adapter: number.lm2:1901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1901)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_9c6423daf619404a"></a>
@@ -523,7 +523,7 @@ compare maginitude of two ints (unsigned)
 
 Source: [bn_mp_cmp_mag.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp_mag.c&lang=en#line-6) · [tommath.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-480) · [LMX adapter: number.lm2:3004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3004) · [tommath.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-481) · [LMX adapter: number.lm2:3004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3004)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_9670897f3a7aa1e7"></a>
@@ -555,7 +555,7 @@ number\bigint\libtommath\cnt_lsb(input_a)
 
 Source: [bn_mp_cnt_lsb.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cnt_lsb.c&lang=en#line-10) · [tommath.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-420) · [LMX adapter: number.lm2:2881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2881) · [tommath.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-421) · [LMX adapter: number.lm2:2881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2881)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_43aee53d3bdb5673"></a>
@@ -595,7 +595,7 @@ b = ~a
 
 Source: [bn_mp_complement.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_complement.c&lang=en#line-6) · [tommath.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-462) · [LMX adapter: number.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2294) · [tommath.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-463) · [LMX adapter: number.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2294)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_f505c364daa01929"></a>
@@ -628,7 +628,7 @@ number\bigint\libtommath\copy(input_a input_b)
 
 Source: [bn_mp_copy.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_copy.c&lang=en#line-6) · [tommath.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-363) · [LMX adapter: number.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2294) · [tommath.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-364) · [LMX adapter: number.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2294)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_4bbad46bb4a08c8e"></a>
@@ -667,7 +667,7 @@ returns the number of bits in an int
 
 Source: [bn_mp_count_bits.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_count_bits.c&lang=en#line-6) · [tommath.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-730) · [LMX adapter: number.lm2:2881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2881) · [tommath.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-731) · [LMX adapter: number.lm2:2881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2881)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_4f3c05bc6a799252"></a>
@@ -714,7 +714,7 @@ Calling `run` yields a `mp_err` value that another method of the same input type
 
 Source: [bn_mp_decr.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_decr.c&lang=en#line-6) · [tommath.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-504) · [LMX adapter: number.lm2:3023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3023) · [tommath.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-505) · [LMX adapter: number.lm2:3023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3023)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c19155abc8c40dd9"></a>
@@ -749,7 +749,7 @@ number\bigint\libtommath\div(input_a input_b input_c input_d)
 
 Source: [tommath.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-495) · [LMX adapter: number.lm2:2186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2186) · [tommath.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-496) · [LMX adapter: number.lm2:2186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2186)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_64a128886b35665d"></a>
@@ -782,7 +782,7 @@ number\bigint\libtommath\div_2(input_a input_b)
 
 Source: [bn_mp_div_2.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_2.c&lang=en#line-6) · [tommath.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-402) · [LMX adapter: number.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2294) · [tommath.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-403) · [LMX adapter: number.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2294)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d587a1e8459aa0f1"></a>
@@ -824,7 +824,7 @@ shift right by a certain bit count (store quotient in c, optional remainder in d
 
 Source: [bn_mp_div_2d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_2d.c&lang=en#line-6) · [tommath.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-399) · [LMX adapter: number.lm2:1885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1885) · [tommath.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-400) · [LMX adapter: number.lm2:1885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1885)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_3f7d19478fbf95a1"></a>
@@ -852,7 +852,7 @@ MP_DEPRECATED ( mp_div_d ) mp_err mp_div_3 ( const mp_int * a , mp_int * c , mp_
 
 Source: [tommath.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-405) · [LMX description: base_libtommath.lmx:84](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-84) · [tommath.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-406) · [LMX description: base_libtommath.lmx:84](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-84)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_23b30b0685478908"></a>
@@ -894,7 +894,7 @@ single digit division (based on routine from MPI)
 
 Source: [bn_mp_div_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_d.c&lang=en#line-6) · [tommath.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-521) · [LMX adapter: number.lm2:1960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1960) · [tommath.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-522) · [LMX adapter: number.lm2:1960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1960)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_1fcb3bc6774ec982"></a>
@@ -933,7 +933,7 @@ determines if a number is a valid DR modulus
 
 Source: [bn_mp_dr_is_modulus.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_is_modulus.c&lang=en#line-6) · [tommath.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-608) · [LMX adapter: number.lm2:2927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2927) · [tommath.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-609) · [LMX adapter: number.lm2:2927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2927)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_9978f7ce57f85710"></a>
@@ -986,7 +986,7 @@ Input x must be in the range 0 <= x <= (n-1)**2
 
 Source: [bn_mp_dr_reduce.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_reduce.c&lang=en#line-6) · [tommath.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-614) · [LMX adapter: number.lm2:2715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2715) · [tommath.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-615) · [LMX adapter: number.lm2:2715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2715)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_9ad190ad064b1d0c"></a>
@@ -1024,7 +1024,7 @@ determines the setup value
 
 Source: [bn_mp_dr_setup.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_setup.c&lang=en#line-6) · [tommath.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-611) · [LMX adapter: number.lm2:2268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2268) · [tommath.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-612) · [LMX adapter: number.lm2:2268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2268)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_55f02c9fae6fb6c6"></a>
@@ -1063,7 +1063,7 @@ return a char * string for a given code
 
 Source: [bn_mp_error_to_string.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_error_to_string.c&lang=en#line-6) · [tommath.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-263) · [LMX adapter: number.lm2:2849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2849) · [tommath.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-264) · [LMX adapter: number.lm2:2849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2849)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_91fa7c0c1f9a25a4"></a>
@@ -1102,7 +1102,7 @@ mp_int pointers around
 
 Source: [bn_mp_exch.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exch.c&lang=en#line-6) · [tommath.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-279) · [LMX adapter: number.lm2:3072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3072) · [tommath.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-280) · [LMX adapter: number.lm2:3072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3072)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_0fc6532b84edda47"></a>
@@ -1134,7 +1134,7 @@ MP_DEPRECATED ( mp_pack ) mp_err mp_export ( void * rop , size_t * countp , int 
 
 Source: [tommath.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-373) · [LMX description: base_libtommath.lmx:91](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-91) · [tommath.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-374) · [LMX description: base_libtommath.lmx:91](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-91)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_e51991dbf753d87d"></a>
@@ -1160,7 +1160,7 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d ( const mp_int * a , mp_digit b , m
 
 Source: [tommath.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-560) · [LMX description: base_libtommath.lmx:92](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-92)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_faa180432200c00b"></a>
@@ -1187,7 +1187,7 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d_ex ( const mp_int * a , mp_digit b 
 
 Source: [tommath.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-561) · [LMX description: base_libtommath.lmx:93](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-93) · [bn_deprecated.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_deprecated.c&lang=en#line-234) · [bn_deprecated.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_deprecated.c&lang=en#line-262)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_a780d15b3d001aeb"></a>
@@ -1228,7 +1228,7 @@ calculate c = a**b  using a square-multiply algorithm
 
 Source: [bn_mp_expt_n.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_expt_n.c&lang=en#line-6) · [tommath.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-557) · [LMX adapter: number.lm2:1837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1837) · [tommath.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-558) · [LMX adapter: number.lm2:1837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1837)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_e96d4cc438076720"></a>
@@ -1254,7 +1254,7 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_u32 ( const mp_int * a , uint32_t b ,
 
 Source: [tommath.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-559) · [LMX description: base_libtommath.lmx:95](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-95)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_5d958ebb15a49453"></a>
@@ -1299,7 +1299,7 @@ for nothing (since 99% of the time the Montgomery code would be called)
 
 Source: [bn_mp_exptmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exptmod.c&lang=en#line-6) · [tommath.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-635) · [LMX adapter: number.lm2:1996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1996) · [tommath.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-636) · [LMX adapter: number.lm2:1996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1996)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_cf3d22fd7e46915b"></a>
@@ -1343,7 +1343,7 @@ a*u1 + b*u2 = u3
 
 Source: [bn_mp_exteuclid.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exteuclid.c&lang=en#line-6) · [tommath.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-547) · [LMX adapter: number.lm2:2201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2201) · [tommath.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-548) · [LMX adapter: number.lm2:2201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2201)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_608cf2ee02bed00d"></a>
@@ -1377,7 +1377,7 @@ number\bigint\libtommath\fread(input_a input_radix input_stream)
 
 Source: [bn_mp_fread.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_fread.c&lang=en#line-7) · [tommath.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-759) · [LMX adapter: number.lm2:2598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2598)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_426a4324c0e76b23"></a>
@@ -1411,7 +1411,7 @@ number\bigint\libtommath\from_sbin(input_a input_buf input_size)
 
 Source: [bn_mp_from_sbin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_from_sbin.c&lang=en#line-6) · [tommath.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-749) · [LMX adapter: number.lm2:2428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2428)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_09b55f04473abaa4"></a>
@@ -1445,7 +1445,7 @@ number\bigint\libtommath\from_ubin(input_a input_buf input_size)
 
 Source: [bn_mp_from_ubin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_from_ubin.c&lang=en#line-6) · [tommath.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-745) · [LMX adapter: number.lm2:2428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2428)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_925a00adad70bbc7"></a>
@@ -1477,7 +1477,7 @@ number\bigint\libtommath\fwrite(input_a input_radix input_stream)
 
 Source: [tommath.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-760) · [LMX adapter: number.lm2:1777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1777)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_957948db98088987"></a>
@@ -1518,7 +1518,7 @@ Greatest Common Divisor using the binary method
 
 Source: [bn_mp_gcd.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_gcd.c&lang=en#line-6) · [tommath.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-544) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079) · [tommath.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-545) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Greatest common divisor](https://en.wikipedia.org/wiki/Greatest_common_divisor) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_32cab9aadde67e17"></a>
@@ -1545,7 +1545,7 @@ MP_DEPRECATED ( s_mp_get_bit ) int mp_get_bit ( const mp_int * a , int b ) MP_WU
 
 Source: [tommath.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-444) · [LMX description: base_libtommath.lmx:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-103) · [tommath.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-448) · [LMX description: base_libtommath.lmx:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-103)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_7bb8b38fbbb2da64"></a>
@@ -1577,7 +1577,7 @@ number\bigint\libtommath\get_double(input_a)
 
 Source: [tommath.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-300) · [LMX adapter: number.lm2:2871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2871) · [tommath.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-301) · [LMX adapter: number.lm2:2871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2871)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_e7123a0906c409f3"></a>
@@ -1609,7 +1609,7 @@ number\bigint\libtommath\get_i32(input_a)
 
 Source: [tommath.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-304) · [LMX adapter: number.lm2:2897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2897) · [tommath.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-305) · [LMX adapter: number.lm2:2897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2897)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c9350ec5cc24ef65"></a>
@@ -1641,7 +1641,7 @@ number\bigint\libtommath\get_i64(input_a)
 
 Source: [tommath.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-314) · [LMX adapter: number.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2907) · [tommath.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-315) · [LMX adapter: number.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2907)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_08da9e5ced56110e"></a>
@@ -1667,7 +1667,7 @@ MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long mp_get_int ( const m
 
 Source: [tommath.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-354) · [LMX description: base_libtommath.lmx:107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-107) · [tommath.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-355) · [LMX description: base_libtommath.lmx:107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-107)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_067256a088606b31"></a>
@@ -1699,7 +1699,7 @@ number\bigint\libtommath\get_l(input_a)
 
 Source: [tommath.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-330) · [LMX adapter: number.lm2:2917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2917) · [tommath.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-331) · [LMX adapter: number.lm2:2917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2917)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_98c2e1e97bce49da"></a>
@@ -1725,7 +1725,7 @@ MP_DEPRECATED ( mp_get_i64 ) long long mp_get_ll ( const mp_int * a ) MP_WUR
 
 Source: [tommath.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-340) · [LMX description: base_libtommath.lmx:109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-109) · [tommath.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-341) · [LMX description: base_libtommath.lmx:109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-109)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_e22a4119a07b9d1e"></a>
@@ -1749,7 +1749,7 @@ MP_DEPRECATED ( mp_get_mag_ul / mp_get_ul ) unsigned long mp_get_long ( const mp
 
 Source: [tommath.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-356) · [LMX description: base_libtommath.lmx:110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-110)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d8e24dc8034caa63"></a>
@@ -1773,7 +1773,7 @@ MP_DEPRECATED ( mp_get_mag_u64 / mp_get_u64 ) unsigned long long mp_get_long_lon
 
 Source: [tommath.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-357) · [LMX description: base_libtommath.lmx:111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-111)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_2981800eef7812b1"></a>
@@ -1805,7 +1805,7 @@ number\bigint\libtommath\get_mag_u32(input_a)
 
 Source: [tommath.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-324) · [LMX adapter: number.lm2:2976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2976) · [tommath.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-325) · [LMX adapter: number.lm2:2976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2976)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_7f39d6886f66be56"></a>
@@ -1835,7 +1835,7 @@ number\bigint\libtommath\get_mag_u64(input_a)
 
 Source: [tommath.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-326) · [LMX adapter: number.lm2:2986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2986)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_1c72f443e540b268"></a>
@@ -1865,7 +1865,7 @@ number\bigint\libtommath\get_mag_ul(input_a)
 
 Source: [tommath.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-327) · [LMX adapter: number.lm2:2995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2995)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_80db944468b6045c"></a>
@@ -1889,7 +1889,7 @@ MP_DEPRECATED ( mp_get_mag_u64 ) unsigned long long mp_get_mag_ull ( const mp_in
 
 Source: [tommath.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-328) · [LMX description: base_libtommath.lmx:115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-115)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_07adb676375e08b3"></a>
@@ -1929,7 +1929,7 @@ grow as required
 
 Source: [bn_mp_grow.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_grow.c&lang=en#line-6) · [tommath.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-285) · [LMX adapter: number.lm2:2475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2475) · [tommath.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-286) · [LMX adapter: number.lm2:2475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2475)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c6f34384de7490a4"></a>
@@ -1961,7 +1961,7 @@ MP_DEPRECATED ( mp_unpack ) mp_err mp_import ( mp_int * rop , size_t count , int
 
 Source: [tommath.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-377) · [LMX description: base_libtommath.lmx:121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-121) · [tommath.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-378) · [LMX description: base_libtommath.lmx:121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-121)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_1f7658d910c8c9ee"></a>
@@ -1993,7 +1993,7 @@ number\bigint\libtommath\incr(input_a)
 
 Source: [bn_mp_incr.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_incr.c&lang=en#line-6) · [tommath.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-501) · [LMX adapter: number.lm2:3023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3023) · [tommath.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-502) · [LMX adapter: number.lm2:3023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3023)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_cb2a6d9bbfc3fddf"></a>
@@ -2032,7 +2032,7 @@ init a new mp_int
 
 Source: [bn_mp_init.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init.c&lang=en#line-6) · [tommath.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-267) · [LMX adapter: number.lm2:3023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3023) · [tommath.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-268) · [LMX adapter: number.lm2:3023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3023)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_53d36f2f4c60e9fb"></a>
@@ -2072,7 +2072,7 @@ creates "a" then copies b into it
 
 Source: [bn_mp_init_copy.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_copy.c&lang=en#line-6) · [tommath.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-366) · [LMX adapter: number.lm2:2659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2659) · [tommath.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-367) · [LMX adapter: number.lm2:2659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2659)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_8a5a7cf8d76bf5f0"></a>
@@ -2103,7 +2103,7 @@ number\bigint\libtommath\init_i32(input_a input_b)
 
 Source: [tommath.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-307) · [LMX adapter: number.lm2:2526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2526)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_91a9cbdd4e4e1854"></a>
@@ -2134,7 +2134,7 @@ number\bigint\libtommath\init_i64(input_a input_b)
 
 Source: [tommath.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-317) · [LMX adapter: number.lm2:2548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2548)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_dc50ad3b4609725e"></a>
@@ -2165,7 +2165,7 @@ number\bigint\libtommath\init_l(input_a input_b)
 
 Source: [tommath.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-333) · [LMX adapter: number.lm2:2613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2613)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_599af3be7720a827"></a>
@@ -2190,7 +2190,7 @@ MP_DEPRECATED ( mp_init_i64 ) mp_err mp_init_ll ( mp_int * a , long long b ) MP_
 
 Source: [tommath.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-343) · [LMX description: base_libtommath.lmx:128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-128)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d55bf0188cd67d83"></a>
@@ -2221,7 +2221,7 @@ mp_err mp_init_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED MP_WUR
 
 Source: [tommath.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-273) · [LMX description: base_libtommath.lmx:129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-129) · [tommath.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-274) · [LMX description: base_libtommath.lmx:129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-129)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_3db1938bde4a60f0"></a>
@@ -2254,7 +2254,7 @@ number\bigint\libtommath\init_set(input_a input_b)
 
 Source: [bn_mp_init_set.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_set.c&lang=en#line-6) · [tommath.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-352) · [LMX adapter: number.lm2:2635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2635)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_31a7332a96b2a366"></a>
@@ -2279,7 +2279,7 @@ MP_DEPRECATED ( mp_init_ul ) mp_err mp_init_set_int ( mp_int * a , unsigned long
 
 Source: [tommath.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-361) · [LMX description: base_libtommath.lmx:131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-131)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_e5ca473c67c58de4"></a>
@@ -2319,7 +2319,7 @@ init an mp_init for a given size
 
 Source: [bn_mp_init_size.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_size.c&lang=en#line-6) · [tommath.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-288) · [LMX adapter: number.lm2:2475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2475) · [tommath.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-289) · [LMX adapter: number.lm2:2475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2475)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_f47b19ba33c66943"></a>
@@ -2350,7 +2350,7 @@ number\bigint\libtommath\init_u32(input_a input_b)
 
 Source: [tommath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-312) · [LMX adapter: number.lm2:2780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2780)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_63dfcf291fca99f5"></a>
@@ -2381,7 +2381,7 @@ number\bigint\libtommath\init_u64(input_a input_b)
 
 Source: [tommath.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-322) · [LMX adapter: number.lm2:2803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2803)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_dfffac776edb1703"></a>
@@ -2412,7 +2412,7 @@ number\bigint\libtommath\init_ul(input_a input_b)
 
 Source: [tommath.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-338) · [LMX adapter: number.lm2:2826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2826)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c355d766de326d31"></a>
@@ -2437,7 +2437,7 @@ MP_DEPRECATED ( mp_init_u64 ) mp_err mp_init_ull ( mp_int * a , unsigned long lo
 
 Source: [tommath.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-348) · [LMX description: base_libtommath.lmx:136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-136)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_2c63e5d25bbf9a8d"></a>
@@ -2478,7 +2478,7 @@ hac 14.61, pp608
 
 Source: [bn_mp_invmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_invmod.c&lang=en#line-6) · [tommath.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-541) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079) · [tommath.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-542) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular multiplicative inverse](https://en.wikipedia.org/wiki/Modular_multiplicative_inverse) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_3cb3a209ffa2e9ec"></a>
@@ -2518,7 +2518,7 @@ Store non-zero to ret if arg is square, and zero if not
 
 Source: [bn_mp_is_square.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_is_square.c&lang=en#line-28) · [tommath.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-578) · [LMX adapter: number.lm2:2242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2242) · [tommath.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-579) · [LMX adapter: number.lm2:2242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2242)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_61830b6d38b9039d"></a>
@@ -2550,7 +2550,7 @@ number\bigint\libtommath\iseven(input_a)
 
 Source: [tommath.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-291) · [LMX adapter: number.lm2:2927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2927) · [tommath.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-293) · [LMX adapter: number.lm2:2927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2927)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d7e4ae3a77aee60e"></a>
@@ -2580,7 +2580,7 @@ number\bigint\libtommath\isodd(input_a)
 
 Source: [tommath.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-294) · [LMX adapter: number.lm2:2927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2927)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_07e0ef36e514c2ef"></a>
@@ -2608,7 +2608,7 @@ MP_DEPRECATED ( mp_kronecker ) mp_err mp_jacobi ( const mp_int * a , const mp_in
 
 Source: [tommath.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-581) · [LMX description: base_libtommath.lmx:143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-143) · [tommath.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-582) · [LMX description: base_libtommath.lmx:143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-143)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_fad1032de6d70a03"></a>
@@ -2659,7 +2659,7 @@ publisher={Springer Science \& Business Media}
 
 Source: [bn_mp_kronecker.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_kronecker.c&lang=en#line-7) · [tommath.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-584) · [LMX adapter: number.lm2:2043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2043) · [tommath.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-585) · [LMX adapter: number.lm2:2043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2043)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_fb359c2124716241"></a>
@@ -2700,7 +2700,7 @@ computes least common multiple as |a*b|/(a, b)
 
 Source: [bn_mp_lcm.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_lcm.c&lang=en#line-6) · [tommath.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-550) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079) · [tommath.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-551) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Least common multiple](https://en.wikipedia.org/wiki/Least_common_multiple) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d5b4081c9fd2e24d"></a>
@@ -2734,7 +2734,7 @@ number\bigint\libtommath\log_n(input_a input_base input_c)
 
 Source: [tommath.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-553) · [LMX adapter: number.lm2:1791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1791) · [tommath.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-554) · [LMX adapter: number.lm2:1791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1791)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_77d4ecf2485fd4db"></a>
@@ -2760,7 +2760,7 @@ MP_DEPRECATED ( mp_log_n ) mp_err mp_log_u32 ( const mp_int * a , uint32_t base 
 
 Source: [tommath.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-555) · [LMX description: base_libtommath.lmx:147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-147)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_b09432b6bd8cbebd"></a>
@@ -2800,7 +2800,7 @@ shift left a certain amount of digits
 
 Source: [bn_mp_lshd.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_lshd.c&lang=en#line-6) · [tommath.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-396) · [LMX adapter: number.lm2:2494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2494) · [tommath.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-397) · [LMX adapter: number.lm2:2494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2494)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_3eefdf9ddf1279f9"></a>
@@ -2841,7 +2841,7 @@ c = a mod b, 0 <= c < b if b > 0, b < c <= 0 if b < 0
 
 Source: [bn_mp_mod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod.c&lang=en#line-6) · [tommath.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-498) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079) · [tommath.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-499) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_9134862c7215b2b2"></a>
@@ -2882,7 +2882,7 @@ calc a value mod 2**b
 
 Source: [bn_mp_mod_2d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod_2d.c&lang=en#line-6) · [tommath.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-414) · [LMX adapter: number.lm2:1837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1837) · [tommath.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-415) · [LMX adapter: number.lm2:1837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1837)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_244c199681f044b3"></a>
@@ -2916,7 +2916,7 @@ number\bigint\libtommath\mod_d(input_a input_b input_c)
 
 Source: [tommath.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-524) · [LMX adapter: number.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1914) · [tommath.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-525) · [LMX adapter: number.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1914)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_266cc35cff4714bc"></a>
@@ -2959,7 +2959,7 @@ the leading bit of b.  This saves alot of multiple precision shifting.
 
 Source: [bn_mp_montgomery_calc_normalization.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_calc_normalization.c&lang=en#line-6) · [tommath.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-600) · [LMX adapter: number.lm2:2659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2659) · [tommath.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-603) · [LMX adapter: number.lm2:2659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2659)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_b5f6805170af69c2"></a>
@@ -3000,7 +3000,7 @@ computes xR**-1 == x (mod N) via Montgomery Reduction
 
 Source: [bn_mp_montgomery_reduce.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_reduce.c&lang=en#line-6) · [tommath.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-605) · [LMX adapter: number.lm2:2701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2701) · [tommath.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-606) · [LMX adapter: number.lm2:2701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2701)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_049ed31fad62616e"></a>
@@ -3040,7 +3040,7 @@ setups the montgomery reduction stuff
 
 Source: [bn_mp_montgomery_setup.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_setup.c&lang=en#line-6) · [tommath.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-597) · [LMX adapter: number.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2280) · [tommath.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-598) · [LMX adapter: number.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2280)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_36b2e2a232e5145c"></a>
@@ -3081,7 +3081,7 @@ high level multiplication (handles sign)
 
 Source: [bn_mp_mul.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul.c&lang=en#line-6) · [tommath.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-489) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079) · [tommath.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-490) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_486af8a475fa80f7"></a>
@@ -3114,7 +3114,7 @@ number\bigint\libtommath\mul_2(input_a input_b)
 
 Source: [bn_mp_mul_2.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_2.c&lang=en#line-6) · [tommath.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-411) · [LMX adapter: number.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2294) · [tommath.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-412) · [LMX adapter: number.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2294)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_20dda597d58ddc90"></a>
@@ -3155,7 +3155,7 @@ shift left by a certain bit count
 
 Source: [bn_mp_mul_2d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_2d.c&lang=en#line-6) · [tommath.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-408) · [LMX adapter: number.lm2:1837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1837) · [tommath.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-409) · [LMX adapter: number.lm2:1837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1837)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_e80714d0610555ea"></a>
@@ -3196,7 +3196,7 @@ multiply by a digit
 
 Source: [bn_mp_mul_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_d.c&lang=en#line-6) · [tommath.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-518) · [LMX adapter: number.lm2:1929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1929) · [tommath.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-519) · [LMX adapter: number.lm2:1929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1929)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_b3cc9f9592b75f54"></a>
@@ -3231,7 +3231,7 @@ number\bigint\libtommath\mulmod(input_a input_b input_c input_d)
 
 Source: [bn_mp_mulmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mulmod.c&lang=en#line-6) · [tommath.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-535) · [LMX adapter: number.lm2:2010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2010) · [tommath.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-536) · [LMX adapter: number.lm2:2010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2010)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d91ded948cc87e45"></a>
@@ -3257,7 +3257,7 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root ( const mp_int * a , mp_digit b , m
 
 Source: [tommath.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-569) · [LMX description: base_libtommath.lmx:161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-161)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c0e5e0c8808e062d"></a>
@@ -3284,7 +3284,7 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root_ex ( const mp_int * a , mp_digit b 
 
 Source: [tommath.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-570) · [LMX description: base_libtommath.lmx:162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-162) · [bn_deprecated.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_deprecated.c&lang=en#line-234) · [bn_deprecated.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_deprecated.c&lang=en#line-262)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_500cb103e5b222ac"></a>
@@ -3317,7 +3317,7 @@ number\bigint\libtommath\neg(input_a input_b)
 
 Source: [bn_mp_neg.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_neg.c&lang=en#line-6) · [tommath.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-471) · [LMX adapter: number.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2294) · [tommath.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-472) · [LMX adapter: number.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2294)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_3681e4c001570eff"></a>
@@ -3351,7 +3351,7 @@ number\bigint\libtommath\or(input_a input_b input_c)
 
 Source: [bn_mp_or.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_or.c&lang=en#line-6) · [tommath.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-456) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c27f9d4f1a89b30f"></a>
@@ -3390,7 +3390,7 @@ number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order
 
 Source: [bn_mp_pack.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_pack.c&lang=en#line-6) · [tommath.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-388) · [LMX adapter: number.lm2:1752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1752)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_83901ec919793590"></a>
@@ -3424,7 +3424,7 @@ number\bigint\libtommath\pack_count(input_a input_nails input_size)
 
 Source: [tommath.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-386) · [LMX adapter: number.lm2:2399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2399) · [tommath.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-387) · [LMX adapter: number.lm2:2399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2399)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c0a71bb2daac7a72"></a>
@@ -3471,7 +3471,7 @@ Sets result to 1 if the congruence holds, or zero otherwise.
 
 Source: [bn_mp_prime_fermat.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_fermat.c&lang=en#line-6) · [tommath.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-654) · [LMX adapter: number.lm2:2057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2057) · [tommath.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-657) · [LMX adapter: number.lm2:2057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2057)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_78856e9a69c32405"></a>
@@ -3517,7 +3517,7 @@ which makes this implementation less secure if used stand-alone.
 
 Source: [bn_mp_prime_frobenius_underwood.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_frobenius_underwood.c&lang=en#line-13) · [tommath.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-674) · [LMX adapter: number.lm2:2217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2217) · [tommath.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-677) · [LMX adapter: number.lm2:2217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2217)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_3643562065c28013"></a>
@@ -3544,7 +3544,7 @@ MP_DEPRECATED ( mp_prime_is_prime ) mp_err mp_prime_is_divisible ( const mp_int 
 
 Source: [tommath.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-651) · [LMX description: base_libtommath.lmx:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-169) · [tommath.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-652) · [LMX description: base_libtommath.lmx:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-169)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_641289b3554a64c4"></a>
@@ -3585,7 +3585,7 @@ Sets result to 1 if probably prime, 0 otherwise
 
 Source: [tommath.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-679) · [LMX adapter: number.lm2:1820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1820) · [tommath.h:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-693) · [LMX adapter: number.lm2:1820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1820)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_016e56216d0bc901"></a>
@@ -3631,7 +3631,7 @@ very much lower.
 
 Source: [bn_mp_prime_miller_rabin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_miller_rabin.c&lang=en#line-6) · [tommath.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-659) · [LMX adapter: number.lm2:2057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2057) · [tommath.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-662) · [LMX adapter: number.lm2:2057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2057)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_1b4d6b38da939111"></a>
@@ -3672,7 +3672,7 @@ bbs_style = 1 means the prime must be congruent to 3 mod 4
 
 Source: [bn_mp_prime_next_prime.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_next_prime.c&lang=en#line-6) · [tommath.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-695) · [LMX adapter: number.lm2:2570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2570) · [tommath.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-700) · [LMX adapter: number.lm2:2570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2570)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_b86a2b9115a978ef"></a>
@@ -3719,7 +3719,7 @@ returns # of RM trials required for a given bit size
 
 Source: [bn_mp_prime_rabin_miller_trials.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_rabin_miller_trials.c&lang=en#line-31) · [tommath.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-664) · [LMX adapter: number.lm2:1740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1740) · [tommath.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-667) · [LMX adapter: number.lm2:1740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1740)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_0946b56af6bba175"></a>
@@ -3752,7 +3752,7 @@ number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
 
 Source: [tommath.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-728) · [LMX adapter: number.lm2:2584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2584)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_0363f1f66d54e477"></a>
@@ -3798,7 +3798,7 @@ so it can be NULL
 
 Source: [tommath.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-713) · [LMX description: base_libtommath.lmx:176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-176) · [tommath.h:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-726) · [LMX description: base_libtommath.lmx:176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-176)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_97f5ed29ae1080d9"></a>
@@ -3831,7 +3831,7 @@ number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
 
 Source: [tommath.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-669) · [LMX adapter: number.lm2:2230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2230) · [tommath.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-672) · [LMX adapter: number.lm2:2230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2230)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_ec510dbc03221436"></a>
@@ -3865,7 +3865,7 @@ number\bigint\libtommath\radix_size(input_a input_radix input_size)
 
 Source: [bn_mp_radix_size.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_radix_size.c&lang=en#line-6) · [tommath.h:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-756) · [LMX adapter: number.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1805)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_3214e93c519f4119"></a>
@@ -3898,7 +3898,7 @@ number\bigint\libtommath\rand(input_a input_digits)
 
 Source: [tommath.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-425) · [LMX adapter: number.lm2:2463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2463) · [tommath.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-426) · [LMX adapter: number.lm2:2463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2463)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_5b82b6295ee2ce15"></a>
@@ -3924,7 +3924,7 @@ MP_DEPRECATED ( mp_rand ) mp_err mp_rand_digit ( mp_digit * r ) MP_WUR
 
 Source: [tommath.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-427) · [LMX description: base_libtommath.lmx:180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-180) · [tommath.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-428) · [LMX description: base_libtommath.lmx:180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-180)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_12ca1caf1f2a83a0"></a>
@@ -3967,7 +3967,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 Source: [tommath.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-429) · [LMX adapter: number.lm2:2860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2860) · [tommath.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-430) · [LMX adapter: number.lm2:2860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2860)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_1d401281a99d3c40"></a>
@@ -4001,7 +4001,7 @@ number\bigint\libtommath\read_radix(input_a input_str input_radix)
 
 Source: [bn_mp_read_radix.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_read_radix.c&lang=en#line-8) · [tommath.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-752) · [LMX adapter: number.lm2:2413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2413)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_a9c9a7811d664895"></a>
@@ -4027,7 +4027,7 @@ MP_DEPRECATED ( mp_from_sbin ) mp_err mp_read_signed_bin ( mp_int * a , const un
 
 Source: [tommath.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-740) · [LMX description: base_libtommath.lmx:186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-186)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_a9efc5ed0670483a"></a>
@@ -4053,7 +4053,7 @@ MP_DEPRECATED ( mp_from_ubin ) mp_err mp_read_unsigned_bin ( mp_int * a , const 
 
 Source: [tommath.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-735) · [LMX description: base_libtommath.lmx:187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-187)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_5e685ac402914bfd"></a>
@@ -4099,7 +4099,7 @@ From HAC pp.604 Algorithm 14.42
 
 Source: [bn_mp_reduce.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce.c&lang=en#line-6) · [tommath.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-590) · [LMX adapter: number.lm2:2743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2743) · [tommath.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-595) · [LMX adapter: number.lm2:2743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2743)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d8f07865e7540aba"></a>
@@ -4140,7 +4140,7 @@ reduces a modulo n where n is of the form 2**p - d
 
 Source: [bn_mp_reduce_2k.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k.c&lang=en#line-6) · [tommath.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-623) · [LMX adapter: number.lm2:2687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2687) · [tommath.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-624) · [LMX adapter: number.lm2:2687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2687)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_a7c481b0834a2316"></a>
@@ -4183,7 +4183,7 @@ than a single digit.
 
 Source: [bn_mp_reduce_2k_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_l.c&lang=en#line-6) · [tommath.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-632) · [LMX adapter: number.lm2:2730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2730) · [tommath.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-633) · [LMX adapter: number.lm2:2730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2730)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_6feb6fffda545ecc"></a>
@@ -4223,7 +4223,7 @@ determines the setup value
 
 Source: [bn_mp_reduce_2k_setup.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_setup.c&lang=en#line-6) · [tommath.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-620) · [LMX adapter: number.lm2:2255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2255) · [tommath.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-621) · [LMX adapter: number.lm2:2255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2255)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_2870094ed61a8b14"></a>
@@ -4263,7 +4263,7 @@ determines the setup value
 
 Source: [bn_mp_reduce_2k_setup_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_setup_l.c&lang=en#line-6) · [tommath.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-629) · [LMX adapter: number.lm2:2348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2348) · [tommath.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-630) · [LMX adapter: number.lm2:2348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2348)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_f6114f046903487d"></a>
@@ -4302,7 +4302,7 @@ determines if mp_reduce_2k can be used
 
 Source: [bn_mp_reduce_is_2k.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_is_2k.c&lang=en#line-6) · [tommath.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-617) · [LMX adapter: number.lm2:2927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2927) · [tommath.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-618) · [LMX adapter: number.lm2:2927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2927)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_ddf698368aa81c27"></a>
@@ -4341,7 +4341,7 @@ determines if reduce_2k_l can be used
 
 Source: [bn_mp_reduce_is_2k_l.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_is_2k_l.c&lang=en#line-6) · [tommath.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-626) · [LMX adapter: number.lm2:2927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2927) · [tommath.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-627) · [LMX adapter: number.lm2:2927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2927)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_cb1c0ff43043e897"></a>
@@ -4382,7 +4382,7 @@ For a given modulus "b" it calulates the value required in "a"
 
 Source: [bn_mp_reduce_setup.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_setup.c&lang=en#line-6) · [tommath.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-587) · [LMX adapter: number.lm2:2659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2659) · [tommath.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-588) · [LMX adapter: number.lm2:2659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2659)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_30716cd3a5c41069"></a>
@@ -4432,7 +4432,7 @@ each step involves a fair bit.
 
 Source: [bn_mp_root_n.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_root_n.c&lang=en#line-6) · [tommath.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-563) · [LMX adapter: number.lm2:1837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1837) · [tommath.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-567) · [LMX adapter: number.lm2:1837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1837)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_0b572148d32896ad"></a>
@@ -4458,7 +4458,7 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_root_u32 ( const mp_int * a , uint32_t b ,
 
 Source: [tommath.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-568) · [LMX description: base_libtommath.lmx:197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-197)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_ec89ea52dda71902"></a>
@@ -4496,7 +4496,7 @@ shift right a certain amount of digits
 
 Source: [bn_mp_rshd.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_rshd.c&lang=en#line-6) · [tommath.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-393) · [LMX adapter: number.lm2:2514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2514) · [tommath.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-394) · [LMX adapter: number.lm2:2514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2514)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_64f7b3ffed7be063"></a>
@@ -4540,7 +4540,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 Source: [bn_mp_sbin_size.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sbin_size.c&lang=en#line-6) · [tommath.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-748) · [LMX adapter: number.lm2:2960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2960)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_23260085fb192654"></a>
@@ -4578,7 +4578,7 @@ set to a digit
 
 Source: [bn_mp_set.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set.c&lang=en#line-6) · [tommath.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-350) · [LMX adapter: number.lm2:2647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2647) · [tommath.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-351) · [LMX adapter: number.lm2:2647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2647)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d97b97682247eeac"></a>
@@ -4609,7 +4609,7 @@ number\bigint\libtommath\set_double(input_a input_b)
 
 Source: [tommath.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-302) · [LMX adapter: number.lm2:2451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2451)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_ba41119b5e7d809f"></a>
@@ -4638,7 +4638,7 @@ number\bigint\libtommath\set_i32(input_a input_b)
 
 Source: [tommath.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-306) · [LMX adapter: number.lm2:2537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2537)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_72d23b83bfefec63"></a>
@@ -4667,7 +4667,7 @@ number\bigint\libtommath\set_i64(input_a input_b)
 
 Source: [tommath.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-316) · [LMX adapter: number.lm2:2559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2559)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_5144b5e315e767c4"></a>
@@ -4692,7 +4692,7 @@ MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_int ( mp_int * a , unsigned long b )
 
 Source: [tommath.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-358) · [LMX description: base_libtommath.lmx:204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-204)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_4c4b5eaab6bdf421"></a>
@@ -4721,7 +4721,7 @@ number\bigint\libtommath\set_l(input_a input_b)
 
 Source: [tommath.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-332) · [LMX adapter: number.lm2:2624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2624)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_fca3e4b3bec760a3"></a>
@@ -4746,7 +4746,7 @@ MP_DEPRECATED ( mp_set_i64 ) void mp_set_ll ( mp_int * a , long long b )
 
 Source: [tommath.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-342) · [LMX description: base_libtommath.lmx:206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-206)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_fe203695bb62caa7"></a>
@@ -4771,7 +4771,7 @@ MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_long ( mp_int * a , unsigned long b )
 
 Source: [tommath.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-359) · [LMX description: base_libtommath.lmx:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-207)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_cfef607d4d87abd1"></a>
@@ -4796,7 +4796,7 @@ MP_DEPRECATED ( mp_set_ull ) mp_err mp_set_long_long ( mp_int * a , unsigned lon
 
 Source: [tommath.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-360) · [LMX description: base_libtommath.lmx:208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-208)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_29c46e11ec87e5ad"></a>
@@ -4827,7 +4827,7 @@ number\bigint\libtommath\set_u32(input_a input_b)
 
 Source: [tommath.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-309) · [LMX adapter: number.lm2:2791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2791) · [tommath.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-311) · [LMX adapter: number.lm2:2791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2791)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_1cb43a1015d00d1c"></a>
@@ -4858,7 +4858,7 @@ number\bigint\libtommath\set_u64(input_a input_b)
 
 Source: [tommath.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-319) · [LMX adapter: number.lm2:2814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2814) · [tommath.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-321) · [LMX adapter: number.lm2:2814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2814)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_a775c3d9381ff682"></a>
@@ -4889,7 +4889,7 @@ number\bigint\libtommath\set_ul(input_a input_b)
 
 Source: [tommath.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-335) · [LMX adapter: number.lm2:2837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2837) · [tommath.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-337) · [LMX adapter: number.lm2:2837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2837)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_65d0c1ad7749ee64"></a>
@@ -4916,7 +4916,7 @@ MP_DEPRECATED ( mp_set_u64 ) void mp_set_ull ( mp_int * a , unsigned long long b
 
 Source: [tommath.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-345) · [LMX description: base_libtommath.lmx:212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-212) · [tommath.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-347) · [LMX description: base_libtommath.lmx:212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-212)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_f818a2efc282cd70"></a>
@@ -4955,7 +4955,7 @@ shrink a bignum
 
 Source: [bn_mp_shrink.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_shrink.c&lang=en#line-6) · [tommath.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-282) · [LMX adapter: number.lm2:3023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3023) · [tommath.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-283) · [LMX adapter: number.lm2:3023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3023)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_4947d9db285bfb16"></a>
@@ -4979,7 +4979,7 @@ MP_DEPRECATED ( mp_sbin_size ) int mp_signed_bin_size ( const mp_int * a ) MP_WU
 
 Source: [tommath.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-739) · [LMX description: base_libtommath.lmx:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-214)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_ef0347ba0b973f26"></a>
@@ -5013,7 +5013,7 @@ number\bigint\libtommath\signed_rsh(input_a input_b input_c)
 
 Source: [bn_mp_signed_rsh.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_signed_rsh.c&lang=en#line-6) · [tommath.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-467) · [LMX adapter: number.lm2:1837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1837)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_29d19bbe125cfcf4"></a>
@@ -5053,7 +5053,7 @@ computes b = a*a
 
 Source: [bn_mp_sqr.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqr.c&lang=en#line-6) · [tommath.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-492) · [LMX adapter: number.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2294) · [tommath.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-493) · [LMX adapter: number.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2294)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_0f563d79693cd2c7"></a>
@@ -5087,7 +5087,7 @@ number\bigint\libtommath\sqrmod(input_a input_b input_c)
 
 Source: [bn_mp_sqrmod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrmod.c&lang=en#line-6) · [tommath.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-538) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079) · [tommath.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-539) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_3961f3d228006c26"></a>
@@ -5127,7 +5127,7 @@ this function is less generic than mp_n_root, simpler and faster
 
 Source: [bn_mp_sqrt.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrt.c&lang=en#line-6) · [tommath.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-572) · [LMX adapter: number.lm2:2360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2360) · [tommath.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-573) · [LMX adapter: number.lm2:2360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2360)
 
-**Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_20dde80af74fdca1"></a>
@@ -5170,7 +5170,7 @@ https://gmplib.org/list-archives/gmp-discuss/2013-April/005300.html
 
 Source: [bn_mp_sqrtmod_prime.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrtmod_prime.c&lang=en#line-6) · [tommath.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-575) · [LMX adapter: number.lm2:2172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2172) · [tommath.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-576) · [LMX adapter: number.lm2:2172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2172)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_bd98e352b1f932dd"></a>
@@ -5211,7 +5211,7 @@ high level subtraction (handles signs)
 
 Source: [bn_mp_sub.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sub.c&lang=en#line-6) · [tommath.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-486) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079) · [tommath.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-487) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_7d7b4366cdb86145"></a>
@@ -5252,7 +5252,7 @@ single digit subtraction
 
 Source: [bn_mp_sub_d.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sub_d.c&lang=en#line-6) · [tommath.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-515) · [LMX adapter: number.lm2:1929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1929) · [tommath.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-516) · [LMX adapter: number.lm2:1929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1929)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_4840fb75a07decef"></a>
@@ -5287,7 +5287,7 @@ number\bigint\libtommath\submod(input_a input_b input_c input_d)
 
 Source: [bn_mp_submod.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_submod.c&lang=en#line-6) · [tommath.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-532) · [LMX adapter: number.lm2:2010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2010) · [tommath.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-533) · [LMX adapter: number.lm2:2010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2010)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_2b330026a0a322c8"></a>
@@ -5315,7 +5315,7 @@ MP_DEPRECATED ( mp_and ) mp_err mp_tc_and ( const mp_int * a , const mp_int * b 
 
 Source: [tommath.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-458) · [LMX description: base_libtommath.lmx:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-223) · [tommath.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-459) · [LMX description: base_libtommath.lmx:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-223)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_29a3ec7f5530c3d9"></a>
@@ -5343,7 +5343,7 @@ MP_DEPRECATED ( mp_signed_rsh ) mp_err mp_tc_div_2d ( const mp_int * a , int b ,
 
 Source: [tommath.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-465) · [LMX description: base_libtommath.lmx:224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-224) · [tommath.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-466) · [LMX description: base_libtommath.lmx:224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-224)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_9b41d7077a18fb99"></a>
@@ -5371,7 +5371,7 @@ MP_DEPRECATED ( mp_or ) mp_err mp_tc_or ( const mp_int * a , const mp_int * b , 
 
 Source: [tommath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-454) · [LMX description: base_libtommath.lmx:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-225) · [tommath.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-455) · [LMX description: base_libtommath.lmx:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-225)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_daec448a93946ab0"></a>
@@ -5399,7 +5399,7 @@ MP_DEPRECATED ( mp_xor ) mp_err mp_tc_xor ( const mp_int * a , const mp_int * b 
 
 Source: [tommath.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-450) · [LMX description: base_libtommath.lmx:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-226) · [tommath.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-451) · [LMX description: base_libtommath.lmx:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-226)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_5692dd8af0803e2d"></a>
@@ -5443,7 +5443,7 @@ written, including the '\0', in "written".
 
 Source: [bn_mp_to_radix.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_radix.c&lang=en#line-6) · [tommath.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-755) · [LMX adapter: number.lm2:1977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1977)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_2cdda95ed214c5bb"></a>
@@ -5478,7 +5478,7 @@ number\bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
 
 Source: [bn_mp_to_sbin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_sbin.c&lang=en#line-6) · [tommath.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-750) · [LMX adapter: number.lm2:2373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2373)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_73221b50acdfd89c"></a>
@@ -5503,7 +5503,7 @@ MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin ( const mp_int * a , unsign
 
 Source: [tommath.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-741) · [LMX description: base_libtommath.lmx:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-233)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_129283116da75af2"></a>
@@ -5529,7 +5529,7 @@ MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin_n ( const mp_int * a , unsi
 
 Source: [tommath.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-742) · [LMX description: base_libtommath.lmx:234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-234)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_1bfed8adc91a5f78"></a>
@@ -5564,7 +5564,7 @@ number\bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
 
 Source: [bn_mp_to_ubin.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_ubin.c&lang=en#line-6) · [tommath.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-746) · [LMX adapter: number.lm2:2373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2373)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_dadc010eca5339ea"></a>
@@ -5589,7 +5589,7 @@ MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin ( const mp_int * a , unsi
 
 Source: [tommath.h:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-736) · [LMX description: base_libtommath.lmx:236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-236)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_0ffb1d8448bd98fb"></a>
@@ -5615,7 +5615,7 @@ MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin_n ( const mp_int * a , un
 
 Source: [tommath.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-737) · [LMX description: base_libtommath.lmx:237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-237)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c63dea798718a2c4"></a>
@@ -5641,7 +5641,7 @@ MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix ( const mp_int * a , char * str 
 
 Source: [tommath.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-753) · [LMX description: base_libtommath.lmx:243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-243)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_cae0ffc1e379c7a2"></a>
@@ -5668,7 +5668,7 @@ MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix_n ( const mp_int * a , char * st
 
 Source: [tommath.h:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-754) · [LMX description: base_libtommath.lmx:244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-244)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_626bb659695a1e30"></a>
@@ -5700,7 +5700,7 @@ number\bigint\libtommath\ubin_size(input_a)
 
 Source: [bn_mp_ubin_size.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_ubin_size.c&lang=en#line-6) · [tommath.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-744) · [LMX adapter: number.lm2:2960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2960)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_ea42969b9745009f"></a>
@@ -5746,7 +5746,7 @@ see http://gmplib.org/manual/Integer-Import-and-Export.html
 
 Source: [bn_mp_unpack.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_unpack.c&lang=en#line-6) · [tommath.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-382) · [LMX adapter: number.lm2:2757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2757) · [tommath.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-383) · [LMX adapter: number.lm2:2757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2757)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_191d70292c07264e"></a>
@@ -5770,7 +5770,7 @@ MP_DEPRECATED ( mp_ubin_size ) int mp_unsigned_bin_size ( const mp_int * a ) MP_
 
 Source: [tommath.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-734) · [LMX description: base_libtommath.lmx:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_libtommath.lmx&lang=en#line-248)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_2a44efa7e77c9700"></a>
@@ -5804,7 +5804,7 @@ number\bigint\libtommath\xor(input_a input_b input_c)
 
 Source: [bn_mp_xor.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_xor.c&lang=en#line-6) · [tommath.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-452) · [LMX adapter: number.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2079)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_16fed40bb227fa14"></a>
@@ -5834,4 +5834,4 @@ number\bigint\libtommath\zero(input_a)
 
 Source: [bn_mp_zero.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_zero.c&lang=en#line-6) · [tommath.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-297) · [LMX adapter: number.lm2:3051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3051) · [tommath.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath.h&lang=en#line-298) · [LMX adapter: number.lm2:3051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3051)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)

@@ -66,7 +66,7 @@ net\cute_net\cn_client_connect(input_client input_connect_token)
 
 Источник: [cute_net.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-350) · [Адаптер LMX: net.lm2:3722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3722) · [cute_net.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-357) · [Адаптер LMX: net.lm2:3722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3722)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_87d759b3f449d254"></a>
@@ -99,7 +99,7 @@ net\cute_net\cn_client_create(input_port input_application_id input_use_ipv6 inp
 
 Источник: [cute_net.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-340) · [Адаптер LMX: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003) · [cute_net.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-342) · [Адаптер LMX: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003) · [cute_net.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-341) · [Адаптер LMX: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003) · [cute_net.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-344) · [Адаптер LMX: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003) · [cute_net.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-346) · [Адаптер LMX: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_b56355158bb3c14e"></a>
@@ -127,7 +127,7 @@ net\cute_net\cn_client_destroy(input_client)
 
 Источник: [cute_net.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-348) · [Адаптер LMX: net.lm2:4106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4106)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_4ef42a1202e7ae3b"></a>
@@ -155,7 +155,7 @@ net\cute_net\cn_client_disconnect(input_client)
 
 Источник: [cute_net.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-358) · [Адаптер LMX: net.lm2:4106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4106)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_74d57b9c65513642"></a>
@@ -187,7 +187,7 @@ net\cute_net\cn_client_enable_network_simulator(input_client input_latency input
 
 Источник: [cute_net.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-415) · [Адаптер LMX: net.lm2:3760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3760)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_86b66e8032b77b4d"></a>
@@ -216,7 +216,7 @@ net\cute_net\cn_client_free_packet(input_client input_packet)
 
 Источник: [cute_net.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-370) · [Адаптер LMX: net.lm2:3792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3792)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_1b1863732546e743"></a>
@@ -246,7 +246,7 @@ net\cute_net\cn_client_get_incoming_kbps_estimate(input_client)
 
 Источник: [cute_net.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-418) · [Адаптер LMX: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_68112a86a001af33"></a>
@@ -276,7 +276,7 @@ net\cute_net\cn_client_get_outgoing_kbps_estimate(input_client)
 
 Источник: [cute_net.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-419) · [Адаптер LMX: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_35b2ed3e009c996c"></a>
@@ -306,7 +306,7 @@ net\cute_net\cn_client_get_packet_loss_estimate(input_client)
 
 Источник: [cute_net.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-416) · [Адаптер LMX: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_cf0e91312d94f8e9"></a>
@@ -336,7 +336,7 @@ net\cute_net\cn_client_get_rtt_estimate(input_client)
 
 Источник: [cute_net.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-417) · [Адаптер LMX: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_15e1535b21b03be7"></a>
@@ -371,7 +371,7 @@ net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was
 
 Источник: [cute_net.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-365) · [Адаптер LMX: net.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3804) · [cute_net.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-369) · [Адаптер LMX: net.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3804)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_afdd0f2a9111ebd6"></a>
@@ -419,7 +419,7 @@ net\cute_net\cn_client_send(input_client input_packet input_size input_send_reli
 
 Источник: [cute_net.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-372) · [Адаптер LMX: net.lm2:3740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3740) · [cute_net.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-397) · [Адаптер LMX: net.lm2:3740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3740)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_7198be6c17b22e60"></a>
@@ -449,7 +449,7 @@ net\cute_net\cn_client_state_get(input_client)
 
 Источник: [cute_net.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-413) · [Адаптер LMX: net.lm2:4136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4136)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_e9cea56344ef5cc6"></a>
@@ -479,7 +479,7 @@ net\cute_net\cn_client_state_string(input_state)
 
 Источник: [cute_net.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-414) · [Адаптер LMX: net.lm2:3645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3645)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_d0044db4a141c00b"></a>
@@ -511,7 +511,7 @@ net\cute_net\cn_client_update(input_client input_dt input_current_time)
 
 Источник: [cute_net.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-360) · [Адаптер LMX: net.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3776) · [cute_net.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-363) · [Адаптер LMX: net.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3776)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_fcfea6b32cc1ad85"></a>
@@ -537,7 +537,7 @@ cn_crypto_key_t cn_crypto_generate_key ( )
 
 Источник: [cute_net.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-287) · [Описание LMX: bundles_extra_cute_net.lmx:180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_net.lmx&lang=ru#line-180) · [cute_net.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-290) · [Описание LMX: bundles_extra_cute_net.lmx:180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_net.lmx&lang=ru#line-180)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_289e8abe792de50c"></a>
@@ -581,7 +581,7 @@ if: hasItem
 
 Источник: [cute_net.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-292) · [Адаптер LMX: net.lm2:3710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3710) · [cute_net.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-295) · [Адаптер LMX: net.lm2:3710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3710)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_5fd95a1d11d639ca"></a>
@@ -612,7 +612,7 @@ net\cute_net\cn_crypto_sign_keygen(input_public_key input_secret_key)
 
 Источник: [cute_net.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-297) · [Адаптер LMX: net.lm2:3823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3823) · [cute_net.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-300) · [Адаптер LMX: net.lm2:3823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3823)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_250538f5fde876c0"></a>
@@ -643,7 +643,7 @@ net\cute_net\cn_endpoint_equals(input_a input_b)
 
 Источник: [cute_net.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-279) · [Адаптер LMX: net.lm2:3655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3655)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_6d407134d422aa73"></a>
@@ -674,7 +674,7 @@ net\cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
 
 Источник: [cute_net.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-277) · [Адаптер LMX: net.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3836)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 <a id="scenario-more_systems_cute_endpoint"></a>
 **Разобрать адрес узла и сравнить конечные точки**
@@ -732,7 +732,7 @@ net\cute_net\cn_endpoint_to_string(input_endpoint input_buffer input_buffer_size
 
 Источник: [cute_net.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-278) · [Адаптер LMX: net.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3697)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_819d63a9f80afa8d"></a>
@@ -762,7 +762,7 @@ net\cute_net\cn_error_failure(input_details)
 
 Источник: [cute_net.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-576) · [Адаптер LMX: net.lm2:3687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3687)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_06b89b8b3690784a"></a>
@@ -790,7 +790,7 @@ net\cute_net\cn_error_success()
 
 Источник: [cute_net.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-577) · [Адаптер LMX: net.lm2:4060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4060)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_93ec65605d376fc0"></a>
@@ -842,7 +842,7 @@ token подключения защищен примитивом AEAD (https://e
 
 Источник: [cute_net.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-302) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-318) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-329) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-330) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-319) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-331) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-322) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-321) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-326) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-327) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-324) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-333) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-334) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-332) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_53e1bb4634ea748a"></a>
@@ -872,7 +872,7 @@ net\cute_net\cn_is_error(input_result)
 
 Источник: [cute_net.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-575) · [Адаптер LMX: net.lm2:3666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3666)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_0550ec2dc5571007"></a>
@@ -900,7 +900,7 @@ net\cute_net\cn_server_config_defaults()
 
 Источник: [cute_net.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-446) · [Адаптер LMX: net.lm2:4068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4068)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_5afffcee93b17b95"></a>
@@ -930,7 +930,7 @@ net\cute_net\cn_server_create(input_config)
 
 Источник: [cute_net.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-457) · [Адаптер LMX: net.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3676)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_8f6a5eb711991e9f"></a>
@@ -958,7 +958,7 @@ net\cute_net\cn_server_destroy(input_server)
 
 Источник: [cute_net.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-458) · [Адаптер LMX: net.lm2:4122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4122)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_43dae543cc2f087d"></a>
@@ -988,7 +988,7 @@ net\cute_net\cn_server_disconnect_client(input_server input_client_index input_n
 
 Источник: [cute_net.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-510) · [Адаптер LMX: net.lm2:3962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3962)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_812d61668d1143ec"></a>
@@ -1020,7 +1020,7 @@ net\cute_net\cn_server_enable_network_simulator(input_server input_latency input
 
 Источник: [cute_net.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-557) · [Адаптер LMX: net.lm2:3892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3892)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_a3b96de2a6b48baf"></a>
@@ -1050,7 +1050,7 @@ net\cute_net\cn_server_free_packet(input_server input_client_index input_data)
 
 Источник: [cute_net.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-507) · [Адаптер LMX: net.lm2:3975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3975)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_9b1f695c0e60fe5a"></a>
@@ -1081,7 +1081,7 @@ net\cute_net\cn_server_get_incoming_kbps_estimate(input_server input_client_inde
 
 Источник: [cute_net.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-560) · [Адаптер LMX: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_33c9fc421c204c25"></a>
@@ -1112,7 +1112,7 @@ net\cute_net\cn_server_get_outgoing_kbps_estimate(input_server input_client_inde
 
 Источник: [cute_net.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-561) · [Адаптер LMX: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_bd9073eaade9ba85"></a>
@@ -1143,7 +1143,7 @@ net\cute_net\cn_server_get_packet_loss_estimate(input_server input_client_index)
 
 Источник: [cute_net.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-558) · [Адаптер LMX: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_5ff53d56cff5b272"></a>
@@ -1174,7 +1174,7 @@ net\cute_net\cn_server_get_rtt_estimate(input_server input_client_index)
 
 Источник: [cute_net.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-559) · [Адаптер LMX: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_8a777f03aeffb190"></a>
@@ -1219,7 +1219,7 @@ if: flag
 
 Источник: [cute_net.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-538) · [Адаптер LMX: net.lm2:3950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3950)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_8d16859e2d296079"></a>
@@ -1266,7 +1266,7 @@ if: flag
 
 Источник: [cute_net.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-502) · [Адаптер LMX: net.lm2:3988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3988) · [cute_net.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-506) · [Адаптер LMX: net.lm2:3988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3988)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 
 <a id="method-capi_7ada3ae9978b32df"></a>
@@ -1315,7 +1315,7 @@ net\cute_net\cn_server_send(input_server input_packet input_size input_client_in
 
 Источник: [cute_net.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-512) · [Адаптер LMX: net.lm2:3872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3872) · [cute_net.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-537) · [Адаптер LMX: net.lm2:3872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3872)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_5f50bd2ed16fd54f"></a>
@@ -1357,7 +1357,7 @@ net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
 
 Источник: [cute_net.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-540) · [Адаптер LMX: net.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3860) · [cute_net.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-555) · [Адаптер LMX: net.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3860)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_ea836941380d6452"></a>
@@ -1397,7 +1397,7 @@ net\cute_net\cn_server_start(input_server input_address_and_port)
 
 Источник: [cute_net.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-460) · [Адаптер LMX: net.lm2:3848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3848) · [cute_net.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-466) · [Адаптер LMX: net.lm2:3848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3848)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_7a97c4baaa8f5669"></a>
@@ -1425,7 +1425,7 @@ net\cute_net\cn_server_stop(input_server)
 
 Источник: [cute_net.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-467) · [Адаптер LMX: net.lm2:4122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4122)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 
 <a id="method-capi_f24880ae276fdf53"></a>
@@ -1455,4 +1455,4 @@ net\cute_net\cn_server_update(input_server input_dt input_current_time)
 
 Источник: [cute_net.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-509) · [Адаптер LMX: net.lm2:3907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3907)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: UDP](https://ru.wikipedia.org/wiki/UDP) · [Репозиторий: cute_net](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)

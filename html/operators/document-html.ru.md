@@ -61,7 +61,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8393bec132e885e2).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_8393bec132e885e2"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L61940)
 
@@ -88,7 +90,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5c226153d6de3468).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_5c226153d6de3468"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62257)
 
@@ -115,7 +119,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d8af7ab2f6a3d1dd).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d8af7ab2f6a3d1dd"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L62732)
 
@@ -140,7 +146,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b9a749a3cfdd86f8).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_b9a749a3cfdd86f8"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L62200)
 
@@ -169,7 +177,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_54666ed822a6148a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_54666ed822a6148a"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L62208)
 
@@ -205,7 +215,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fc747a640127d44a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_fc747a640127d44a"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62738)
 
@@ -223,7 +235,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ad7ae0db4d717ae).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_9ad7ae0db4d717ae"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62616)
 
@@ -256,7 +270,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9d8fb9ada012a8a9).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_9d8fb9ada012a8a9"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L62119)
 
@@ -288,7 +304,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_59fef8f394eab9e5).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_59fef8f394eab9e5"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L61653)
 
@@ -308,7 +326,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_86a323297ca71ae4).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: parser.h:67 (libhubbub: hubbub_parser_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-67) · [Адаптер LMX: document.lm2:61641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61641)
+  <a id="reading-method-capi_86a323297ca71ae4"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L61727)
 
@@ -343,7 +363,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_8d1840bcbefef2a3).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: parser.h:70 (libhubbub: hubbub_parser_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-70) · [Адаптер LMX: document.lm2:61713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61713)
+  <a id="reading-method-capi_8d1840bcbefef2a3"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L61708)
 
@@ -363,7 +385,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_e2784a553a9c62f1).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: parser.h:102 (libhubbub: hubbub_parser_read_charset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-102) · [Адаптер LMX: document.lm2:61699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61699)
+  <a id="reading-method-capi_e2784a553a9c62f1"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L61694)
 
@@ -383,7 +407,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_53e6c2b008cdd53d).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: parser.h:73 (libhubbub: hubbub_parser_setopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-73) · [Адаптер LMX: document.lm2:61683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61683)
+  <a id="reading-method-capi_53e6c2b008cdd53d"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 ### Разбор документа и порций
 
@@ -418,7 +444,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_11f1ae941b26a5e2).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_11f1ae941b26a5e2"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62547)
 
@@ -445,7 +473,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed04e8707b462b55).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_ed04e8707b462b55"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L62528)
 
@@ -474,7 +504,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb909daa38e0818c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_bb909daa38e0818c"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L62488)
 
@@ -501,7 +533,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1b903145c34b1de2).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_1b903145c34b1de2"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L62570)
 
@@ -528,7 +562,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_31f4aada4be6f0d2).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_31f4aada4be6f0d2"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L62509)
 
@@ -555,7 +591,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e8940987c859ecda).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_e8940987c859ecda"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L62186)
 
@@ -589,7 +627,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_672df058f269aa56).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_672df058f269aa56"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62133)
 
@@ -618,7 +658,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_81286061657f6dc4).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_81286061657f6dc4"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L62723)
 
@@ -638,7 +680,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ad5b75884791da72).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_ad5b75884791da72"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L62711)
 
@@ -663,7 +707,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1dd78901faf0e1aa).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_1dd78901faf0e1aa"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L61878)
 
@@ -695,7 +741,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_63fb2f2c9da20a24).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_63fb2f2c9da20a24"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L62150)
 
@@ -722,7 +770,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_87eccb35e77d2c9f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_87eccb35e77d2c9f"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L62025)
 
@@ -751,7 +801,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3bd21c478838235).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c3bd21c478838235"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L61906)
 
@@ -778,7 +830,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34acf63c3ecc1941).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_34acf63c3ecc1941"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L62591)
 
@@ -805,7 +859,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e7a3144acdb46a0d).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_e7a3144acdb46a0d"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L61960)
 
@@ -832,7 +888,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8de8fd71e53ca73c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_8de8fd71e53ca73c"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L62169)
 
@@ -859,7 +917,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4bb4b6c3b7f9c1d9).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_4bb4b6c3b7f9c1d9"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L61925)
 
@@ -886,7 +946,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a7c7622ba7fcaac8).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_a7c7622ba7fcaac8"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L61720)
 
@@ -906,7 +968,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_4cd886a8d69706ad).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: parser.h:99 (libhubbub: hubbub_parser_completed)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:61713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61713)
+  <a id="reading-method-capi_4cd886a8d69706ad"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L61669)
 
@@ -939,7 +1003,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_08a5921e4bfab31c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: parser.h:96 (libhubbub: hubbub_parser_insert_chunk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-96) · [Адаптер LMX: document.lm2:61658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61658)
+  <a id="reading-method-capi_08a5921e4bfab31c"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L61678)
 
@@ -966,7 +1032,9 @@ HTML разбирают целиком или порциями через кон
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_23415260c32947c8).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: parser.h:79 (libhubbub: hubbub_parser_parse_chunk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-79) · [Адаптер LMX: document.lm2:61658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61658)
+  <a id="reading-method-capi_23415260c32947c8"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
   <a id="scenario-more_data_hubbub_chunks"></a>
   **Разобрать HTML-сущность на границе частей**
@@ -1046,7 +1114,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d290060082c8b3e9).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d290060082c8b3e9"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L62347)
 
@@ -1073,7 +1143,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f853e8ad985646c8).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_f853e8ad985646c8"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L62086)
 
@@ -1089,7 +1161,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f28a22cf311da822).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_f28a22cf311da822"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L62629)
 
@@ -1105,7 +1179,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b25acf0a3821f4ab).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_b25acf0a3821f4ab"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L62299)
 
@@ -1133,7 +1209,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0c524fcd50efe970).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_0c524fcd50efe970"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L62679)
 
@@ -1162,7 +1240,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_16d58fa24bc5d4dd).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_16d58fa24bc5d4dd"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L62762)
 
@@ -1203,7 +1283,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2e79d9d41fda12bb).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_2e79d9d41fda12bb"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L61890)
 
@@ -1230,7 +1312,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4468d0dba82a2fb5).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_4468d0dba82a2fb5"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L62606)
 
@@ -1255,7 +1339,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_051ff4681a148e3e).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_051ff4681a148e3e"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L62394)
 
@@ -1282,7 +1368,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_db9c43b7f028951b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_db9c43b7f028951b"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L62668)
 
@@ -1309,7 +1397,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c0b2f5e39c4f7b3b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c0b2f5e39c4f7b3b"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L62407)
 
@@ -1325,7 +1415,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5eb083bf48cb1e56).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_5eb083bf48cb1e56"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L62701)
 
@@ -1341,7 +1433,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eb45d178916ffdae).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_eb45d178916ffdae"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L62221)
 
@@ -1357,7 +1451,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e1b998525c62ee99).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_e1b998525c62ee99"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L62690)
 
@@ -1384,7 +1480,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34f49b53634b8f84).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_34f49b53634b8f84"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L62277)
 
@@ -1412,7 +1510,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5c11e7de2ea85a2a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_5c11e7de2ea85a2a"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 <a id="purpose-serialization"></a>
 ## Вывод HTML
@@ -1438,7 +1538,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c731cf166741cf73).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c731cf166741cf73"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62421)
 
@@ -1454,7 +1556,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efccc1b94bd67996).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_efccc1b94bd67996"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L62039)
 
@@ -1486,7 +1590,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3a5bf4c89e476eb2).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_3a5bf4c89e476eb2"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L62362)
 
@@ -1504,7 +1610,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_32961f78c865db65).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_32961f78c865db65"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L62379)
 
@@ -1529,7 +1637,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12cfd49e6d4a9b15).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_12cfd49e6d4a9b15"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L62315)
 
@@ -1549,7 +1659,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3af4115cfda5bbee).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_3af4115cfda5bbee"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L62054)
 
@@ -1567,7 +1679,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_14ee6c5bfc4105f4).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_14ee6c5bfc4105f4"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62072)
 
@@ -1583,7 +1697,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3d54f6a39afe1df).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c3d54f6a39afe1df"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L62471)
 
@@ -1599,7 +1715,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bca5c497b46a5686).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_bca5c497b46a5686"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L62453)
 
@@ -1615,7 +1733,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8b4eb78c9f6bff90).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_8b4eb78c9f6bff90"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L61974)
 
@@ -1658,7 +1778,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed6778065df8e8b0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_ed6778065df8e8b0"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L61990)
 
@@ -1685,7 +1807,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d0119b3a4c861ae0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d0119b3a4c861ae0"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L62008)
 
@@ -1716,7 +1840,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_59a27fc74244c192).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_59a27fc74244c192"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 <a id="purpose-tree"></a>
 ## Дерево, элементы и свойства
@@ -1749,7 +1875,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3037e19b85c044a6).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_3037e19b85c044a6"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62750)
 
@@ -1788,7 +1916,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_988e44ca2edb0836).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_988e44ca2edb0836"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L62661)
 
@@ -1815,7 +1945,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_30d6fec7ef74dd90).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_30d6fec7ef74dd90"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L62642)
 
@@ -1835,7 +1967,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ae9c41d03439067e).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_ae9c41d03439067e"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L62650)
 
@@ -1855,7 +1989,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_768c5290e505c981).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_768c5290e505c981"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L62330)
 
@@ -1882,7 +2018,9 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1889663e66243c7c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Википедия: Libxml2](https://ru.wikipedia.org/wiki/Libxml2) · [Репозиторий: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_1889663e66243c7c"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\html\hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L61636)
 
@@ -1909,6 +2047,8 @@ FinishParagraph:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_17cca74c4d6d4e21).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: errors.h:35 (libhubbub: hubbub_error_to_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Ferrors.h&lang=ru#line-35) · [Адаптер LMX: document.lm2:61629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61629)
+  <a id="reading-method-capi_17cca74c4d6d4e21"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md)

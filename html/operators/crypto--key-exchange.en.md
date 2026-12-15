@@ -47,7 +47,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_41dcaa3eab80c653).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_41dcaa3eab80c653"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6662)
 
@@ -63,7 +65,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2c67e4ab2f235cfc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_2c67e4ab2f235cfc"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4752)
 
@@ -79,7 +83,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d45aa3c512685a1d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_d45aa3c512685a1d"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4811)
 
@@ -95,7 +101,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3d799db22ce972c0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_3d799db22ce972c0"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4190)
 
@@ -111,7 +119,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_be437771e8fa0d5b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_be437771e8fa0d5b"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4307)
 
@@ -127,7 +137,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_63030973f7b3de83).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_63030973f7b3de83"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8287)
 
@@ -143,7 +155,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e226c1c08335c0cc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_e226c1c08335c0cc"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6667)
 
@@ -159,7 +173,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8a7ec65a5ae04e80).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_8a7ec65a5ae04e80"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6672)
 
@@ -175,7 +191,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8ca7ac853c782db8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_8ca7ac853c782db8"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6677)
 
@@ -191,7 +209,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_aba21e1f9fc78f1e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_aba21e1f9fc78f1e"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3988)
 
@@ -207,7 +227,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1e706948ccd5dcc2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_1e706948ccd5dcc2"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3930)
 
@@ -223,7 +245,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2ff4f378d382be1a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_2ff4f378d382be1a"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4237)
 
@@ -239,7 +263,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2c86433b427f9950).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_2c86433b427f9950"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4476)
 
@@ -255,7 +281,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_03dd7d2e601bd5bb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_03dd7d2e601bd5bb"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6682)
 
@@ -271,7 +299,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_33736fcbab0ae76f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_33736fcbab0ae76f"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_seal`](../../docs/core_catalog/bindings/crypto.lm2#L4059)
 
@@ -287,7 +317,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_659a4df01dede12b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_659a4df01dede12b"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L4570)
 
@@ -303,7 +335,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a43699e8e2c3c758).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_a43699e8e2c3c758"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6687)
 
@@ -319,7 +353,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d43b81ae49224387).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_d43b81ae49224387"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6692)
 
@@ -335,7 +371,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7a05c2d4f2428c4d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_7a05c2d4f2428c4d"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4688)
 
@@ -351,7 +389,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f0918f49e4a3f42c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_f0918f49e4a3f42c"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xchacha20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6697)
 
@@ -367,7 +407,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b9bdc843978416e5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_b9bdc843978416e5"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4204)
 
@@ -383,7 +425,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_80fa07e9c5887cac).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_80fa07e9c5887cac"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4319)
 
@@ -399,7 +443,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2d54e27c6bb58565).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_2d54e27c6bb58565"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3725)
 
@@ -415,7 +461,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3366708b2ccf973a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_3366708b2ccf973a"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6702)
 
@@ -431,7 +479,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_40484ea358fb6f45).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_40484ea358fb6f45"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6708)
 
@@ -461,7 +511,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d6adce4a84795977).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_d6adce4a84795977"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8295)
 
@@ -477,7 +529,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b97195cdce7d0e58).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_b97195cdce7d0e58"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6713)
 
@@ -493,7 +547,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_28b74d98f44e99ff).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_28b74d98f44e99ff"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6718)
 
@@ -509,7 +565,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_90af8c1dcbe8bebd).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_90af8c1dcbe8bebd"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6723)
 
@@ -525,7 +583,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0118b0c7ceb0d399).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_0118b0c7ceb0d399"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L4251)
 
@@ -541,7 +601,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f5b760a9e7fbb651).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_f5b760a9e7fbb651"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4488)
 
@@ -557,7 +619,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e63569c31022dede).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_e63569c31022dede"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6728)
 
@@ -573,7 +637,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a24c0e4da2500fc0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_a24c0e4da2500fc0"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6733)
 
@@ -589,7 +655,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ba4499e170d8b35a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_ba4499e170d8b35a"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4698)
 
@@ -605,7 +673,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c231c86d93785601).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_c231c86d93785601"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6738)
 
@@ -621,7 +691,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_488be996e0cb2de9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_488be996e0cb2de9"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_box_curve25519xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6743)
 
@@ -637,7 +709,9 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9da792742a5c7c2c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_9da792742a5c7c2c"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 ### Directional session keys
 
@@ -663,7 +737,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_71772a08077e8b9b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_71772a08077e8b9b"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6156)
 
@@ -679,7 +755,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7d50767ae7769312).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_7d50767ae7769312"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6338)
 
@@ -695,7 +773,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_151cc178675cf2b8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_151cc178675cf2b8"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7280)
 
@@ -711,7 +791,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8748a7d48209f00e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_8748a7d48209f00e"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7285)
 
@@ -727,7 +809,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0b776d79e737ce07).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_0b776d79e737ce07"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6170)
 
@@ -743,7 +827,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ea00f13feea4d622).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_ea00f13feea4d622"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7290)
 
@@ -770,7 +856,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2e9791bb3578b8af).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_2e9791bb3578b8af"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L6207)
 
@@ -786,7 +874,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cfdebc6301b469e8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_cfdebc6301b469e8"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7295)
 
@@ -802,7 +892,9 @@ Client and server forms derive separate receive and transmit keys.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_36e6b0a8f6c1d4d3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_36e6b0a8f6c1d4d3"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 ### Shared-secret derivation
 
@@ -845,7 +937,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5c4ccb01e98572c3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_5c4ccb01e98572c3"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_scalarmult_base`](../../docs/core_catalog/bindings/crypto.lm2#L3598)
 
@@ -861,7 +955,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4dbe1b778c7fc29e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_4dbe1b778c7fc29e"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_scalarmult_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7640)
 
@@ -877,7 +973,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9e9209d0ac8436cc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_9e9209d0ac8436cc"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_scalarmult_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3746)
 
@@ -905,7 +1003,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_81ff33abd79bf195).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_81ff33abd79bf195"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_scalarmult_curve25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3604)
 
@@ -921,7 +1021,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_906ae1f67710f387).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_906ae1f67710f387"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_scalarmult_curve25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7645)
 
@@ -937,7 +1039,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_03d04b6964d23d99).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_03d04b6964d23d99"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_scalarmult_curve25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7650)
 
@@ -953,7 +1057,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d4107c57c416e135).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_d4107c57c416e135"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_scalarmult_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6373)
 
@@ -969,7 +1075,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_260a04dcca335ace).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_260a04dcca335ace"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_scalarmult_ristretto255`](../../docs/core_catalog/bindings/crypto.lm2#L3769)
 
@@ -997,7 +1105,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_eb11abe146ab3a3b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_eb11abe146ab3a3b"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_scalarmult_ristretto255_base`](../../docs/core_catalog/bindings/crypto.lm2#L3622)
 
@@ -1013,7 +1123,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6b794fc5e2f7d5ea).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_6b794fc5e2f7d5ea"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_scalarmult_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7665)
 
@@ -1029,7 +1141,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_33e7500d6061f8f0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_33e7500d6061f8f0"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_scalarmult_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7670)
 
@@ -1045,7 +1159,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d7da76e9c4f5ec47).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_d7da76e9c4f5ec47"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_scalarmult_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7675)
 
@@ -1061,7 +1177,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1ca5b40ff9e44101).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_1ca5b40ff9e44101"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L26281)
 
@@ -1077,7 +1195,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_fcbcd438516c5b1d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:194 (monocypher: crypto_x25519)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-194) · [LMX adapter: crypto.lm2:26274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26274)
+  <a id="reading-method-capi_fcbcd438516c5b1d"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
   <a id="scenario-monocypher-shared-secret"></a>
   **Derive the same shared secret at both peers**
@@ -1137,7 +1257,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_1016e58fc612ff24).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:212 (monocypher: crypto_x25519_dirty_fast)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-212) · [LMX adapter: crypto.lm2:26210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26210)
+  <a id="reading-method-capi_1016e58fc612ff24"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_x25519_dirty_small`](../../docs/core_catalog/bindings/crypto.lm2#L26223)
 
@@ -1155,7 +1277,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_bff702dac6edc445).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:211 (monocypher: crypto_x25519_dirty_small)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-211) · [LMX adapter: crypto.lm2:26210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26210)
+  <a id="reading-method-capi_bff702dac6edc445"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_x25519_inverse`](../../docs/core_catalog/bindings/crypto.lm2#L26270)
 
@@ -1173,7 +1297,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_9b94762901977381).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:204 (monocypher: crypto_x25519_inverse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-204) · [LMX adapter: crypto.lm2:26261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26261)
+  <a id="reading-method-capi_9b94762901977381"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\crypto_x25519_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L26245)
 
@@ -1199,7 +1325,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_ed05323c05397ef7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:192 (monocypher: crypto_x25519_public_key)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-192) · [LMX adapter: crypto.lm2:26238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26238)
+  <a id="reading-method-capi_ed05323c05397ef7"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\mbedtls_dhm_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15354)
 
@@ -1234,7 +1362,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e74bea513a26805d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_e74bea513a26805d"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_dhm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21950)
 
@@ -1259,7 +1389,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4150a3f29ff2ca5b).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_4150a3f29ff2ca5b"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_dhm_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21241)
 
@@ -1280,7 +1412,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_29eb9ccde53fa04a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_29eb9ccde53fa04a"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_dhm_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L21248)
 
@@ -1313,7 +1447,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2638bc299427e9e9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_2638bc299427e9e9"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_dhm_get_value`](../../docs/core_catalog/bindings/crypto.lm2#L12265)
 
@@ -1335,7 +1471,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cffe5b006fa3aff3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_cffe5b006fa3aff3"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_dhm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21956)
 
@@ -1353,7 +1491,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b63c0c380273ab07).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_b63c0c380273ab07"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_dhm_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15269)
 
@@ -1389,7 +1529,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_64ff9a5aa4ed23eb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_64ff9a5aa4ed23eb"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_dhm_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15294)
 
@@ -1420,7 +1562,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c729e349bc4d3a09).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_c729e349bc4d3a09"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_dhm_parse_dhm`](../../docs/core_catalog/bindings/crypto.lm2#L15241)
 
@@ -1449,7 +1593,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ca194a05a3571706).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_ca194a05a3571706"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_dhm_parse_dhmfile`](../../docs/core_catalog/bindings/crypto.lm2#L15208)
 
@@ -1478,7 +1624,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6d8681b7abe988ce).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_6d8681b7abe988ce"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_dhm_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15329)
 
@@ -1510,7 +1658,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3e60ad086d4ab218).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_3e60ad086d4ab218"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_dhm_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15226)
 
@@ -1541,7 +1691,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_32fbaee02b6b64c1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_32fbaee02b6b64c1"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_dhm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10106)
 
@@ -1569,7 +1721,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_58e3839c231bff56).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_58e3839c231bff56"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_dhm_set_group`](../../docs/core_catalog/bindings/crypto.lm2#L15309)
 
@@ -1600,7 +1754,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_901c14c73b41455c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_901c14c73b41455c"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_ecdh_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15448)
 
@@ -1657,7 +1813,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_14b251e8ddaccc1e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_14b251e8ddaccc1e"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\mbedtls_ecdh_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L10273)
 
@@ -1677,7 +1835,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_582cf1f3dee3d645).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_582cf1f3dee3d645"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\mbedtls_ecdh_compute_shared`](../../docs/core_catalog/bindings/crypto.lm2#L16055)
 
@@ -1718,7 +1878,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e25ab38ec7f7425e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_e25ab38ec7f7425e"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\mbedtls_ecdh_enable_restart`](../../docs/core_catalog/bindings/crypto.lm2#L21977)
 
@@ -1749,7 +1911,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cc8592c6ead0a671).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_cc8592c6ead0a671"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\mbedtls_ecdh_free`](../../docs/core_catalog/bindings/crypto.lm2#L21984)
 
@@ -1794,7 +1958,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5f8f34bb3228620f).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_5f8f34bb3228620f"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\mbedtls_ecdh_gen_public`](../../docs/core_catalog/bindings/crypto.lm2#L16076)
 
@@ -1830,7 +1996,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_563e67105ec47fa3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_563e67105ec47fa3"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\mbedtls_ecdh_get_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L21968)
 
@@ -1859,7 +2027,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_39acbbee270091b4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_39acbbee270091b4"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\mbedtls_ecdh_get_params`](../../docs/core_catalog/bindings/crypto.lm2#L15422)
 
@@ -1893,7 +2063,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9367fcc276d43c0d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9367fcc276d43c0d"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\mbedtls_ecdh_init`](../../docs/core_catalog/bindings/crypto.lm2#L21990)
 
@@ -1938,7 +2110,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_66f46bf339fab42f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_66f46bf339fab42f"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\mbedtls_ecdh_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L15463)
 
@@ -1993,7 +2167,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7b107838cfcb980e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_7b107838cfcb980e"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\mbedtls_ecdh_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L15477)
 
@@ -2048,7 +2224,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1dc4b62ebccfc4c0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_1dc4b62ebccfc4c0"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\mbedtls_ecdh_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L15373)
 
@@ -2106,7 +2284,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fb2140df2921c02b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_fb2140df2921c02b"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\mbedtls_ecdh_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L15391)
 
@@ -2160,7 +2340,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e5a70c8e6e17be6a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_e5a70c8e6e17be6a"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\mbedtls_ecdh_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15405)
 
@@ -2214,7 +2396,9 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d99a70451a69ccac).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_d99a70451a69ccac"></a>
+
+  [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
 - [`crypto\psa_raw_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L11768)
 
@@ -2268,6 +2452,8 @@ The computation uses a local private key and a peer public key; choose group par
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6ebc04b77f0e46f9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_6ebc04b77f0e46f9"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Cryptography](crypto.en.md)

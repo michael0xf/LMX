@@ -52,7 +52,9 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4ef88f9e4de8749e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_4ef88f9e4de8749e"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis128l_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5386)
 
@@ -68,7 +70,9 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_bb2f9da6d4c0f428).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_bb2f9da6d4c0f428"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis128l_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4873)
 
@@ -84,7 +88,9 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_234561cac11a3d0a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_234561cac11a3d0a"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis128l_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5131)
 
@@ -100,7 +106,9 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6aaebc68b25450fb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_6aaebc68b25450fb"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis128l_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4983)
 
@@ -116,7 +124,9 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7255e8edc44b6748).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_7255e8edc44b6748"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis128l_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6444)
 
@@ -143,7 +153,9 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2154608646f83f89).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_2154608646f83f89"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis128l_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8374)
 
@@ -159,7 +171,9 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_de6a1d52380ed173).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_de6a1d52380ed173"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis128l_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6449)
 
@@ -175,7 +189,9 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_fef71fa88ace208b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_fef71fa88ace208b"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis128l_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6454)
 
@@ -191,7 +207,9 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_54ea105d344882e2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_54ea105d344882e2"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis128l_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6459)
 
@@ -207,7 +225,9 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c107613b09acc96d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_c107613b09acc96d"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 <a id="example-capi_4ef88f9e4de8749e"></a>
 #### LMX example · `crypto_aead_aegis128l_abytes`
@@ -266,7 +286,9 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_dc13ee77f628a020).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_dc13ee77f628a020"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis256_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5401)
 
@@ -282,7 +304,9 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_814b28e26d3a9c7d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_814b28e26d3a9c7d"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis256_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4889)
 
@@ -298,7 +322,9 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_117aacd77d669751).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_117aacd77d669751"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis256_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5147)
 
@@ -314,7 +340,9 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_08e00cdf68ae9da6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_08e00cdf68ae9da6"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis256_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5002)
 
@@ -330,7 +358,9 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_020973d48fb59b38).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_020973d48fb59b38"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6469)
 
@@ -346,7 +376,9 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1c0408165a18996b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_1c0408165a18996b"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8384)
 
@@ -362,7 +394,9 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_729726f8cfa5fa76).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_729726f8cfa5fa76"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis256_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6474)
 
@@ -378,7 +412,9 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_50180cee47645ce1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_50180cee47645ce1"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis256_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6479)
 
@@ -394,7 +430,9 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_51feb6f7f1474102).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_51feb6f7f1474102"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aegis256_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6484)
 
@@ -410,7 +448,9 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9941f525f490b834).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_9941f525f490b834"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 ### GCM and CCM
 
@@ -441,7 +481,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_44903bc0a496862b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_44903bc0a496862b"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L2601)
 
@@ -459,7 +501,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f1a782b1d1592e1a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_f1a782b1d1592e1a"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5416)
 
@@ -475,7 +519,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_452a85bc83404297).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_452a85bc83404297"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_decrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5359)
 
@@ -491,7 +537,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_55449e33353daba1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_55449e33353daba1"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4905)
 
@@ -507,7 +555,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7e54e538c7886dba).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_7e54e538c7886dba"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_decrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4790)
 
@@ -523,7 +573,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_350e1a52217d7469).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_350e1a52217d7469"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5163)
 
@@ -539,7 +591,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9d467006fe7aaf24).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_9d467006fe7aaf24"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_encrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5236)
 
@@ -555,7 +609,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2750d89a355efd84).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_2750d89a355efd84"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5021)
 
@@ -571,7 +627,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b464d8ca7acf549c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_b464d8ca7acf549c"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_encrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5104)
 
@@ -587,7 +645,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_34de0f0bf802107f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_34de0f0bf802107f"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_is_available`](../../docs/core_catalog/bindings/crypto.lm2#L6401)
 
@@ -603,7 +663,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_d1efa0bec8bfba28).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_d1efa0bec8bfba28"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6494)
 
@@ -619,7 +681,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a5337de51a218b22).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_a5337de51a218b22"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8394)
 
@@ -635,7 +699,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5add172d04cf8753).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_5add172d04cf8753"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6499)
 
@@ -651,7 +717,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_12161dbaef549de4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_12161dbaef549de4"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6504)
 
@@ -667,7 +735,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0b00bbf2c9a875b7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_0b00bbf2c9a875b7"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6509)
 
@@ -683,7 +753,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4e5cf7986cad45b5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_4e5cf7986cad45b5"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_aes256gcm_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6514)
 
@@ -699,7 +771,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7f87534e6d17b012).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Advanced Encryption Standard](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_7f87534e6d17b012"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_ccm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14239)
 
@@ -721,7 +795,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c379d272b1dbe832).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_c379d272b1dbe832"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_ccm_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14299)
 
@@ -754,7 +830,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5daeae7aa31bec4a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_5daeae7aa31bec4a"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_ccm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14201)
 
@@ -795,7 +873,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_856a34175481d6ea).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_856a34175481d6ea"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_ccm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21813)
 
@@ -820,7 +900,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_826438a1c0b8076c).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_826438a1c0b8076c"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_ccm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21820)
 
@@ -845,7 +927,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b4fe0f6b5c9a82b6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_b4fe0f6b5c9a82b6"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_ccm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10071)
 
@@ -880,7 +964,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9f830c39cb741946).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9f830c39cb741946"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_ccm_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L14341)
 
@@ -916,7 +1002,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cfa8cb4694051493).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_cfa8cb4694051493"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_ccm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14182)
 
@@ -937,7 +1025,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_71af5f67150fa318).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_71af5f67150fa318"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_ccm_star_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14263)
 
@@ -972,7 +1062,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_851434f41b570862).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_851434f41b570862"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_ccm_star_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14322)
 
@@ -1013,7 +1105,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ecfd0bf9d5951bd4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_ecfd0bf9d5951bd4"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_ccm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14164)
 
@@ -1051,7 +1145,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d05edd02ef10b834).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_d05edd02ef10b834"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_ccm_update`](../../docs/core_catalog/bindings/crypto.lm2#L14143)
 
@@ -1116,7 +1212,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7036f913bdf43220).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_7036f913bdf43220"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_ccm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L14116)
 
@@ -1157,7 +1255,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b79ba3582d6c43b4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_b79ba3582d6c43b4"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_gcm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L16487)
 
@@ -1192,7 +1292,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4303ee9c141970c4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_4303ee9c141970c4"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_gcm_crypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L16402)
 
@@ -1231,7 +1333,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6ed280348cacf334).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_6ed280348cacf334"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_gcm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16450)
 
@@ -1262,7 +1366,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cddac87033a31018).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_cddac87033a31018"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_gcm_free`](../../docs/core_catalog/bindings/crypto.lm2#L22138)
 
@@ -1280,7 +1386,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_47c86a9f37bfd538).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_47c86a9f37bfd538"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_gcm_init`](../../docs/core_catalog/bindings/crypto.lm2#L22145)
 
@@ -1309,7 +1417,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_874d116791a59263).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_874d116791a59263"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_gcm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10127)
 
@@ -1330,7 +1440,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f0ce30c2fc301d50).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_f0ce30c2fc301d50"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_gcm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L16421)
 
@@ -1351,7 +1463,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_93a2e4d9f1081363).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_93a2e4d9f1081363"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_gcm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16359)
 
@@ -1371,7 +1485,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2f0a323bc9ba28e6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_2f0a323bc9ba28e6"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_gcm_update`](../../docs/core_catalog/bindings/crypto.lm2#L16340)
 
@@ -1428,7 +1544,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_91f74ad023313bd7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_91f74ad023313bd7"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_gcm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L16313)
 
@@ -1476,7 +1594,9 @@ State associates the key, nonce and additional data with the encrypted message.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3b97311855f4c5ba).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_3b97311855f4c5ba"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 ### ChaCha20-Poly1305 and XChaCha20-Poly1305
 
@@ -1505,7 +1625,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ec6b500cab4b0b8c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_ec6b500cab4b0b8c"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5431)
 
@@ -1521,7 +1643,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4b7373d84e33805e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_4b7373d84e33805e"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4921)
 
@@ -1537,7 +1661,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_00a8cb4abd18f3be).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_00a8cb4abd18f3be"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5179)
 
@@ -1553,7 +1679,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ceba091c0f8ab8aa).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_ceba091c0f8ab8aa"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5040)
 
@@ -1569,7 +1697,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7ca1f5f2c43f85f2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_7ca1f5f2c43f85f2"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6524)
 
@@ -1585,7 +1715,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6e07036557a8bbd2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_6e07036557a8bbd2"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5446)
 
@@ -1601,7 +1733,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cd0e8b1931f5a43c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_cd0e8b1931f5a43c"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4937)
 
@@ -1617,7 +1751,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c57a7db260736bf5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_c57a7db260736bf5"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5195)
 
@@ -1633,7 +1769,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0cedb5d10010128c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_0cedb5d10010128c"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5059)
 
@@ -1649,7 +1787,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3f177981f2947abb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_3f177981f2947abb"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6530)
 
@@ -1667,7 +1807,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4760d4992a0c11b3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_4760d4992a0c11b3"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8414)
 
@@ -1683,7 +1825,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ef5575b85e0ed58f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_ef5575b85e0ed58f"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6535)
 
@@ -1699,7 +1843,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0acf9f8bb81a184e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_0acf9f8bb81a184e"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6540)
 
@@ -1715,7 +1861,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e5b66c71123bc8d6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_e5b66c71123bc8d6"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6545)
 
@@ -1731,7 +1879,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_52eb74c033f5628e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_52eb74c033f5628e"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6551)
 
@@ -1762,7 +1912,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_aba3d3ddede0c026).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_aba3d3ddede0c026"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8404)
 
@@ -1778,7 +1930,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8c3d884aa974354e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_8c3d884aa974354e"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6556)
 
@@ -1794,7 +1948,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_32a4e02e87c4643f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_32a4e02e87c4643f"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6561)
 
@@ -1810,7 +1966,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5ebb345bc12dc41d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_5ebb345bc12dc41d"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_chacha20poly1305_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6566)
 
@@ -1826,7 +1984,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5016d86443e6d096).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_5016d86443e6d096"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6571)
 
@@ -1842,7 +2002,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7806ee22f48ef193).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_7806ee22f48ef193"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5461)
 
@@ -1858,7 +2020,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e1ebe79f80a49c2d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_e1ebe79f80a49c2d"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4953)
 
@@ -1874,7 +2038,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6696d433f10c6184).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_6696d433f10c6184"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5211)
 
@@ -1890,7 +2056,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_428380fd298fb245).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_428380fd298fb245"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5078)
 
@@ -1906,7 +2074,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_43e86c805b324b8c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_43e86c805b324b8c"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6576)
 
@@ -1922,7 +2092,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_736ce6f9652cffca).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_736ce6f9652cffca"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8424)
 
@@ -1938,7 +2110,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_163470819bd10f6a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_163470819bd10f6a"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6581)
 
@@ -1954,7 +2128,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7476a5909975ffaf).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_7476a5909975ffaf"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6586)
 
@@ -1970,7 +2146,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c997018cc8004543).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_c997018cc8004543"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6591)
 
@@ -1986,7 +2164,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9e9751b53d527f68).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_9e9751b53d527f68"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4847)
 
@@ -2002,7 +2182,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_90adee2b03990c5b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_90adee2b03990c5b"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4359)
 
@@ -2018,7 +2200,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_acbaf4d945e6004a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_acbaf4d945e6004a"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7705)
 
@@ -2034,7 +2218,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ec2818a1186acc56).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_ec2818a1186acc56"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7710)
 
@@ -2050,7 +2236,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6f81f4e6582f5ed2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_6f81f4e6582f5ed2"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7715)
 
@@ -2066,7 +2254,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_05d0d678723038d0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_05d0d678723038d0"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7720)
 
@@ -2082,7 +2272,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2da6d858905c496d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_2da6d858905c496d"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3965)
 
@@ -2098,7 +2290,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c378a6708ba4044e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_c378a6708ba4044e"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4542)
 
@@ -2114,7 +2308,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6b91931ceab6b49a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_6b91931ceab6b49a"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4371)
 
@@ -2130,7 +2326,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_04f9902e451073bc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_04f9902e451073bc"></a>
+
+  [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7726)
 
@@ -2148,7 +2346,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2a00a65d01672793).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_2a00a65d01672793"></a>
+
+  [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7731)
 
@@ -2164,7 +2364,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_30b06352fbb6d978).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_30b06352fbb6d978"></a>
+
+  [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8587)
 
@@ -2180,7 +2382,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7d1155d5b06310e4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_7d1155d5b06310e4"></a>
+
+  [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7736)
 
@@ -2196,7 +2400,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6290ff64d5d84300).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_6290ff64d5d84300"></a>
+
+  [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7741)
 
@@ -2212,7 +2418,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_de64e3701bbda3a1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_de64e3701bbda3a1"></a>
+
+  [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7746)
 
@@ -2228,7 +2436,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3ffb4bf0d877aebc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_3ffb4bf0d877aebc"></a>
+
+  [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L4554)
 
@@ -2244,7 +2454,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_df53f2eedb95e476).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_df53f2eedb95e476"></a>
+
+  [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7751)
 
@@ -2260,7 +2472,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_21db877a58a73f53).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Poly1305](https://en.wikipedia.org/wiki/Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_21db877a58a73f53"></a>
+
+  [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
 - [`crypto\mbedtls_chachapoly_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14479)
 
@@ -2295,7 +2509,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c1bb3fc667f9c8c7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_c1bb3fc667f9c8c7"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_chachapoly_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14511)
 
@@ -2332,7 +2548,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bca474ceb7b98998).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_bca474ceb7b98998"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_chachapoly_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14548)
 
@@ -2364,7 +2582,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c33ca3b1bc59eabc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_c33ca3b1bc59eabc"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_chachapoly_free`](../../docs/core_catalog/bindings/crypto.lm2#L21848)
 
@@ -2382,7 +2602,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e1d6ef8e16f58108).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_e1d6ef8e16f58108"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_chachapoly_init`](../../docs/core_catalog/bindings/crypto.lm2#L21854)
 
@@ -2443,7 +2665,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0df41f23fb91b4ef).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_0df41f23fb91b4ef"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_chachapoly_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10085)
 
@@ -2464,7 +2688,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f7fbceb1925cdd5a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_f7fbceb1925cdd5a"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_chachapoly_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14428)
 
@@ -2485,7 +2711,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fc8ba7588a1e548d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_fc8ba7588a1e548d"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_chachapoly_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14413)
 
@@ -2522,7 +2750,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_90086349242cccab).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_90086349242cccab"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_chachapoly_update`](../../docs/core_catalog/bindings/crypto.lm2#L14533)
 
@@ -2566,7 +2796,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_62921816204578c9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_62921816204578c9"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\mbedtls_chachapoly_update_aad`](../../docs/core_catalog/bindings/crypto.lm2#L14447)
 
@@ -2617,7 +2849,9 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ba54ff7fcc024c7a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_ba54ff7fcc024c7a"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 ### Shared AEAD context
 
@@ -2647,7 +2881,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_65d0083669bd7a23).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:105 (monocypher: crypto_aead_init_djb)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-105) · [LMX adapter: crypto.lm2:25714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25714)
+  <a id="reading-method-capi_65d0083669bd7a23"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_init_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L25733)
 
@@ -2663,7 +2899,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_9d25129663d315e5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:107 (monocypher: crypto_aead_init_ietf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-107) · [LMX adapter: crypto.lm2:25726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25726)
+  <a id="reading-method-capi_9d25129663d315e5"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_init_x`](../../docs/core_catalog/bindings/crypto.lm2#L25709)
 
@@ -2679,7 +2917,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_9651e5e3be7c7a79).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:103 (monocypher: crypto_aead_init_x)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-103) · [LMX adapter: crypto.lm2:25702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25702)
+  <a id="reading-method-capi_9651e5e3be7c7a79"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_lock`](../../docs/core_catalog/bindings/crypto.lm2#L26156)
 
@@ -2695,7 +2935,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_227491c20a823ef3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:82 (monocypher: crypto_aead_lock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-82) · [LMX adapter: crypto.lm2:26138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26138)
+  <a id="reading-method-capi_227491c20a823ef3"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_read`](../../docs/core_catalog/bindings/crypto.lm2#L25756)
 
@@ -2711,7 +2953,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_0316a740b1025af2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:115 (monocypher: crypto_aead_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-115) · [LMX adapter: crypto.lm2:25738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25738)
+  <a id="reading-method-capi_0316a740b1025af2"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_aead_unlock`](../../docs/core_catalog/bindings/crypto.lm2#L25959)
 
@@ -2727,7 +2971,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_7adfb907ea5532f1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:88 (monocypher: crypto_aead_unlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-88) · [LMX adapter: crypto.lm2:25941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25941)
+  <a id="reading-method-capi_7adfb907ea5532f1"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
   <a id="scenario-monocypher-authenticated-message"></a>
   **Authenticate ciphertext and its cleartext header**
@@ -2793,7 +3039,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_8a83be9eb1a02676).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [C source: monocypher.h:110 (monocypher: crypto_aead_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-110) · [LMX adapter: crypto.lm2:25761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25761)
+  <a id="reading-method-capi_8a83be9eb1a02676"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox`](../../docs/core_catalog/bindings/crypto.lm2#L4339)
 
@@ -2809,7 +3057,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7f10e1bec0a0c406).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_7f10e1bec0a0c406"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7680)
 
@@ -2825,7 +3075,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f1c42a2e6bfe928e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_f1c42a2e6bfe928e"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4834)
 
@@ -2841,7 +3093,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f76ba4d2ebabf72a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_f76ba4d2ebabf72a"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4348)
 
@@ -2857,7 +3111,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ec4583545c41e0fe).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_ec4583545c41e0fe"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7685)
 
@@ -2873,7 +3129,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4e3c943d64ee5de6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_4e3c943d64ee5de6"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8577)
 
@@ -2889,7 +3147,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0e5f28845d38ea58).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_0e5f28845d38ea58"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7690)
 
@@ -2905,7 +3165,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_892145b3988c65f1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_892145b3988c65f1"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7695)
 
@@ -2921,7 +3183,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_adf7766535931a6c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_adf7766535931a6c"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7700)
 
@@ -2937,7 +3201,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a932b334201e64dd).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_a932b334201e64dd"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_open`](../../docs/core_catalog/bindings/crypto.lm2#L4520)
 
@@ -2953,7 +3219,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1889b68b0fbca317).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_1889b68b0fbca317"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3952)
 
@@ -2969,7 +3237,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9f91ce49971552f1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_9f91ce49971552f1"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4530)
 
@@ -2985,7 +3255,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ac9f204d57e340d5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_ac9f204d57e340d5"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6378)
 
@@ -3001,7 +3273,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_443ecbd2bfb9e203).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_443ecbd2bfb9e203"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretbox_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7757)
 
@@ -3019,7 +3293,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_dee361a7066b698f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_dee361a7066b698f"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\psa_aead_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22566)
 
@@ -3085,7 +3361,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5714df27aa61bc07).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_5714df27aa61bc07"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\psa_aead_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11189)
 
@@ -3142,7 +3420,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1ed3d0bde58cbc46).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_1ed3d0bde58cbc46"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\psa_aead_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18801)
 
@@ -3217,7 +3497,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9a804508be282d55).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9a804508be282d55"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\psa_aead_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11232)
 
@@ -3272,7 +3554,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ab6a32337b55d92d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_ab6a32337b55d92d"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\psa_aead_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18819)
 
@@ -3371,7 +3655,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0c4e9f06ddd23307).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_0c4e9f06ddd23307"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\psa_aead_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18913)
 
@@ -3474,7 +3760,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a478072b569e31b1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_a478072b569e31b1"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\psa_aead_generate_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L18842)
 
@@ -3525,7 +3813,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_85ead072fec7edea).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_85ead072fec7edea"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\psa_aead_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20787)
 
@@ -3543,7 +3833,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_88e4c4dc89cdedee).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_88e4c4dc89cdedee"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\psa_aead_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L18933)
 
@@ -3616,7 +3908,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1f24662b2c8e3974).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_1f24662b2c8e3974"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\psa_aead_set_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L18742)
 
@@ -3691,7 +3985,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7c72fe519f0a209c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_7c72fe519f0a209c"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\psa_aead_update`](../../docs/core_catalog/bindings/crypto.lm2#L18776)
 
@@ -3804,7 +4100,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ffb3c0ccbbbd0dc5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_ffb3c0ccbbbd0dc5"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\psa_aead_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L18722)
 
@@ -3886,7 +4184,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_eaee7d69ca8c9502).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_eaee7d69ca8c9502"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\psa_aead_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18877)
 
@@ -3971,7 +4271,9 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_42cd6bb114231ebc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_42cd6bb114231ebc"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 ### Protected message streams
 
@@ -4011,7 +4313,9 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_129ebac4408885bd).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_129ebac4408885bd"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_headerbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7767)
 
@@ -4027,7 +4331,9 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2626b7d5dec43b92).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_2626b7d5dec43b92"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_init_pull`](../../docs/core_catalog/bindings/crypto.lm2#L3134)
 
@@ -4043,7 +4349,9 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_53d0f60891f050ae).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_53d0f60891f050ae"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_init_push`](../../docs/core_catalog/bindings/crypto.lm2#L3199)
 
@@ -4059,7 +4367,9 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b64db7543d27a40d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_b64db7543d27a40d"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7772)
 
@@ -4075,7 +4385,9 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_94231f0d2a95bb91).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_94231f0d2a95bb91"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8597)
 
@@ -4091,7 +4403,9 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e7e41a104bdb9b2b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_e7e41a104bdb9b2b"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7777)
 
@@ -4107,7 +4421,9 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2a015ac5d27bc007).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_2a015ac5d27bc007"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_pull`](../../docs/core_catalog/bindings/crypto.lm2#L3159)
 
@@ -4123,7 +4439,9 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_152e09fea7aeacef).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_152e09fea7aeacef"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_push`](../../docs/core_catalog/bindings/crypto.lm2#L3183)
 
@@ -4139,7 +4457,9 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b24ee97ff44b32cc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_b24ee97ff44b32cc"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L8197)
 
@@ -4155,7 +4475,9 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ca372a9e9888eb6f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_ca372a9e9888eb6f"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7782)
 
@@ -4171,7 +4493,9 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9803c6142137e14e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_9803c6142137e14e"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_tag_final`](../../docs/core_catalog/bindings/crypto.lm2#L8059)
 
@@ -4187,7 +4511,9 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9df39aa25ba84d7d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_9df39aa25ba84d7d"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_tag_message`](../../docs/core_catalog/bindings/crypto.lm2#L8064)
 
@@ -4203,7 +4529,9 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_922c8d4c5faac1d5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_922c8d4c5faac1d5"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_tag_push`](../../docs/core_catalog/bindings/crypto.lm2#L8069)
 
@@ -4219,7 +4547,9 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f8c73247af09ee71).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_f8c73247af09ee71"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_tag_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L8074)
 
@@ -4235,6 +4565,8 @@ Stream state links successive messages; push and pull handle sending and receivi
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ac611aa1cc7f12b6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: ChaCha20-Poly1305](https://en.wikipedia.org/wiki/ChaCha20-Poly1305) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_ac611aa1cc7f12b6"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Cryptography](crypto.en.md)

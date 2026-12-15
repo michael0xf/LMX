@@ -72,7 +72,7 @@ __inline int c99_snprintf ( char * str , size_t size , const char * format , ...
 
 Source: [win32.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-38) · [LMX description: databases_hiredis.lmx:113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-113)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_45d67b73f59a1b65"></a>
@@ -105,7 +105,7 @@ db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
 
 Source: [win32.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fwin32.h&lang=en#line-26) · [LMX adapter: db.lm2:17623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17623)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_6c985de3d60a1217"></a>
@@ -139,7 +139,7 @@ db\redis\hiredis\dictAdd(input_ht input_key input_val)
 
 Source: [dict.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-140) · [dict.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-117) · [LMX adapter: db.lm2:17688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17688) · [dict.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-140)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_b88b58751d0c0b8d"></a>
@@ -172,7 +172,7 @@ db\redis\hiredis\dictCreate(input_type input_privDataPtr)
 
 Source: [dict.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-73) · [dict.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-115) · [LMX adapter: db.lm2:17650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17650) · [dict.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-73)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_84f36d21d82a24e4"></a>
@@ -205,7 +205,7 @@ db\redis\hiredis\dictDelete(input_ht input_key)
 
 Source: [dict.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-193) · [dict.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-119) · [LMX adapter: db.lm2:17664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17664) · [dict.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-193)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_eab6179b517c14eb"></a>
@@ -238,7 +238,7 @@ db\redis\hiredis\dictExpand(input_ht input_size)
 
 Source: [dict.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-91) · [dict.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-116) · [LMX adapter: db.lm2:17711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17711) · [dict.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-91)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_44143ce98ef4e967"></a>
@@ -269,7 +269,7 @@ db\redis\hiredis\dictFind(input_ht input_key)
 
 Source: [dict.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-121) · [LMX adapter: db.lm2:17676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17676)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_b61fc4bffd70b419"></a>
@@ -322,7 +322,7 @@ I tested a few and this was the best.
 
 Source: [dict.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-52) · [dict.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-113) · [LMX adapter: db.lm2:17355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17355) · [dict.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-114) · [LMX adapter: db.lm2:17355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17355) · [dict.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-52) · [dict.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-113) · [LMX adapter: db.lm2:17355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17355)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_8674c7657b82480d"></a>
@@ -351,7 +351,7 @@ db\redis\hiredis\dictInitIterator(input_iter input_ht)
 
 Source: [dict.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-122) · [LMX adapter: db.lm2:17639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17639)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_1222f651ba47fe69"></a>
@@ -381,7 +381,7 @@ db\redis\hiredis\dictNext(input_iter)
 
 Source: [dict.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-123) · [LMX adapter: db.lm2:19280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19280)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_eec8535436eb8863"></a>
@@ -411,7 +411,7 @@ db\redis\hiredis\dictRelease(input_ht)
 
 Source: [dict.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-249) · [dict.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-120) · [LMX adapter: db.lm2:19270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19270) · [dict.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-249)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_e0afef6809a7fa0e"></a>
@@ -445,7 +445,7 @@ db\redis\hiredis\dictReplace(input_ht input_key input_val)
 
 Source: [dict.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-165) · [dict.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.h&lang=en#line-118) · [LMX adapter: db.lm2:17688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17688) · [dict.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-165)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_c20f64d947d812e6"></a>
@@ -477,7 +477,7 @@ db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
 
 Source: [ffc.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-239) · [LMX adapter: db.lm2:17151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17151) · [ffc.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-254) · [LMX adapter: db.lm2:17151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17151) · [ffc.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-239) · [LMX adapter: db.lm2:17151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17151)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_9f6bb8556ee14c00"></a>
@@ -510,7 +510,7 @@ db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out i
 
 Source: [ffc.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-255) · [LMX adapter: db.lm2:17166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17166)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_84adb41ef766db8e"></a>
@@ -557,7 +557,7 @@ Calling `run` yields a `ffc_result` value that another method of the same input 
 
 Source: [ffc.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-263) · [LMX adapter: db.lm2:17194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17194)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_f85d584416170f96"></a>
@@ -590,7 +590,7 @@ db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out in
 
 Source: [ffc.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-264) · [LMX adapter: db.lm2:17207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17207)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_40b401407505a808"></a>
@@ -622,7 +622,7 @@ db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
 
 Source: [ffc.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-211) · [LMX adapter: db.lm2:18755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18755)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_1d9bc786dd3ccf3f"></a>
@@ -656,7 +656,7 @@ db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
 
 Source: [ffc.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-206) · [LMX adapter: db.lm2:18769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18769) · [ffc.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-210) · [LMX adapter: db.lm2:18769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18769) · [ffc.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-206) · [LMX adapter: db.lm2:18769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18769)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_1f91e9b907ca0bc7"></a>
@@ -688,7 +688,7 @@ db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
 
 Source: [ffc.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-262) · [LMX adapter: db.lm2:18800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18800)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_51d67e7a15bf968f"></a>
@@ -722,7 +722,7 @@ db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
 
 Source: [ffc.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-257) · [LMX adapter: db.lm2:18784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18784) · [ffc.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-261) · [LMX adapter: db.lm2:18784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18784) · [ffc.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-257) · [LMX adapter: db.lm2:18784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18784)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_c414a583cbf0fbd3"></a>
@@ -755,7 +755,7 @@ db\redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
 
 Source: [ffc.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-268) · [LMX adapter: db.lm2:18691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18691)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_486ca6eb613bbb8b"></a>
@@ -788,7 +788,7 @@ db\redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_out
 
 Source: [ffc.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-277) · [LMX adapter: db.lm2:18628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18628)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_44a0be4da138442c"></a>
@@ -821,7 +821,7 @@ db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
 
 Source: [ffc.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-266) · [LMX adapter: db.lm2:18707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18707)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_155d64650e0de4f0"></a>
@@ -856,7 +856,7 @@ db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_out
 
 Source: [ffc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-271) · [LMX adapter: db.lm2:18643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18643) · [ffc.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-275) · [LMX adapter: db.lm2:18643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18643) · [ffc.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-271) · [LMX adapter: db.lm2:18643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18643)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_2ad69eaf16e0f6e6"></a>
@@ -905,7 +905,7 @@ Calling `run` yields a `ffc_result` value that another method of the same input 
 
 Source: [ffc.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-304) · [LMX adapter: db.lm2:17181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17181)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_47c6178c8c2bca40"></a>
@@ -935,7 +935,7 @@ db\redis\hiredis\ffc_parse_options_default()
 
 Source: [ffc.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-1224) · [LMX adapter: db.lm2:18821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18821) · [ffc.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-185) · [LMX adapter: db.lm2:18821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18821)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_d416b928c9cdea1d"></a>
@@ -968,7 +968,7 @@ db\redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
 
 Source: [ffc.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-269) · [LMX adapter: db.lm2:18723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18723)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_184dd47bcb413711"></a>
@@ -1001,7 +1001,7 @@ db\redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_out
 
 Source: [ffc.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-278) · [LMX adapter: db.lm2:18660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18660)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_014edf9043f2ce65"></a>
@@ -1034,7 +1034,7 @@ db\redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
 
 Source: [ffc.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-267) · [LMX adapter: db.lm2:18739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18739)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_88b5858c0731f8fc"></a>
@@ -1067,7 +1067,7 @@ db\redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_out
 
 Source: [ffc.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fffc.h&lang=en#line-276) · [LMX adapter: db.lm2:18675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18675)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_488d49dfcff1691e"></a>
@@ -1097,7 +1097,7 @@ db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
 
 Source: [macosx.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-48) · [LMX adapter: db.lm2:19229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19229)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_622ed1acc07f52ac"></a>
@@ -1154,7 +1154,7 @@ Free a reply object
 
 Source: [hiredis.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-90) · [hiredis.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-136) · [LMX adapter: db.lm2:19160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19160) · [hiredis.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-137) · [LMX adapter: db.lm2:19160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19160) · [example.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-47) · [hiredis.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-90) · [hiredis.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-136) · [LMX adapter: db.lm2:19160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19160)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:137 (hiredis: freeReplyObject)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-137) · [LMX adapter: db.lm2:19160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19160)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_bdfd54abc10f2e40"></a>
@@ -1187,7 +1187,7 @@ db\redis\hiredis\hi_calloc(input_nmemb input_size)
 
 Source: [alloc.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-85) · [LMX adapter: db.lm2:19617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19617)
 
-**Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_d7b9f5be111eda8f"></a>
@@ -1217,7 +1217,7 @@ db\redis\hiredis\hi_free(input_ptr)
 
 Source: [alloc.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-88) · [LMX adapter: db.lm2:19147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19147)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_db3d2228f8aae427"></a>
@@ -1249,7 +1249,7 @@ db\redis\hiredis\hi_malloc(input_size)
 
 Source: [alloc.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-84) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19627)
 
-**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_5ee611f80c09ef31"></a>
@@ -1282,7 +1282,7 @@ db\redis\hiredis\hi_realloc(input_ptr input_size)
 
 Source: [alloc.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-86) · [LMX adapter: db.lm2:17508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17508)
 
-**Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_561f2934b320712c"></a>
@@ -1314,7 +1314,7 @@ db\redis\hiredis\hi_strdup(input_str)
 
 Source: [alloc.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-87) · [LMX adapter: db.lm2:16867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16867)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_5f2e7f93f9abcdca"></a>
@@ -1342,7 +1342,7 @@ db\redis\hiredis\hiredisResetAllocators()
 
 Source: [alloc.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-53) · [alloc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-51) · [LMX adapter: db.lm2:18862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18862)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_1deb0c51eaec7ca4"></a>
@@ -1389,7 +1389,7 @@ Calling `run` yields a `hiredisAllocFuncs` value that another method of the same
 
 Source: [alloc.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-44) · [alloc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.h&lang=en#line-50) · [LMX adapter: db.lm2:19299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19299) · [alloc.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Falloc.c&lang=en#line-44)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_7fd1700a46455e14"></a>
@@ -1417,7 +1417,7 @@ db\redis\hiredis\on_handle_close(input_handle)
 
 Source: [libuv.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-91) · [LMX adapter: db.lm2:19525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19525)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_e0726c60d4af8a88"></a>
@@ -1445,7 +1445,7 @@ db\redis\hiredis\on_timer_close(input_handle)
 
 Source: [libuv.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-81) · [LMX adapter: db.lm2:19525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19525)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_7662d148aeb4ac9f"></a>
@@ -1473,7 +1473,7 @@ db\redis\hiredis\redisAeAddRead(input_privdata)
 
 Source: [ae.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-59) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_a729ce022c8e7f65"></a>
@@ -1501,7 +1501,7 @@ db\redis\hiredis\redisAeAddWrite(input_privdata)
 
 Source: [ae.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-77) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_52bd84af92e0f68e"></a>
@@ -1532,7 +1532,7 @@ db\redis\hiredis\redisAeAttach(input_loop input_ac)
 
 Source: [ae.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-102) · [LMX adapter: db.lm2:17611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17611)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_061c000d7963d72d"></a>
@@ -1560,7 +1560,7 @@ db\redis\hiredis\redisAeCleanup(input_privdata)
 
 Source: [ae.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-95) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_ab61925b09a6219d"></a>
@@ -1588,7 +1588,7 @@ db\redis\hiredis\redisAeDelRead(input_privdata)
 
 Source: [ae.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_bae0f1fffd9ea52f"></a>
@@ -1616,7 +1616,7 @@ db\redis\hiredis\redisAeDelWrite(input_privdata)
 
 Source: [ae.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-86) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_7475fa512fa446ec"></a>
@@ -1647,7 +1647,7 @@ db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
 
 Source: [ae.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-45) · [LMX adapter: db.lm2:17588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17588)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_5638c67dfc8c135e"></a>
@@ -1678,7 +1678,7 @@ db\redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
 
 Source: [ae.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fae.h&lang=en#line-52) · [LMX adapter: db.lm2:17588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17588)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_17e4234e0279bd7a"></a>
@@ -1708,7 +1708,7 @@ int redisAppendCommand ( redisContext * c , const char * format , ... )
 
 Source: [hiredis.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-347) · [LMX description: databases_hiredis.lmx:314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-314)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:347 (hiredis: redisAppendCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-347) · [LMX description: databases_hiredis.lmx:314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-314)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_61a4b4b1d14d8b7a"></a>
@@ -1741,7 +1741,7 @@ db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argv
 
 Source: [hiredis.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-348) · [LMX adapter: db.lm2:18065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18065)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:348 (hiredis: redisAppendCommandArgv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-348) · [LMX adapter: db.lm2:18065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18065)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_22ad5640fbe781bb"></a>
@@ -1775,7 +1775,7 @@ db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
 
 Source: [hiredis.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-340) · [LMX adapter: db.lm2:17978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17978) · [hiredis.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-342) · [LMX adapter: db.lm2:17978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17978) · [hiredis.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-340) · [LMX adapter: db.lm2:17978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17978)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:342 (hiredis: redisAppendFormattedCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-342) · [LMX adapter: db.lm2:17978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17978)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_0b1ee0ce1c286c18"></a>
@@ -1827,7 +1827,7 @@ This example uses Redis at 127.0.0.1:6379. The last argument supplies the value 
 
 Source: [async.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-144) · [LMX description: databases_hiredis.lmx:317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-317) · [example-poll.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-55)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:144 (hiredis: redisAsyncCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-144) · [LMX description: databases_hiredis.lmx:317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-317)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_a431c12dac94a1fb"></a>
@@ -1862,7 +1862,7 @@ db\redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_ar
 
 Source: [async.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-145) · [LMX adapter: db.lm2:17825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17825)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:145 (hiredis: redisAsyncCommandArgv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-145) · [LMX adapter: db.lm2:17825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17825)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_0c4e7861afb94ae4"></a>
@@ -1913,7 +1913,7 @@ db\redis\hiredis\redisAsyncConnect(input_ip input_port)
 
 Source: [async.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-120) · [LMX adapter: db.lm2:17235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17235) · [example-poll.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-45)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:120 (hiredis: redisAsyncConnect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-120) · [LMX adapter: db.lm2:17235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17235)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_83edad76e9bec3a1"></a>
@@ -1945,7 +1945,7 @@ db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
 
 Source: [async.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-121) · [LMX adapter: db.lm2:17266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17266)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:121 (hiredis: redisAsyncConnectBind)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-121) · [LMX adapter: db.lm2:17266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17266)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_09de4a221fa36d19"></a>
@@ -1977,7 +1977,7 @@ db\redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source
 
 Source: [async.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-122) · [LMX adapter: db.lm2:17266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17266)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:122 (hiredis: redisAsyncConnectBindWithReuse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-122) · [LMX adapter: db.lm2:17266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17266)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_1ecfffa584a16868"></a>
@@ -2007,7 +2007,7 @@ db\redis\hiredis\redisAsyncConnectUnix(input_path)
 
 Source: [async.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-124) · [LMX adapter: db.lm2:16844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16844)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:124 (hiredis: redisAsyncConnectUnix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-124) · [LMX adapter: db.lm2:16844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16844)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_6ec48896532c5ceb"></a>
@@ -2051,7 +2051,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [async.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-118) · [LMX adapter: db.lm2:19248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19248) · [async.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-119) · [LMX adapter: db.lm2:19248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19248) · [async.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-118) · [LMX adapter: db.lm2:19248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19248)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:119 (hiredis: redisAsyncConnectWithOptions)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-119) · [LMX adapter: db.lm2:19248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19248)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_58e2fd3c29629174"></a>
@@ -2101,7 +2101,7 @@ db\redis\hiredis\redisAsyncDisconnect(input_ac)
 
 Source: [async.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-454) · [async.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-131) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342) · [example-poll.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-19)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:131 (hiredis: redisAsyncDisconnect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-131) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_ebf5fb4dd47db3ec"></a>
@@ -2135,7 +2135,7 @@ db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata inp
 
 Source: [async.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-146) · [LMX adapter: db.lm2:17787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17787)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:146 (hiredis: redisAsyncFormattedCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-146) · [LMX adapter: db.lm2:17787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17787)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_90ab66d82a8938c0"></a>
@@ -2165,7 +2165,7 @@ db\redis\hiredis\redisAsyncFree(input_ac)
 
 Source: [async.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-411) · [async.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-132) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:132 (hiredis: redisAsyncFree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-132) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_3ec6cf1138b5bda5"></a>
@@ -2203,7 +2203,7 @@ It processes all replies that can be read and executes their callbacks.
 
 Source: [async.c:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-721) · [async.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-134) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342) · [async.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-135) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:135 (hiredis: redisAsyncHandleRead)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-135) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_4c8f658626d0a607"></a>
@@ -2231,7 +2231,7 @@ db\redis\hiredis\redisAsyncHandleTimeout(input_ac)
 
 Source: [async.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-137) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:137 (hiredis: redisAsyncHandleTimeout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-137) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_d0b3b4254736f724"></a>
@@ -2259,7 +2259,7 @@ db\redis\hiredis\redisAsyncHandleWrite(input_ac)
 
 Source: [async.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-136) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:136 (hiredis: redisAsyncHandleWrite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-136) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_e069a9fa84543ce1"></a>
@@ -2287,7 +2287,7 @@ db\redis\hiredis\redisAsyncRead(input_ac)
 
 Source: [async.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-138) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:138 (hiredis: redisAsyncRead)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-138) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_ef18b315062a682b"></a>
@@ -2338,7 +2338,7 @@ db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
 
 Source: [async.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-125) · [LMX adapter: db.lm2:17845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17845) · [example-poll.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-53)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:125 (hiredis: redisAsyncSetConnectCallback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-125) · [LMX adapter: db.lm2:17845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17845)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_dd0ed4396cfc86f6"></a>
@@ -2369,7 +2369,7 @@ db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
 
 Source: [async.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-126) · [LMX adapter: db.lm2:17857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17857)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:126 (hiredis: redisAsyncSetConnectCallbackNC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-126) · [LMX adapter: db.lm2:17857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17857)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_06aaf1ab1be2401e"></a>
@@ -2420,7 +2420,7 @@ db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
 
 Source: [async.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-127) · [LMX adapter: db.lm2:17869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17869) · [example-poll.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-54)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:127 (hiredis: redisAsyncSetDisconnectCallback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-127) · [LMX adapter: db.lm2:17869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17869)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_a64d0373cb5c13d2"></a>
@@ -2451,7 +2451,7 @@ db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
 
 Source: [async.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-129) · [LMX adapter: db.lm2:17775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17775)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:129 (hiredis: redisAsyncSetPushCallback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-129) · [LMX adapter: db.lm2:17775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17775)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_2e09b5ef036246fd"></a>
@@ -2482,7 +2482,7 @@ db\redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
 
 Source: [async.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-130) · [LMX adapter: db.lm2:17917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17917)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:130 (hiredis: redisAsyncSetTimeout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-130) · [LMX adapter: db.lm2:17917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17917)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_a69c5aa3d3c638dc"></a>
@@ -2510,7 +2510,7 @@ db\redis\hiredis\redisAsyncWrite(input_ac)
 
 Source: [async.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-139) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:139 (hiredis: redisAsyncWrite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-139) · [LMX adapter: db.lm2:19342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_0105c75108213bcd"></a>
@@ -2561,7 +2561,7 @@ see if there is a reply available.
 
 Source: [hiredis.c:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-978) · [hiredis.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-330) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:330 (hiredis: redisBufferRead)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-330) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_a52bcefafbc2c14e"></a>
@@ -2617,7 +2617,7 @@ c->funcs->write function.
 
 Source: [hiredis.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1002) · [hiredis.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-331) · [LMX adapter: db.lm2:18121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18121) · [hiredis.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1002)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:331 (hiredis: redisBufferWrite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-331) · [LMX adapter: db.lm2:18121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18121)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_5f8b85a8c33b2c87"></a>
@@ -2648,7 +2648,7 @@ db\redis\hiredis\redisCheckConnectDone(input_c input_completed)
 
 Source: [net.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-52) · [LMX adapter: db.lm2:18110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18110)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_559ad4b4f88b4b10"></a>
@@ -2678,7 +2678,7 @@ db\redis\hiredis\redisCheckSocketError(input_c)
 
 Source: [net.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-44) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_180454d543fad9c2"></a>
@@ -2728,7 +2728,7 @@ Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:
 
 Source: [hiredis.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-356) · [LMX description: databases_hiredis.lmx:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-343) · [example.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-91)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:356 (hiredis: redisCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-356) · [LMX description: databases_hiredis.lmx:343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-343)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_b917bba49abc7171"></a>
@@ -2781,7 +2781,7 @@ db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
 
 Source: [hiredis.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-357) · [LMX adapter: db.lm2:18080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18080) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-36)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:357 (hiredis: redisCommandArgv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-357) · [LMX adapter: db.lm2:18080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18080)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_0f369f836396b201"></a>
@@ -2814,7 +2814,7 @@ db\redis\hiredis\redisConnect(input_ip input_port)
 
 Source: [hiredis.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-882) · [hiredis.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-300) · [LMX adapter: db.lm2:17246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17246)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:300 (hiredis: redisConnect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-300) · [LMX adapter: db.lm2:17246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17246)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_8056b9b91dddc767"></a>
@@ -2846,7 +2846,7 @@ db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
 
 Source: [hiredis.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-303) · [LMX adapter: db.lm2:17286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17286)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:303 (hiredis: redisConnectBindNonBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-303) · [LMX adapter: db.lm2:17286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17286)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_99d77ffa2485b14b"></a>
@@ -2878,7 +2878,7 @@ db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_sou
 
 Source: [hiredis.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-305) · [LMX adapter: db.lm2:17286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17286)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:305 (hiredis: redisConnectBindNonBlockWithReuse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-305) · [LMX adapter: db.lm2:17286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17286)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_94582831454d18d9"></a>
@@ -2908,7 +2908,7 @@ db\redis\hiredis\redisConnectFd(input_fd)
 
 Source: [hiredis.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-310) · [LMX adapter: db.lm2:18872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18872)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:310 (hiredis: redisConnectFd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-310) · [LMX adapter: db.lm2:18872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18872)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_2df90ea392573b13"></a>
@@ -2939,7 +2939,7 @@ db\redis\hiredis\redisConnectNonBlock(input_ip input_port)
 
 Source: [hiredis.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-302) · [LMX adapter: db.lm2:17246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17246)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:302 (hiredis: redisConnectNonBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-302) · [LMX adapter: db.lm2:17246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17246)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_7eb0d7c9a7b51076"></a>
@@ -2969,7 +2969,7 @@ db\redis\hiredis\redisConnectUnix(input_path)
 
 Source: [hiredis.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-307) · [LMX adapter: db.lm2:16853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16853)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:307 (hiredis: redisConnectUnix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-307) · [LMX adapter: db.lm2:16853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16853)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_9e08f133778f5b47"></a>
@@ -2999,7 +2999,7 @@ db\redis\hiredis\redisConnectUnixNonBlock(input_path)
 
 Source: [hiredis.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-309) · [LMX adapter: db.lm2:16853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16853)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:309 (hiredis: redisConnectUnixNonBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-309) · [LMX adapter: db.lm2:16853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16853)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_3b8a2746a2ea4b2f"></a>
@@ -3050,7 +3050,7 @@ db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
 
 Source: [hiredis.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-308) · [LMX adapter: db.lm2:17222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17222) · [example.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-76)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:308 (hiredis: redisConnectUnixWithTimeout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-308) · [LMX adapter: db.lm2:17222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17222)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_56cc03626d7bd5c0"></a>
@@ -3100,7 +3100,7 @@ db\redis\hiredis\redisConnectWithOptions(input_options)
 
 Source: [hiredis.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-299) · [LMX adapter: db.lm2:19259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19259) · [example-push.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-push.c&lang=en#line-130)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:299 (hiredis: redisConnectWithOptions)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-299) · [LMX adapter: db.lm2:19259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19259)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_13bae3d6d987b06a"></a>
@@ -3152,7 +3152,7 @@ db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
 
 Source: [hiredis.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-301) · [LMX adapter: db.lm2:17327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17327) · [example.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-78)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:301 (hiredis: redisConnectWithTimeout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-301) · [LMX adapter: db.lm2:17327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17327)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_2d3ce92b3f6ff183"></a>
@@ -3186,7 +3186,7 @@ db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_
 
 Source: [net.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-47) · [LMX adapter: db.lm2:17946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17946)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_755dc136337c847d"></a>
@@ -3219,7 +3219,7 @@ db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_time
 
 Source: [net.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-46) · [LMX adapter: db.lm2:17930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17930)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_c80eaa03ef3b2bda"></a>
@@ -3251,7 +3251,7 @@ db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
 
 Source: [net.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-50) · [LMX adapter: db.lm2:17964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17964)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_b9af3248c2275f09"></a>
@@ -3282,7 +3282,7 @@ db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
 
 Source: [net.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-55) · [LMX adapter: db.lm2:18196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18196)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_08d3713f7c867bd6"></a>
@@ -3313,7 +3313,7 @@ db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
 
 Source: [net.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-45) · [LMX adapter: db.lm2:18026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18026)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_128bca8e69906960"></a>
@@ -3375,7 +3375,7 @@ redisSSLContext helper context initialization.
 
 Source: [ssl.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-247) · [hiredis_ssl.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-117) · [LMX adapter: db.lm2:17117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17117) · [hiredis_ssl.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-140) · [LMX adapter: db.lm2:17117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17117) · [ssl.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-247) · [hiredis_ssl.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-117) · [LMX adapter: db.lm2:17117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17117)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_45a93c32c3d73347"></a>
@@ -3418,7 +3418,7 @@ If error is non-null, it will be populated in case the context creation fails
 
 Source: [hiredis_ssl.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-144) · [LMX adapter: db.lm2:18241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18241) · [hiredis_ssl.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-153) · [LMX adapter: db.lm2:18241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18241) · [hiredis_ssl.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-144) · [LMX adapter: db.lm2:18241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18241)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_955be16b68d646f4"></a>
@@ -3450,7 +3450,7 @@ db\redis\hiredis\redisEnableKeepAlive(input_c)
 
 Source: [hiredis.c:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-961) · [hiredis.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-325) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:325 (hiredis: redisEnableKeepAlive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-325) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_7f76854790dd2ded"></a>
@@ -3481,7 +3481,7 @@ db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
 
 Source: [hiredis.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-326) · [LMX adapter: db.lm2:18047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18047)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:326 (hiredis: redisEnableKeepAliveWithInterval)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-326) · [LMX adapter: db.lm2:18047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18047)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_2d3cb82f2fc80432"></a>
@@ -3511,7 +3511,7 @@ int redisFormatCommand ( char * * target , const char * format , ... )
 
 Source: [hiredis.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-141) · [LMX description: databases_hiredis.lmx:367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-367)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:141 (hiredis: redisFormatCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-141) · [LMX description: databases_hiredis.lmx:367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-367)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_b605fa0d5546549d"></a>
@@ -3546,7 +3546,7 @@ db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input
 
 Source: [hiredis.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-644) · [hiredis.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-142) · [LMX adapter: db.lm2:18271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18271) · [hiredis.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-644)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:142 (hiredis: redisFormatCommandArgv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-142) · [LMX adapter: db.lm2:18271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18271)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_4a84191e1a0e863d"></a>
@@ -3581,7 +3581,7 @@ db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv in
 
 Source: [hiredis.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-587) · [hiredis.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-143) · [LMX adapter: db.lm2:18347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18347) · [hiredis.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-587)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:143 (hiredis: redisFormatSdsCommandArgv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-143) · [LMX adapter: db.lm2:18347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18347)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_14aab942ef923835"></a>
@@ -3629,7 +3629,7 @@ db\redis\hiredis\redisFree(input_c)
 
 Source: [hiredis.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-328) · [LMX adapter: db.lm2:19440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19440) · [example.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample.c&lang=en#line-83)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:328 (hiredis: redisFree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-328) · [LMX adapter: db.lm2:19440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19440)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_2f2e9b9f58f0ccdd"></a>
@@ -3657,7 +3657,7 @@ db\redis\hiredis\redisFreeCommand(input_cmd)
 
 Source: [hiredis.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-144) · [LMX adapter: db.lm2:19239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19239)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:144 (hiredis: redisFreeCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-144) · [LMX adapter: db.lm2:19239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19239)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_a5f503659de112ca"></a>
@@ -3687,7 +3687,7 @@ db\redis\hiredis\redisFreeKeepFd(input_c)
 
 Source: [hiredis.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-329) · [LMX adapter: db.lm2:19431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19431)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:329 (hiredis: redisFreeKeepFd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-329) · [LMX adapter: db.lm2:19431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19431)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_fbc98851836ec6dd"></a>
@@ -3717,7 +3717,7 @@ db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
 
 Source: [hiredis_ssl.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-156) · [LMX adapter: db.lm2:19494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19494) · [hiredis_ssl.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-159) · [LMX adapter: db.lm2:19494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19494) · [hiredis_ssl.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-156) · [LMX adapter: db.lm2:19494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19494)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_4b805eb7ae50ca2a"></a>
@@ -3758,7 +3758,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 Source: [hiredis.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-145) · [LMX adapter: db.lm2:19539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19539)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:145 (hiredis: redisFreeSdsCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-145) · [LMX adapter: db.lm2:19539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19539)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_f7ac7d2f306ce3e6"></a>
@@ -3791,7 +3791,7 @@ db\redis\hiredis\redisGetReply(input_c input_reply)
 
 Source: [hiredis.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-333) · [LMX adapter: db.lm2:18161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161) · [hiredis.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-337) · [LMX adapter: db.lm2:18161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161) · [hiredis.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-333) · [LMX adapter: db.lm2:18161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:337 (hiredis: redisGetReply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-337) · [LMX adapter: db.lm2:18161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_fa0c23fefdb1d5e7"></a>
@@ -3824,7 +3824,7 @@ db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
 
 Source: [hiredis.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1051) · [hiredis.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-338) · [LMX adapter: db.lm2:18161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161) · [hiredis.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1051)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:338 (hiredis: redisGetReplyFromReader)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-338) · [LMX adapter: db.lm2:18161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_5b6ff81e5e32a64c"></a>
@@ -3863,7 +3863,7 @@ elsewhere.
 
 Source: [hiredis_ssl.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-108) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830) · [hiredis_ssl.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-115) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_881242c51dc4465a"></a>
@@ -3896,7 +3896,7 @@ db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
 
 Source: [hiredis_ssl.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-171) · [LMX adapter: db.lm2:18183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18183) · [hiredis_ssl.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-175) · [LMX adapter: db.lm2:18183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18183) · [hiredis_ssl.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-171) · [LMX adapter: db.lm2:18183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18183)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_bbf6dab8cef20c5c"></a>
@@ -3941,7 +3941,7 @@ manage their own SSL objects.
 
 Source: [ssl.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-503) · [hiredis_ssl.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-161) · [LMX adapter: db.lm2:18147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18147) · [hiredis_ssl.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-169) · [LMX adapter: db.lm2:18147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18147) · [ssl.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-503) · [hiredis_ssl.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-161) · [LMX adapter: db.lm2:18147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18147)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_6d2b8c8fc8f22c10"></a>
@@ -3969,7 +3969,7 @@ db\redis\hiredis\redisIvykisAddRead(input_privdata)
 
 Source: [ivykis.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-22) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_5344a5e34dddbe7a"></a>
@@ -3997,7 +3997,7 @@ db\redis\hiredis\redisIvykisAddWrite(input_privdata)
 
 Source: [ivykis.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-32) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_803804b828958406"></a>
@@ -4027,7 +4027,7 @@ db\redis\hiredis\redisIvykisAttach(input_ac)
 
 Source: [ivykis.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-49) · [LMX adapter: db.lm2:19319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19319)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_ad04ea2705820db9"></a>
@@ -4055,7 +4055,7 @@ db\redis\hiredis\redisIvykisCleanup(input_privdata)
 
 Source: [ivykis.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-42) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_f15ba7c54ba3f3dd"></a>
@@ -4083,7 +4083,7 @@ db\redis\hiredis\redisIvykisDelRead(input_privdata)
 
 Source: [ivykis.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-27) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_2a420727fbda1435"></a>
@@ -4111,7 +4111,7 @@ db\redis\hiredis\redisIvykisDelWrite(input_privdata)
 
 Source: [ivykis.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-37) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_dc3a8b21b9b1293c"></a>
@@ -4139,7 +4139,7 @@ db\redis\hiredis\redisIvykisReadEvent(input_arg)
 
 Source: [ivykis.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-12) · [LMX adapter: db.lm2:18893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18893)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_930d0977ca12c002"></a>
@@ -4167,7 +4167,7 @@ db\redis\hiredis\redisIvykisWriteEvent(input_arg)
 
 Source: [ivykis.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fivykis.h&lang=en#line-17) · [LMX adapter: db.lm2:18893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18893)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_1a890f2e8ae171a5"></a>
@@ -4198,7 +4198,7 @@ db\redis\hiredis\redisKeepAlive(input_c input_interval)
 
 Source: [net.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-51) · [LMX adapter: db.lm2:18047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18047)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_02a4049c28ffb981"></a>
@@ -4226,7 +4226,7 @@ db\redis\hiredis\redisLibevAddRead(input_privdata)
 
 Source: [libev.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-67) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_0f5f29223203528c"></a>
@@ -4254,7 +4254,7 @@ db\redis\hiredis\redisLibevAddWrite(input_privdata)
 
 Source: [libev.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-89) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_d697c81ed25abb1d"></a>
@@ -4295,7 +4295,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 Source: [libev.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-151) · [LMX adapter: db.lm2:19198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19198)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_9d87d56092f09fcd"></a>
@@ -4323,7 +4323,7 @@ db\redis\hiredis\redisLibevCleanup(input_privdata)
 
 Source: [libev.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-119) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_fc3a4bc04700f739"></a>
@@ -4351,7 +4351,7 @@ db\redis\hiredis\redisLibevDelRead(input_privdata)
 
 Source: [libev.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-78) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_fa768db5a9553699"></a>
@@ -4379,7 +4379,7 @@ db\redis\hiredis\redisLibevDelWrite(input_privdata)
 
 Source: [libev.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-100) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_8556d3d5c1bc4691"></a>
@@ -4408,7 +4408,7 @@ db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
 
 Source: [libev.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-47) · [LMX adapter: db.lm2:17427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17427)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_54cea881b9a358c0"></a>
@@ -4437,7 +4437,7 @@ db\redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
 
 Source: [libev.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-136) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_d7e12583337ca943"></a>
@@ -4465,7 +4465,7 @@ db\redis\hiredis\redisLibevStopTimer(input_privdata)
 
 Source: [libev.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-111) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_b3e309904b2c4613"></a>
@@ -4494,7 +4494,7 @@ db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
 
 Source: [libev.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-127) · [LMX adapter: db.lm2:17444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17444)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_cd6cf4616ddb9db4"></a>
@@ -4523,7 +4523,7 @@ db\redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
 
 Source: [libev.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibev.h&lang=en#line-57) · [LMX adapter: db.lm2:17427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17427)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_5c09ff19cea7bfc0"></a>
@@ -4551,7 +4551,7 @@ db\redis\hiredis\redisLibeventAddRead(input_privdata)
 
 Source: [libevent.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-106) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_af62d21f7f06c418"></a>
@@ -4579,7 +4579,7 @@ db\redis\hiredis\redisLibeventAddWrite(input_privdata)
 
 Source: [libevent.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-114) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_c6e4e6e5477893e9"></a>
@@ -4610,7 +4610,7 @@ db\redis\hiredis\redisLibeventAttach(input_ac input_base)
 
 Source: [libevent.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-146) · [LMX adapter: db.lm2:17881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17881)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_c42ca7051f0207bf"></a>
@@ -4638,7 +4638,7 @@ db\redis\hiredis\redisLibeventCleanup(input_privdata)
 
 Source: [libevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-122) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_bfd091d35727bf0c"></a>
@@ -4666,7 +4666,7 @@ db\redis\hiredis\redisLibeventDelRead(input_privdata)
 
 Source: [libevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-110) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_acc6f5d049aaac6a"></a>
@@ -4694,7 +4694,7 @@ db\redis\hiredis\redisLibeventDelWrite(input_privdata)
 
 Source: [libevent.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-118) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_7ee98ea449cf96e8"></a>
@@ -4722,7 +4722,7 @@ db\redis\hiredis\redisLibeventDestroy(input_e)
 
 Source: [libevent.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-49) · [LMX adapter: db.lm2:19454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19454)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_6831c51d87ce20ec"></a>
@@ -4752,7 +4752,7 @@ db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
 
 Source: [libevent.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-53) · [LMX adapter: db.lm2:17382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17382)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_11c24d239d2f500f"></a>
@@ -4781,7 +4781,7 @@ db\redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
 
 Source: [libevent.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-138) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_f5c3504e33072eee"></a>
@@ -4811,7 +4811,7 @@ db\redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
 
 Source: [libevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibevent.h&lang=en#line-82) · [LMX adapter: db.lm2:17495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17495)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_0fa11ede812434e4"></a>
@@ -4839,7 +4839,7 @@ db\redis\hiredis\redisLibhvAddRead(input_privdata)
 
 Source: [libhv.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-25) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_6964d195f2d3ff73"></a>
@@ -4867,7 +4867,7 @@ db\redis\hiredis\redisLibhvAddWrite(input_privdata)
 
 Source: [libhv.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-35) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_512c7fb10db7b3e9"></a>
@@ -4898,7 +4898,7 @@ db\redis\hiredis\redisLibhvAttach(input_ac input_loop)
 
 Source: [libhv.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-87) · [LMX adapter: db.lm2:17763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17763)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_182d170259738625"></a>
@@ -4926,7 +4926,7 @@ db\redis\hiredis\redisLibhvCleanup(input_privdata)
 
 Source: [libhv.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-45) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_7422f34038b6941d"></a>
@@ -4954,7 +4954,7 @@ db\redis\hiredis\redisLibhvDelRead(input_privdata)
 
 Source: [libhv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-30) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_a83fa4edba7662e2"></a>
@@ -4982,7 +4982,7 @@ db\redis\hiredis\redisLibhvDelWrite(input_privdata)
 
 Source: [libhv.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-40) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_a68bcc66ed08af3e"></a>
@@ -5010,7 +5010,7 @@ db\redis\hiredis\redisLibhvHandleEvents(input_io)
 
 Source: [libhv.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-13) · [LMX adapter: db.lm2:19290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19290)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_078c112a5b96652b"></a>
@@ -5039,7 +5039,7 @@ db\redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
 
 Source: [libhv.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-62) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_f74289522acbe4c3"></a>
@@ -5067,7 +5067,7 @@ db\redis\hiredis\redisLibhvTimeout(input_timer)
 
 Source: [libhv.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibhv.h&lang=en#line-57) · [LMX adapter: db.lm2:19310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19310)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_39983d8dd78b434c"></a>
@@ -5095,7 +5095,7 @@ db\redis\hiredis\redisLibsdeventAddRead(input_userdata)
 
 Source: [libsdevent.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-66) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_757142c2eface892"></a>
@@ -5123,7 +5123,7 @@ db\redis\hiredis\redisLibsdeventAddWrite(input_userdata)
 
 Source: [libsdevent.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-94) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_0213ccb5fa33199a"></a>
@@ -5154,7 +5154,7 @@ db\redis\hiredis\redisLibsdeventAttach(input_ac input_event)
 
 Source: [libsdevent.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-147) · [LMX adapter: db.lm2:17893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17893)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_a7ce0a505eccb1aa"></a>
@@ -5182,7 +5182,7 @@ db\redis\hiredis\redisLibsdeventCleanup(input_userdata)
 
 Source: [libsdevent.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-122) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_fc13878078c43c12"></a>
@@ -5210,7 +5210,7 @@ db\redis\hiredis\redisLibsdeventDelRead(input_userdata)
 
 Source: [libsdevent.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-82) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_bf028fa7dbefae66"></a>
@@ -5238,7 +5238,7 @@ db\redis\hiredis\redisLibsdeventDelWrite(input_userdata)
 
 Source: [libsdevent.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-110) · [LMX adapter: db.lm2:19169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19169)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_3eee01950962774b"></a>
@@ -5266,7 +5266,7 @@ db\redis\hiredis\redisLibsdeventDestroy(input_e)
 
 Source: [libsdevent.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-20) · [LMX adapter: db.lm2:19464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19464)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_47223b057b754518"></a>
@@ -5299,7 +5299,7 @@ db\redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userd
 
 Source: [libsdevent.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-39) · [LMX adapter: db.lm2:18305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18305)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_9ed609415ae2b81f"></a>
@@ -5328,7 +5328,7 @@ db\redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
 
 Source: [libsdevent.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-136) · [LMX adapter: db.lm2:17576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17576)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_02bca6d5c05d6513"></a>
@@ -5360,7 +5360,7 @@ db\redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata
 
 Source: [libsdevent.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibsdevent.h&lang=en#line-31) · [LMX adapter: db.lm2:18321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18321)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_11147d9c163b7a08"></a>
@@ -5388,7 +5388,7 @@ db\redis\hiredis\redisLibuvAddRead(input_privdata)
 
 Source: [libuv.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-30) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_9ee686d3535eca00"></a>
@@ -5416,7 +5416,7 @@ db\redis\hiredis\redisLibuvAddWrite(input_privdata)
 
 Source: [libuv.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-56) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_0903a6bfd11a53df"></a>
@@ -5447,7 +5447,7 @@ db\redis\hiredis\redisLibuvAttach(input_ac input_loop)
 
 Source: [libuv.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-141) · [LMX adapter: db.lm2:17905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17905)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_876b7bc4111d9397"></a>
@@ -5475,7 +5475,7 @@ db\redis\hiredis\redisLibuvCleanup(input_privdata)
 
 Source: [libuv.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-130) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_19d5e8b55e0611ec"></a>
@@ -5503,7 +5503,7 @@ db\redis\hiredis\redisLibuvDelRead(input_privdata)
 
 Source: [libuv.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-43) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_fc56578a3e0ac071"></a>
@@ -5531,7 +5531,7 @@ db\redis\hiredis\redisLibuvDelWrite(input_privdata)
 
 Source: [libuv.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-69) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_afd9b90c2c11f934"></a>
@@ -5561,7 +5561,7 @@ db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
 
 Source: [libuv.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-17) · [LMX adapter: db.lm2:18397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18397)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_2525806e8b941f68"></a>
@@ -5590,7 +5590,7 @@ db\redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
 
 Source: [libuv.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-114) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_51f37cf36ff3fa1f"></a>
@@ -5619,7 +5619,7 @@ db\redis\hiredis\redisLibuvTimeout(input_timer input_status)
 
 Source: [libuv.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Flibuv.h&lang=en#line-105) · [LMX adapter: db.lm2:18409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18409)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_93e33681b3af9750"></a>
@@ -5647,7 +5647,7 @@ db\redis\hiredis\redisMacOSAddRead(input_privdata)
 
 Source: [macosx.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-63) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_2695bb2b37d2fcd6"></a>
@@ -5675,7 +5675,7 @@ db\redis\hiredis\redisMacOSAddWrite(input_privdata)
 
 Source: [macosx.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-73) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_ba029d60e4b996f1"></a>
@@ -5707,7 +5707,7 @@ db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_addres
 
 Source: [macosx.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-88) · [LMX adapter: db.lm2:16983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16983)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_16f3d21c09ed15a4"></a>
@@ -5738,7 +5738,7 @@ db\redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
 
 Source: [macosx.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-105) · [LMX adapter: db.lm2:17724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17724)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_2a6f21834bd8d1de"></a>
@@ -5766,7 +5766,7 @@ db\redis\hiredis\redisMacOSCleanup(input_privdata)
 
 Source: [macosx.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-83) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_c0622d992e302e6d"></a>
@@ -5794,7 +5794,7 @@ db\redis\hiredis\redisMacOSDelRead(input_privdata)
 
 Source: [macosx.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_cf81fd622f32f667"></a>
@@ -5822,7 +5822,7 @@ db\redis\hiredis\redisMacOSDelWrite(input_privdata)
 
 Source: [macosx.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fmacosx.h&lang=en#line-78) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_1ad03d3962b1d439"></a>
@@ -5850,7 +5850,7 @@ db\redis\hiredis\redisModuleAddRead(input_privdata)
 
 Source: [redismoduleapi.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-36) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_9eb677e93dfe3e5e"></a>
@@ -5878,7 +5878,7 @@ db\redis\hiredis\redisModuleAddWrite(input_privdata)
 
 Source: [redismoduleapi.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-52) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_e0f05508d838d2e2"></a>
@@ -5909,7 +5909,7 @@ db\redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
 
 Source: [redismoduleapi.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-113) · [LMX adapter: db.lm2:17750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17750)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_57cf7dc4da8adab9"></a>
@@ -5937,7 +5937,7 @@ db\redis\hiredis\redisModuleCleanup(input_privdata)
 
 Source: [redismoduleapi.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-76) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_512bbb171abeae85"></a>
@@ -5967,7 +5967,7 @@ db\redis\hiredis\redisModuleCompatibilityCheck()
 
 Source: [redismoduleapi.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-102) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830) · [redismoduleapi.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-103) · [LMX adapter: db.lm2:18830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18830)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_058c456774b376fc"></a>
@@ -5995,7 +5995,7 @@ db\redis\hiredis\redisModuleDelRead(input_privdata)
 
 Source: [redismoduleapi.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-44) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_e1f7947ecaa73fd3"></a>
@@ -6023,7 +6023,7 @@ db\redis\hiredis\redisModuleDelWrite(input_privdata)
 
 Source: [redismoduleapi.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-60) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_6a2392adc836261a"></a>
@@ -6053,7 +6053,7 @@ db\redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
 
 Source: [redismoduleapi.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-20) · [LMX adapter: db.lm2:17407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17407)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_a9e5f631d07221ae"></a>
@@ -6082,7 +6082,7 @@ db\redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
 
 Source: [redismoduleapi.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-92) · [LMX adapter: db.lm2:17537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17537)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_b45cf12e162eb917"></a>
@@ -6110,7 +6110,7 @@ db\redis\hiredis\redisModuleStopTimer(input_privdata)
 
 Source: [redismoduleapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-68) · [LMX adapter: db.lm2:18934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_5e9bf1dc624607b2"></a>
@@ -6139,7 +6139,7 @@ db\redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
 
 Source: [redismoduleapi.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-84) · [LMX adapter: db.lm2:17484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17484)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_1bceb9a0ad00e5ed"></a>
@@ -6169,7 +6169,7 @@ db\redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
 
 Source: [redismoduleapi.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fredismoduleapi.h&lang=en#line-28) · [LMX adapter: db.lm2:17407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17407)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_c8c1f4162486ba59"></a>
@@ -6197,7 +6197,7 @@ db\redis\hiredis\redisNetClose(input_c)
 
 Source: [net.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-40) · [LMX adapter: db.lm2:19440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19440)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_596f8725306fd670"></a>
@@ -6229,7 +6229,7 @@ db\redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
 
 Source: [net.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-41) · [LMX adapter: db.lm2:18096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18096)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_34fec9fb989d494c"></a>
@@ -6259,7 +6259,7 @@ db\redis\hiredis\redisNetWrite(input_c)
 
 Source: [net.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-42) · [LMX adapter: db.lm2:19422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19422)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_43dd209abb78b890"></a>
@@ -6287,7 +6287,7 @@ db\redis\hiredis\redisPollAddRead(input_data)
 
 Source: [poll.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-129) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_b8ee4f1a9f53c0f8"></a>
@@ -6315,7 +6315,7 @@ db\redis\hiredis\redisPollAddWrite(input_data)
 
 Source: [poll.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-139) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_da040babca26d447"></a>
@@ -6365,7 +6365,7 @@ db\redis\hiredis\redisPollAttach(input_ac)
 
 Source: [poll.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-166) · [LMX adapter: db.lm2:19319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19319) · [example-poll.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-52)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_e473b63e32f63b44"></a>
@@ -6393,7 +6393,7 @@ db\redis\hiredis\redisPollCleanup(input_data)
 
 Source: [poll.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-149) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_9a7aa526e2cc8594"></a>
@@ -6421,7 +6421,7 @@ db\redis\hiredis\redisPollDelRead(input_data)
 
 Source: [poll.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-134) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_b4470f35adac0394"></a>
@@ -6449,7 +6449,7 @@ db\redis\hiredis\redisPollDelWrite(input_data)
 
 Source: [poll.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-144) · [LMX adapter: db.lm2:18906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18906)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_747b5fe698787578"></a>
@@ -6488,7 +6488,7 @@ The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 Source: [poll.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-34) · [LMX adapter: db.lm2:18813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18813)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_2bfe5df84cc577d6"></a>
@@ -6517,7 +6517,7 @@ db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
 
 Source: [poll.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-159) · [LMX adapter: db.lm2:17526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17526)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_84c7c7d74a5b2376"></a>
@@ -6566,7 +6566,7 @@ db\redis\hiredis\redisPollTick(input_ac input_timeout)
 
 Source: [poll.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-49) · [LMX adapter: db.lm2:17736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17736) · [poll.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-52) · [LMX adapter: db.lm2:17736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17736) · [example-poll.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fhiredis%2Fexamples%2Fexample-poll.c&lang=en#line-59) · [poll.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-49) · [LMX adapter: db.lm2:17736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17736)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_8e22746b40b4a3f1"></a>
@@ -6596,7 +6596,7 @@ db\redis\hiredis\redisPollTimevalToDouble(input_tv)
 
 Source: [poll.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fpoll.h&lang=en#line-28) · [LMX adapter: db.lm2:19514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19514)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_24f2ad1183e3ec27"></a>
@@ -6624,7 +6624,7 @@ db\redis\hiredis\redisReaderCreate()
 
 Source: [hiredis.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-134) · [LMX adapter: db.lm2:18845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18845)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:134 (hiredis: redisReaderCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-134) · [LMX adapter: db.lm2:18845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18845)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_b43120338b695dd9"></a>
@@ -6668,7 +6668,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [read.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-120) · [LMX adapter: db.lm2:19483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19483) · [read.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-121) · [LMX adapter: db.lm2:19483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19483) · [read.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-120) · [LMX adapter: db.lm2:19483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19483)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_c5165d3c00919540"></a>
@@ -6700,7 +6700,7 @@ db\redis\hiredis\redisReaderFeed(input_r input_buf input_len)
 
 Source: [read.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-123) · [LMX adapter: db.lm2:18215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18215)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 <a id="scenario-more_data_hiredis_resp"></a>
 **Parse a Redis reply in chunks**
@@ -6762,7 +6762,7 @@ db\redis\hiredis\redisReaderFree(input_r)
 
 Source: [read.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-122) · [LMX adapter: db.lm2:19474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19474)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_79e1f0601dcfe170"></a>
@@ -6793,7 +6793,7 @@ db\redis\hiredis\redisReaderGetReply(input_r input_reply)
 
 Source: [read.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fread.h&lang=en#line-124) · [LMX adapter: db.lm2:18229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18229)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_44152a5735857fa5"></a>
@@ -6847,7 +6847,7 @@ Returns REDIS_OK on successful connect or REDIS_ERR otherwise.
 
 Source: [hiredis.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-312) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389) · [hiredis.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-321) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:321 (hiredis: redisReconnect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-321) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_568167b3f322b8d6"></a>
@@ -6898,7 +6898,7 @@ redisSSLContext helper context destruction.
 
 Source: [ssl.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-198) · [hiredis_ssl.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-102) · [LMX adapter: db.lm2:18882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18882) · [hiredis_ssl.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-106) · [LMX adapter: db.lm2:18882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18882) · [ssl.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-198) · [hiredis_ssl.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis_ssl.h&lang=en#line-102) · [LMX adapter: db.lm2:18882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18882)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_689f3fd55904c3b9"></a>
@@ -6931,7 +6931,7 @@ db\redis\hiredis\redisSetPushCallback(input_c input_fn)
 
 Source: [hiredis.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-971) · [hiredis.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-323) · [LMX adapter: db.lm2:18134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18134) · [hiredis.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-971)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:323 (hiredis: redisSetPushCallback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-323) · [LMX adapter: db.lm2:18134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18134)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_45f0944409996f9b"></a>
@@ -6961,7 +6961,7 @@ db\redis\hiredis\redisSetTcpNoDelay(input_c)
 
 Source: [net.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fnet.h&lang=en#line-54) · [LMX adapter: db.lm2:19389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_fab36c0cf739fdb4"></a>
@@ -6994,7 +6994,7 @@ db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
 
 Source: [hiredis.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-966) · [hiredis.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-327) · [LMX adapter: db.lm2:18196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18196) · [hiredis.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-966)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:327 (hiredis: redisSetTcpUserTimeout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-327) · [LMX adapter: db.lm2:18196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18196)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_88032263b64c4a77"></a>
@@ -7027,7 +7027,7 @@ db\redis\hiredis\redisSetTimeout(input_c input_tv)
 
 Source: [hiredis.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-950) · [hiredis.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-324) · [LMX adapter: db.lm2:18026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18026) · [hiredis.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-950)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:324 (hiredis: redisSetTimeout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-324) · [LMX adapter: db.lm2:18026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18026)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_e21ced71d3f77542"></a>
@@ -7055,7 +7055,7 @@ db\redis\hiredis\redis_source_add_read(input_data)
 
 Source: [glib.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-17) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_4add2314b4811bfb"></a>
@@ -7083,7 +7083,7 @@ db\redis\hiredis\redis_source_add_write(input_data)
 
 Source: [glib.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-35) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_d79dc39de175364d"></a>
@@ -7113,7 +7113,7 @@ db\redis\hiredis\redis_source_check(input_source)
 
 Source: [glib.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-81) · [LMX adapter: db.lm2:19209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19209)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_34b877c2c0ab18a9"></a>
@@ -7141,7 +7141,7 @@ db\redis\hiredis\redis_source_cleanup(input_data)
 
 Source: [glib.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-53) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_41b5d1a93d1a3243"></a>
@@ -7169,7 +7169,7 @@ db\redis\hiredis\redis_source_del_read(input_data)
 
 Source: [glib.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-26) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_c447784ef3bbdf40"></a>
@@ -7197,7 +7197,7 @@ db\redis\hiredis\redis_source_del_write(input_data)
 
 Source: [glib.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-44) · [LMX adapter: db.lm2:16922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16922)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_d6ba2717bf01f030"></a>
@@ -7229,7 +7229,7 @@ db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_da
 
 Source: [glib.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-88) · [LMX adapter: db.lm2:17455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17455)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_058192825da3ede6"></a>
@@ -7257,7 +7257,7 @@ db\redis\hiredis\redis_source_finalize(input_source)
 
 Source: [glib.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-112) · [LMX adapter: db.lm2:19219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19219)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_ff9f3f142ed2ba79"></a>
@@ -7287,7 +7287,7 @@ db\redis\hiredis\redis_source_new(input_ac)
 
 Source: [glib.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-123) · [LMX adapter: db.lm2:19333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19333)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_93d55d746da9d125"></a>
@@ -7318,7 +7318,7 @@ db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
 
 Source: [glib.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fadapters%2Fglib.h&lang=en#line-72) · [LMX adapter: db.lm2:17471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17471)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_dbfbe2817adb86ab"></a>
@@ -7352,7 +7352,7 @@ db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
 
 Source: [hiredis.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-344) · [LMX adapter: db.lm2:17994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17994) · [hiredis.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-346) · [LMX adapter: db.lm2:17994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17994)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:346 (hiredis: redisvAppendCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-346) · [LMX adapter: db.lm2:17994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17994)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_22af62533c2900ae"></a>
@@ -7388,7 +7388,7 @@ db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_forma
 
 Source: [async.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-141) · [LMX adapter: db.lm2:17805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17805) · [async.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-143) · [LMX adapter: db.lm2:17805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17805) · [async.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-141) · [LMX adapter: db.lm2:17805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17805)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:143 (hiredis: redisvAsyncCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-143) · [LMX adapter: db.lm2:17805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17805)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_7574b3cb7b6069d2"></a>
@@ -7422,7 +7422,7 @@ db\redis\hiredis\redisvCommand(input_c input_format input_ap)
 
 Source: [hiredis.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-350) · [LMX adapter: db.lm2:18008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18008) · [hiredis.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-355) · [LMX adapter: db.lm2:18008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18008)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:355 (hiredis: redisvCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-355) · [LMX adapter: db.lm2:18008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18008)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_1a0bf8e8a4c09416"></a>
@@ -7456,7 +7456,7 @@ db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
 
 Source: [hiredis.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-139) · [LMX adapter: db.lm2:18256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18256) · [hiredis.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-140) · [LMX adapter: db.lm2:18256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18256) · [hiredis.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-139) · [LMX adapter: db.lm2:18256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18256)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:140 (hiredis: redisvFormatCommand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-140) · [LMX adapter: db.lm2:18256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18256)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_5ea7d1363dddcc81"></a>
@@ -7488,7 +7488,7 @@ db\redis\hiredis\sdsAllocPtr(input_s)
 
 Source: [sds.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-288) · [sds.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-270) · [LMX adapter: db.lm2:19558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19558)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:270 (hiredis: sdsAllocPtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-270) · [LMX adapter: db.lm2:19558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19558)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_c372b436a49df255"></a>
@@ -7532,7 +7532,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 Source: [sds.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-276) · [sds.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-269) · [LMX adapter: db.lm2:19569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19569)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:269 (hiredis: sdsAllocSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-269) · [LMX adapter: db.lm2:19569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19569)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_d65909a53c2109f9"></a>
@@ -7587,7 +7587,7 @@ sdsIncrLen(s, nread);
 
 Source: [sds.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-294) · [sds.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-267) · [LMX adapter: db.lm2:18546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18546) · [sds.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-294)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:267 (hiredis: sdsIncrLen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-267) · [LMX adapter: db.lm2:18546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18546)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_625857ea8da979dd"></a>
@@ -7632,7 +7632,7 @@ by sdslen(), but only the free buffer space we have.
 
 Source: [sds.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-191) · [sds.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-265) · [LMX adapter: db.lm2:18576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18576) · [sds.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-266) · [LMX adapter: db.lm2:18576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18576) · [sds.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-191) · [sds.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-265) · [LMX adapter: db.lm2:18576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18576)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:266 (hiredis: sdsMakeRoomFor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-266) · [LMX adapter: db.lm2:18576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18576)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_0e8553d2517efa63"></a>
@@ -7672,7 +7672,7 @@ references must be substituted with the new pointer returned by the call.
 
 Source: [sds.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-244) · [sds.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-268) · [LMX adapter: db.lm2:19547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19547)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:268 (hiredis: sdsRemoveFreeSpace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-268) · [LMX adapter: db.lm2:19547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19547)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_3140008981a5ca51"></a>
@@ -7701,7 +7701,7 @@ db\redis\hiredis\sdsTest(input_argc input_argv)
 
 Source: [sds.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-281) · [LMX adapter: db.lm2:17395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17395)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:281 (hiredis: sdsTest)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-281) · [LMX adapter: db.lm2:17395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17395)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_cff81671f128a4bf"></a>
@@ -7729,7 +7729,7 @@ db\redis\hiredis\sds_free(input_ptr)
 
 Source: [sds.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-278) · [LMX adapter: db.lm2:19147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19147)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:278 (hiredis: sds_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-278) · [LMX adapter: db.lm2:19147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19147)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_1195bd3f70855df0"></a>
@@ -7772,7 +7772,7 @@ even if they use a different allocator.
 
 Source: [sds.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1109) · [sds.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-272) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19627) · [sds.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-276) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19627) · [sds.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1109) · [sds.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-272) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19627)
 
-**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:276 (hiredis: sds_malloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-276) · [LMX adapter: db.lm2:19627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19627)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_d5f2eea9b536de88"></a>
@@ -7803,7 +7803,7 @@ db\redis\hiredis\sds_realloc(input_ptr input_size)
 
 Source: [sds.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-277) · [LMX adapter: db.lm2:17508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17508)
 
-**Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:277 (hiredis: sds_realloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-277) · [LMX adapter: db.lm2:17508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17508)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_a07f1f7b78e3037c"></a>
@@ -7835,7 +7835,7 @@ db\redis\hiredis\sdsalloc(input_s)
 
 Source: [sds.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-189) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901) · [sds.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:190 (hiredis: sdsalloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_6f092252bab7e64b"></a>
@@ -7865,7 +7865,7 @@ db\redis\hiredis\sdsavail(input_s)
 
 Source: [sds.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:114 (hiredis: sdsavail)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_c663a12f3c6c3465"></a>
@@ -7906,7 +7906,7 @@ references must be substituted with the new pointer returned by the call.
 
 Source: [sds.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-392) · [sds.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-235) · [LMX adapter: db.lm2:18433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18433) · [sds.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-392)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:235 (hiredis: sdscat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-235) · [LMX adapter: db.lm2:18433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18433)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_ea1817eabf280a90"></a>
@@ -7936,7 +7936,7 @@ sds sdscatfmt ( sds s , char const * fmt , ... )
 
 Source: [sds.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-248) · [LMX description: databases_hiredis.lmx:518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-518)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:248 (hiredis: sdscatfmt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-248) · [LMX description: databases_hiredis.lmx:518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-518)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_770021b9490020c8"></a>
@@ -7978,7 +7978,7 @@ references must be substituted with the new pointer returned by the call.
 
 Source: [sds.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-376) · [sds.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-234) · [LMX adapter: db.lm2:18530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18530) · [sds.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-376)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:234 (hiredis: sdscatlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-234) · [LMX adapter: db.lm2:18530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18530)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_22804c7b2d8d47ab"></a>
@@ -8008,7 +8008,7 @@ sds sdscatprintf ( sds s , const char * fmt , ... ) __attribute__ ( ( format ( p
 
 Source: [sds.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-242) · [LMX description: databases_hiredis.lmx:520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-520)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:242 (hiredis: sdscatprintf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-242) · [LMX description: databases_hiredis.lmx:520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-520)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_15a8ebc275173bed"></a>
@@ -8050,7 +8050,7 @@ references must be substituted with the new pointer returned by the call.
 
 Source: [sds.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-869) · [sds.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-259) · [LMX adapter: db.lm2:18471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18471) · [sds.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-869)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:259 (hiredis: sdscatrepr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-259) · [LMX adapter: db.lm2:18471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18471)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_1219456f18aa2970"></a>
@@ -8091,7 +8091,7 @@ references must be substituted with the new pointer returned by the call.
 
 Source: [sds.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-400) · [sds.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-236) · [LMX adapter: db.lm2:18517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18517)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:236 (hiredis: sdscatsds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-236) · [LMX adapter: db.lm2:18517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18517)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_36effcd5d7e6769b"></a>
@@ -8125,7 +8125,7 @@ db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
 
 Source: [sds.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-505) · [sds.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-240) · [LMX adapter: db.lm2:18502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18502)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:240 (hiredis: sdscatvprintf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-240) · [LMX adapter: db.lm2:18502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18502)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_904e39db26b10c4f"></a>
@@ -8155,7 +8155,7 @@ db\redis\hiredis\sdsclear(input_s)
 
 Source: [sds.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-182) · [sds.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-252) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:252 (hiredis: sdsclear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-252) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_eb5f7451e448fa2e"></a>
@@ -8194,7 +8194,7 @@ db\redis\hiredis\sdscmp(input_s1 input_s2)
 
 Source: [sds.c:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-773) · [sds.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-253) · [LMX adapter: db.lm2:16877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16877)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:253 (hiredis: sdscmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-253) · [LMX adapter: db.lm2:16877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16877)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_b4ce178c3dd22948"></a>
@@ -8227,7 +8227,7 @@ db\redis\hiredis\sdscpy(input_s input_t)
 
 Source: [sds.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-421) · [sds.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-238) · [LMX adapter: db.lm2:18433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18433) · [sds.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-421)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:238 (hiredis: sdscpy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-238) · [LMX adapter: db.lm2:18433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18433)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_208fff52ff97d2c0"></a>
@@ -8261,7 +8261,7 @@ db\redis\hiredis\sdscpylen(input_s input_t input_len)
 
 Source: [sds.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-408) · [sds.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-237) · [LMX adapter: db.lm2:18486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18486) · [sds.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-408)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:237 (hiredis: sdscpylen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-237) · [LMX adapter: db.lm2:18486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18486)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_2573fd0ba47db05c"></a>
@@ -8293,7 +8293,7 @@ db\redis\hiredis\sdsdup(input_s)
 
 Source: [sds.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-152) · [sds.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-231) · [LMX adapter: db.lm2:16891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16891)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:231 (hiredis: sdsdup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-231) · [LMX adapter: db.lm2:16891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16891)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_71b9a254666d4ec2"></a>
@@ -8323,7 +8323,7 @@ db\redis\hiredis\sdsempty()
 
 Source: [sds.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-140) · [sds.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-230) · [LMX adapter: db.lm2:18853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18853)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:230 (hiredis: sdsempty)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-230) · [LMX adapter: db.lm2:18853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18853)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_571e7a3d75625160"></a>
@@ -8353,7 +8353,7 @@ db\redis\hiredis\sdsfree(input_s)
 
 Source: [sds.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-157) · [sds.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-232) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:232 (hiredis: sdsfree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-232) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_6070977ddb5dcee7"></a>
@@ -8384,7 +8384,7 @@ db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
 
 Source: [sds.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-861) · [sds.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-255) · [LMX adapter: db.lm2:18335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18335) · [sds.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-861)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:255 (hiredis: sdsfreesplitres)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-255) · [LMX adapter: db.lm2:18335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18335)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_7bc95fdc5e030697"></a>
@@ -8423,7 +8423,7 @@ sdscatprintf(sdsempty(),"%lld\n", value);
 
 Source: [sds.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-494) · [sds.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-258) · [LMX adapter: db.lm2:16972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16972) · [sds.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-494)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:258 (hiredis: sdsfromlonglong)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-258) · [LMX adapter: db.lm2:16972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16972)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_e28f98ce51d45b5a"></a>
@@ -8464,7 +8464,7 @@ is performed.
 
 Source: [sds.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-358) · [sds.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-233) · [LMX adapter: db.lm2:18598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18598) · [sds.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-358)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:233 (hiredis: sdsgrowzero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-233) · [LMX adapter: db.lm2:18598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18598)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_ac4646f1a3f022cb"></a>
@@ -8493,7 +8493,7 @@ db\redis\hiredis\sdsinclen(input_s input_inc)
 
 Source: [sds.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18588)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:164 (hiredis: sdsinclen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18588)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_62cc635fee6ac47e"></a>
@@ -8527,7 +8527,7 @@ db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
 
 Source: [sds.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1084) · [sds.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-262) · [LMX adapter: db.lm2:18290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18290) · [sds.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1084)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:262 (hiredis: sdsjoin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-262) · [LMX adapter: db.lm2:18290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18290)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_1aeb3ac667375cb6"></a>
@@ -8562,7 +8562,7 @@ db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
 
 Source: [sds.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1097) · [sds.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-263) · [LMX adapter: db.lm2:18366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18366) · [sds.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1097)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:263 (hiredis: sdsjoinsds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-263) · [LMX adapter: db.lm2:18366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18366)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_7c33f7f035161c35"></a>
@@ -8592,7 +8592,7 @@ db\redis\hiredis\sdslen(input_s)
 
 Source: [sds.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:97 (hiredis: sdslen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_cb6a6d6763f47f98"></a>
@@ -8638,7 +8638,7 @@ as the input pointer since no resize is needed.
 
 Source: [sds.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1061) · [sds.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-261) · [LMX adapter: db.lm2:18454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18454) · [sds.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1061)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:261 (hiredis: sdsmapchars)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-261) · [LMX adapter: db.lm2:18454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18454)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_de12b44eb4bf15d6"></a>
@@ -8670,7 +8670,7 @@ db\redis\hiredis\sdsnew(input_init)
 
 Source: [sds.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-146) · [sds.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-229) · [LMX adapter: db.lm2:16834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16834) · [sds.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-146)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:229 (hiredis: sdsnew)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-229) · [LMX adapter: db.lm2:16834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16834)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_de7fa1cce642e54b"></a>
@@ -8717,7 +8717,7 @@ end of the string. However the string is binary safe and can contain
 
 Source: [sds.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-71) · [sds.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-228) · [LMX adapter: db.lm2:17368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17368) · [sds.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-71)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:228 (hiredis: sdsnewlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-228) · [LMX adapter: db.lm2:17368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17368)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_89268329fd5df91a"></a>
@@ -8770,7 +8770,7 @@ The string is modified in-place.
 
 Source: [sds.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-709) · [sds.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-250) · [LMX adapter: db.lm2:18559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18559) · [sds.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-709)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:250 (hiredis: sdsrange)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-250) · [LMX adapter: db.lm2:18559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18559)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_b8a0ebd788edd852"></a>
@@ -8799,7 +8799,7 @@ db\redis\hiredis\sdssetalloc(input_s input_newlen)
 
 Source: [sds.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:207 (hiredis: sdssetalloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_1ef63e9b3ad0032a"></a>
@@ -8828,7 +8828,7 @@ db\redis\hiredis\sdssetlen(input_s input_newlen)
 
 Source: [sds.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:140 (hiredis: sdssetlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_9ecdf24d0dd115d4"></a>
@@ -8882,7 +8882,7 @@ as in: "foo"bar or "foo'
 
 Source: [sds.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-924) · [sds.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-260) · [LMX adapter: db.lm2:17342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17342) · [sds.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-924)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:260 (hiredis: sdssplitargs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-260) · [LMX adapter: db.lm2:17342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17342)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_0b17891cf6ecd908"></a>
@@ -8935,7 +8935,7 @@ same function but for zero-terminated strings.
 
 Source: [sds.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-796) · [sds.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-254) · [LMX adapter: db.lm2:17307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17307) · [sds.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-796)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:254 (hiredis: sdssplitlen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-254) · [LMX adapter: db.lm2:17307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17307)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_dcd2fb8040cfc31d"></a>
@@ -8965,7 +8965,7 @@ db\redis\hiredis\sdstolower(input_s)
 
 Source: [sds.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-759) · [sds.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-256) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:256 (hiredis: sdstolower)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-256) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_6c891d56da70276e"></a>
@@ -8995,7 +8995,7 @@ db\redis\hiredis\sdstoupper(input_s)
 
 Source: [sds.c:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-766) · [sds.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-257) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:257 (hiredis: sdstoupper)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-257) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_0b44087a60a6b5ad"></a>
@@ -9044,7 +9044,7 @@ Output will be just "Hello World".
 
 Source: [sds.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-680) · [sds.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-249) · [LMX adapter: db.lm2:18420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18420) · [sds.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-680)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:249 (hiredis: sdstrim)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-249) · [LMX adapter: db.lm2:18420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18420)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_945373c122e9a167"></a>
@@ -9091,7 +9091,7 @@ remains 6 bytes.
 
 Source: [sds.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-163) · [sds.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-251) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:251 (hiredis: sdsupdatelen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-251) · [LMX adapter: db.lm2:19580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_d8ac9ee770ed0bec"></a>
@@ -9123,7 +9123,7 @@ db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
 
 Source: [sockcompat.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-65) · [LMX adapter: db.lm2:17082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17082)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_a7762eb72fa5f09e"></a>
@@ -9153,7 +9153,7 @@ db\redis\hiredis\win32_close(input_fd)
 
 Source: [sockcompat.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-69) · [LMX adapter: db.lm2:16824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16824)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_0e6b308cc80313b5"></a>
@@ -9185,7 +9185,7 @@ db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
 
 Source: [sockcompat.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-66) · [LMX adapter: db.lm2:17082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17082)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_5720252c7608f449"></a>
@@ -9213,7 +9213,7 @@ db\redis\hiredis\win32_freeaddrinfo(input_res)
 
 Source: [sockcompat.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-62) · [LMX adapter: db.lm2:19505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19505)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_6a67ff95e916f58c"></a>
@@ -9243,7 +9243,7 @@ db\redis\hiredis\win32_gai_strerror(input_errcode)
 
 Source: [sockcompat.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-61) · [LMX adapter: db.lm2:16962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16962)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_5101ecdadc8fa69f"></a>
@@ -9278,7 +9278,7 @@ db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_re
 
 Source: [sockcompat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-59) · [LMX adapter: db.lm2:17134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17134) · [sockcompat.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-60) · [LMX adapter: db.lm2:17134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17134) · [sockcompat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-59) · [LMX adapter: db.lm2:17134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17134)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_3b181a98bef1d52c"></a>
@@ -9312,7 +9312,7 @@ db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_o
 
 Source: [sockcompat.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-67) · [LMX adapter: db.lm2:17047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17047)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_c7627eb20901d8dc"></a>
@@ -9344,7 +9344,7 @@ db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
 
 Source: [sockcompat.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-64) · [LMX adapter: db.lm2:17103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17103)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_0ef10083ac492e03"></a>
@@ -9376,7 +9376,7 @@ db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
 
 Source: [sockcompat.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-73) · [LMX adapter: db.lm2:18383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18383)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_fec60fdb93692e5e"></a>
@@ -9409,7 +9409,7 @@ db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
 
 Source: [sockcompat.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-70) · [LMX adapter: db.lm2:17064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17064)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_6cafc390fc89a60a"></a>
@@ -9440,7 +9440,7 @@ db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
 
 Source: [sockcompat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-75) · [LMX adapter: db.lm2:17017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17017)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_3494eb43032b7283"></a>
@@ -9473,7 +9473,7 @@ db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
 
 Source: [sockcompat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-71) · [LMX adapter: db.lm2:17000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17000)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_397aa8afc2818807"></a>
@@ -9507,7 +9507,7 @@ db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_o
 
 Source: [sockcompat.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-68) · [LMX adapter: db.lm2:17030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17030)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)
 
 
 <a id="method-capi_65f8b3864284898b"></a>
@@ -9539,4 +9539,4 @@ db\redis\hiredis\win32_socket(input_domain input_type input_protocol)
 
 Source: [sockcompat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsockcompat.h&lang=en#line-63) · [LMX adapter: db.lm2:16951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16951)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+[Explore: How a key-value store finds data by name](../../../../html/read.html?doc=html/reading/key-value.en.md&lang=en)

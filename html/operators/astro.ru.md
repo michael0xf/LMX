@@ -49,7 +49,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3ea308b92df3baa5).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_3ea308b92df3baa5"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraCal2jd`](../../docs/core_catalog/bindings/astro.lm2#L3133)
 
@@ -67,7 +69,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d862494f7b336d95).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_d862494f7b336d95"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
   <a id="scenario-more_science_calendar_julian_day"></a>
   **Календарная дата и юлианский день**
@@ -111,7 +115,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_84563a7958ef2fa5).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_84563a7958ef2fa5"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraD2tf`](../../docs/core_catalog/bindings/astro.lm2#L3086)
 
@@ -127,7 +133,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_cc8390b8546f6d6f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_cc8390b8546f6d6f"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraDat`](../../docs/core_catalog/bindings/astro.lm2#L3117)
 
@@ -143,7 +151,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1672d6a71f0d69de).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_1672d6a71f0d69de"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraDtdb`](../../docs/core_catalog/bindings/astro.lm2#L141)
 
@@ -159,7 +169,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_491474806ca8e7d9).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_491474806ca8e7d9"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraDtf2d`](../../docs/core_catalog/bindings/astro.lm2#L665)
 
@@ -175,7 +187,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_14e353024bc3ffa7).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_14e353024bc3ffa7"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEpb`](../../docs/core_catalog/bindings/astro.lm2#L171)
 
@@ -205,7 +219,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_cff463e139ba6d73).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_cff463e139ba6d73"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEpb2jd`](../../docs/core_catalog/bindings/astro.lm2#L2973)
 
@@ -221,7 +237,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1e81448e2b4dbbc3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_1e81448e2b4dbbc3"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEpj`](../../docs/core_catalog/bindings/astro.lm2#L177)
 
@@ -252,7 +270,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2d019c8fcddcccef).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_2d019c8fcddcccef"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEpj2jd`](../../docs/core_catalog/bindings/astro.lm2#L2984)
 
@@ -268,7 +288,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_6020d808bfe2a7d3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_6020d808bfe2a7d3"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraJd2cal`](../../docs/core_catalog/bindings/astro.lm2#L2961)
 
@@ -284,7 +306,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_306e36455a585a81).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_306e36455a585a81"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraJdcalf`](../../docs/core_catalog/bindings/astro.lm2#L3042)
 
@@ -300,7 +324,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9ddad21dc7040360).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_9ddad21dc7040360"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTaitt`](../../docs/core_catalog/bindings/astro.lm2#L2615)
 
@@ -316,7 +342,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_720b0ecd03d398dd).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_720b0ecd03d398dd"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTaiut1`](../../docs/core_catalog/bindings/astro.lm2#L2385)
 
@@ -332,7 +360,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_69e08451d8750d34).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_69e08451d8750d34"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTaiutc`](../../docs/core_catalog/bindings/astro.lm2#L2628)
 
@@ -348,7 +378,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_da4fad6d481de084).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_da4fad6d481de084"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTcbtdb`](../../docs/core_catalog/bindings/astro.lm2#L2641)
 
@@ -364,7 +396,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2bf88bd9a8ffa433).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_2bf88bd9a8ffa433"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTcgtt`](../../docs/core_catalog/bindings/astro.lm2#L2654)
 
@@ -380,7 +414,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_100cca20ceb1c1db).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_100cca20ceb1c1db"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTdbtcb`](../../docs/core_catalog/bindings/astro.lm2#L2667)
 
@@ -396,7 +432,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_77b21084c415350d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_77b21084c415350d"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTdbtt`](../../docs/core_catalog/bindings/astro.lm2#L2399)
 
@@ -412,7 +450,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9114d3b4d1f7bdd8).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_9114d3b4d1f7bdd8"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTf2a`](../../docs/core_catalog/bindings/astro.lm2#L550)
 
@@ -428,7 +468,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1466c81d2dad6cc5).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_1466c81d2dad6cc5"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTf2d`](../../docs/core_catalog/bindings/astro.lm2#L534)
 
@@ -444,7 +486,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_6a25e7f41335fe72).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_6a25e7f41335fe72"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTttai`](../../docs/core_catalog/bindings/astro.lm2#L2680)
 
@@ -460,7 +504,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_4b2d637c0c9698ed).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_4b2d637c0c9698ed"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTttcg`](../../docs/core_catalog/bindings/astro.lm2#L2693)
 
@@ -476,7 +522,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e1226554e9e2cfe1).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_e1226554e9e2cfe1"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTttdb`](../../docs/core_catalog/bindings/astro.lm2#L2427)
 
@@ -492,7 +540,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1cb9cb9f27cba9bc).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_1cb9cb9f27cba9bc"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTtut1`](../../docs/core_catalog/bindings/astro.lm2#L2413)
 
@@ -508,7 +558,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0544b8941b15bf93).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_0544b8941b15bf93"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraUt1tai`](../../docs/core_catalog/bindings/astro.lm2#L2455)
 
@@ -524,7 +576,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f9f4c81d988afe20).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_f9f4c81d988afe20"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraUt1tt`](../../docs/core_catalog/bindings/astro.lm2#L2441)
 
@@ -540,7 +594,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d352980bb2e0c9e8).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_d352980bb2e0c9e8"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraUt1utc`](../../docs/core_catalog/bindings/astro.lm2#L2469)
 
@@ -556,7 +612,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f3b8a0f419dad119).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_f3b8a0f419dad119"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraUtctai`](../../docs/core_catalog/bindings/astro.lm2#L2706)
 
@@ -572,7 +630,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_43b09af049d9ef69).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_43b09af049d9ef69"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraUtcut1`](../../docs/core_catalog/bindings/astro.lm2#L2483)
 
@@ -588,7 +648,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d4f8240129e0d054).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_d4f8240129e0d054"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 <a id="purpose-angles"></a>
 ## Углы и атмосферная рефракция
@@ -617,7 +679,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_bde448c0023b3706).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_bde448c0023b3706"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAe2hd`](../../docs/core_catalog/bindings/astro.lm2#L2319)
 
@@ -635,7 +699,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f1f961242d064650).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_f1f961242d064650"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAf2a`](../../docs/core_catalog/bindings/astro.lm2#L518)
 
@@ -651,7 +717,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_4129ce2fef72493d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_4129ce2fef72493d"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAnp`](../../docs/core_catalog/bindings/astro.lm2#L13)
 
@@ -675,7 +743,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d75e5c4f7bf302fb).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_d75e5c4f7bf302fb"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAnpm`](../../docs/core_catalog/bindings/astro.lm2#L18)
 
@@ -702,7 +772,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f8c98d4361137977).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_f8c98d4361137977"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFapa03`](../../docs/core_catalog/bindings/astro.lm2#L260)
 
@@ -718,7 +790,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_655d1eda1c937779).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_655d1eda1c937779"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraHd2ae`](../../docs/core_catalog/bindings/astro.lm2#L2358)
 
@@ -734,7 +808,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_c1d9a23f88e92484).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_c1d9a23f88e92484"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraHd2pa`](../../docs/core_catalog/bindings/astro.lm2#L200)
 
@@ -750,7 +826,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ce86a33a043a00e4).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_ce86a33a043a00e4"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPap`](../../docs/core_catalog/bindings/astro.lm2#L461)
 
@@ -768,7 +846,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a0caf67b36370b1e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_a0caf67b36370b1e"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPas`](../../docs/core_catalog/bindings/astro.lm2#L30)
 
@@ -784,7 +864,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_55eb6951dec08043).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_55eb6951dec08043"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraRefco`](../../docs/core_catalog/bindings/astro.lm2#L2206)
 
@@ -800,7 +882,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b00c1b2a57321d9b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_b00c1b2a57321d9b"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraSepp`](../../docs/core_catalog/bindings/astro.lm2#L474)
 
@@ -816,7 +900,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_790e032e5187fc2c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_790e032e5187fc2c"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraSeps`](../../docs/core_catalog/bindings/astro.lm2#L38)
 
@@ -832,7 +918,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_72017a131272651b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_72017a131272651b"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 <a id="example-capi_d75e5c4f7bf302fb"></a>
 ### Пример на LMX · `eraAnp`
@@ -883,7 +971,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9641288de014e81e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_9641288de014e81e"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraApcg13`](../../docs/core_catalog/bindings/astro.lm2#L2853)
 
@@ -899,7 +989,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_c18a7e65781cbb04).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_c18a7e65781cbb04"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraApci`](../../docs/core_catalog/bindings/astro.lm2#L1224)
 
@@ -915,7 +1007,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b1ce12b61a28f528).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_b1ce12b61a28f528"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraApci13`](../../docs/core_catalog/bindings/astro.lm2#L2897)
 
@@ -931,7 +1025,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f752eef5efb3ff57).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_f752eef5efb3ff57"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraApco`](../../docs/core_catalog/bindings/astro.lm2#L1204)
 
@@ -947,7 +1043,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2cabe8723cb5562f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_2cabe8723cb5562f"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraApco13`](../../docs/core_catalog/bindings/astro.lm2#L1832)
 
@@ -963,7 +1061,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_6392f7b04d673f98).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_6392f7b04d673f98"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraApcs`](../../docs/core_catalog/bindings/astro.lm2#L1148)
 
@@ -979,7 +1079,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_11f913ec19c559ef).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_11f913ec19c559ef"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraApcs13`](../../docs/core_catalog/bindings/astro.lm2#L1254)
 
@@ -995,7 +1097,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b997d9b7d2b39929).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_b997d9b7d2b39929"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraApio`](../../docs/core_catalog/bindings/astro.lm2#L1908)
 
@@ -1011,7 +1115,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1b652591afe78167).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_1b652591afe78167"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraApio13`](../../docs/core_catalog/bindings/astro.lm2#L1889)
 
@@ -1027,7 +1133,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7d16dc7a278e65c0).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_7d16dc7a278e65c0"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAtci13`](../../docs/core_catalog/bindings/astro.lm2#L1928)
 
@@ -1043,7 +1151,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9b9506036c1f2dc4).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_9b9506036c1f2dc4"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAtciq`](../../docs/core_catalog/bindings/astro.lm2#L2097)
 
@@ -1059,7 +1169,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_6de117ee0c709430).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_6de117ee0c709430"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAtciqn`](../../docs/core_catalog/bindings/astro.lm2#L2060)
 
@@ -1075,7 +1187,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e79a904e5f5a16e2).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_e79a904e5f5a16e2"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAtciqz`](../../docs/core_catalog/bindings/astro.lm2#L2912)
 
@@ -1091,7 +1205,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e2f7313009c21a01).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_e2f7313009c21a01"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAtco13`](../../docs/core_catalog/bindings/astro.lm2#L1866)
 
@@ -1107,7 +1223,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ff2ea1a979a80e1f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_ff2ea1a979a80e1f"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAtic13`](../../docs/core_catalog/bindings/astro.lm2#L2265)
 
@@ -1123,7 +1241,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3697f0fcb511338c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_3697f0fcb511338c"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAticq`](../../docs/core_catalog/bindings/astro.lm2#L2926)
 
@@ -1139,7 +1259,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7e1fa7c37acdbbbe).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_7e1fa7c37acdbbbe"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAticqn`](../../docs/core_catalog/bindings/astro.lm2#L2883)
 
@@ -1155,7 +1277,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_677019739754799e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_677019739754799e"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAtio13`](../../docs/core_catalog/bindings/astro.lm2#L1807)
 
@@ -1171,7 +1295,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_eca2081316433be3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_eca2081316433be3"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAtioq`](../../docs/core_catalog/bindings/astro.lm2#L2944)
 
@@ -1187,7 +1313,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_c3f2da91d5d49571).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_c3f2da91d5d49571"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAtoi13`](../../docs/core_catalog/bindings/astro.lm2#L605)
 
@@ -1203,7 +1331,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_4bc39aa12870d107).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_4bc39aa12870d107"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAtoiq`](../../docs/core_catalog/bindings/astro.lm2#L622)
 
@@ -1219,7 +1349,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d852a2cf08b186c0).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_d852a2cf08b186c0"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraC2i00a`](../../docs/core_catalog/bindings/astro.lm2#L1302)
 
@@ -1235,7 +1367,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0d6bcb59a4b60397).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_0d6bcb59a4b60397"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraC2i00b`](../../docs/core_catalog/bindings/astro.lm2#L1309)
 
@@ -1251,7 +1385,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b926a4079219f0dd).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_b926a4079219f0dd"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraC2i06a`](../../docs/core_catalog/bindings/astro.lm2#L1316)
 
@@ -1267,7 +1403,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a604c98d74210608).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_a604c98d74210608"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraC2ibpn`](../../docs/core_catalog/bindings/astro.lm2#L1405)
 
@@ -1283,7 +1421,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_eefcf8047ca96e1b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_eefcf8047ca96e1b"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraC2ixy`](../../docs/core_catalog/bindings/astro.lm2#L1549)
 
@@ -1299,7 +1439,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_bd77b5e2a75decb6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_bd77b5e2a75decb6"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraC2ixys`](../../docs/core_catalog/bindings/astro.lm2#L1510)
 
@@ -1315,7 +1457,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3985e7f0805b1e70).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_3985e7f0805b1e70"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraC2s`](../../docs/core_catalog/bindings/astro.lm2#L957)
 
@@ -1333,7 +1477,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e197142b743eb051).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_e197142b743eb051"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraC2t00a`](../../docs/core_catalog/bindings/astro.lm2#L1640)
 
@@ -1349,7 +1495,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d026b92b33e5e607).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_d026b92b33e5e607"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraC2t00b`](../../docs/core_catalog/bindings/astro.lm2#L1651)
 
@@ -1365,7 +1513,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_80cce4532c2f5aa0).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_80cce4532c2f5aa0"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraC2t06a`](../../docs/core_catalog/bindings/astro.lm2#L1662)
 
@@ -1381,7 +1531,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_322d0f7f73d34ac8).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_322d0f7f73d34ac8"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraC2tcio`](../../docs/core_catalog/bindings/astro.lm2#L839)
 
@@ -1397,7 +1549,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_20856b3514f7a915).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_20856b3514f7a915"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraC2teqx`](../../docs/core_catalog/bindings/astro.lm2#L826)
 
@@ -1413,7 +1567,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ffbb72c297b40898).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_ffbb72c297b40898"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraC2tpe`](../../docs/core_catalog/bindings/astro.lm2#L1715)
 
@@ -1429,7 +1585,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a8e722688b787874).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_a8e722688b787874"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraC2txy`](../../docs/core_catalog/bindings/astro.lm2#L1732)
 
@@ -1445,7 +1603,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_aaa8b17238543440).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_aaa8b17238543440"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEform`](../../docs/core_catalog/bindings/astro.lm2#L3147)
 
@@ -1463,7 +1623,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0c754ba51202fdf5).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_0c754ba51202fdf5"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFk425`](../../docs/core_catalog/bindings/astro.lm2#L1973)
 
@@ -1481,7 +1643,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_80a86ba93eaa0b89).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_80a86ba93eaa0b89"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFk45z`](../../docs/core_catalog/bindings/astro.lm2#L2371)
 
@@ -1497,7 +1661,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b68a9880a1b134c6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_b68a9880a1b134c6"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFk524`](../../docs/core_catalog/bindings/astro.lm2#L1997)
 
@@ -1513,7 +1679,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_cdacf2dd329e4716).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_cdacf2dd329e4716"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFk52h`](../../docs/core_catalog/bindings/astro.lm2#L2017)
 
@@ -1529,7 +1697,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_aedb50d0e2d979ca).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_aedb50d0e2d979ca"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFk54z`](../../docs/core_catalog/bindings/astro.lm2#L2501)
 
@@ -1545,7 +1715,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_61666c86b501ed2e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_61666c86b501ed2e"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFk5hip`](../../docs/core_catalog/bindings/astro.lm2#L777)
 
@@ -1574,7 +1746,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_8e7131031ffefe61).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_8e7131031ffefe61"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFk5hz`](../../docs/core_catalog/bindings/astro.lm2#L2220)
 
@@ -1590,7 +1764,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9e7dcf4d5f6e6ec4).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_9e7dcf4d5f6e6ec4"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraG2icrs`](../../docs/core_catalog/bindings/astro.lm2#L2590)
 
@@ -1608,7 +1784,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_8a89ac616fdf1860).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_8a89ac616fdf1860"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraGc2gd`](../../docs/core_catalog/bindings/astro.lm2#L3011)
 
@@ -1624,7 +1802,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9319bd88f71867a4).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_9319bd88f71867a4"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraGc2gde`](../../docs/core_catalog/bindings/astro.lm2#L1485)
 
@@ -1640,7 +1820,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_38e80c6131081f35).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_38e80c6131081f35"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraGd2gc`](../../docs/core_catalog/bindings/astro.lm2#L3027)
 
@@ -1656,7 +1838,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_001e11d2b327849b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_001e11d2b327849b"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraGd2gce`](../../docs/core_catalog/bindings/astro.lm2#L1592)
 
@@ -1672,7 +1856,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_8a269af365036b05).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_8a269af365036b05"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraH2fk5`](../../docs/core_catalog/bindings/astro.lm2#L2037)
 
@@ -1688,7 +1874,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_c42ee8ccb204c2c7).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_c42ee8ccb204c2c7"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraHfk5z`](../../docs/core_catalog/bindings/astro.lm2#L2282)
 
@@ -1704,7 +1892,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d9cf81620e119b33).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_d9cf81620e119b33"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraIcrs2g`](../../docs/core_catalog/bindings/astro.lm2#L2602)
 
@@ -1720,7 +1910,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d0f1c8dab6ba3b1b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_d0f1c8dab6ba3b1b"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraS2c`](../../docs/core_catalog/bindings/astro.lm2#L1440)
 
@@ -1736,7 +1928,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_00e949a4d10d7562).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_00e949a4d10d7562"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraS2p`](../../docs/core_catalog/bindings/astro.lm2#L1535)
 
@@ -1752,7 +1946,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3c83e5d66dd6caa0).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_3c83e5d66dd6caa0"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraS2pv`](../../docs/core_catalog/bindings/astro.lm2#L1624)
 
@@ -1768,7 +1964,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b60d234589f2793a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_b60d234589f2793a"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraS2xpv`](../../docs/core_catalog/bindings/astro.lm2#L1175)
 
@@ -1784,7 +1982,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_42e45fe6f38ba8f1).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_42e45fe6f38ba8f1"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 <a id="purpose-earth"></a>
 ## Вращение Земли, прецессия и нутация
@@ -1812,7 +2012,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0f1392ca24809929).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_0f1392ca24809929"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraBp06`](../../docs/core_catalog/bindings/astro.lm2#L1428)
 
@@ -1828,7 +2030,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_cae8a0298ff8d917).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_cae8a0298ff8d917"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraBpn2xy`](../../docs/core_catalog/bindings/astro.lm2#L851)
 
@@ -1844,7 +2048,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e6cd1feb1ba521aa).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_e6cd1feb1ba521aa"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEe00`](../../docs/core_catalog/bindings/astro.lm2#L127)
 
@@ -1862,7 +2068,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_22796729158b9a98).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_22796729158b9a98"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEe00a`](../../docs/core_catalog/bindings/astro.lm2#L48)
 
@@ -1878,7 +2086,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7b97cc4d4fbe88d2).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_7b97cc4d4fbe88d2"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEe00b`](../../docs/core_catalog/bindings/astro.lm2#L54)
 
@@ -1894,7 +2104,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_15fdbada9272dd7e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_15fdbada9272dd7e"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEe06a`](../../docs/core_catalog/bindings/astro.lm2#L60)
 
@@ -1910,7 +2122,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_886720143bbb84d1).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_886720143bbb84d1"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEect00`](../../docs/core_catalog/bindings/astro.lm2#L66)
 
@@ -1926,7 +2140,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_168114aa60da3dfd).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_168114aa60da3dfd"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEo06a`](../../docs/core_catalog/bindings/astro.lm2#L72)
 
@@ -1942,7 +2158,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e5bb57e8fb25c33c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_e5bb57e8fb25c33c"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEors`](../../docs/core_catalog/bindings/astro.lm2#L745)
 
@@ -1958,7 +2176,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_c424759edced09b1).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_c424759edced09b1"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEra00`](../../docs/core_catalog/bindings/astro.lm2#L183)
 
@@ -1974,7 +2194,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0dc6ed437c19e835).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_0dc6ed437c19e835"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraGmst00`](../../docs/core_catalog/bindings/astro.lm2#L303)
 
@@ -1990,7 +2212,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_935565e21b67b9de).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_935565e21b67b9de"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraGmst06`](../../docs/core_catalog/bindings/astro.lm2#L311)
 
@@ -2006,7 +2230,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_53e5e20ffcb5d3f3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_53e5e20ffcb5d3f3"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraGmst82`](../../docs/core_catalog/bindings/astro.lm2#L189)
 
@@ -2022,7 +2248,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_eda3c471c61a9754).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_eda3c471c61a9754"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraGst00a`](../../docs/core_catalog/bindings/astro.lm2#L319)
 
@@ -2038,7 +2266,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_20d4792532a4304b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_20d4792532a4304b"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraGst00b`](../../docs/core_catalog/bindings/astro.lm2#L285)
 
@@ -2054,7 +2284,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_36a43bea025a80f9).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_36a43bea025a80f9"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraGst06`](../../docs/core_catalog/bindings/astro.lm2#L1576)
 
@@ -2070,7 +2302,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a8489185266070a3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_a8489185266070a3"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraGst06a`](../../docs/core_catalog/bindings/astro.lm2#L327)
 
@@ -2086,7 +2320,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7ff690c64216005a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_7ff690c64216005a"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraGst94`](../../docs/core_catalog/bindings/astro.lm2#L291)
 
@@ -2102,7 +2338,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a1706a175bf5c7d5).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_a1706a175bf5c7d5"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraNut00a`](../../docs/core_catalog/bindings/astro.lm2#L2529)
 
@@ -2118,7 +2356,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_65927e5a5251823d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_65927e5a5251823d"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraNut00b`](../../docs/core_catalog/bindings/astro.lm2#L2537)
 
@@ -2134,7 +2374,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_44ac6eb22c3f483c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_44ac6eb22c3f483c"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraNut06a`](../../docs/core_catalog/bindings/astro.lm2#L2545)
 
@@ -2150,7 +2392,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_993933c37341d545).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_993933c37341d545"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraNut80`](../../docs/core_catalog/bindings/astro.lm2#L2553)
 
@@ -2166,7 +2410,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2c18d5b542494ebb).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_2c18d5b542494ebb"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraNutm80`](../../docs/core_catalog/bindings/astro.lm2#L1359)
 
@@ -2182,7 +2428,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_bcd9d64dcb182e0b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_bcd9d64dcb182e0b"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraObl06`](../../docs/core_catalog/bindings/astro.lm2#L84)
 
@@ -2198,7 +2446,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_cf96cef6d16df9e8).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_cf96cef6d16df9e8"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraObl80`](../../docs/core_catalog/bindings/astro.lm2#L90)
 
@@ -2214,7 +2464,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d5faa0c84fc2ba63).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_d5faa0c84fc2ba63"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPn`](../../docs/core_catalog/bindings/astro.lm2#L944)
 
@@ -2230,7 +2482,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_58a213635e1f3c33).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_58a213635e1f3c33"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPn00`](../../docs/core_catalog/bindings/astro.lm2#L2117)
 
@@ -2246,7 +2500,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_31173781bb289bc3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_31173781bb289bc3"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPn00a`](../../docs/core_catalog/bindings/astro.lm2#L2771)
 
@@ -2262,7 +2518,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_dd5b54774aeb471d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_dd5b54774aeb471d"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPn00b`](../../docs/core_catalog/bindings/astro.lm2#L2785)
 
@@ -2278,7 +2536,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_bbfb71eb1e1cf729).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_bbfb71eb1e1cf729"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPn06`](../../docs/core_catalog/bindings/astro.lm2#L2131)
 
@@ -2294,7 +2554,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2b0c4287886e31d5).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_2b0c4287886e31d5"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPn06a`](../../docs/core_catalog/bindings/astro.lm2#L2799)
 
@@ -2310,7 +2572,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f31af7d836933260).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_f31af7d836933260"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPnm00a`](../../docs/core_catalog/bindings/astro.lm2#L1284)
 
@@ -2326,7 +2590,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3a564a5b0ac52a3a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_3a564a5b0ac52a3a"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPnm00b`](../../docs/core_catalog/bindings/astro.lm2#L1291)
 
@@ -2342,7 +2608,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_c3b1c88c57b0326e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_c3b1c88c57b0326e"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPnm06a`](../../docs/core_catalog/bindings/astro.lm2#L1392)
 
@@ -2358,7 +2626,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_467676fb91f33166).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_467676fb91f33166"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPnm80`](../../docs/core_catalog/bindings/astro.lm2#L1381)
 
@@ -2374,7 +2644,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_bb18df9a705af6c8).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_bb18df9a705af6c8"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPom00`](../../docs/core_catalog/bindings/astro.lm2#L1522)
 
@@ -2390,7 +2662,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_630ad5a4c70b413d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_630ad5a4c70b413d"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPrec76`](../../docs/core_catalog/bindings/astro.lm2#L2250)
 
@@ -2406,7 +2680,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_53ae70c91e9d5979).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_53ae70c91e9d5979"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraS00`](../../docs/core_catalog/bindings/astro.lm2#L153)
 
@@ -2422,7 +2698,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_621d64311cdf694a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_621d64311cdf694a"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraS00a`](../../docs/core_catalog/bindings/astro.lm2#L96)
 
@@ -2452,7 +2730,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0afe551e5626306b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_0afe551e5626306b"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraS00b`](../../docs/core_catalog/bindings/astro.lm2#L102)
 
@@ -2468,7 +2748,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3ff6f16c46bab0df).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_3ff6f16c46bab0df"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraS06`](../../docs/core_catalog/bindings/astro.lm2#L161)
 
@@ -2484,7 +2766,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7dfbcb94d5e76607).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_7dfbcb94d5e76607"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraS06a`](../../docs/core_catalog/bindings/astro.lm2#L108)
 
@@ -2500,7 +2784,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0ca2aeb745da2c50).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_0ca2aeb745da2c50"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraSp00`](../../docs/core_catalog/bindings/astro.lm2#L114)
 
@@ -2516,7 +2802,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ad401db7ee77dc28).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_ad401db7ee77dc28"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraXy06`](../../docs/core_catalog/bindings/astro.lm2#L2577)
 
@@ -2532,7 +2820,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d9a2cc0853c4b5fc).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_d9a2cc0853c4b5fc"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraXys00a`](../../docs/core_catalog/bindings/astro.lm2#L2733)
 
@@ -2548,7 +2838,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_13024ac1d68b8a86).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_13024ac1d68b8a86"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraXys00b`](../../docs/core_catalog/bindings/astro.lm2#L2742)
 
@@ -2564,7 +2856,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ab74c5ba44fee39c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_ab74c5ba44fee39c"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraXys06a`](../../docs/core_catalog/bindings/astro.lm2#L2751)
 
@@ -2580,7 +2874,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_436c8f93896a53b3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_436c8f93896a53b3"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 <a id="purpose-ephemerides"></a>
 ## Эфемериды и движение тел
@@ -2621,7 +2917,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a181ee2fab5178d3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_a181ee2fab5178d3"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraLd`](../../docs/core_catalog/bindings/astro.lm2#L1119)
 
@@ -2637,7 +2935,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e5e07e6896ff9648).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_e5e07e6896ff9648"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraLdn`](../../docs/core_catalog/bindings/astro.lm2#L3101)
 
@@ -2653,7 +2953,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_60fe4944af12c910).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_60fe4944af12c910"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraLdsun`](../../docs/core_catalog/bindings/astro.lm2#L903)
 
@@ -2669,7 +2971,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_10be2e4f54b9597d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_10be2e4f54b9597d"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraMoon98`](../../docs/core_catalog/bindings/astro.lm2#L1131)
 
@@ -2685,7 +2989,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_efc8851b3578c9d6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_efc8851b3578c9d6"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPlan94`](../../docs/core_catalog/bindings/astro.lm2#L2516)
 
@@ -2701,7 +3007,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2e4a79ca59c0ab83).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_2e4a79ca59c0ab83"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPmpx`](../../docs/core_catalog/bindings/astro.lm2#L1697)
 
@@ -2717,7 +3025,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9146216701150a2b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_9146216701150a2b"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPmsafe`](../../docs/core_catalog/bindings/astro.lm2#L1758)
 
@@ -2733,7 +3043,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a03069dffbf7f552).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_a03069dffbf7f552"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPvstar`](../../docs/core_catalog/bindings/astro.lm2#L718)
 
@@ -2751,7 +3063,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_247e308844c15175).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_247e308844c15175"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraStarpm`](../../docs/core_catalog/bindings/astro.lm2#L1778)
 
@@ -2767,7 +3081,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_03ba7de34033ed33).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_03ba7de34033ed33"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraStarpv`](../../docs/core_catalog/bindings/astro.lm2#L1609)
 
@@ -2783,7 +3099,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e1de34387e2598da).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_e1de34387e2598da"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 <a id="purpose-vectors"></a>
 ## Векторы, матрицы и кинематика
@@ -2815,7 +3133,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ff365e3a0423b5da).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_ff365e3a0423b5da"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAper`](../../docs/core_catalog/bindings/astro.lm2#L2995)
 
@@ -2831,7 +3151,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b994973c0d659b75).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_b994973c0d659b75"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAper13`](../../docs/core_catalog/bindings/astro.lm2#L2864)
 
@@ -2847,7 +3169,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_da0fc0d436c2e8a7).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_da0fc0d436c2e8a7"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAtcc13`](../../docs/core_catalog/bindings/astro.lm2#L1947)
 
@@ -2863,7 +3187,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_35e679a3d0933544).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_35e679a3d0933544"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAtccq`](../../docs/core_catalog/bindings/astro.lm2#L2079)
 
@@ -2879,7 +3205,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_5f36dfcc0cef4539).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_5f36dfcc0cef4539"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraAtoc13`](../../docs/core_catalog/bindings/astro.lm2#L578)
 
@@ -2895,7 +3223,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_38f8cab91a6cb835).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_38f8cab91a6cb835"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraBi00`](../../docs/core_catalog/bindings/astro.lm2#L3207)
 
@@ -2913,7 +3243,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1382de5cd58da2b9).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_1382de5cd58da2b9"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraCp`](../../docs/core_catalog/bindings/astro.lm2#L501)
 
@@ -2931,7 +3263,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f257df4a71838d8e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_f257df4a71838d8e"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraCpv`](../../docs/core_catalog/bindings/astro.lm2#L367)
 
@@ -2947,7 +3281,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1a7bf4f302bc16f0).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_1a7bf4f302bc16f0"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraCr`](../../docs/core_catalog/bindings/astro.lm2#L419)
 
@@ -2963,7 +3299,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0c4ddeb7a8f5c811).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_0c4ddeb7a8f5c811"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEceq06`](../../docs/core_catalog/bindings/astro.lm2#L2164)
 
@@ -2981,7 +3319,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_5795082fb0d9b156).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_5795082fb0d9b156"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEcm06`](../../docs/core_catalog/bindings/astro.lm2#L1327)
 
@@ -2997,7 +3337,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a140c0a9261f6966).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_a140c0a9261f6966"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEqec06`](../../docs/core_catalog/bindings/astro.lm2#L2178)
 
@@ -3013,7 +3355,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_22ac651c50c352a5).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_22ac651c50c352a5"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraEqeq94`](../../docs/core_catalog/bindings/astro.lm2#L78)
 
@@ -3029,7 +3373,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9de21b86113e84d5).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_9de21b86113e84d5"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFad03`](../../docs/core_catalog/bindings/astro.lm2#L210)
 
@@ -3058,7 +3404,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_22047e155dbb40be).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_22047e155dbb40be"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFae03`](../../docs/core_catalog/bindings/astro.lm2#L215)
 
@@ -3074,7 +3422,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_5bf2fc2cec699fa1).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_5bf2fc2cec699fa1"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFaf03`](../../docs/core_catalog/bindings/astro.lm2#L220)
 
@@ -3090,7 +3440,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_5f8c48e8a8d6b6e7).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_5f8c48e8a8d6b6e7"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFaju03`](../../docs/core_catalog/bindings/astro.lm2#L225)
 
@@ -3106,7 +3458,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_eb8db714fce43f5c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_eb8db714fce43f5c"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFal03`](../../docs/core_catalog/bindings/astro.lm2#L230)
 
@@ -3122,7 +3476,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d3fbc4ea010dd6ef).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_d3fbc4ea010dd6ef"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFalp03`](../../docs/core_catalog/bindings/astro.lm2#L235)
 
@@ -3138,7 +3494,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_464f30d393b4fe0d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_464f30d393b4fe0d"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFama03`](../../docs/core_catalog/bindings/astro.lm2#L240)
 
@@ -3154,7 +3512,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3356a2b1cb73824a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_3356a2b1cb73824a"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFame03`](../../docs/core_catalog/bindings/astro.lm2#L245)
 
@@ -3170,7 +3530,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d240f645b1163ca6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_d240f645b1163ca6"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFane03`](../../docs/core_catalog/bindings/astro.lm2#L250)
 
@@ -3186,7 +3548,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ff8d4cffa8328b35).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_ff8d4cffa8328b35"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFaom03`](../../docs/core_catalog/bindings/astro.lm2#L255)
 
@@ -3202,7 +3566,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b61a57aed52c8178).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_b61a57aed52c8178"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFasa03`](../../docs/core_catalog/bindings/astro.lm2#L265)
 
@@ -3218,7 +3584,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_fb7d125a0bace9bc).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_fb7d125a0bace9bc"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFaur03`](../../docs/core_catalog/bindings/astro.lm2#L270)
 
@@ -3234,7 +3602,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a40e58ed44e8337f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_a40e58ed44e8337f"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFave03`](../../docs/core_catalog/bindings/astro.lm2#L275)
 
@@ -3250,7 +3620,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a61f8622bd5a590f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_a61f8622bd5a590f"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFw2m`](../../docs/core_catalog/bindings/astro.lm2#L1562)
 
@@ -3266,7 +3638,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_4309205f39b217ca).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_4309205f39b217ca"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraFw2xy`](../../docs/core_catalog/bindings/astro.lm2#L2192)
 
@@ -3282,7 +3656,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_61da7f64009d3585).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_61da7f64009d3585"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraGetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3217)
 
@@ -3298,7 +3674,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a8c0d5ac95784893).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_a8c0d5ac95784893"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraIr`](../../docs/core_catalog/bindings/astro.lm2#L405)
 
@@ -3316,7 +3694,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7448f064615586d6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_7448f064615586d6"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraLteceq`](../../docs/core_catalog/bindings/astro.lm2#L2332)
 
@@ -3332,7 +3712,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_07ff2b10d45d65c3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_07ff2b10d45d65c3"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraLtecm`](../../docs/core_catalog/bindings/astro.lm2#L1017)
 
@@ -3348,7 +3730,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b0646f3beb0ed6da).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_b0646f3beb0ed6da"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraLteqec`](../../docs/core_catalog/bindings/astro.lm2#L2345)
 
@@ -3364,7 +3748,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_bc07d0569f2bfc6b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_bc07d0569f2bfc6b"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraLtp`](../../docs/core_catalog/bindings/astro.lm2#L1027)
 
@@ -3380,7 +3766,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b7f2f61b98cebd22).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_b7f2f61b98cebd22"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraLtpb`](../../docs/core_catalog/bindings/astro.lm2#L1037)
 
@@ -3396,7 +3784,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_8e021044852681f3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_8e021044852681f3"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraLtpecl`](../../docs/core_catalog/bindings/astro.lm2#L1079)
 
@@ -3412,7 +3802,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d686904272bfb00e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_d686904272bfb00e"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraLtpequ`](../../docs/core_catalog/bindings/astro.lm2#L1089)
 
@@ -3428,7 +3820,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_c98496e6d1d2fc6d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_c98496e6d1d2fc6d"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraNum00a`](../../docs/core_catalog/bindings/astro.lm2#L1338)
 
@@ -3444,7 +3838,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_04dbe3231e82a72c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_04dbe3231e82a72c"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraNum00b`](../../docs/core_catalog/bindings/astro.lm2#L1345)
 
@@ -3460,7 +3856,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_46e1a617821dc77c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_46e1a617821dc77c"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraNum06a`](../../docs/core_catalog/bindings/astro.lm2#L1352)
 
@@ -3476,7 +3874,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7fb9df4aa33a644a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_7fb9df4aa33a644a"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraNumat`](../../docs/core_catalog/bindings/astro.lm2#L1498)
 
@@ -3492,7 +3892,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f7e99c4c45207030).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_f7e99c4c45207030"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraP06e`](../../docs/core_catalog/bindings/astro.lm2#L2841)
 
@@ -3508,7 +3910,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e73dd73718b7d56b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_e73dd73718b7d56b"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraP2pv`](../../docs/core_catalog/bindings/astro.lm2#L862)
 
@@ -3524,7 +3928,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_03f0bbbee1018129).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_03f0bbbee1018129"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraP2s`](../../docs/core_catalog/bindings/astro.lm2#L970)
 
@@ -3540,7 +3946,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_fddd09db243795cd).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_fddd09db243795cd"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPb06`](../../docs/core_catalog/bindings/astro.lm2#L2720)
 
@@ -3556,7 +3964,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0617d01ad64e9ba2).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_0617d01ad64e9ba2"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPdp`](../../docs/core_catalog/bindings/astro.lm2#L468)
 
@@ -3574,7 +3984,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_46012da0a9b23792).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_46012da0a9b23792"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPfw06`](../../docs/core_catalog/bindings/astro.lm2#L2814)
 
@@ -3590,7 +4002,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a9fed392bd892dfa).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_a9fed392bd892dfa"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPm`](../../docs/core_catalog/bindings/astro.lm2#L483)
 
@@ -3606,7 +4020,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1211587f2ddd1f98).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_1211587f2ddd1f98"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPmat00`](../../docs/core_catalog/bindings/astro.lm2#L1266)
 
@@ -3622,7 +4038,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_725fd345760f7b12).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_725fd345760f7b12"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPmat06`](../../docs/core_catalog/bindings/astro.lm2#L1273)
 
@@ -3638,7 +4056,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e13128b09ebee9e1).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_e13128b09ebee9e1"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPmat76`](../../docs/core_catalog/bindings/astro.lm2#L1370)
 
@@ -3654,7 +4074,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_431601e72cc80bd3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_431601e72cc80bd3"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPmp`](../../docs/core_catalog/bindings/astro.lm2#L430)
 
@@ -3670,7 +4092,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_89c0a274ef433bf9).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_89c0a274ef433bf9"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPpp`](../../docs/core_catalog/bindings/astro.lm2#L440)
 
@@ -3686,7 +4110,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_5aea49dd05f0f6a2).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_5aea49dd05f0f6a2"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPpsp`](../../docs/core_catalog/bindings/astro.lm2#L931)
 
@@ -3702,7 +4128,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_14a5de8fcc65b38e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_14a5de8fcc65b38e"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPr00`](../../docs/core_catalog/bindings/astro.lm2#L2565)
 
@@ -3718,7 +4146,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b711333f615992c4).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_b711333f615992c4"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPv2p`](../../docs/core_catalog/bindings/astro.lm2#L688)
 
@@ -3734,7 +4164,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ccea65c4d349e75f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_ccea65c4d349e75f"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPv2s`](../../docs/core_catalog/bindings/astro.lm2#L733)
 
@@ -3750,7 +4182,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_72c52fa57a85e345).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_72c52fa57a85e345"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPvdpv`](../../docs/core_catalog/bindings/astro.lm2#L677)
 
@@ -3766,7 +4200,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_924e83b3e06c27a0).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_924e83b3e06c27a0"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPvm`](../../docs/core_catalog/bindings/astro.lm2#L700)
 
@@ -3782,7 +4218,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f30f3d104f504308).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_f30f3d104f504308"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPvmpv`](../../docs/core_catalog/bindings/astro.lm2#L338)
 
@@ -3798,7 +4236,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1650c429e91e1fce).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_1650c429e91e1fce"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPvppv`](../../docs/core_catalog/bindings/astro.lm2#L348)
 
@@ -3814,7 +4254,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_fc091eb467fb53e6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_fc091eb467fb53e6"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPvtob`](../../docs/core_catalog/bindings/astro.lm2#L1679)
 
@@ -3830,7 +4272,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_6f80fdd849af0442).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_6f80fdd849af0442"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPvu`](../../docs/core_catalog/bindings/astro.lm2#L982)
 
@@ -3846,7 +4290,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_6255a08c7a492a19).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_6255a08c7a492a19"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPvup`](../../docs/core_catalog/bindings/astro.lm2#L1006)
 
@@ -3862,7 +4308,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_173cbac2f675ecbe).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_173cbac2f675ecbe"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPvxpv`](../../docs/core_catalog/bindings/astro.lm2#L358)
 
@@ -3878,7 +4326,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_62a289c32c42fc7f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_62a289c32c42fc7f"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraPxp`](../../docs/core_catalog/bindings/astro.lm2#L450)
 
@@ -3894,7 +4344,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_914b5519b824f9c3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_914b5519b824f9c3"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraRm2v`](../../docs/core_catalog/bindings/astro.lm2#L788)
 
@@ -3912,7 +4364,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0003c13aa1446c24).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_0003c13aa1446c24"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraRv2m`](../../docs/core_catalog/bindings/astro.lm2#L873)
 
@@ -3928,7 +4382,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1aad26e2bf9fe3b5).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_1aad26e2bf9fe3b5"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraRx`](../../docs/core_catalog/bindings/astro.lm2#L1048)
 
@@ -3946,7 +4402,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ffafccf0aa489ca5).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_ffafccf0aa489ca5"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraRxp`](../../docs/core_catalog/bindings/astro.lm2#L801)
 
@@ -3964,7 +4422,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_13a0b2a5781299af).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_13a0b2a5781299af"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraRxpv`](../../docs/core_catalog/bindings/astro.lm2#L756)
 
@@ -3980,7 +4440,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d4b1dfb196dac001).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_d4b1dfb196dac001"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraRxr`](../../docs/core_catalog/bindings/astro.lm2#L387)
 
@@ -3998,7 +4460,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9d724135dc16fb82).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_9d724135dc16fb82"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraRy`](../../docs/core_catalog/bindings/astro.lm2#L1068)
 
@@ -4014,7 +4478,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2878fa4197ef9687).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_2878fa4197ef9687"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraRz`](../../docs/core_catalog/bindings/astro.lm2#L1058)
 
@@ -4030,7 +4496,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7af55ce6e6145a79).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_7af55ce6e6145a79"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraSetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3158)
 
@@ -4046,7 +4514,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ad160e1e554f91c6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_ad160e1e554f91c6"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraSofaVersion`](../../docs/core_catalog/bindings/astro.lm2#L3168)
 
@@ -4064,7 +4534,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_829cb52971946b97).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_829cb52971946b97"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraSxp`](../../docs/core_catalog/bindings/astro.lm2#L1101)
 
@@ -4080,7 +4552,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3e7ffb75bee67400).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_3e7ffb75bee67400"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraSxpv`](../../docs/core_catalog/bindings/astro.lm2#L993)
 
@@ -4096,7 +4570,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_013c165b836e2c08).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_013c165b836e2c08"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTpors`](../../docs/core_catalog/bindings/astro.lm2#L2304)
 
@@ -4114,7 +4590,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ab7954310ea5d9d6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_ab7954310ea5d9d6"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTporv`](../../docs/core_catalog/bindings/astro.lm2#L1455)
 
@@ -4130,7 +4608,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a55945cd2b0f7321).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_a55945cd2b0f7321"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTpsts`](../../docs/core_catalog/bindings/astro.lm2#L2234)
 
@@ -4146,7 +4626,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_199e0fdcff3ffb67).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_199e0fdcff3ffb67"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTpstv`](../../docs/core_catalog/bindings/astro.lm2#L1468)
 
@@ -4162,7 +4644,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1a3f84e6700c045c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_1a3f84e6700c045c"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTpxes`](../../docs/core_catalog/bindings/astro.lm2#L2149)
 
@@ -4178,7 +4662,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_fccf0ba41cb92f11).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_fccf0ba41cb92f11"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTpxev`](../../docs/core_catalog/bindings/astro.lm2#L917)
 
@@ -4194,7 +4680,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2748d3262367a39b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_2748d3262367a39b"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTr`](../../docs/core_catalog/bindings/astro.lm2#L396)
 
@@ -4210,7 +4698,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_fe6e091c5096977d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_fe6e091c5096977d"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTrxp`](../../docs/core_catalog/bindings/astro.lm2#L812)
 
@@ -4226,7 +4716,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e40fc85faea00690).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_e40fc85faea00690"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraTrxpv`](../../docs/core_catalog/bindings/astro.lm2#L766)
 
@@ -4242,7 +4734,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_39e7252d42c6300e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_39e7252d42c6300e"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraVersion`](../../docs/core_catalog/bindings/astro.lm2#L3174)
 
@@ -4268,7 +4762,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a3fc426a4cda2cba).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_a3fc426a4cda2cba"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraVersionMajor`](../../docs/core_catalog/bindings/astro.lm2#L3183)
 
@@ -4286,7 +4782,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b4865be6302a62a2).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_b4865be6302a62a2"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraVersionMicro`](../../docs/core_catalog/bindings/astro.lm2#L3189)
 
@@ -4304,7 +4802,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_fdd537f651c29220).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_fdd537f651c29220"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraVersionMinor`](../../docs/core_catalog/bindings/astro.lm2#L3195)
 
@@ -4322,7 +4822,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1912fd28910e6539).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_1912fd28910e6539"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraZp`](../../docs/core_catalog/bindings/astro.lm2#L491)
 
@@ -4338,7 +4840,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_4066e082bc59350a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_4066e082bc59350a"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraZpv`](../../docs/core_catalog/bindings/astro.lm2#L375)
 
@@ -4354,7 +4858,9 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_5d0bd9d99c1e60d3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_5d0bd9d99c1e60d3"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`astro\eraZr`](../../docs/core_catalog/bindings/astro.lm2#L410)
 
@@ -4370,6 +4876,8 @@ PositiveAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b944969d956b00fb).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Астрономия](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%8F) · [Репозиторий: erfa](https://github.com/liberfa/erfa)
+  <a id="reading-method-capi_b944969d956b00fb"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md)

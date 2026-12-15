@@ -44,7 +44,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_f5f553635dd4a66a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:43 (llhttp: llhttp__internal_execute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-43) · [Адаптер LMX: net.lm2:18115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18115)
+  <a id="reading-method-capi_f5f553635dd4a66a"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L18154)
 
@@ -74,7 +76,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_44faeddefb6da093).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:679 (llhttp: llhttp_execute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-679) · [Адаптер LMX: net.lm2:18143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18143)
+  <a id="reading-method-capi_44faeddefb6da093"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
   <a id="scenario-http-request-in-pieces"></a>
   **Разобрать HTTP-запрос, разрезанный посередине заголовка**
@@ -128,7 +132,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_1dc35ecb7ae23818).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:644 (llhttp: llhttp_get_method)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-644) · [Адаптер LMX: net.lm2:18368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18368)
+  <a id="reading-method-capi_1dc35ecb7ae23818"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L18352)
 
@@ -144,7 +150,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_64ca20ce939906db).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:647 (llhttp: llhttp_get_status_code)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-647) · [Адаптер LMX: net.lm2:18346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18346)
+  <a id="reading-method-capi_64ca20ce939906db"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
   <a id="scenario-http-chunked-response"></a>
   **Отделить HTTP-кадр от порций транспортного потока**
@@ -216,7 +224,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_ce7f75bb3e5c46ef).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:763 (llhttp: llhttp_method_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-763) · [Адаптер LMX: net.lm2:18083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18083)
+  <a id="reading-method-capi_ce7f75bb3e5c46ef"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L18100)
 
@@ -234,7 +244,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_5d02424bac4b456d).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:767 (llhttp: llhttp_status_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-767) · [Адаптер LMX: net.lm2:18094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18094)
+  <a id="reading-method-capi_5d02424bac4b456d"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 <a id="purpose-messages"></a>
 ## Допуски к заголовкам и телу
@@ -268,7 +280,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_cc46b76c10d86535).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:795 (llhttp: llhttp_set_lenient_chunked_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-795) · [Адаптер LMX: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  <a id="reading-method-capi_cc46b76c10d86535"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L18185)
 
@@ -298,7 +312,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_2f65aff226b70296).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:917 (llhttp: llhttp_set_lenient_header_value_relaxed)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-917) · [Адаптер LMX: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  <a id="reading-method-capi_2f65aff226b70296"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L18193)
 
@@ -325,7 +341,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_a16a82699c0d314d).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:780 (llhttp: llhttp_set_lenient_headers)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-780) · [Адаптер LMX: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  <a id="reading-method-capi_a16a82699c0d314d"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L18219)
 
@@ -353,7 +371,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_90ba1eeeada926c5).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:888 (llhttp: llhttp_set_lenient_optional_crlf_after_chunk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-888) · [Адаптер LMX: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  <a id="reading-method-capi_90ba1eeeada926c5"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L18237)
 
@@ -394,7 +414,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_f59ed200d23fba79).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:900 (llhttp: llhttp_set_lenient_spaces_after_chunk_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-900) · [Адаптер LMX: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  <a id="reading-method-capi_f59ed200d23fba79"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 <a id="purpose-configuration"></a>
 ## Состояние и callback
@@ -421,7 +443,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_93d29046a33fa353).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:42 (llhttp: llhttp__internal_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-42) · [Адаптер LMX: net.lm2:18324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18324)
+  <a id="reading-method-capi_93d29046a33fa353"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L18110)
 
@@ -437,7 +461,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_9dd697bdc2b0af17).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:629 (llhttp: llhttp_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-629) · [Адаптер LMX: net.lm2:18105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18105)
+  <a id="reading-method-capi_9dd697bdc2b0af17"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L18408)
 
@@ -453,7 +479,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_1a45d9420e948f62).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:632 (llhttp: llhttp_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-632) · [Адаптер LMX: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403)
+  <a id="reading-method-capi_1a45d9420e948f62"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L18269)
 
@@ -478,7 +506,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_81f11b0f8196b67b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:625 (llhttp: llhttp_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-625) · [Адаптер LMX: net.lm2:18258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18258)
+  <a id="reading-method-capi_81f11b0f8196b67b"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L18423)
 
@@ -509,7 +539,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_131c4ec415023bfc).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:656 (llhttp: llhttp_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-656) · [Адаптер LMX: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403)
+  <a id="reading-method-capi_131c4ec415023bfc"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L18341)
 
@@ -527,7 +559,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_0d0f1e482e7441f8).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:660 (llhttp: llhttp_settings_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-660) · [Адаптер LMX: net.lm2:18335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18335)
+  <a id="reading-method-capi_0d0f1e482e7441f8"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 ### Ошибки и возможности
 
@@ -551,7 +585,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_e06e464571eb92f6).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:759 (llhttp: llhttp_errno_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-759) · [Адаптер LMX: net.lm2:18072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18072)
+  <a id="reading-method-capi_e06e464571eb92f6"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L18319)
 
@@ -584,7 +620,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_8c3ca10bcbee7957).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:731 (llhttp: llhttp_get_errno)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-731) · [Адаптер LMX: net.lm2:18312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18312)
+  <a id="reading-method-capi_8c3ca10bcbee7957"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
   <a id="scenario-http-invalid-length"></a>
   **Отвергнуть неверную длину и начать новый разбор**
@@ -648,7 +686,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_2652da1b85bbb3c2).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:755 (llhttp: llhttp_get_error_pos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-755) · [Адаптер LMX: net.lm2:18274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18274)
+  <a id="reading-method-capi_2652da1b85bbb3c2"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18289)
 
@@ -673,7 +713,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_33af83e51fa6f6e4).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:739 (llhttp: llhttp_get_error_reason)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-739) · [Адаптер LMX: net.lm2:18274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18274)
+  <a id="reading-method-capi_33af83e51fa6f6e4"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18138)
 
@@ -698,7 +740,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_0bae8ba3bb81dc31).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:747 (llhttp: llhttp_set_error_reason)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-747) · [Адаптер LMX: net.lm2:18129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18129)
+  <a id="reading-method-capi_0bae8ba3bb81dc31"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 ### Разбор и состояние HTTP
 
@@ -744,7 +788,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_9dded0483d0a4c93).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:690 (llhttp: llhttp_finish)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-690) · [Адаптер LMX: net.lm2:18356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18356)
+  <a id="reading-method-capi_9dded0483d0a4c93"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L18415)
 
@@ -769,7 +815,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_9244f9399ac426ee).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:711 (llhttp: llhttp_pause)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-711) · [Адаптер LMX: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403)
+  <a id="reading-method-capi_9244f9399ac426ee"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L18431)
 
@@ -794,7 +842,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_e73446591ec4684b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:719 (llhttp: llhttp_resume)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-719) · [Адаптер LMX: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403)
+  <a id="reading-method-capi_e73446591ec4684b"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18439)
 
@@ -819,7 +869,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_da432670d3a41cd0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:727 (llhttp: llhttp_resume_after_upgrade)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-727) · [Адаптер LMX: net.lm2:18403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18403)
+  <a id="reading-method-capi_da432670d3a41cd0"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 ### Чтение состояния и параметров
 
@@ -841,7 +893,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_1a66d89f3f5099e5).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:638 (llhttp: llhttp_get_http_major)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-638) · [Адаптер LMX: net.lm2:18368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18368)
+  <a id="reading-method-capi_1a66d89f3f5099e5"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L18380)
 
@@ -857,7 +911,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_661b494a129065eb).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:641 (llhttp: llhttp_get_http_minor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-641) · [Адаптер LMX: net.lm2:18368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18368)
+  <a id="reading-method-capi_661b494a129065eb"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L18393)
 
@@ -887,7 +943,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_a7b3dc8ff7a08572).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:635 (llhttp: llhttp_get_type)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-635) · [Адаптер LMX: net.lm2:18368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18368)
+  <a id="reading-method-capi_a7b3dc8ff7a08572"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18399)
 
@@ -903,7 +961,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_1ba55d8ab6952440).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:650 (llhttp: llhttp_get_upgrade)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-650) · [Адаптер LMX: net.lm2:18368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18368)
+  <a id="reading-method-capi_1ba55d8ab6952440"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L18301)
 
@@ -921,7 +981,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_f7713a0b53f9415e).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:696 (llhttp: llhttp_message_needs_eof)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-696) · [Адаптер LMX: net.lm2:18293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18293)
+  <a id="reading-method-capi_f7713a0b53f9415e"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18308)
 
@@ -939,7 +1001,9 @@ Execute продвигает разбор, а запросы состояния 
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_340745d72b699f0f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:702 (llhttp: llhttp_should_keep_alive)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-702) · [Адаптер LMX: net.lm2:18293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18293)
+  <a id="reading-method-capi_340745d72b699f0f"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 <a id="example-capi_1a66d89f3f5099e5"></a>
 #### Пример на LMX · `llhttp_get_http_major`
@@ -996,7 +1060,9 @@ HttpSeries:
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_ee52d82ef39b5ba7).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:851 (llhttp: llhttp_set_lenient_data_after_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-851) · [Адаптер LMX: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  <a id="reading-method-capi_ee52d82ef39b5ba7"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18201)
 
@@ -1023,7 +1089,9 @@ HttpSeries:
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_20ccef48c479b0ae).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:811 (llhttp: llhttp_set_lenient_keep_alive)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-811) · [Адаптер LMX: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  <a id="reading-method-capi_20ccef48c479b0ae"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L18210)
 
@@ -1051,7 +1119,9 @@ HttpSeries:
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_e62e46677a3b5632).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:876 (llhttp: llhttp_set_lenient_optional_cr_before_lf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-876) · [Адаптер LMX: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  <a id="reading-method-capi_e62e46677a3b5632"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L18228)
 
@@ -1079,7 +1149,9 @@ HttpSeries:
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_511bdfd169943041).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:863 (llhttp: llhttp_set_lenient_optional_lf_after_cr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-863) · [Адаптер LMX: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  <a id="reading-method-capi_511bdfd169943041"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L18245)
 
@@ -1108,7 +1180,9 @@ HttpSeries:
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_fcf723fd88c9d9c8).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:826 (llhttp: llhttp_set_lenient_transfer_encoding)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-826) · [Адаптер LMX: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  <a id="reading-method-capi_fcf723fd88c9d9c8"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 - [`net\http\llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L18253)
 
@@ -1149,6 +1223,8 @@ HttpSeries:
 
   [Полная справка](../../docs/core_catalog/bindings/help/http_parser_llhttp.ru.md#method-capi_7b71ad9fa2ab275f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Исходник C: llhttp.h:838 (llhttp: llhttp_set_lenient_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Finclude%2Fllhttp.h&lang=ru#line-838) · [Адаптер LMX: net.lm2:18159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18159)
+  <a id="reading-method-capi_7b71ad9fa2ab275f"></a>
+
+  [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md)

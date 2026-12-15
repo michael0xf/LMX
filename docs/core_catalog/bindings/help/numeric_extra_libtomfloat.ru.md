@@ -94,7 +94,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_abs.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_abs.c&lang=ru#line-1) · [tomfloat.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-62) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128) · [tomfloat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-63) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:63 (libtomfloat: mpf_abs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-63) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_688b08b1817f98c5"></a>
@@ -142,7 +142,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_acos.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_acos.c&lang=ru#line-1) · [tomfloat.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-97) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: acos (связанная операция C)](https://devdocs.io/c/numeric/math/acos) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:97 (libtomfloat: mpf_acos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-97) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 
 <a id="method-capi_ffcea5ccf6129986"></a>
@@ -191,7 +191,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_add.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add.c&lang=ru#line-1) · [tomfloat.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-69) · [Адаптер LMX: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18268)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:69 (libtomfloat: mpf_add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-69) · [Адаптер LMX: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18268)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 <a id="scenario-more_science_extended_precision_increment"></a>
 **Приращение в расширенной точности**
@@ -273,7 +273,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_add_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add_d.c&lang=ru#line-1) · [tomfloat.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-75) · [Адаптер LMX: number.lm2:17986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17986)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:75 (libtomfloat: mpf_add_d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-75) · [Адаптер LMX: number.lm2:17986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17986)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_e70f465842658115"></a>
@@ -321,7 +321,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_asin.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_asin.c&lang=ru#line-1) · [tomfloat.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-98) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: asin (связанная операция C)](https://devdocs.io/c/numeric/math/asin) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:98 (libtomfloat: mpf_asin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-98) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 
 <a id="method-capi_fc987d7507330bc2"></a>
@@ -361,7 +361,7 @@ y = y - (tan(y) - x)/(tan(y+0.1)-tan(x))
 
 Источник: [mpf_atan.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_atan.c&lang=ru#line-15) · [tomfloat.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-99) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: atan (связанная операция C)](https://devdocs.io/c/numeric/math/atan) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:99 (libtomfloat: mpf_atan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-99) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 
 <a id="method-capi_20240fc501ba4d4f"></a>
@@ -404,7 +404,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_clear.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_clear.c&lang=ru#line-1) · [tomfloat.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-27) · [Адаптер LMX: number.lm2:18119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18119)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:27 (libtomfloat: mpf_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-27) · [Адаптер LMX: number.lm2:18119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18119)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_2f1b4a09677d8ef8"></a>
@@ -431,7 +431,7 @@ void mpf_clear_multi ( mp_float * a , ... )
 
 Источник: [tomfloat.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-30) · [Описание LMX: numeric_extra_libtomfloat.lmx:50](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=ru#line-50)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:30 (libtomfloat: mpf_clear_multi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-30) · [Описание LMX: numeric_extra_libtomfloat.lmx:50](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=ru#line-50)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_48095c3c0ba9665c"></a>
@@ -479,7 +479,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_cmp.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp.c&lang=ru#line-1) · [tomfloat.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-80) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128) · [tomfloat.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-81) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:81 (libtomfloat: mpf_cmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-81) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_2f9408b56a46ad38"></a>
@@ -526,7 +526,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_cmp_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp_d.c&lang=ru#line-1) · [tomfloat.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-82) · [Адаптер LMX: number.lm2:17971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17971)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:82 (libtomfloat: mpf_cmp_d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-82) · [Адаптер LMX: number.lm2:17971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17971)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_f730f5dac6fc7c4d"></a>
@@ -576,7 +576,7 @@ int: observed := number\real\libtomfloat\mpf_const_0(a), matches := observed = e
 
 Источник: [mpf_const_0.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_0.c&lang=ru#line-15) · [tomfloat.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-42) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025) · [tomfloat.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-43) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:43 (libtomfloat: mpf_const_0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-43) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_98ca656df55090da"></a>
@@ -623,7 +623,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_const_1pi.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1pi.c&lang=ru#line-1) · [tomfloat.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-56) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:56 (libtomfloat: mpf_const_1pi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-56) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_7b0ed449f1d4ffcc"></a>
@@ -670,7 +670,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_const_1r2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1r2.c&lang=ru#line-1) · [tomfloat.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-60) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:60 (libtomfloat: mpf_const_1r2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-60) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_7aa952d7cb6ac57f"></a>
@@ -717,7 +717,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_const_2pi.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2pi.c&lang=ru#line-1) · [tomfloat.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-57) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:57 (libtomfloat: mpf_const_2pi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-57) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_c333f3df8b97b454"></a>
@@ -764,7 +764,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_const_2rpi.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2rpi.c&lang=ru#line-1) · [tomfloat.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-58) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:58 (libtomfloat: mpf_const_2rpi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-58) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_18a254230cc03683"></a>
@@ -812,7 +812,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_const_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_d.c&lang=ru#line-1) · [tomfloat.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-44) · [Адаптер LMX: number.lm2:17958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17958)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:44 (libtomfloat: mpf_const_d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-44) · [Адаптер LMX: number.lm2:17958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17958)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_a9c26559e130ddba"></a>
@@ -859,7 +859,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_const_e.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_e.c&lang=ru#line-1) · [tomfloat.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-48) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025) · [tomfloat.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-49) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:49 (libtomfloat: mpf_const_e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-49) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_d4cf5f51443d88f1"></a>
@@ -906,7 +906,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_const_l10e.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l10e.c&lang=ru#line-1) · [tomfloat.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-51) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:51 (libtomfloat: mpf_const_l10e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-51) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_02d37ba18de7d7bc"></a>
@@ -953,7 +953,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_const_l2e.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l2e.c&lang=ru#line-1) · [tomfloat.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-50) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:50 (libtomfloat: mpf_const_l2e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-50) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_007bc709b0f5f8a4"></a>
@@ -1000,7 +1000,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_const_le2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_le2.c&lang=ru#line-1) · [tomfloat.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-52) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:52 (libtomfloat: mpf_const_le2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-52) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_3fbe6e72764f71ef"></a>
@@ -1048,7 +1048,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_const_ln_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_ln_d.c&lang=ru#line-1) · [tomfloat.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-45) · [Адаптер LMX: number.lm2:17939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17939)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:45 (libtomfloat: mpf_const_ln_d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-45) · [Адаптер LMX: number.lm2:17939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17939)
+[По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 
 <a id="method-capi_84bae14db7413476"></a>
@@ -1087,7 +1087,7 @@ number\real\libtomfloat\mpf_const_pi(input_a)
 
 Источник: [mpf_const_pi.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi.c&lang=ru#line-16) · [tomfloat.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-53) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:53 (libtomfloat: mpf_const_pi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-53) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_e8c0c280fa256be8"></a>
@@ -1134,7 +1134,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_const_pi2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi2.c&lang=ru#line-1) · [tomfloat.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-54) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:54 (libtomfloat: mpf_const_pi2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-54) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_375b1c9ba8112b5c"></a>
@@ -1181,7 +1181,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_const_pi4.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi4.c&lang=ru#line-1) · [tomfloat.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-55) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:55 (libtomfloat: mpf_const_pi4)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-55) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_8a841622c7c8fd55"></a>
@@ -1228,7 +1228,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_const_r2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_r2.c&lang=ru#line-1) · [tomfloat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-59) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:59 (libtomfloat: mpf_const_r2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-59) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_fc0c8b3f89779159"></a>
@@ -1276,7 +1276,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_const_sqrt_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_sqrt_d.c&lang=ru#line-1) · [tomfloat.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-46) · [Адаптер LMX: number.lm2:17939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17939)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:46 (libtomfloat: mpf_const_sqrt_d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-46) · [Адаптер LMX: number.lm2:17939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17939)
+[По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 
 <a id="method-capi_2f421e9a36dd92d9"></a>
@@ -1322,7 +1322,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_copy.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_copy.c&lang=ru#line-1) · [tomfloat.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-34) · [Адаптер LMX: number.lm2:18312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18312)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:34 (libtomfloat: mpf_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-34) · [Адаптер LMX: number.lm2:18312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18312)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_d5aa6643b3cc0f87"></a>
@@ -1373,7 +1373,7 @@ int: observed := number\real\libtomfloat\mpf_cos(a b), matches := observed = exp
 
 Источник: [mpf_cos.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cos.c&lang=ru#line-15) · [tomfloat.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-93) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128) · [tomfloat.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-94) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: cos (связанная операция C)](https://devdocs.io/c/numeric/math/cos) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:94 (libtomfloat: mpf_cos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-94) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 
 <a id="method-capi_03ccb17d61954630"></a>
@@ -1422,7 +1422,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_div.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div.c&lang=ru#line-1) · [tomfloat.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-72) · [Адаптер LMX: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18268)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:72 (libtomfloat: mpf_div)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-72) · [Адаптер LMX: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18268)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_0aa63fe908b6a181"></a>
@@ -1470,7 +1470,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_div_2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_2.c&lang=ru#line-1) · [tomfloat.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-68) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:68 (libtomfloat: mpf_div_2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-68) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_2744afd3163b7aa4"></a>
@@ -1519,7 +1519,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_div_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_d.c&lang=ru#line-1) · [tomfloat.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-78) · [Адаптер LMX: number.lm2:17986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17986)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:78 (libtomfloat: mpf_div_d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-78) · [Адаптер LMX: number.lm2:17986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17986)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_8c46b35b56ad2f9b"></a>
@@ -1563,7 +1563,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_exch.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exch.c&lang=ru#line-1) · [tomfloat.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-35) · [Адаптер LMX: number.lm2:18258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18258)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:35 (libtomfloat: mpf_exch)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-35) · [Адаптер LMX: number.lm2:18258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18258)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_8cd3d17e7e95bc52"></a>
@@ -1603,7 +1603,7 @@ number\real\libtomfloat\mpf_exp(input_a input_b)
 
 Источник: [mpf_exp.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exp.c&lang=ru#line-16) · [tomfloat.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-85) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128) · [tomfloat.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-86) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: exp (связанная операция C)](https://devdocs.io/c/numeric/math/exp) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:86 (libtomfloat: mpf_exp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-86) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 
 <a id="method-capi_5abf8394302bb334"></a>
@@ -1629,7 +1629,7 @@ int mpf_from_string ( mp_float * a , const char * str , mp_digit radix )
 
 Источник: [tomfloat.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-103) · [Описание LMX: numeric_extra_libtomfloat.lmx:76](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=ru#line-76)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:103 (libtomfloat: mpf_from_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-103) · [Описание LMX: numeric_extra_libtomfloat.lmx:76](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=ru#line-76)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_8e03711a1c8704c5"></a>
@@ -1677,7 +1677,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_init.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init.c&lang=ru#line-1) · [tomfloat.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-25) · [Адаптер LMX: number.lm2:17920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17920) · [tomfloat.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-26) · [Адаптер LMX: number.lm2:17920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17920)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:26 (libtomfloat: mpf_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-26) · [Адаптер LMX: number.lm2:17920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17920)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_7311b870ffdbb78e"></a>
@@ -1723,7 +1723,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_init_copy.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init_copy.c&lang=ru#line-1) · [tomfloat.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-32) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:32 (libtomfloat: mpf_init_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-32) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_b27014a0c9682c7b"></a>
@@ -1753,7 +1753,7 @@ int mpf_init_multi ( long radix , mp_float * a , ... )
 
 Источник: [tomfloat.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-29) · [Описание LMX: numeric_extra_libtomfloat.lmx:79](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=ru#line-79)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:29 (libtomfloat: mpf_init_multi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-29) · [Описание LMX: numeric_extra_libtomfloat.lmx:79](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=ru#line-79)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_19dc811c7ef17da6"></a>
@@ -1793,7 +1793,7 @@ number\real\libtomfloat\mpf_inv(input_a input_b)
 
 Источник: [mpf_inv.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_inv.c&lang=ru#line-15) · [tomfloat.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-90) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:90 (libtomfloat: mpf_inv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-90) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_afce5d2174c7764a"></a>
@@ -1833,7 +1833,7 @@ number\real\libtomfloat\mpf_invsqrt(input_a input_b)
 
 Источник: [mpf_invsqrt.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_invsqrt.c&lang=ru#line-15) · [tomfloat.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-89) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:89 (libtomfloat: mpf_invsqrt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-89) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 
 <a id="method-capi_582d2cacdc5ad7c3"></a>
@@ -1878,7 +1878,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_iterations.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_iterations.c&lang=ru#line-1) · [tomfloat.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-40) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:40 (libtomfloat: mpf_iterations)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-40) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_69c7250e3bd01b34"></a>
@@ -1931,7 +1931,7 @@ int: observed := number\real\libtomfloat\mpf_ln(a b), matches := observed = expe
 
 Источник: [mpf_ln.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_ln.c&lang=ru#line-15) · [tomfloat.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-88) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:88 (libtomfloat: mpf_ln)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-88) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 
 <a id="method-capi_2186c8ebda070eb5"></a>
@@ -1980,7 +1980,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_mul.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul.c&lang=ru#line-1) · [tomfloat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-71) · [Адаптер LMX: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18268)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:71 (libtomfloat: mpf_mul)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-71) · [Адаптер LMX: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18268)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_e6f12c286aebde9a"></a>
@@ -2028,7 +2028,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_mul_2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_2.c&lang=ru#line-1) · [tomfloat.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-66) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128) · [tomfloat.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-67) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:67 (libtomfloat: mpf_mul_2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-67) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_e6c67d24cd0d5706"></a>
@@ -2077,7 +2077,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_mul_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_d.c&lang=ru#line-1) · [tomfloat.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-77) · [Адаптер LMX: number.lm2:17986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17986)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:77 (libtomfloat: mpf_mul_d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-77) · [Адаптер LMX: number.lm2:17986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17986)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_9df98605170586f7"></a>
@@ -2125,7 +2125,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_neg.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_neg.c&lang=ru#line-1) · [tomfloat.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-64) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:64 (libtomfloat: mpf_neg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-64) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_84d532432567cdf5"></a>
@@ -2183,7 +2183,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_normalize.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize.c&lang=ru#line-1) · [tomfloat.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-37) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025) · [tomfloat.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-38) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:38 (libtomfloat: mpf_normalize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-38) · [Адаптер LMX: number.lm2:18025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18025)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_936f2bedaf895c87"></a>
@@ -2229,7 +2229,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_normalize_to.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize_to.c&lang=ru#line-1) · [tomfloat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-39) · [Адаптер LMX: number.lm2:17920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17920)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:39 (libtomfloat: mpf_normalize_to)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-39) · [Адаптер LMX: number.lm2:17920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17920)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_b586c0bbce1f11e6"></a>
@@ -2270,7 +2270,7 @@ number\real\libtomfloat\mpf_pow(input_a input_b input_c)
 
 Источник: [mpf_pow.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_pow.c&lang=ru#line-15) · [tomfloat.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-87) · [Адаптер LMX: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18268)
 
-**По теме:** [DevDocs: pow (связанная операция C)](https://devdocs.io/c/numeric/math/pow) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:87 (libtomfloat: mpf_pow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-87) · [Адаптер LMX: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18268)
+[По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 
 <a id="method-capi_466d7935555a7392"></a>
@@ -2310,7 +2310,7 @@ number\real\libtomfloat\mpf_sin(input_a input_b)
 
 Источник: [mpf_sin.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sin.c&lang=ru#line-15) · [tomfloat.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-95) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: sin (связанная операция C)](https://devdocs.io/c/numeric/math/sin) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:95 (libtomfloat: mpf_sin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-95) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 
 <a id="method-capi_f6f51896f924bded"></a>
@@ -2358,7 +2358,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_sqr.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqr.c&lang=ru#line-1) · [tomfloat.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-73) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:73 (libtomfloat: mpf_sqr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-73) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_82518e7ce3f7f104"></a>
@@ -2398,7 +2398,7 @@ number\real\libtomfloat\mpf_sqrt(input_a input_b)
 
 Источник: [mpf_sqrt.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqrt.c&lang=ru#line-15) · [tomfloat.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-91) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:91 (libtomfloat: mpf_sqrt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-91) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 
 <a id="method-capi_12cbe832d8704371"></a>
@@ -2447,7 +2447,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_sub.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub.c&lang=ru#line-1) · [tomfloat.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-70) · [Адаптер LMX: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18268)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:70 (libtomfloat: mpf_sub)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-70) · [Адаптер LMX: number.lm2:18268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18268)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_82f606dc7085092e"></a>
@@ -2496,7 +2496,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Источник: [mpf_sub_d.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub_d.c&lang=ru#line-1) · [tomfloat.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-76) · [Адаптер LMX: number.lm2:17986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17986)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:76 (libtomfloat: mpf_sub_d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-76) · [Адаптер LMX: number.lm2:17986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-17986)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)
 
 
 <a id="method-capi_d08816e66a905e52"></a>
@@ -2536,7 +2536,7 @@ tan = sin/cos, возможно, исправим это позже
 
 Источник: [mpf_tan.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_tan.c&lang=ru#line-15) · [tomfloat.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-96) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
 
-**По теме:** [DevDocs: tan (связанная операция C)](https://devdocs.io/c/numeric/math/tan) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:96 (libtomfloat: mpf_tan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-96) · [Адаптер LMX: number.lm2:18128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-18128)
+[По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 
 <a id="method-capi_7ddf466f5c2f9226"></a>
@@ -2563,4 +2563,4 @@ char * mpf_to_string ( mp_float * a , mp_digit radix )
 
 Источник: [tomfloat.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-101) · [Описание LMX: numeric_extra_libtomfloat.lmx:98](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=ru#line-98) · [tomfloat.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-102) · [Описание LMX: numeric_extra_libtomfloat.lmx:98](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=ru#line-98)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Длинная арифметика](https://ru.wikipedia.org/wiki/%D0%94%D0%BB%D0%B8%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B0%D1%80%D0%B8%D1%84%D0%BC%D0%B5%D1%82%D0%B8%D0%BA%D0%B0) · [Исходник C: tomfloat.h:102 (libtomfloat: mpf_to_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=ru#line-102) · [Описание LMX: numeric_extra_libtomfloat.lmx:98](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=ru#line-98)
+[По теме: Как big integers и modular arithmetic расширяют возможности вычислений](../../../../html/read.html?doc=html/reading/big-integers.ru.md&lang=ru)

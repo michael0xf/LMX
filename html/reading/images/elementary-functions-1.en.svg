@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">Growth with increasing slope</title>
+<desc id="description">The curve shows a positive exponential: its rate of change grows with its value.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">Growth with increasing slope</tspan>
+</text>
+<line x1="95" y1="385" x2="825" y2="385" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="95" y1="385" x2="95" y2="135" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M 120.00 365.00 L 126.50 364.68 L 133.00 364.36 L 139.50 364.02 L 146.00 363.67 L 152.50 363.31 L 159.00 362.94 L 165.50 362.55 L 172.00 362.16 L 178.50 361.75 L 185.00 361.33 L 191.50 360.90 L 198.00 360.45 L 204.50 359.99 L 211.00 359.51 L 217.50 359.02 L 224.00 358.51 L 230.50 357.99 L 237.00 357.45 L 243.50 356.89 L 250.00 356.32 L 256.50 355.72 L 263.00 355.11 L 269.50 354.48 L 276.00 353.83 L 282.50 353.16 L 289.00 352.46 L 295.50 351.75 L 302.00 351.01 L 308.50 350.25 L 315.00 349.46 L 321.50 348.65 L 328.00 347.82 L 334.50 346.95 L 341.00 346.06 L 347.50 345.15 L 354.00 344.20 L 360.50 343.22 L 367.00 342.21 L 373.50 341.17 L 380.00 340.10 L 386.50 338.99 L 393.00 337.85 L 399.50 336.67 L 406.00 335.45 L 412.50 334.19 L 419.00 332.90 L 425.50 331.56 L 432.00 330.18 L 438.50 328.76 L 445.00 327.29 L 451.50 325.78 L 458.00 324.22 L 464.50 322.60 L 471.00 320.94 L 477.50 319.22 L 484.00 317.45 L 490.50 315.63 L 497.00 313.74 L 503.50 311.80 L 510.00 309.79 L 516.50 307.72 L 523.00 305.59 L 529.50 303.38 L 536.00 301.11 L 542.50 298.76 L 549.00 296.34 L 555.50 293.85 L 562.00 291.27 L 568.50 288.61 L 575.00 285.87 L 581.50 283.04 L 588.00 280.12 L 594.50 277.11 L 601.00 274.00 L 607.50 270.80 L 614.00 267.49 L 620.50 264.08 L 627.00 260.56 L 633.50 256.92 L 640.00 253.18 L 646.50 249.31 L 653.00 245.32 L 659.50 241.20 L 666.00 236.95 L 672.50 232.57 L 679.00 228.05 L 685.50 223.39 L 692.00 218.57 L 698.50 213.61 L 705.00 208.49 L 711.50 203.20 L 718.00 197.75 L 724.50 192.12 L 731.00 186.31 L 737.50 180.32 L 744.00 174.14 L 750.50 167.77 L 757.00 161.19 L 763.50 154.40 L 770.00 147.40" fill="none" stroke="#3476b5" stroke-width="7"/>
+<text x="460" y="440" text-anchor="middle" font-size="23" fill="#24324a">
+<tspan x="460" dy="0">Argument · Exponential · Initial value</tspan>
+</text>
+</g>
+</svg>

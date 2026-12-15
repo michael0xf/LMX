@@ -41,7 +41,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d5e2cb9251bf7022).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_d5e2cb9251bf7022"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decContextGetStatus`](../../docs/core_catalog/bindings/number.lm2#L6295)
 
@@ -57,7 +59,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_674e4e21cf941e37).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_674e4e21cf941e37"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decContextSetRounding`](../../docs/core_catalog/bindings/number.lm2#L4187)
 
@@ -73,7 +77,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6fe45db96b355dd1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_6fe45db96b355dd1"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decContextSetStatus`](../../docs/core_catalog/bindings/number.lm2#L4222)
 
@@ -89,7 +95,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_91c6a5d7ad010199).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_91c6a5d7ad010199"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decContextSetStatusFromString`](../../docs/core_catalog/bindings/number.lm2#L4169)
 
@@ -105,7 +113,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_a5387950c4e0e44a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_a5387950c4e0e44a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decContextSetStatusFromStringQuiet`](../../docs/core_catalog/bindings/number.lm2#L4175)
 
@@ -121,7 +131,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d2bb62770d6c37c6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_d2bb62770d6c37c6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decContextSetStatusQuiet`](../../docs/core_catalog/bindings/number.lm2#L4230)
 
@@ -137,7 +149,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_1a94f002b7163f6e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_1a94f002b7163f6e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decContextStatusToString`](../../docs/core_catalog/bindings/number.lm2#L5966)
 
@@ -153,7 +167,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c71bc50fc8d7dca2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_c71bc50fc8d7dca2"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decContextTestEndian`](../../docs/core_catalog/bindings/number.lm2#L6362)
 
@@ -181,7 +197,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_ccd6f7c45cce979e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_ccd6f7c45cce979e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="family-decimal64"></a>
 ### decimal64 format
@@ -205,7 +223,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_58a8fdece990688d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_58a8fdece990688d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L4353)
 
@@ -223,7 +243,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_524743201b16b06f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_524743201b16b06f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4305)
 
@@ -239,7 +261,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_36cf41fa25818e0f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_36cf41fa25818e0f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L4323)
 
@@ -255,7 +279,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_af51c4a249ca3684).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_af51c4a249ca3684"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L4333)
 
@@ -271,7 +297,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_26f5079771c4c267).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_26f5079771c4c267"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleFromString`](../../docs/core_catalog/bindings/number.lm2#L4278)
 
@@ -287,7 +315,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d435912bf867284d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_d435912bf867284d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L4737)
 
@@ -303,7 +333,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_5119b9490698e524).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_5119b9490698e524"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleFromWider`](../../docs/core_catalog/bindings/number.lm2#L4711)
 
@@ -319,7 +351,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3616e30f80687432).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_3616e30f80687432"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3790)
 
@@ -335,7 +369,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_8cc4a09f027a89d9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_8cc4a09f027a89d9"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6005)
 
@@ -351,7 +387,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4e3e66e0357ed90f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_4e3e66e0357ed90f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4293)
 
@@ -367,7 +405,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_021b94c1761dfde4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_021b94c1761dfde4"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L4725)
 
@@ -383,7 +423,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e40b02f1737c3cf6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_e40b02f1737c3cf6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleShow`](../../docs/core_catalog/bindings/number.lm2#L3672)
 
@@ -399,7 +441,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_109c66eb999af4c4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_109c66eb999af4c4"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleToBCD`](../../docs/core_catalog/bindings/number.lm2#L3767)
 
@@ -415,7 +459,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_290e0a6c1e585755).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_290e0a6c1e585755"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleToEngString`](../../docs/core_catalog/bindings/number.lm2#L3684)
 
@@ -431,7 +477,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6a82adc9ec62aa01).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_6a82adc9ec62aa01"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleToInt32`](../../docs/core_catalog/bindings/number.lm2#L3706)
 
@@ -447,7 +495,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2fb30dd9fa691868).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_2fb30dd9fa691868"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3715)
 
@@ -463,7 +513,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_cde5c427736c1c1b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_cde5c427736c1c1b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L4679)
 
@@ -479,7 +531,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_cfc16077f99843a7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_cfc16077f99843a7"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L4697)
 
@@ -495,7 +549,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_233eabadce4a6f8e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_233eabadce4a6f8e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleToPacked`](../../docs/core_catalog/bindings/number.lm2#L3777)
 
@@ -511,7 +567,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_61af29be22baee9a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_61af29be22baee9a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleToString`](../../docs/core_catalog/bindings/number.lm2#L3690)
 
@@ -527,7 +585,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4e935c1108fb259f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_4e935c1108fb259f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3730)
 
@@ -543,7 +603,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b4240de2602d6544).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_b4240de2602d6544"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3739)
 
@@ -559,7 +621,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c92702c116dc820c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_c92702c116dc820c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleToWider`](../../docs/core_catalog/bindings/number.lm2#L3751)
 
@@ -575,7 +639,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_91b2d0614845c9f9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_91b2d0614845c9f9"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal64FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5903)
 
@@ -593,7 +659,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4aafd1953b532f3b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_4aafd1953b532f3b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal64FromString`](../../docs/core_catalog/bindings/number.lm2#L5887)
 
@@ -611,7 +679,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_9dbe4699655c028c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_9dbe4699655c028c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal64ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4139)
 
@@ -627,7 +697,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_bcceacd8f4e689f9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_bcceacd8f4e689f9"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal64ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4157)
 
@@ -655,7 +727,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2a15a16da9f5038a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_2a15a16da9f5038a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal64ToString`](../../docs/core_catalog/bindings/number.lm2#L4145)
 
@@ -671,7 +745,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_f18520962ce3fbbc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_f18520962ce3fbbc"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="family-precision"></a>
 ### Configurable precision
@@ -699,7 +775,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2bd038f274daf88e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_2bd038f274daf88e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4780)
 
@@ -717,7 +795,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_a11de71ff6110661).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_a11de71ff6110661"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberFromString`](../../docs/core_catalog/bindings/number.lm2#L4753)
 
@@ -733,7 +813,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_cd925b4b9fb536c1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_cd925b4b9fb536c1"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5214)
 
@@ -749,7 +831,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_085f6cd256db992e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_085f6cd256db992e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberGetBCD`](../../docs/core_catalog/bindings/number.lm2#L3870)
 
@@ -765,7 +849,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_59ebd4d203e4d590).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_59ebd4d203e4d590"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberSetBCD`](../../docs/core_catalog/bindings/number.lm2#L4767)
 
@@ -781,7 +867,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7618bd67b05fd75a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_7618bd67b05fd75a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberToEngString`](../../docs/core_catalog/bindings/number.lm2#L3802)
 
@@ -797,7 +885,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_808fa7a4ed45747b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_808fa7a4ed45747b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberToInt32`](../../docs/core_catalog/bindings/number.lm2#L3846)
 
@@ -813,7 +903,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_950d09c9247538d6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_950d09c9247538d6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5194)
 
@@ -829,7 +921,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7b2f0ce86c8ecfa2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_7b2f0ce86c8ecfa2"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5202)
 
@@ -845,7 +939,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7baff53195532044).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_7baff53195532044"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberToString`](../../docs/core_catalog/bindings/number.lm2#L3808)
 
@@ -861,7 +957,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e6d2118bf042bb2e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_e6d2118bf042bb2e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3858)
 
@@ -877,7 +975,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b25980f4583e47c0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_b25980f4583e47c0"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decPackedFromNumber`](../../docs/core_catalog/bindings/number.lm2#L5932)
 
@@ -895,7 +995,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_695c0b8d0368871a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_695c0b8d0368871a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decPackedToNumber`](../../docs/core_catalog/bindings/number.lm2#L3649)
 
@@ -911,7 +1013,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_f60686a060749105).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_f60686a060749105"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decShowNum`](../../docs/core_catalog/bindings/number.lm2#L3661)
 
@@ -929,7 +1033,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_39c38906bbbe35dd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_39c38906bbbe35dd"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\as_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10708)
 
@@ -945,7 +1051,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a40066e5124980e8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_a40066e5124980e8"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\digits_to_size`](../../docs/core_catalog/bindings/number.lm2#L10527)
 
@@ -985,7 +1093,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d2ebf9001f6855f8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_d2ebf9001f6855f8"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\export_u16`](../../docs/core_catalog/bindings/number.lm2#L10416)
 
@@ -1001,7 +1111,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_13ce664c69c3655c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_13ce664c69c3655c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\export_u32`](../../docs/core_catalog/bindings/number.lm2#L10461)
 
@@ -1017,7 +1129,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_6a144a1d01f65d62).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_6a144a1d01f65d62"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\format`](../../docs/core_catalog/bindings/number.lm2#L6973)
 
@@ -1035,7 +1149,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7b783662234827b7).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_7b783662234827b7"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\fprint`](../../docs/core_catalog/bindings/number.lm2#L6873)
 
@@ -1060,7 +1176,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d38f4f547251826e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_d38f4f547251826e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\from_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10117)
 
@@ -1076,7 +1194,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_1bbb20a34c40ade4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_1bbb20a34c40ade4"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\get_i32`](../../docs/core_catalog/bindings/number.lm2#L7101)
 
@@ -1092,7 +1212,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_435e1aecebe478d0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_435e1aecebe478d0"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\get_i64`](../../docs/core_catalog/bindings/number.lm2#L7114)
 
@@ -1108,7 +1230,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_0afad6e2901594f6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_0afad6e2901594f6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\get_ssize`](../../docs/core_catalog/bindings/number.lm2#L7128)
 
@@ -1126,7 +1250,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5242fb07e1bc2329).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_5242fb07e1bc2329"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\get_u32`](../../docs/core_catalog/bindings/number.lm2#L7163)
 
@@ -1142,7 +1268,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5b6b75c11601fb0b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_5b6b75c11601fb0b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\get_u64`](../../docs/core_catalog/bindings/number.lm2#L7176)
 
@@ -1158,7 +1286,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_712d27a88a56aeaa).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_712d27a88a56aeaa"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\get_uint`](../../docs/core_catalog/bindings/number.lm2#L7150)
 
@@ -1174,7 +1304,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_70c1fc322c4abf05).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_70c1fc322c4abf05"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\getclamp`](../../docs/core_catalog/bindings/number.lm2#L10633)
 
@@ -1190,7 +1322,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_13172771ffe6e2ab).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_13172771ffe6e2ab"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\getcr`](../../docs/core_catalog/bindings/number.lm2#L10639)
 
@@ -1206,7 +1340,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_145070c7718f46fe).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_145070c7718f46fe"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\getemax`](../../docs/core_catalog/bindings/number.lm2#L10669)
 
@@ -1222,7 +1358,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_6fedd5139b965241).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_6fedd5139b965241"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\getemin`](../../docs/core_catalog/bindings/number.lm2#L10675)
 
@@ -1238,7 +1376,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_4a1f18758f1a2cb7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_4a1f18758f1a2cb7"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\getprec`](../../docs/core_catalog/bindings/number.lm2#L10681)
 
@@ -1254,7 +1394,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_08b7c7e3c17d284b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_08b7c7e3c17d284b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\getround`](../../docs/core_catalog/bindings/number.lm2#L10645)
 
@@ -1270,7 +1412,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7c729c39c08813ba).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_7c729c39c08813ba"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\getstatus`](../../docs/core_catalog/bindings/number.lm2#L10691)
 
@@ -1286,7 +1430,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ff82cbb5d5755068).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_ff82cbb5d5755068"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\gettraps`](../../docs/core_catalog/bindings/number.lm2#L10697)
 
@@ -1302,7 +1448,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_529227235a96e38d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_529227235a96e38d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\import_u16`](../../docs/core_catalog/bindings/number.lm2#L7523)
 
@@ -1318,7 +1466,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_08e799d296751bd7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_08e799d296751bd7"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\import_u32`](../../docs/core_catalog/bindings/number.lm2#L7570)
 
@@ -1334,7 +1484,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_eccd2c01e9a87a8f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_eccd2c01e9a87a8f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\lsnprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6921)
 
@@ -1352,7 +1504,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e760e0d7a553359f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e760e0d7a553359f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\lsnprint_signals`](../../docs/core_catalog/bindings/number.lm2#L6937)
 
@@ -1370,7 +1524,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_36313788b7d65c73).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_36313788b7d65c73"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\parse_fmt_str`](../../docs/core_catalog/bindings/number.lm2#L7423)
 
@@ -1386,7 +1542,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a808ad21e2c84351).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_a808ad21e2c84351"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\print`](../../docs/core_catalog/bindings/number.lm2#L10964)
 
@@ -1402,7 +1560,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_8aadd68b829eada2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_8aadd68b829eada2"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qexport_u16`](../../docs/core_catalog/bindings/number.lm2#L10440)
 
@@ -1436,7 +1596,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9647db99b3d1b28f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_9647db99b3d1b28f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qexport_u32`](../../docs/core_catalog/bindings/number.lm2#L10485)
 
@@ -1470,7 +1632,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_0805eaa8914e5267).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_0805eaa8914e5267"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qformat`](../../docs/core_catalog/bindings/number.lm2#L6956)
 
@@ -1486,7 +1650,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9debdd19922f91b2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_9debdd19922f91b2"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qformat_spec`](../../docs/core_catalog/bindings/number.lm2#L7054)
 
@@ -1504,7 +1670,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_decd3c79bbfa1a25).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_decd3c79bbfa1a25"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qget_i32`](../../docs/core_catalog/bindings/number.lm2#L7191)
 
@@ -1522,7 +1690,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9e35051f12bc7545).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_9e35051f12bc7545"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qget_i64`](../../docs/core_catalog/bindings/number.lm2#L7205)
 
@@ -1540,7 +1710,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_41254ebc3e87e90a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_41254ebc3e87e90a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qget_ssize`](../../docs/core_catalog/bindings/number.lm2#L7219)
 
@@ -1565,7 +1737,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_17241ea38e45538a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_17241ea38e45538a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qget_u32`](../../docs/core_catalog/bindings/number.lm2#L7256)
 
@@ -1583,7 +1757,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_dc79ed094fd93a9a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_dc79ed094fd93a9a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qget_u64`](../../docs/core_catalog/bindings/number.lm2#L7270)
 
@@ -1601,7 +1777,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e1fc065c9085093b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e1fc065c9085093b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qget_uint`](../../docs/core_catalog/bindings/number.lm2#L7242)
 
@@ -1619,7 +1797,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d90f35955c7ddbdf).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_d90f35955c7ddbdf"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qimport_u16`](../../docs/core_catalog/bindings/number.lm2#L7502)
 
@@ -1637,7 +1817,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_28e1cc46235459ac).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_28e1cc46235459ac"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qimport_u32`](../../docs/core_catalog/bindings/number.lm2#L7549)
 
@@ -1655,7 +1837,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_2d674b5c4eb091cc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_2d674b5c4eb091cc"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qround_to_int`](../../docs/core_catalog/bindings/number.lm2#L8793)
 
@@ -1671,7 +1855,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_6ac06cb7ec3cc9c9).
 
-  **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_6ac06cb7ec3cc9c9"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qround_to_intx`](../../docs/core_catalog/bindings/number.lm2#L8805)
 
@@ -1687,7 +1873,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_8956a9c8b7048a50).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_8956a9c8b7048a50"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qset_i32`](../../docs/core_catalog/bindings/number.lm2#L7589)
 
@@ -1705,7 +1893,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_30a11435d6e09686).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_30a11435d6e09686"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qset_i64`](../../docs/core_catalog/bindings/number.lm2#L7646)
 
@@ -1723,7 +1913,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e90730f1fcd7cc7e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e90730f1fcd7cc7e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qset_i64_exact`](../../docs/core_catalog/bindings/number.lm2#L7700)
 
@@ -1741,7 +1933,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c79286b082b0cf21).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c79286b082b0cf21"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7734)
 
@@ -1766,7 +1960,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a477bc711ace37b5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_a477bc711ace37b5"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qset_string`](../../docs/core_catalog/bindings/number.lm2#L7443)
 
@@ -1791,7 +1987,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b790c46b3c00b5e5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_b790c46b3c00b5e5"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qset_string_exact`](../../docs/core_catalog/bindings/number.lm2#L7476)
 
@@ -1809,7 +2007,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9c6a984297435eba).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_9c6a984297435eba"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qset_u32`](../../docs/core_catalog/bindings/number.lm2#L10193)
 
@@ -1827,7 +2027,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ac12e26543937568).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_ac12e26543937568"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qset_u64`](../../docs/core_catalog/bindings/number.lm2#L10267)
 
@@ -1845,7 +2047,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_beabe232dc00a5ce).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_beabe232dc00a5ce"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qset_u64_exact`](../../docs/core_catalog/bindings/number.lm2#L10321)
 
@@ -1863,7 +2067,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b38e775e5300a3e0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_b38e775e5300a3e0"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qset_uint`](../../docs/core_catalog/bindings/number.lm2#L7860)
 
@@ -1881,7 +2087,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9e47ba39072b00e2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_9e47ba39072b00e2"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qsetclamp`](../../docs/core_catalog/bindings/number.lm2#L7309)
 
@@ -1897,7 +2105,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7bc1d0ca456c40b5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_7bc1d0ca456c40b5"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qsetcr`](../../docs/core_catalog/bindings/number.lm2#L7316)
 
@@ -1913,7 +2123,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b3defecdc90d59ac).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_b3defecdc90d59ac"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qsetemax`](../../docs/core_catalog/bindings/number.lm2#L7341)
 
@@ -1929,7 +2141,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_badf01ca7f5be8f3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_badf01ca7f5be8f3"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qsetemin`](../../docs/core_catalog/bindings/number.lm2#L7353)
 
@@ -1945,7 +2159,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_0dfc82c6c596b814).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_0dfc82c6c596b814"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qsetprec`](../../docs/core_catalog/bindings/number.lm2#L7365)
 
@@ -1961,7 +2177,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5629f1f936262237).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_5629f1f936262237"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qsetround`](../../docs/core_catalog/bindings/number.lm2#L7328)
 
@@ -1977,7 +2195,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_efb307872f0d6af7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_efb307872f0d6af7"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qsetstatus`](../../docs/core_catalog/bindings/number.lm2#L7389)
 
@@ -1993,7 +2213,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_00050a387be62d53).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_00050a387be62d53"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qsettraps`](../../docs/core_catalog/bindings/number.lm2#L7396)
 
@@ -2009,7 +2231,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_33ac85a9f1945ec6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_33ac85a9f1945ec6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qsset_i32`](../../docs/core_catalog/bindings/number.lm2#L7602)
 
@@ -2027,7 +2251,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e163903178c6d215).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e163903178c6d215"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qsset_i64`](../../docs/core_catalog/bindings/number.lm2#L7659)
 
@@ -2045,7 +2271,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_13254895d9bdcdab).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_13254895d9bdcdab"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qsset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7747)
 
@@ -2070,7 +2298,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_0cebec6b55f2d282).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_0cebec6b55f2d282"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qsset_u32`](../../docs/core_catalog/bindings/number.lm2#L10206)
 
@@ -2088,7 +2318,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_811b08b4f675a6e2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_811b08b4f675a6e2"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qsset_u64`](../../docs/core_catalog/bindings/number.lm2#L10280)
 
@@ -2106,7 +2338,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e942bb9198ed978d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e942bb9198ed978d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qsset_uint`](../../docs/core_catalog/bindings/number.lm2#L7873)
 
@@ -2124,7 +2358,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_f37720e9e6a0f6bf).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_f37720e9e6a0f6bf"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\round_to_int`](../../docs/core_catalog/bindings/number.lm2#L9806)
 
@@ -2140,7 +2376,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_86352a1681e974ab).
 
-  **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_86352a1681e974ab"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\round_to_intx`](../../docs/core_catalog/bindings/number.lm2#L9816)
 
@@ -2156,7 +2394,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b9c598e307f2610e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_b9c598e307f2610e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_const_data`](../../docs/core_catalog/bindings/number.lm2#L11054)
 
@@ -2174,7 +2414,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7cdd6d59b4a78de9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_7cdd6d59b4a78de9"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_dynamic`](../../docs/core_catalog/bindings/number.lm2#L11061)
 
@@ -2192,7 +2434,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_696c1de3b48d09ac).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_696c1de3b48d09ac"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_dynamic_data`](../../docs/core_catalog/bindings/number.lm2#L11068)
 
@@ -2210,7 +2454,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7fa2e124afca33ec).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_7fa2e124afca33ec"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_flags`](../../docs/core_catalog/bindings/number.lm2#L10334)
 
@@ -2228,7 +2474,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_4a879a9d551a11b3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_4a879a9d551a11b3"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_i32`](../../docs/core_catalog/bindings/number.lm2#L7617)
 
@@ -2244,7 +2492,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_06e17d7748be1163).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_06e17d7748be1163"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_i64`](../../docs/core_catalog/bindings/number.lm2#L7674)
 
@@ -2260,7 +2510,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_eb87744862b1323b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_eb87744862b1323b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_infinity`](../../docs/core_catalog/bindings/number.lm2#L11075)
 
@@ -2278,7 +2530,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9c9572159f27bf97).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_9c9572159f27bf97"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_negative`](../../docs/core_catalog/bindings/number.lm2#L11082)
 
@@ -2296,7 +2550,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_fb680819e2214c44).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_fb680819e2214c44"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_positive`](../../docs/core_catalog/bindings/number.lm2#L11089)
 
@@ -2314,7 +2570,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_62db07bba1f38cc0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_62db07bba1f38cc0"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_qnan`](../../docs/core_catalog/bindings/number.lm2#L11096)
 
@@ -2332,7 +2590,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c2f97f04a02f75a1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c2f97f04a02f75a1"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_shared_data`](../../docs/core_catalog/bindings/number.lm2#L11103)
 
@@ -2350,7 +2610,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_845fb43957813535).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_845fb43957813535"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_sign`](../../docs/core_catalog/bindings/number.lm2#L10346)
 
@@ -2368,7 +2630,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_bcabcce5036cb73e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_bcabcce5036cb73e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_snan`](../../docs/core_catalog/bindings/number.lm2#L11110)
 
@@ -2386,7 +2650,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_6f0371a9040fc06d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_6f0371a9040fc06d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_ssize`](../../docs/core_catalog/bindings/number.lm2#L7763)
 
@@ -2404,7 +2670,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a209d3fa84fe84a6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_a209d3fa84fe84a6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_static`](../../docs/core_catalog/bindings/number.lm2#L11117)
 
@@ -2422,7 +2690,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_fe43a77da9c31e6d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_fe43a77da9c31e6d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_static_data`](../../docs/core_catalog/bindings/number.lm2#L11124)
 
@@ -2440,7 +2710,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_99cd67865d0c4ad2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_99cd67865d0c4ad2"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_string`](../../docs/core_catalog/bindings/number.lm2#L7459)
 
@@ -2456,7 +2728,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_eb39b3f1d3245c8c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_eb39b3f1d3245c8c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_u32`](../../docs/core_catalog/bindings/number.lm2#L10221)
 
@@ -2472,7 +2746,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_fa9d843549a2d233).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_fa9d843549a2d233"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_u64`](../../docs/core_catalog/bindings/number.lm2#L10295)
 
@@ -2488,7 +2764,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ed1508852758315e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_ed1508852758315e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\set_uint`](../../docs/core_catalog/bindings/number.lm2#L7889)
 
@@ -2506,7 +2784,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c061783771108727).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c061783771108727"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\setdigits`](../../docs/core_catalog/bindings/number.lm2#L11131)
 
@@ -2531,7 +2811,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_20c51e6173227caf).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_20c51e6173227caf"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\seterror`](../../docs/core_catalog/bindings/number.lm2#L10248)
 
@@ -2556,7 +2838,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d984798d3580c9d6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_d984798d3580c9d6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\setminalloc`](../../docs/core_catalog/bindings/number.lm2#L10548)
 
@@ -2574,7 +2858,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_449b5b3db138e472).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_449b5b3db138e472"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\setspecial`](../../docs/core_catalog/bindings/number.lm2#L10360)
 
@@ -2599,7 +2885,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_73e9658e26b13252).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_73e9658e26b13252"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\snprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6904)
 
@@ -2617,7 +2905,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_2f8fb6fa09f49f91).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_2f8fb6fa09f49f91"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\sset_i32`](../../docs/core_catalog/bindings/number.lm2#L7627)
 
@@ -2633,7 +2923,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_99e68c4ab8f4d054).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_99e68c4ab8f4d054"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\sset_i64`](../../docs/core_catalog/bindings/number.lm2#L7684)
 
@@ -2649,7 +2941,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_43d6f20a463f848f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_43d6f20a463f848f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\sset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7774)
 
@@ -2667,7 +2961,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3d124cfe6ed39ab2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_3d124cfe6ed39ab2"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\sset_u32`](../../docs/core_catalog/bindings/number.lm2#L10231)
 
@@ -2683,7 +2979,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_db361987e08c9cc8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_db361987e08c9cc8"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\sset_u64`](../../docs/core_catalog/bindings/number.lm2#L10305)
 
@@ -2699,7 +2997,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_03cd21ef3f5b8a7f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_03cd21ef3f5b8a7f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\sset_uint`](../../docs/core_catalog/bindings/number.lm2#L7900)
 
@@ -2717,7 +3017,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c380eb506f2570ac).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c380eb506f2570ac"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\to_eng`](../../docs/core_catalog/bindings/number.lm2#L6986)
 
@@ -2733,7 +3035,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_be3b64fd80f351ac).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_be3b64fd80f351ac"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\to_eng_size`](../../docs/core_catalog/bindings/number.lm2#L10387)
 
@@ -2749,7 +3053,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_27bc65fbb08e2ac4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_27bc65fbb08e2ac4"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\to_sci`](../../docs/core_catalog/bindings/number.lm2#L6994)
 
@@ -2767,7 +3073,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c66a0b2cee26d33b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c66a0b2cee26d33b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\to_sci_size`](../../docs/core_catalog/bindings/number.lm2#L10395)
 
@@ -2783,7 +3091,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_bb338f5ca9b58195).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_bb338f5ca9b58195"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="family-decimal128"></a>
 ### decimal128 format
@@ -2807,7 +3117,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_922396eebd770d02).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_922396eebd770d02"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5304)
 
@@ -2825,7 +3137,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_72816b36f55f256d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_72816b36f55f256d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadFromInt32`](../../docs/core_catalog/bindings/number.lm2#L5256)
 
@@ -2841,7 +3155,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d384c570acc8ebe3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_d384c570acc8ebe3"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5274)
 
@@ -2857,7 +3173,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_dc732c1322a4da4c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_dc732c1322a4da4c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5284)
 
@@ -2873,7 +3191,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_49daef7eacc123c6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_49daef7eacc123c6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadFromString`](../../docs/core_catalog/bindings/number.lm2#L5229)
 
@@ -2889,7 +3209,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_05207857cfaa479e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_05207857cfaa479e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5674)
 
@@ -2905,7 +3227,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_a1c7d2bb66cd75c5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_a1c7d2bb66cd75c5"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3987)
 
@@ -2921,7 +3245,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6832a3cedc6ae7c0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_6832a3cedc6ae7c0"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6129)
 
@@ -2937,7 +3263,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3d485108e85aacfe).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_3d485108e85aacfe"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5244)
 
@@ -2953,7 +3281,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e873aac6e620efdd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_e873aac6e620efdd"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5662)
 
@@ -2969,7 +3299,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4d4ee9961f2b3304).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_4d4ee9961f2b3304"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadShow`](../../docs/core_catalog/bindings/number.lm2#L3881)
 
@@ -2985,7 +3317,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_33473a4a5ecaf158).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_33473a4a5ecaf158"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadToBCD`](../../docs/core_catalog/bindings/number.lm2#L3964)
 
@@ -3001,7 +3335,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d4aabec026564d22).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_d4aabec026564d22"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadToEngString`](../../docs/core_catalog/bindings/number.lm2#L3893)
 
@@ -3017,7 +3353,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_37dde2db560afc79).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_37dde2db560afc79"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadToInt32`](../../docs/core_catalog/bindings/number.lm2#L3915)
 
@@ -3033,7 +3371,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7b5dc7f8c8dc8a87).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_7b5dc7f8c8dc8a87"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3924)
 
@@ -3049,7 +3389,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_ac8274b712698ae7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_ac8274b712698ae7"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5630)
 
@@ -3065,7 +3407,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_bba5e66210bf5b1c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_bba5e66210bf5b1c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5648)
 
@@ -3081,7 +3425,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7a3af058ae375a9d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_7a3af058ae375a9d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadToPacked`](../../docs/core_catalog/bindings/number.lm2#L3974)
 
@@ -3097,7 +3443,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_575d78feb4daf59f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_575d78feb4daf59f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadToString`](../../docs/core_catalog/bindings/number.lm2#L3899)
 
@@ -3113,7 +3461,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_418ecba25574ac32).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_418ecba25574ac32"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3939)
 
@@ -3129,7 +3479,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_82b8da62336bfa72).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_82b8da62336bfa72"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3948)
 
@@ -3145,7 +3497,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b7a12e2de3a5afd1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_b7a12e2de3a5afd1"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal128FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5813)
 
@@ -3163,7 +3517,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_95431fe9de508da7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_95431fe9de508da7"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal128FromString`](../../docs/core_catalog/bindings/number.lm2#L5797)
 
@@ -3181,7 +3537,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c38a5d3b10539a7b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_c38a5d3b10539a7b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal128ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4079)
 
@@ -3197,7 +3555,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b9586f949d78839a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_b9586f949d78839a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal128ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4097)
 
@@ -3225,7 +3585,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_91a0d1217b142049).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_91a0d1217b142049"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal128ToString`](../../docs/core_catalog/bindings/number.lm2#L4085)
 
@@ -3241,7 +3603,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e2f2e264928b8e15).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_e2f2e264928b8e15"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="family-decimal32"></a>
 ### decimal32 format
@@ -3267,7 +3631,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_cf976dca26a472ef).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_cf976dca26a472ef"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5722)
 
@@ -3283,7 +3649,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2bcdf1cfccd7c656).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_2bcdf1cfccd7c656"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5732)
 
@@ -3299,7 +3667,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_602b65b8b50cf3a9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_602b65b8b50cf3a9"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleFromString`](../../docs/core_catalog/bindings/number.lm2#L5689)
 
@@ -3315,7 +3685,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_ad0fd95341f5dd91).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_ad0fd95341f5dd91"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleFromWider`](../../docs/core_catalog/bindings/number.lm2#L5766)
 
@@ -3331,7 +3703,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_03a60060eb3b26b2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_03a60060eb3b26b2"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4067)
 
@@ -3347,7 +3721,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_f93ff981eb41c900).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_f93ff981eb41c900"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6224)
 
@@ -3363,7 +3739,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_8520f675cf5f8b55).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_8520f675cf5f8b55"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5704)
 
@@ -3379,7 +3757,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_bc20bf1a11dcc32e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_bc20bf1a11dcc32e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5780)
 
@@ -3395,7 +3775,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_19b6ab2c1f7a875d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_19b6ab2c1f7a875d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleShow`](../../docs/core_catalog/bindings/number.lm2#L3998)
 
@@ -3411,7 +3793,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_0eb08595f8565dbe).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_0eb08595f8565dbe"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleToBCD`](../../docs/core_catalog/bindings/number.lm2#L4044)
 
@@ -3427,7 +3811,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_0113dadab6370ce3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_0113dadab6370ce3"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleToEngString`](../../docs/core_catalog/bindings/number.lm2#L4010)
 
@@ -3443,7 +3829,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_9559c02dfa211e84).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_9559c02dfa211e84"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleToPacked`](../../docs/core_catalog/bindings/number.lm2#L4054)
 
@@ -3459,7 +3847,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_079be26c5df97cb1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_079be26c5df97cb1"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleToString`](../../docs/core_catalog/bindings/number.lm2#L4016)
 
@@ -3475,7 +3865,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2263f3ddd7255a59).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_2263f3ddd7255a59"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleToWider`](../../docs/core_catalog/bindings/number.lm2#L4028)
 
@@ -3491,7 +3883,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_a112334e94791ebc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_a112334e94791ebc"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal32FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5858)
 
@@ -3509,7 +3903,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_0efa4c72367f9cdb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_0efa4c72367f9cdb"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal32FromString`](../../docs/core_catalog/bindings/number.lm2#L5842)
 
@@ -3527,7 +3923,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d5a7e94343a976f3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_d5a7e94343a976f3"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal32ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4109)
 
@@ -3543,7 +3941,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_1a14a53fe85953cb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_1a14a53fe85953cb"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal32ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4127)
 
@@ -3571,7 +3971,9 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_8efa091a8ee2e453).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_8efa091a8ee2e453"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal32ToString`](../../docs/core_catalog/bindings/number.lm2#L4115)
 
@@ -3587,6 +3989,8 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c2831c7d932e9b11).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Scientific notation](https://en.wikipedia.org/wiki/Scientific_notation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_c2831c7d932e9b11"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Decimal arithmetic](number-decimal.en.md)

@@ -57,7 +57,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_e69f21b031d76d1d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_e69f21b031d76d1d"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_geg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L5651)
 
@@ -73,7 +75,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_14b5bd5cc7148e3e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_14b5bd5cc7148e3e"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_geg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6099)
 
@@ -89,7 +93,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_792c48473feaf000).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_792c48473feaf000"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_geg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5657)
 
@@ -105,7 +111,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_f26c435625cf9050).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_f26c435625cf9050"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_geg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6108)
 
@@ -121,7 +129,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_71c7da98339021d0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_71c7da98339021d0"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_geg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5663)
 
@@ -137,7 +147,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_6098b458c3e91061).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_6098b458c3e91061"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_geg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6117)
 
@@ -153,7 +165,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_f96b3e082d5727d6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_f96b3e082d5727d6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_geg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5669)
 
@@ -169,7 +183,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_61c8765f2641491f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_61c8765f2641491f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6061)
 
@@ -185,7 +201,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_ea9c2af2fcfcb492).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_ea9c2af2fcfcb492"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_jac_00_1`](../../docs/core_catalog/bindings/math.lm2#L6025)
 
@@ -201,7 +219,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_f3b9239df41014be).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_f3b9239df41014be"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_jac_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L5913)
 
@@ -217,7 +237,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_058f59116bd7ae10).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_058f59116bd7ae10"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_jac_01_1`](../../docs/core_catalog/bindings/math.lm2#L6036)
 
@@ -233,7 +255,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_a1e6f8e1b55e5e1c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_a1e6f8e1b55e5e1c"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_jac_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5921)
 
@@ -249,7 +273,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_0440c5b309b2d4ef).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_0440c5b309b2d4ef"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_jac_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6047)
 
@@ -265,7 +291,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_e68e2b611bd16758).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_e68e2b611bd16758"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_jac_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5929)
 
@@ -281,7 +309,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_89f2f4dee6a03815).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_89f2f4dee6a03815"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6007)
 
@@ -297,7 +327,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_49f70a3a7bfc106c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_49f70a3a7bfc106c"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_leg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6263)
 
@@ -313,7 +345,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_b776effc8a3c2eeb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_b776effc8a3c2eeb"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_leg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4863)
 
@@ -329,7 +363,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_6bb91a01010280b8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_6bb91a01010280b8"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_leg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6271)
 
@@ -345,7 +381,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_cbe61848e0d74b3f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_cbe61848e0d74b3f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_leg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4868)
 
@@ -361,7 +399,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_d4362c8c29e61711).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_d4362c8c29e61711"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_leg_03_1`](../../docs/core_catalog/bindings/math.lm2#L6279)
 
@@ -377,7 +417,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_0d2b38adde2fa606).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_0d2b38adde2fa606"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
   <a id="scenario-more_science_square_energy_integral"></a>
   **Squared-distance integral over a square**
@@ -430,7 +472,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_9ab55009c97ace03).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_9ab55009c97ace03"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_leg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6287)
 
@@ -446,7 +490,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_1cad0adb909f1205).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_1cad0adb909f1205"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_leg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4878)
 
@@ -462,7 +508,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_f91b7a26995db3a1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_f91b7a26995db3a1"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_leg_05_1`](../../docs/core_catalog/bindings/math.lm2#L6561)
 
@@ -478,7 +526,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_b9557d07e5b3d1a1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_b9557d07e5b3d1a1"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_leg_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L4883)
 
@@ -494,7 +544,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_773ea8b4868cba1b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_773ea8b4868cba1b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_leg_05_2`](../../docs/core_catalog/bindings/math.lm2#L6295)
 
@@ -510,7 +562,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_9ef9a454ae21c815).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_9ef9a454ae21c815"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_leg_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L4888)
 
@@ -526,7 +580,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_4ba8b64fe66829fa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_4ba8b64fe66829fa"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cn_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6167)
 
@@ -542,7 +598,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_47f8576b21f5750a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_47f8576b21f5750a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_01_1`](../../docs/core_catalog/bindings/math.lm2#L6303)
 
@@ -558,7 +616,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_17888aa5a879320f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_17888aa5a879320f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4893)
 
@@ -574,7 +634,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_69e6e1d6ee7836de).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_69e6e1d6ee7836de"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6311)
 
@@ -590,7 +652,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c567f3e65d243d98).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c567f3e65d243d98"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4898)
 
@@ -606,7 +670,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_66643105b2f99693).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_66643105b2f99693"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_03_1`](../../docs/core_catalog/bindings/math.lm2#L6319)
 
@@ -622,7 +688,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_98a32c2f5121d91a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_98a32c2f5121d91a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L4903)
 
@@ -638,7 +706,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c64c3f7c9569ad5d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c64c3f7c9569ad5d"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_03_2`](../../docs/core_catalog/bindings/math.lm2#L6327)
 
@@ -654,7 +724,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_52647cba0eabab94).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_52647cba0eabab94"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_03_2_size`](../../docs/core_catalog/bindings/math.lm2#L4908)
 
@@ -670,7 +742,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_3624c52ef1c6345f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_3624c52ef1c6345f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6335)
 
@@ -686,7 +760,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_f6f5e2bc311479f6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_f6f5e2bc311479f6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4913)
 
@@ -702,7 +778,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_63f3037f3b547b7c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_63f3037f3b547b7c"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_05_1`](../../docs/core_catalog/bindings/math.lm2#L6570)
 
@@ -718,7 +796,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_8ccec4fb63a43774).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_8ccec4fb63a43774"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L4918)
 
@@ -734,7 +814,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_638308d5b8f5843a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_638308d5b8f5843a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_05_2`](../../docs/core_catalog/bindings/math.lm2#L6343)
 
@@ -750,7 +832,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_148bc8672ed345c8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_148bc8672ed345c8"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L4923)
 
@@ -766,7 +850,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_8c8d0718769b0286).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_8c8d0718769b0286"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_05_3`](../../docs/core_catalog/bindings/math.lm2#L6351)
 
@@ -782,7 +868,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_24535b1adbda406e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_24535b1adbda406e"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_05_3_size`](../../docs/core_catalog/bindings/math.lm2#L4928)
 
@@ -798,7 +886,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_7af75b64601b26aa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_7af75b64601b26aa"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_05_4`](../../docs/core_catalog/bindings/math.lm2#L6359)
 
@@ -814,7 +904,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_8afeefe2beb54ab2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_8afeefe2beb54ab2"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_05_4_size`](../../docs/core_catalog/bindings/math.lm2#L4933)
 
@@ -830,7 +922,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_9c9b47f9bce50b38).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_9c9b47f9bce50b38"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_05_5`](../../docs/core_catalog/bindings/math.lm2#L6367)
 
@@ -846,7 +940,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_6d92c734d6d36a58).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_6d92c734d6d36a58"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_05_5_size`](../../docs/core_catalog/bindings/math.lm2#L4938)
 
@@ -862,7 +958,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_711539856ebe7055).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_711539856ebe7055"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_05_6`](../../docs/core_catalog/bindings/math.lm2#L6375)
 
@@ -878,7 +976,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_4771dc46dacec44a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_4771dc46dacec44a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_05_6_size`](../../docs/core_catalog/bindings/math.lm2#L4943)
 
@@ -894,7 +994,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_5e6799fe509d509b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_5e6799fe509d509b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_07_1`](../../docs/core_catalog/bindings/math.lm2#L6579)
 
@@ -910,7 +1012,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_906238075cd2e91c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_906238075cd2e91c"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_07_1_size`](../../docs/core_catalog/bindings/math.lm2#L4948)
 
@@ -926,7 +1030,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_f44cedbb0e53b6aa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_f44cedbb0e53b6aa"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_07_2`](../../docs/core_catalog/bindings/math.lm2#L6383)
 
@@ -942,7 +1048,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_cc261d05297fb562).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_cc261d05297fb562"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_07_2_size`](../../docs/core_catalog/bindings/math.lm2#L4953)
 
@@ -958,7 +1066,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_8ce2d02c52774653).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_8ce2d02c52774653"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_07_3`](../../docs/core_catalog/bindings/math.lm2#L6588)
 
@@ -974,7 +1084,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c3ed75496d716a88).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c3ed75496d716a88"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_07_3_size`](../../docs/core_catalog/bindings/math.lm2#L4958)
 
@@ -990,7 +1102,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_4a28ab7452a942d8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_4a28ab7452a942d8"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_09_1`](../../docs/core_catalog/bindings/math.lm2#L6597)
 
@@ -1006,7 +1120,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_81b97906a7509ec2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_81b97906a7509ec2"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_09_1_size`](../../docs/core_catalog/bindings/math.lm2#L4963)
 
@@ -1022,7 +1138,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_7af94166149cd83d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_7af94166149cd83d"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_11_1`](../../docs/core_catalog/bindings/math.lm2#L6606)
 
@@ -1038,7 +1156,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c6701baf8424a524).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c6701baf8424a524"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_11_1_size`](../../docs/core_catalog/bindings/math.lm2#L4968)
 
@@ -1054,7 +1174,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_47247b31203b552f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_47247b31203b552f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_en_r2_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6156)
 
@@ -1070,7 +1192,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_a23250b88bb97457).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_a23250b88bb97457"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_epn_glg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6126)
 
@@ -1086,7 +1210,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_d687654142b67731).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_d687654142b67731"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_epn_glg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L5675)
 
@@ -1102,7 +1228,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_04676ed7c50d81b5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_04676ed7c50d81b5"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_epn_glg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6135)
 
@@ -1118,7 +1246,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c2c387d25b1e8a37).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c2c387d25b1e8a37"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_epn_glg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5681)
 
@@ -1134,7 +1264,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_d491621c48e71016).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_d491621c48e71016"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_epn_glg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6144)
 
@@ -1150,7 +1282,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_9ac5c1040a023ff1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_9ac5c1040a023ff1"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_epn_glg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5687)
 
@@ -1166,7 +1300,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_6179eacb9bf67af0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_6179eacb9bf67af0"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_epn_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6219)
 
@@ -1182,7 +1318,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_4833be718d34293e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_4833be718d34293e"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_epn_lag_00_1`](../../docs/core_catalog/bindings/math.lm2#L6391)
 
@@ -1198,7 +1336,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_50fda1e14f50a70f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_50fda1e14f50a70f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_epn_lag_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L4973)
 
@@ -1214,7 +1354,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_0ae0895581218962).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_0ae0895581218962"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_epn_lag_01_1`](../../docs/core_catalog/bindings/math.lm2#L6399)
 
@@ -1230,7 +1372,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c09ff87ac4bdb54f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c09ff87ac4bdb54f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_epn_lag_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4978)
 
@@ -1246,7 +1390,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_9e7c38d44f7e35a8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_9e7c38d44f7e35a8"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_epn_lag_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6407)
 
@@ -1262,7 +1408,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_6fe157419b928b12).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_6fe157419b928b12"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_epn_lag_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4983)
 
@@ -1278,7 +1426,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_78bc9c4a16e01b94).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_78bc9c4a16e01b94"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_epn_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6173)
 
@@ -1294,7 +1444,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_dd81d3b068254bfe).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_dd81d3b068254bfe"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_gw_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6515)
 
@@ -1310,7 +1462,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_0e8382774b43c3a0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_0e8382774b43c3a0"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_gw_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4988)
 
@@ -1339,7 +1493,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_f4de8928e99cfac6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_f4de8928e99cfac6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 <a id="purpose-polygons"></a>
 ## Polygons and polyhedra
@@ -1380,7 +1536,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c76c47c23ddadf36).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c76c47c23ddadf36"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_hexagon_sum`](../../docs/core_catalog/bindings/math.lm2#L6785)
 
@@ -1396,7 +1554,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_1a913caf6954ba3d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_1a913caf6954ba3d"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_hexagon_unit_area_2d`](../../docs/core_catalog/bindings/math.lm2#L7202)
 
@@ -1412,7 +1572,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_cff0bee98231bf5e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_cff0bee98231bf5e"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_hexagon_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6453)
 
@@ -1428,7 +1590,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_91a9f7639092519d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_91a9f7639092519d"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_hexagon_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5087)
 
@@ -1444,7 +1608,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_efe95e54e83b627b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_efe95e54e83b627b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_polygon_1_2d`](../../docs/core_catalog/bindings/math.lm2#L5770)
 
@@ -1460,7 +1626,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_231bbb7d10dc87a6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_231bbb7d10dc87a6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_polygon_x_2d`](../../docs/core_catalog/bindings/math.lm2#L5779)
 
@@ -1476,7 +1644,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_41634e90b2cc5f99).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_41634e90b2cc5f99"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_polygon_xx_2d`](../../docs/core_catalog/bindings/math.lm2#L5788)
 
@@ -1492,7 +1662,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_a86e0cfa2f39a577).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_a86e0cfa2f39a577"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_polygon_xy_2d`](../../docs/core_catalog/bindings/math.lm2#L5797)
 
@@ -1508,7 +1680,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_1b8c9cb3a4110e5c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_1b8c9cb3a4110e5c"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_polygon_y_2d`](../../docs/core_catalog/bindings/math.lm2#L5806)
 
@@ -1524,7 +1698,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_28164b187a8b5a70).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_28164b187a8b5a70"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_polygon_yy_2d`](../../docs/core_catalog/bindings/math.lm2#L5815)
 
@@ -1540,7 +1716,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_560f1d80c8ae6ecc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_560f1d80c8ae6ecc"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_pyramid_unit_monomial_3d`](../../docs/core_catalog/bindings/math.lm2#L4796)
 
@@ -1556,7 +1734,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_2862f92b6a919883).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_2862f92b6a919883"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_pyramid_unit_o01_3d`](../../docs/core_catalog/bindings/math.lm2#L5189)
 
@@ -1572,7 +1752,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_b754b34389ee17f3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_b754b34389ee17f3"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_pyramid_unit_o05_3d`](../../docs/core_catalog/bindings/math.lm2#L5200)
 
@@ -1588,7 +1770,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_64711bbda706d308).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_64711bbda706d308"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_pyramid_unit_o06_3d`](../../docs/core_catalog/bindings/math.lm2#L5211)
 
@@ -1604,7 +1788,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_daec2873563bffa7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_daec2873563bffa7"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_pyramid_unit_o08_3d`](../../docs/core_catalog/bindings/math.lm2#L5222)
 
@@ -1620,7 +1806,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_23726ee6f65dcb20).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_23726ee6f65dcb20"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_pyramid_unit_o08b_3d`](../../docs/core_catalog/bindings/math.lm2#L5233)
 
@@ -1636,7 +1824,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_311c62b98ae4404f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_311c62b98ae4404f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_pyramid_unit_o09_3d`](../../docs/core_catalog/bindings/math.lm2#L5244)
 
@@ -1652,7 +1842,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_df9f4d7e26f96214).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_df9f4d7e26f96214"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_pyramid_unit_o13_3d`](../../docs/core_catalog/bindings/math.lm2#L5255)
 
@@ -1668,7 +1860,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_74de34f117fb6478).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_74de34f117fb6478"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_pyramid_unit_o18_3d`](../../docs/core_catalog/bindings/math.lm2#L5266)
 
@@ -1684,7 +1878,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_66bd758422c2ceaf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_66bd758422c2ceaf"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_pyramid_unit_o27_3d`](../../docs/core_catalog/bindings/math.lm2#L5277)
 
@@ -1700,7 +1896,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_0a9fb039e4efcc89).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_0a9fb039e4efcc89"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_pyramid_unit_o48_3d`](../../docs/core_catalog/bindings/math.lm2#L5288)
 
@@ -1716,7 +1914,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_846ce70db78c96ee).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_846ce70db78c96ee"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_pyramid_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L7207)
 
@@ -1732,7 +1932,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_825a9f718ccc554b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_825a9f718ccc554b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_pyramid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4696)
 
@@ -1748,7 +1950,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_2ddb6f4bcca9dbfc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_2ddb6f4bcca9dbfc"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 <a id="purpose-quadrature"></a>
 ## One-dimensional and composite quadratures
@@ -1776,7 +1980,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_437361ec9b788f1a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_437361ec9b788f1a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_legendre_set_x1`](../../docs/core_catalog/bindings/math.lm2#L5833)
 
@@ -1792,7 +1998,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_3b68b120f764242d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_3b68b120f764242d"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_legendre_set_x2`](../../docs/core_catalog/bindings/math.lm2#L5840)
 
@@ -1808,7 +2016,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_6e9bb3a75ea5d683).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_6e9bb3a75ea5d683"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_qmult_1d`](../../docs/core_catalog/bindings/math.lm2#L6819)
 
@@ -1824,7 +2034,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_0d077bca53284fc9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_0d077bca53284fc9"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_qmult_2d`](../../docs/core_catalog/bindings/math.lm2#L6837)
 
@@ -1840,7 +2052,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_eb2606fb3163c367).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_eb2606fb3163c367"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_qmult_3d`](../../docs/core_catalog/bindings/math.lm2#L6861)
 
@@ -1856,7 +2070,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_b156f6c65a98dbd2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_b156f6c65a98dbd2"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sin_power_int`](../../docs/core_catalog/bindings/math.lm2#L5381)
 
@@ -1872,7 +2088,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_f741d67df8d64840).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_f741d67df8d64840"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_monomial_int_nd`](../../docs/core_catalog/bindings/math.lm2#L6074)
 
@@ -1888,7 +2106,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_92a76218d04791e6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_92a76218d04791e6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_tvec_even`](../../docs/core_catalog/bindings/math.lm2#L5058)
 
@@ -1916,7 +2136,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_53c913ac511ebbec).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_53c913ac511ebbec"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_tvec_even2`](../../docs/core_catalog/bindings/math.lm2#L5063)
 
@@ -1932,7 +2154,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_b961159c5b0d5022).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_b961159c5b0d5022"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_tvec_even3`](../../docs/core_catalog/bindings/math.lm2#L5068)
 
@@ -1948,7 +2172,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c04d0a8f01ab0803).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c04d0a8f01ab0803"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_tvec_even_bracket`](../../docs/core_catalog/bindings/math.lm2#L5962)
 
@@ -1964,7 +2190,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_692f4b29891587f9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_692f4b29891587f9"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_tvec_even_bracket2`](../../docs/core_catalog/bindings/math.lm2#L5969)
 
@@ -1980,7 +2208,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_0422b1d89e5a14c9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_0422b1d89e5a14c9"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_tvec_even_bracket3`](../../docs/core_catalog/bindings/math.lm2#L5976)
 
@@ -1996,7 +2226,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_fa87ef4031b567f2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_fa87ef4031b567f2"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 <a id="purpose-sphere-ball"></a>
 ## Spheres, balls and ellipsoids
@@ -2022,7 +2254,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_dd7e63da60204428).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_dd7e63da60204428"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ball_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L5552)
 
@@ -2038,7 +2272,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_98a0cbc63989ff6b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_98a0cbc63989ff6b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ball_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L6232)
 
@@ -2054,7 +2290,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_0d3dd27267a1c095).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_0d3dd27267a1c095"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ball_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L5134)
 
@@ -2070,7 +2308,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_fa293bef8e8da13c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_fa293bef8e8da13c"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ball_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L5145)
 
@@ -2086,7 +2326,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_3b973aabd259539f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_3b973aabd259539f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ball_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L5156)
 
@@ -2102,7 +2344,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_9504484a69cb4842).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_9504484a69cb4842"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ball_unit_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L5438)
 
@@ -2118,7 +2362,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_ecd70706460ff447).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_ecd70706460ff447"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ball_unit_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L5445)
 
@@ -2134,7 +2380,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_a6fb7da4f2653517).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_a6fb7da4f2653517"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ball_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L7197)
 
@@ -2158,7 +2406,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_2b4c9c5c84be171a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_2b4c9c5c84be171a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ball_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5008)
 
@@ -2174,7 +2424,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_50f15f82b50d24fb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_50f15f82b50d24fb"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ball_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4531)
 
@@ -2203,7 +2455,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_cf2e9df10c3e64ab).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_cf2e9df10c3e64ab"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ball_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5698)
 
@@ -2219,7 +2473,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_72f369207abfc050).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_72f369207abfc050"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cube_shell_nd`](../../docs/core_catalog/bindings/math.lm2#L5604)
 
@@ -2235,7 +2491,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_db7fddc183a5a1aa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_db7fddc183a5a1aa"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cube_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5943)
 
@@ -2251,7 +2509,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_3ad2d3904aa03331).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_3ad2d3904aa03331"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ellipsoid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4613)
 
@@ -2267,7 +2527,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_0f2da83b17aa628c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_0f2da83b17aa628c"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5560)
 
@@ -2283,7 +2545,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_f6d68dd0260c559b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_f6d68dd0260c559b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L5568)
 
@@ -2299,7 +2563,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_6258ae52432076ba).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_6258ae52432076ba"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4546)
 
@@ -2315,7 +2581,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_20f9091bcc02157d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_20f9091bcc02157d"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5704)
 
@@ -2331,7 +2599,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_56ce6b37a0fcb9ac).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_56ce6b37a0fcb9ac"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4702)
 
@@ -2347,7 +2617,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_dfd9ab89bdd8c37e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_dfd9ab89bdd8c37e"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_cap_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4708)
 
@@ -2363,7 +2635,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_cdba077df56ae8f6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_cdba077df56ae8f6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_cap_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5893)
 
@@ -2379,7 +2653,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_0bcae6515d3cd37d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_0bcae6515d3cd37d"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_cap_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4714)
 
@@ -2395,7 +2671,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_d64fe6462b34a6a8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_d64fe6462b34a6a8"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_cap_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4720)
 
@@ -2411,7 +2689,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_e0310a682ecdf295).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_e0310a682ecdf295"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_cap_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5900)
 
@@ -2427,7 +2707,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_46e051d0c7410440).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_46e051d0c7410440"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_k`](../../docs/core_catalog/bindings/math.lm2#L5034)
 
@@ -2443,7 +2725,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_fe859a2408942225).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_fe859a2408942225"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_shell_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5587)
 
@@ -2459,7 +2743,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_fcda054ab246c9c9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_fcda054ab246c9c9"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5950)
 
@@ -2475,7 +2761,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_3ca30e418d302981).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_3ca30e418d302981"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5481)
 
@@ -2491,7 +2779,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c50d53e96bf97df7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c50d53e96bf97df7"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_04_nd`](../../docs/core_catalog/bindings/math.lm2#L5487)
 
@@ -2507,7 +2797,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c7c6da63ea9848c9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c7c6da63ea9848c9"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5493)
 
@@ -2523,7 +2815,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_1423c40ad1d67950).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_1423c40ad1d67950"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L5499)
 
@@ -2539,7 +2833,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_a6ca06bb237fd880).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_a6ca06bb237fd880"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_07_2_nd`](../../docs/core_catalog/bindings/math.lm2#L5505)
 
@@ -2555,7 +2851,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_575bbaa38ca64ab5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_575bbaa38ca64ab5"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L5299)
 
@@ -2571,7 +2869,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_3dac4e9fdca2523f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_3dac4e9fdca2523f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_11_3d`](../../docs/core_catalog/bindings/math.lm2#L5310)
 
@@ -2587,7 +2887,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_0c8ec1c4811ba231).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_0c8ec1c4811ba231"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_11_nd`](../../docs/core_catalog/bindings/math.lm2#L5511)
 
@@ -2603,7 +2905,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_7f99ba9f88c2a9e6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_7f99ba9f88c2a9e6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L5321)
 
@@ -2619,7 +2923,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_26d176bf0a272d2d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_26d176bf0a272d2d"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L5332)
 
@@ -2635,7 +2941,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_cece0dc1fde58636).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_cece0dc1fde58636"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_area_3d`](../../docs/core_catalog/bindings/math.lm2#L7212)
 
@@ -2651,7 +2959,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_d931db6581491aa1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_d931db6581491aa1"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5039)
 
@@ -2667,7 +2977,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_54f14aebc41f176f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_54f14aebc41f176f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_area_values`](../../docs/core_catalog/bindings/math.lm2#L7176)
 
@@ -2683,7 +2995,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_8bb4df016378959e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_8bb4df016378959e"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L6205)
 
@@ -2699,7 +3013,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_5068d79d710a9bac).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_5068d79d710a9bac"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L4805)
 
@@ -2715,7 +3031,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_686734ce6906027f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_686734ce6906027f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_unit_volume_values`](../../docs/core_catalog/bindings/math.lm2#L7188)
 
@@ -2731,7 +3049,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_63d6ed83ea9d4736).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_63d6ed83ea9d4736"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4551)
 
@@ -2747,7 +3067,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_26031916c88d5fff).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_26031916c88d5fff"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4556)
 
@@ -2763,7 +3085,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_519591a25f865f06).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_519591a25f865f06"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_sphere_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5629)
 
@@ -2779,7 +3103,9 @@ The weight is part of the integral's definition. Use a rule and region designed 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_6d9280d2623df6ef).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_6d9280d2623df6ef"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 <a id="example-capi_2b4c9c5c84be171a"></a>
 ### LMX example · `lmx_stroud_ball_unit_volume_3d`
@@ -2829,7 +3155,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c5434ef19de85a68).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c5434ef19de85a68"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_simplex_nd`](../../docs/core_catalog/bindings/math.lm2#L5526)
 
@@ -2845,7 +3173,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_638bc8fd28783e1b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_638bc8fd28783e1b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_simplex_unit_01_nd`](../../docs/core_catalog/bindings/math.lm2#L5457)
 
@@ -2861,7 +3191,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_9bcf273291216dd1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_9bcf273291216dd1"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_simplex_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5463)
 
@@ -2877,7 +3209,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_7c167de3555ea3ab).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_7c167de3555ea3ab"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_simplex_unit_05_2_nd`](../../docs/core_catalog/bindings/math.lm2#L5469)
 
@@ -2893,7 +3227,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_50f44660c03a5bbe).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_50f44660c03a5bbe"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_simplex_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5475)
 
@@ -2909,7 +3245,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_087efc5f0be7edfa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_087efc5f0be7edfa"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_simplex_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5029)
 
@@ -2925,7 +3263,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_1cade9a6934b73dd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_1cade9a6934b73dd"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_simplex_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5743)
 
@@ -2941,7 +3281,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_d86937e6bd9efc46).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_d86937e6bd9efc46"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_tetra_07`](../../docs/core_catalog/bindings/math.lm2#L6946)
 
@@ -2957,7 +3299,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_34093cdb29fe3e68).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_34093cdb29fe3e68"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_tetra_sum`](../../docs/core_catalog/bindings/math.lm2#L6968)
 
@@ -2973,7 +3317,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_d7f8213cbca89d4b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_d7f8213cbca89d4b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_tetra_tproduct`](../../docs/core_catalog/bindings/math.lm2#L6985)
 
@@ -2989,7 +3335,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_fff4421576ecd1d0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_fff4421576ecd1d0"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_tetra_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6425)
 
@@ -3005,7 +3353,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_228cc93902b1a2d5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_228cc93902b1a2d5"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_tetra_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5102)
 
@@ -3034,7 +3384,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_17bdfe1fcdbaefee).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_17bdfe1fcdbaefee"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_tetra_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L7003)
 
@@ -3050,7 +3402,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_d6594da25572b01a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_d6594da25572b01a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_tetra_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L7217)
 
@@ -3066,7 +3420,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_9fcfb641ec13ff33).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_9fcfb641ec13ff33"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_tetra_volume`](../../docs/core_catalog/bindings/math.lm2#L4781)
 
@@ -3082,7 +3438,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_0a6bdeb3a26cdad1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_0a6bdeb3a26cdad1"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_triangle_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L5351)
 
@@ -3098,7 +3456,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_b6d422f34e77a568).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_b6d422f34e77a568"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_triangle_sub`](../../docs/core_catalog/bindings/math.lm2#L7112)
 
@@ -3114,7 +3474,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_34b7a4f599c158a3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_34b7a4f599c158a3"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_triangle_sum`](../../docs/core_catalog/bindings/math.lm2#L7147)
 
@@ -3130,7 +3492,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_ec049ef3a0729dca).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_ec049ef3a0729dca"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_triangle_sum_adjusted`](../../docs/core_catalog/bindings/math.lm2#L7128)
 
@@ -3146,7 +3510,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_8b1f78284e0ef887).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_8b1f78284e0ef887"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_triangle_unit_product_set`](../../docs/core_catalog/bindings/math.lm2#L6473)
 
@@ -3162,7 +3528,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_bfdfcb41539082bd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_bfdfcb41539082bd"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_triangle_unit_product_size`](../../docs/core_catalog/bindings/math.lm2#L5107)
 
@@ -3178,7 +3546,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_815d8b0d1fb82cd7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_815d8b0d1fb82cd7"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_triangle_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6482)
 
@@ -3194,7 +3564,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_1220b55eedb438ac).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_1220b55eedb438ac"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_triangle_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5123)
 
@@ -3210,7 +3582,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_aa91749e92415a8e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_aa91749e92415a8e"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_triangle_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L7163)
 
@@ -3226,7 +3600,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_76ff4808627daff9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_76ff4808627daff9"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_triangle_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L7222)
 
@@ -3242,7 +3618,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_df9cad8b7a94296e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_df9cad8b7a94296e"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_triangle_volume`](../../docs/core_catalog/bindings/math.lm2#L4759)
 
@@ -3258,7 +3636,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_ba67fe1070d93816).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_ba67fe1070d93816"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 <a id="purpose-box"></a>
 ## Rectangular regions
@@ -3286,7 +3666,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c8c34e0e241c1059).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c8c34e0e241c1059"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cube_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L5425)
 
@@ -3302,7 +3684,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_908f661e789c0d11).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_908f661e789c0d11"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cube_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5013)
 
@@ -3318,7 +3702,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_a050f42cffbcd016).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_a050f42cffbcd016"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_rectangle_3d`](../../docs/core_catalog/bindings/math.lm2#L6874)
 
@@ -3334,7 +3720,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_cc8e623267a53e7a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_cc8e623267a53e7a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_rectangle_sub_2d`](../../docs/core_catalog/bindings/math.lm2#L6895)
 
@@ -3350,7 +3738,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_7886309de41437ad).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_7886309de41437ad"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_square_sum`](../../docs/core_catalog/bindings/math.lm2#L6915)
 
@@ -3366,7 +3756,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_513cecbaf69d35f0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_513cecbaf69d35f0"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_square_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6464)
 
@@ -3382,7 +3774,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c36fd3100a8ccda2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c36fd3100a8ccda2"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_square_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5094)
 
@@ -3411,7 +3805,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_4cdb1c8af4b16393).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_4cdb1c8af4b16393"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_square_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L6931)
 
@@ -3427,7 +3823,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_fd3bffe810130ae9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_fd3bffe810130ae9"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_torus_square_14c`](../../docs/core_catalog/bindings/math.lm2#L7074)
 
@@ -3443,7 +3841,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_b5a1f00e7c2d3b84).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_b5a1f00e7c2d3b84"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_torus_square_5c2`](../../docs/core_catalog/bindings/math.lm2#L7088)
 
@@ -3459,7 +3859,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_898ca0376dff73c3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_898ca0376dff73c3"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_torus_square_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4590)
 
@@ -3475,7 +3877,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_053e897b2ea2ce93).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_053e897b2ea2ce93"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_torus_square_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4596)
 
@@ -3491,7 +3895,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_51aeec639df46f93).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_51aeec639df46f93"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 <a id="purpose-round-regions"></a>
 ## Disks, annuli, cones and tori
@@ -3520,7 +3926,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_2d12d70a31307ab8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_2d12d70a31307ab8"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_circle_annulus_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4654)
 
@@ -3536,7 +3944,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c2f66fb8690d7d00).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c2f66fb8690d7d00"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_circle_annulus_sector`](../../docs/core_catalog/bindings/math.lm2#L6679)
 
@@ -3552,7 +3962,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_f97c252d46251905).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_f97c252d46251905"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_circle_annulus_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4668)
 
@@ -3568,7 +3980,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_38cf4392d684cba6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_38cf4392d684cba6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_circle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4536)
 
@@ -3597,7 +4011,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_a3dc068ea23ecc18).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_a3dc068ea23ecc18"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_circle_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4678)
 
@@ -3613,7 +4029,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_44d81b678a05c09b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_44d81b678a05c09b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_circle_cum`](../../docs/core_catalog/bindings/math.lm2#L6695)
 
@@ -3629,7 +4047,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_22716804c9d869b6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_22716804c9d869b6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_circle_rt_set`](../../docs/core_catalog/bindings/math.lm2#L6625)
 
@@ -3645,7 +4065,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_f2a82be6f69e6472).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_f2a82be6f69e6472"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_circle_rt_size`](../../docs/core_catalog/bindings/math.lm2#L6638)
 
@@ -3661,7 +4083,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_2f7d3d83a39965f4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_2f7d3d83a39965f4"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_circle_rt_sum`](../../docs/core_catalog/bindings/math.lm2#L6721)
 
@@ -3677,7 +4101,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_fe4463ccaba2852f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_fe4463ccaba2852f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_circle_sector`](../../docs/core_catalog/bindings/math.lm2#L6742)
 
@@ -3693,7 +4119,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_23aced4951d3a3e5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_23aced4951d3a3e5"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_circle_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4626)
 
@@ -3709,7 +4137,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_dc2bf4584b255c2b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_dc2bf4584b255c2b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_circle_xy_set`](../../docs/core_catalog/bindings/math.lm2#L6443)
 
@@ -3725,7 +4155,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_609bf4e9a98107e9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_609bf4e9a98107e9"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_circle_xy_size`](../../docs/core_catalog/bindings/math.lm2#L5081)
 
@@ -3741,7 +4173,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_b2cf54c765dbd05c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_b2cf54c765dbd05c"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_circle_xy_sum`](../../docs/core_catalog/bindings/math.lm2#L6764)
 
@@ -3757,7 +4191,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_1b6cf91ad3eba4fc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_1b6cf91ad3eba4fc"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cone_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L5167)
 
@@ -3773,7 +4209,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_fb8d50ab928dedf6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_fb8d50ab928dedf6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_cone_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4684)
 
@@ -3789,7 +4227,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_572cf84ee3cf5792).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_572cf84ee3cf5792"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_torus_1`](../../docs/core_catalog/bindings/math.lm2#L7033)
 
@@ -3805,7 +4245,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c913fc611506bfef).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c913fc611506bfef"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_torus_14s`](../../docs/core_catalog/bindings/math.lm2#L7017)
 
@@ -3821,7 +4263,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_0574f5136588a64a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_0574f5136588a64a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_torus_5s2`](../../docs/core_catalog/bindings/math.lm2#L7047)
 
@@ -3837,7 +4281,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_fca3c2110183fe58).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_fca3c2110183fe58"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_torus_6s2`](../../docs/core_catalog/bindings/math.lm2#L7060)
 
@@ -3853,7 +4299,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_fe5bd0d78b5a7ca5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_fe5bd0d78b5a7ca5"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_torus_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4584)
 
@@ -3869,7 +4317,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_edbef63f63cdb301).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_edbef63f63cdb301"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_torus_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4602)
 
@@ -3885,7 +4335,9 @@ Volume scales with the cube of the radius. Multiplying about 4.189 by 8 gives ro
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_7285e9a2c0927a6b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_7285e9a2c0927a6b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 <a id="purpose-gauss"></a>
 ## Quadrature rules, nodes and weights
@@ -3916,7 +4368,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_503910d32201e417).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_503910d32201e417"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_G_K15I`](../../docs/core_catalog/bindings/math.lm2#L3554)
 
@@ -3934,7 +4388,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_4ad1d122c9cf0e29).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_4ad1d122c9cf0e29"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_G_K15W`](../../docs/core_catalog/bindings/math.lm2#L3584)
 
@@ -3952,7 +4408,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_e8c5411c6cf317f1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_e8c5411c6cf317f1"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_G_K21`](../../docs/core_catalog/bindings/math.lm2#L3462)
 
@@ -3968,7 +4426,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_2e6d36976c9173b7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_2e6d36976c9173b7"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_G_K31`](../../docs/core_catalog/bindings/math.lm2#L3473)
 
@@ -3984,7 +4444,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_eec263c026e1be57).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_eec263c026e1be57"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_G_K41`](../../docs/core_catalog/bindings/math.lm2#L3484)
 
@@ -4000,7 +4462,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_64922beb7488b62e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_64922beb7488b62e"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_G_K51`](../../docs/core_catalog/bindings/math.lm2#L3495)
 
@@ -4016,7 +4480,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_dba2592ecfa43e3e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_dba2592ecfa43e3e"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_G_K61`](../../docs/core_catalog/bindings/math.lm2#L3506)
 
@@ -4032,7 +4498,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_eb980b36bb702032).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_eb980b36bb702032"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_cc`](../../docs/core_catalog/bindings/math.lm2#L3898)
 
@@ -4048,7 +4516,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_fa156a7169e8f8e5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_fa156a7169e8f8e5"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_cce_order`](../../docs/core_catalog/bindings/math.lm2#L3771)
 
@@ -4072,7 +4542,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_3f328afa80aba66f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_3f328afa80aba66f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_ccl_order`](../../docs/core_catalog/bindings/math.lm2#L3776)
 
@@ -4101,7 +4573,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_0bb0caf1568caef1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_0bb0caf1568caef1"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_ccs_order`](../../docs/core_catalog/bindings/math.lm2#L3781)
 
@@ -4117,7 +4591,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_a03526b6db4d8f63).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_a03526b6db4d8f63"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_gqn`](../../docs/core_catalog/bindings/math.lm2#L3905)
 
@@ -4133,7 +4609,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_054f664d7cc7334b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_054f664d7cc7334b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_gqn2_order`](../../docs/core_catalog/bindings/math.lm2#L3786)
 
@@ -4149,7 +4627,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_ae2124eb7d074bc9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_ae2124eb7d074bc9"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_gqn_order`](../../docs/core_catalog/bindings/math.lm2#L3791)
 
@@ -4165,7 +4645,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_f71b55cd3e6f56bf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_f71b55cd3e6f56bf"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_gqu`](../../docs/core_catalog/bindings/math.lm2#L3912)
 
@@ -4181,7 +4663,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_71a0683b022c6735).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_71a0683b022c6735"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
   <a id="scenario-more_science_gaussian_quadrature"></a>
   **An integral under a uniform distribution**
@@ -4229,7 +4713,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_bdbbee1ccb7cb112).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_bdbbee1ccb7cb112"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_kpn`](../../docs/core_catalog/bindings/math.lm2#L3919)
 
@@ -4245,7 +4731,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_a1aab498d4e8cea6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_a1aab498d4e8cea6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_kpn_order`](../../docs/core_catalog/bindings/math.lm2#L3801)
 
@@ -4261,7 +4749,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_f756b6934fee4c63).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_f756b6934fee4c63"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_kpu`](../../docs/core_catalog/bindings/math.lm2#L3926)
 
@@ -4277,7 +4767,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_de3c2cb2f132d4a4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_de3c2cb2f132d4a4"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_kpu_order`](../../docs/core_catalog/bindings/math.lm2#L3806)
 
@@ -4293,7 +4785,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_36c3d264245cd136).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_36c3d264245cd136"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_quad_rule_print`](../../docs/core_catalog/bindings/math.lm2#L4166)
 
@@ -4309,7 +4803,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_4d71ee1acfcfe636).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_4d71ee1acfcfe636"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L3851)
 
@@ -4325,7 +4821,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_b9402640310133f9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_b9402640310133f9"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_rule_sort`](../../docs/core_catalog/bindings/math.lm2#L4151)
 
@@ -4341,7 +4839,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_f9361a2476db9801).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_f9361a2476db9801"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L5368)
 
@@ -4357,7 +4857,9 @@ Gauss–Kronrod rules calculate an integral and error estimate on an interval. O
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_6b1e9ebcdcbfdfc7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_6b1e9ebcdcbfdfc7"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 <a id="example-capi_3f328afa80aba66f"></a>
 ### LMX example · `lmx_sparse_cce_order`
@@ -4409,7 +4911,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_d9a08dbbd164a0cd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_d9a08dbbd164a0cd"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_fn_value`](../../docs/core_catalog/bindings/math.lm2#L4116)
 
@@ -4425,7 +4929,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_243072d639cc1dc5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_243072d639cc1dc5"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_fu_integral`](../../docs/core_catalog/bindings/math.lm2#L3727)
 
@@ -4441,7 +4947,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_f5494d257c69f42e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_f5494d257c69f42e"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_fu_value`](../../docs/core_catalog/bindings/math.lm2#L4123)
 
@@ -4457,7 +4965,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_f034acd3ce33d027).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_f034acd3ce33d027"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_get_seq`](../../docs/core_catalog/bindings/math.lm2#L3713)
 
@@ -4473,7 +4983,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_825e28996303e99b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_825e28996303e99b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_i4_choose`](../../docs/core_catalog/bindings/math.lm2#L3826)
 
@@ -4489,7 +5001,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_32d2ef686613e5ab).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_32d2ef686613e5ab"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L3816)
 
@@ -4505,7 +5019,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_6a4ebd4d5476d844).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_6a4ebd4d5476d844"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_i4_max`](../../docs/core_catalog/bindings/math.lm2#L3746)
 
@@ -4521,7 +5037,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_f1098ad99975f5bd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_f1098ad99975f5bd"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_i4_min`](../../docs/core_catalog/bindings/math.lm2#L3752)
 
@@ -4537,7 +5055,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_35f0ec3f3cabee4a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_35f0ec3f3cabee4a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_i4_mop`](../../docs/core_catalog/bindings/math.lm2#L3736)
 
@@ -4553,7 +5073,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_af88064caed3e68e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_af88064caed3e68e"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_i4_power`](../../docs/core_catalog/bindings/math.lm2#L3762)
 
@@ -4569,7 +5091,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_f2d8ab7c06fde24b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_f2d8ab7c06fde24b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_i4mat_print`](../../docs/core_catalog/bindings/math.lm2#L4269)
 
@@ -4585,7 +5109,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_b748b42163c8afa5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_b748b42163c8afa5"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_i4mat_print_some`](../../docs/core_catalog/bindings/math.lm2#L4255)
 
@@ -4601,7 +5127,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_b34539324294eec9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_b34539324294eec9"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_i4vec_cum0_new`](../../docs/core_catalog/bindings/math.lm2#L4062)
 
@@ -4617,7 +5145,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_1d0abb9cdf9922b3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_1d0abb9cdf9922b3"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_i4vec_print`](../../docs/core_catalog/bindings/math.lm2#L4096)
 
@@ -4633,7 +5163,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_23a5d0bfa4e94e7d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_23a5d0bfa4e94e7d"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_i4vec_product`](../../docs/core_catalog/bindings/math.lm2#L4045)
 
@@ -4649,7 +5181,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_c206b04bde242206).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_c206b04bde242206"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L4051)
 
@@ -4665,7 +5199,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_dc74f509b3ff66a9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_dc74f509b3ff66a9"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_i4vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4103)
 
@@ -4681,7 +5217,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_39df382874b79cad).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_39df382874b79cad"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_num_seq`](../../docs/core_catalog/bindings/math.lm2#L3832)
 
@@ -4697,7 +5235,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_131b799265049547).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_131b799265049547"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_nwspgr`](../../docs/core_catalog/bindings/math.lm2#L4365)
 
@@ -4713,7 +5253,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_8ef60fba332a9c76).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_8ef60fba332a9c76"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_nwspgr_size`](../../docs/core_catalog/bindings/math.lm2#L4343)
 
@@ -4742,7 +5284,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_40334215c1498655).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_40334215c1498655"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L4375)
 
@@ -4758,7 +5302,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_dfc10c309502fbe4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_dfc10c309502fbe4"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8cvv_offset`](../../docs/core_catalog/bindings/math.lm2#L4034)
 
@@ -4774,7 +5320,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_dded2b400a27c4fb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_dded2b400a27c4fb"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8cvv_print`](../../docs/core_catalog/bindings/math.lm2#L4002)
 
@@ -4790,7 +5338,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_b7e47b9e7be4a1b6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_b7e47b9e7be4a1b6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8cvv_rget_new`](../../docs/core_catalog/bindings/math.lm2#L3966)
 
@@ -4806,7 +5356,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_8d6e703a8830ddf7).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_8d6e703a8830ddf7"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8cvv_rset`](../../docs/core_catalog/bindings/math.lm2#L3985)
 
@@ -4822,7 +5374,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_87e59a5c74bba415).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_87e59a5c74bba415"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8mat_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4282)
 
@@ -4838,7 +5392,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_d69cc6c96f475a19).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_d69cc6c96f475a19"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8mat_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4232)
 
@@ -4854,7 +5410,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_4a168f806e29c712).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_4a168f806e29c712"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8mat_transpose_print_some`](../../docs/core_catalog/bindings/math.lm2#L4218)
 
@@ -4870,7 +5428,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_26cf9f010176a88f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_26cf9f010176a88f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8mat_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4289)
 
@@ -4886,7 +5446,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_79507666fe5f37b4).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_79507666fe5f37b4"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8vec_copy`](../../docs/core_catalog/bindings/math.lm2#L3887)
 
@@ -4902,7 +5464,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_2d856230c5e48b71).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_2d856230c5e48b71"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8vec_direct_product`](../../docs/core_catalog/bindings/math.lm2#L4199)
 
@@ -4918,7 +5482,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_70a197e5934a0973).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_70a197e5934a0973"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8vec_direct_product2`](../../docs/core_catalog/bindings/math.lm2#L4183)
 
@@ -4934,7 +5500,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_c51bfc183c00966c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_c51bfc183c00966c"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L3876)
 
@@ -4950,7 +5518,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_9ac12f74d9bc8647).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_9ac12f74d9bc8647"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8vec_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4303)
 
@@ -4966,7 +5536,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_df9e8b5ad8dfe5d4).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_df9e8b5ad8dfe5d4"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L4015)
 
@@ -4982,7 +5554,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_59e36911b4825f45).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_59e36911b4825f45"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8vec_sum`](../../docs/core_catalog/bindings/math.lm2#L3863)
 
@@ -4998,7 +5572,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_1e1fc2a0f21cba3a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_1e1fc2a0f21cba3a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4022)
 
@@ -5014,7 +5590,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_c275a9d34f8ccf4a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_c275a9d34f8ccf4a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_r8vec_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4309)
 
@@ -5030,7 +5608,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_b451e74d53563739).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_b451e74d53563739"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_sort_heap_external`](../../docs/core_catalog/bindings/math.lm2#L4327)
 
@@ -5046,7 +5626,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_2e76b0db8c0f4d12).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_2e76b0db8c0f4d12"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_symmetric_sparse_size`](../../docs/core_catalog/bindings/math.lm2#L4138)
 
@@ -5062,7 +5644,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_aef59598771a4dfc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_aef59598771a4dfc"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_tensor_product`](../../docs/core_catalog/bindings/math.lm2#L4083)
 
@@ -5078,7 +5662,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_2e10068388e92b71).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_2e10068388e92b71"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_sparse_tensor_product_cell`](../../docs/core_catalog/bindings/math.lm2#L3948)
 
@@ -5094,7 +5680,9 @@ Dimension and level define a sparse grid. Determine the output size before obtai
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.md#method-capi_05de92f1b3ab9f8d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sparse grid](https://en.wikipedia.org/wiki/Sparse_grid) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: sparse_grid_hw](https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.html)
+  <a id="reading-method-capi_05de92f1b3ab9f8d"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 <a id="purpose-adaptive"></a>
 ## Adaptive integration
@@ -5126,7 +5714,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_7b935e9c40a7af12).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_7b935e9c40a7af12"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\c99_quad_dqags`](../../docs/core_catalog/bindings/math.lm2#L2897)
 
@@ -5144,7 +5734,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_38c8a21c4af2c115).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_38c8a21c4af2c115"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\c99_quad_dqk21`](../../docs/core_catalog/bindings/math.lm2#L2915)
 
@@ -5162,7 +5754,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_54d41e5bca757aee).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_54d41e5bca757aee"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\c99_quad_qmc_sobol`](../../docs/core_catalog/bindings/math.lm2#L2956)
 
@@ -5193,7 +5787,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_bfe184924f58ef50).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_bfe184924f58ef50"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqag`](../../docs/core_catalog/bindings/math.lm2#L3131)
 
@@ -5209,7 +5805,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_a382b3fa4037ba3e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_a382b3fa4037ba3e"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqage`](../../docs/core_catalog/bindings/math.lm2#L3156)
 
@@ -5225,7 +5823,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_219e355f12062827).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_219e355f12062827"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqagi`](../../docs/core_catalog/bindings/math.lm2#L3530)
 
@@ -5241,7 +5841,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_9389898cca6fcde1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_9389898cca6fcde1"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
   <a id="scenario-more_science_infinite_decay_integral"></a>
   **An integral over an infinite interval**
@@ -5282,7 +5884,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_72153020ea6b03ef).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_72153020ea6b03ef"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqags`](../../docs/core_catalog/bindings/math.lm2#L3221)
 
@@ -5298,7 +5902,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_81215fa712490452).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_81215fa712490452"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqawc`](../../docs/core_catalog/bindings/math.lm2#L3062)
 
@@ -5314,7 +5920,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_440b608fb8f9d7e0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_440b608fb8f9d7e0"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqawce`](../../docs/core_catalog/bindings/math.lm2#L3076)
 
@@ -5330,7 +5938,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_0f4ff5e7194ca835).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_0f4ff5e7194ca835"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqawf`](../../docs/core_catalog/bindings/math.lm2#L3404)
 
@@ -5346,7 +5956,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_1fbd99f93a607102).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_1fbd99f93a607102"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqawfe`](../../docs/core_catalog/bindings/math.lm2#L3380)
 
@@ -5362,7 +5974,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_aafa8fef1ef45378).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_aafa8fef1ef45378"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqawo`](../../docs/core_catalog/bindings/math.lm2#L3292)
 
@@ -5378,7 +5992,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_e6e672d3c4396ba9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_e6e672d3c4396ba9"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqaws`](../../docs/core_catalog/bindings/math.lm2#L3183)
 
@@ -5394,7 +6010,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_a4952e18580db977).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_a4952e18580db977"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqawse`](../../docs/core_catalog/bindings/math.lm2#L3199)
 
@@ -5410,7 +6028,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_b02dabc0d587e44b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_b02dabc0d587e44b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqc25c`](../../docs/core_catalog/bindings/math.lm2#L3346)
 
@@ -5426,7 +6046,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_cd789348e974e9da).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_cd789348e974e9da"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqc25o`](../../docs/core_catalog/bindings/math.lm2#L3324)
 
@@ -5442,7 +6064,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_7aa5e37a0eea92f0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_7aa5e37a0eea92f0"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqc25s`](../../docs/core_catalog/bindings/math.lm2#L3107)
 
@@ -5458,7 +6082,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_ac5d8c554e2f2dc9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_ac5d8c554e2f2dc9"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqcheb`](../../docs/core_catalog/bindings/math.lm2#L3615)
 
@@ -5474,7 +6100,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_cc67f6ee532b4a27).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_cc67f6ee532b4a27"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqext`](../../docs/core_catalog/bindings/math.lm2#L3602)
 
@@ -5490,7 +6118,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_77bfb95c3e90f9c8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_77bfb95c3e90f9c8"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqfour`](../../docs/core_catalog/bindings/math.lm2#L3266)
 
@@ -5506,7 +6136,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_09e8995e5e6c6360).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_09e8995e5e6c6360"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqmomo`](../../docs/core_catalog/bindings/math.lm2#L2973)
 
@@ -5522,7 +6154,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_02c064fd694cb0a5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_02c064fd694cb0a5"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqng`](../../docs/core_catalog/bindings/math.lm2#L3234)
 
@@ -5538,7 +6172,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_aae7fd6985114d60).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_aae7fd6985114d60"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqsort`](../../docs/core_catalog/bindings/math.lm2#L3039)
 
@@ -5554,7 +6190,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_60c93f9fa0e1d57b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_60c93f9fa0e1d57b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqwgtc`](../../docs/core_catalog/bindings/math.lm2#L3004)
 
@@ -5578,7 +6216,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_1ac1cfcc2ebda39f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_1ac1cfcc2ebda39f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqwgto`](../../docs/core_catalog/bindings/math.lm2#L3019)
 
@@ -5594,7 +6234,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_fd00fcd6e99cabca).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_fd00fcd6e99cabca"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_quadpack_dqwgts`](../../docs/core_catalog/bindings/math.lm2#L2989)
 
@@ -5610,7 +6252,9 @@ The integrand method synchronously returns a value at the requested point. Bound
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cquadpack.md#method-capi_33fa07ad58d3ad1a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: QUADPACK](https://en.wikipedia.org/wiki/QUADPACK) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Repository: cquadpack](https://github.com/ESSS/cquadpack)
+  <a id="reading-method-capi_33fa07ad58d3ad1a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 <a id="example-capi_1ac1cfcc2ebda39f"></a>
 ### LMX example · `lmx_quadpack_dqwgtc`
@@ -5665,7 +6309,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_d30265383ff5ca27).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_d30265383ff5ca27"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_c1_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5393)
 
@@ -5681,7 +6327,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_1bdab8dbd676df1f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_1bdab8dbd676df1f"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_c1_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L4814)
 
@@ -5697,7 +6345,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_cf09a54c2f25b567).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_cf09a54c2f25b567"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ellipse_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4566)
 
@@ -5713,7 +6363,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_b6d5faaaa754c9b1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_b6d5faaaa754c9b1"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ep1_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5640)
 
@@ -5729,7 +6381,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_832770604fa2bd8d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_832770604fa2bd8d"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ep1_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L4819)
 
@@ -5745,7 +6399,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_46d810aa43eb3a4b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_46d810aa43eb3a4b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_lens_half_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4644)
 
@@ -5761,7 +6417,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_135a24308bbb4716).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_135a24308bbb4716"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_lens_half_h_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4690)
 
@@ -5790,7 +6448,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_354fd849422721c6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_354fd849422721c6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_lens_half_w_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4730)
 
@@ -5806,7 +6466,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_176d780814271bbe).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_176d780814271bbe"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_monomial_value`](../../docs/core_catalog/bindings/math.lm2#L6497)
 
@@ -5822,7 +6484,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_9a3a7e6df36aa051).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_9a3a7e6df36aa051"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_octahedron_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5018)
 
@@ -5838,7 +6502,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_8c758c9e35d8c67a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_8c758c9e35d8c67a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_parallelipiped_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4774)
 
@@ -5854,7 +6520,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_3dffc84cf54a6eda).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_3dffc84cf54a6eda"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_parallelipiped_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5737)
 
@@ -5870,7 +6538,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_e1fc1a8b15d4f862).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_e1fc1a8b15d4f862"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 <a id="purpose-utilities"></a>
 ## Numeric support operations
@@ -5896,7 +6566,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_1d7a5a3499cf6da3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_1d7a5a3499cf6da3"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ellipse_eccentricity_2d`](../../docs/core_catalog/bindings/math.lm2#L4578)
 
@@ -5912,7 +6584,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_98e3616312addd46).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_98e3616312addd46"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_i4_factorial`](../../docs/core_catalog/bindings/math.lm2#L4993)
 
@@ -5928,7 +6602,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_55c7d37256505edc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_55c7d37256505edc"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L4999)
 
@@ -5944,7 +6620,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_686766daeca40dcd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_686766daeca40dcd"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_i4_max`](../../docs/core_catalog/bindings/math.lm2#L4829)
 
@@ -5960,7 +6638,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_ec4b8edab8b710f0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_ec4b8edab8b710f0"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_i4_min`](../../docs/core_catalog/bindings/math.lm2#L4835)
 
@@ -5976,7 +6656,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_6da25bda5604ac78).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_6da25bda5604ac78"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_i4_power`](../../docs/core_catalog/bindings/math.lm2#L4854)
 
@@ -5992,7 +6674,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_79b18c5f020905a4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_79b18c5f020905a4"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L6184)
 
@@ -6008,7 +6692,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_70de51bb5a33c4ea).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_70de51bb5a33c4ea"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_i4vec_zero`](../../docs/core_catalog/bindings/math.lm2#L6194)
 
@@ -6024,7 +6710,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_dbf365fb3b64ed62).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_dbf365fb3b64ed62"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_ksub_next2`](../../docs/core_catalog/bindings/math.lm2#L6546)
 
@@ -6040,7 +6728,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_98eb53ce6a889d55).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_98eb53ce6a889d55"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_lens_half_2d`](../../docs/core_catalog/bindings/math.lm2#L6806)
 
@@ -6056,7 +6746,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_688a31987eff7ef5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_688a31987eff7ef5"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_octahedron_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L5451)
 
@@ -6072,7 +6764,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_2fac9c4d461dade6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_2fac9c4d461dade6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_qmdpt`](../../docs/core_catalog/bindings/math.lm2#L5617)
 
@@ -6088,7 +6782,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_91fbaec1439513f6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_91fbaec1439513f6"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8_asin`](../../docs/core_catalog/bindings/math.lm2#L4739)
 
@@ -6104,7 +6800,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_06d730f60840ade4).
 
-  **Further reading:** [DevDocs: asin (related C operation)](https://devdocs.io/c/numeric/math/asin) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_06d730f60840ade4"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8_choose`](../../docs/core_catalog/bindings/math.lm2#L5049)
 
@@ -6120,7 +6818,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_dafb17e3da67d36c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_dafb17e3da67d36c"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8_factorial`](../../docs/core_catalog/bindings/math.lm2#L5024)
 
@@ -6136,7 +6836,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_878fdb997abdcda7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_878fdb997abdcda7"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8_hyper_2f1`](../../docs/core_catalog/bindings/math.lm2#L4522)
 
@@ -6152,7 +6854,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_df817a91b497b93a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_df817a91b497b93a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8_mop`](../../docs/core_catalog/bindings/math.lm2#L4844)
 
@@ -6168,7 +6872,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_a8f58ed01db375c3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_a8f58ed01db375c3"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8_psi`](../../docs/core_catalog/bindings/math.lm2#L4748)
 
@@ -6195,7 +6901,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_594e080715f4c13e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_594e080715f4c13e"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8_swap`](../../docs/core_catalog/bindings/math.lm2#L7242)
 
@@ -6211,7 +6919,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_fe1904e4d45e6e4a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_fe1904e4d45e6e4a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8_swap3`](../../docs/core_catalog/bindings/math.lm2#L7252)
 
@@ -6227,7 +6937,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_b372d6b809fb2caf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_b372d6b809fb2caf"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L7262)
 
@@ -6243,7 +6955,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_113be0e0bd81cd96).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_113be0e0bd81cd96"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8ge_det`](../../docs/core_catalog/bindings/math.lm2#L5854)
 
@@ -6259,7 +6973,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_78311f7283ee1eaa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_78311f7283ee1eaa"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8ge_fa`](../../docs/core_catalog/bindings/math.lm2#L5867)
 
@@ -6275,7 +6991,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_3654498da42fab71).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_3654498da42fab71"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L5756)
 
@@ -6291,7 +7009,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_291939d55f6b2d0d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_291939d55f6b2d0d"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8vec_even_select`](../../docs/core_catalog/bindings/math.lm2#L5992)
 
@@ -6307,7 +7027,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_a83af54682d689ff).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_a83af54682d689ff"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8vec_mirror_next`](../../docs/core_catalog/bindings/math.lm2#L5716)
 
@@ -6323,7 +7045,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_7385b5e6bc48357d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_7385b5e6bc48357d"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L5880)
 
@@ -6339,7 +7063,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_03e5a330d4dbcb28).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_03e5a330d4dbcb28"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_r8vec_zero`](../../docs/core_catalog/bindings/math.lm2#L5726)
 
@@ -6355,7 +7081,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_fe3874572f45b73b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_fe3874572f45b73b"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_s_len_trim`](../../docs/core_catalog/bindings/math.lm2#L7232)
 
@@ -6371,7 +7099,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_2db24fdd5bc2ff0a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_2db24fdd5bc2ff0a"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_subset_gray_next`](../../docs/core_catalog/bindings/math.lm2#L6250)
 
@@ -6387,7 +7117,9 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_db077263fe2bcc74).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_db077263fe2bcc74"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 - [`math\integrate\lmx_stroud_vec_lex_next`](../../docs/core_catalog/bindings/math.lm2#L6530)
 
@@ -6403,6 +7135,8 @@ Exact monomial integrals and region volumes allow numerical rules to be checked 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stroud_rule.md#method-capi_c132bc5496d5f0bb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical integration](https://en.wikipedia.org/wiki/Numerical_integration) · [Author's source: stroud_rule](https://people.sc.fsu.edu/~jburkardt/c_src/stroud_rule/stroud_rule.html)
+  <a id="reading-method-capi_c132bc5496d5f0bb"></a>
+
+  [Explore: How sampling points approximate areas and multidimensional integrals](../read.html?doc=html/reading/integration.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

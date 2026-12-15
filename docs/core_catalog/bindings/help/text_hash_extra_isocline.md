@@ -80,7 +80,7 @@ If `false` is returned, the callback should try to return and not add more compl
 
 Source: [isocline.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-175) · [LMX adapter: ui.lm2:11332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11332) · [isocline.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-180) · [LMX adapter: ui.lm2:11332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11332)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:180 (isocline: ic_add_completion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-180) · [LMX adapter: ui.lm2:11332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11332)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_786036d83e0e4089"></a>
@@ -123,7 +123,7 @@ If `false` is returned, the callback should try to return and not add more compl
 
 Source: [isocline.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-182) · [LMX adapter: ui.lm2:11368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11368) · [isocline.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-189) · [LMX adapter: ui.lm2:11368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11368)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:189 (isocline: ic_add_completion_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-189) · [LMX adapter: ui.lm2:11368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11368)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_9e8bb2abb1549007"></a>
@@ -168,7 +168,7 @@ If `false` is returned, the callback should try to return and not add more compl
 
 Source: [isocline.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-427) · [LMX adapter: ui.lm2:11386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11386) · [isocline.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-436) · [LMX adapter: ui.lm2:11386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11386)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:436 (isocline: ic_add_completion_prim)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-436) · [LMX adapter: ui.lm2:11386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11386)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_74fe044a4c08fee3"></a>
@@ -214,7 +214,7 @@ Completer functions
 
 Source: [completions.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-261) · [isocline.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-191) · [LMX adapter: ui.lm2:11408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11408) · [isocline.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-197) · [LMX adapter: ui.lm2:11408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11408)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:197 (isocline: ic_add_completions)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-197) · [LMX adapter: ui.lm2:11408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11408)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_f93fe91368a8df4e"></a>
@@ -244,7 +244,7 @@ ui\terminal\isocline\ic_async_stop()
 
 Source: [isocline.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-149) · [isocline.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-595) · [LMX adapter: ui.lm2:11663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11663)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:595 (isocline: ic_async_stop)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-595) · [LMX adapter: ui.lm2:11663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11663)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_431c8368cb0a34c1"></a>
@@ -277,7 +277,7 @@ ui\terminal\isocline\ic_char_is_digit(input_s input_len)
 
 Source: [stringbuf.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-976) · [isocline.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-479) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-480) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:480 (isocline: ic_char_is_digit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-480) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_4f68658d91d0157b"></a>
@@ -317,7 +317,7 @@ Convenience: character class for filename letters (`[^ \t\r\n`@$><=;|&{(]`).
 
 Source: [stringbuf.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1004) · [isocline.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-488) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-489) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:489 (isocline: ic_char_is_filename_letter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-489) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_383867abf4cdf41d"></a>
@@ -350,7 +350,7 @@ ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
 
 Source: [stringbuf.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-983) · [isocline.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-482) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-483) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:483 (isocline: ic_char_is_hexdigit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-483) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_10c607ac1a8c31d5"></a>
@@ -383,7 +383,7 @@ ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
 
 Source: [stringbuf.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-997) · [isocline.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-485) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-486) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:486 (isocline: ic_char_is_idletter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-486) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_b92b4ce8654985ba"></a>
@@ -416,7 +416,7 @@ ui\terminal\isocline\ic_char_is_letter(input_s input_len)
 
 Source: [stringbuf.c:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-990) · [isocline.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-476) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-477) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:477 (isocline: ic_char_is_letter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-477) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_e821a131fb52d595"></a>
@@ -449,7 +449,7 @@ ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
 
 Source: [stringbuf.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-970) · [isocline.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-473) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-474) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:474 (isocline: ic_char_is_nonseparator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-474) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_179df7be17a1b099"></a>
@@ -482,7 +482,7 @@ ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
 
 Source: [stringbuf.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-958) · [isocline.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-465) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-466) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:466 (isocline: ic_char_is_nonwhite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-466) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_d86adefe37be8572"></a>
@@ -522,7 +522,7 @@ Convenience: character class for separators `[ \t\r\n,.;:/\\\(\)\{\}\[\]]`.
 
 Source: [stringbuf.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-963) · [isocline.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-468) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-471) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:471 (isocline: ic_char_is_separator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-471) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_d8ef1e0e6a226db6"></a>
@@ -569,7 +569,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [stringbuf.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-951) · [isocline.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-462) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110) · [isocline.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-463) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:463 (isocline: ic_char_is_white)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-463) · [LMX adapter: ui.lm2:11110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_5905a580de9b7c96"></a>
@@ -610,7 +610,7 @@ Complete a filename. Complete a filename given a semi-colon separated list of ro
 
 Source: [isocline.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-199) · [LMX adapter: ui.lm2:11347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11347) · [isocline.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-213) · [LMX adapter: ui.lm2:11347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11347)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:213 (isocline: ic_complete_filename)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-213) · [LMX adapter: ui.lm2:11347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11347)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_5c5092158630d737"></a>
@@ -654,7 +654,7 @@ see: ic_complete_quoted_word() to customize the word boundary, quotes etc.
 
 Source: [isocline.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-234) · [LMX adapter: ui.lm2:11451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11451) · [isocline.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-251) · [LMX adapter: ui.lm2:11451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11451)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:251 (isocline: ic_complete_qword)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-251) · [LMX adapter: ui.lm2:11451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11451)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_348e806bef8cd59e"></a>
@@ -694,7 +694,7 @@ see: ic_complete_word() which uses the default values for `non_word_chars`, `quo
 
 Source: [isocline.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-255) · [LMX adapter: ui.lm2:11426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11426) · [isocline.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-262) · [LMX adapter: ui.lm2:11426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11426)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:262 (isocline: ic_complete_qword_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-262) · [LMX adapter: ui.lm2:11426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11426)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_1d78493910db1d65"></a>
@@ -734,7 +734,7 @@ see: ic_complete_qword() for completing quoted and escaped tokens.
 
 Source: [isocline.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-222) · [LMX adapter: ui.lm2:11451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11451) · [isocline.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-231) · [LMX adapter: ui.lm2:11451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11451)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:231 (isocline: ic_complete_word)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-231) · [LMX adapter: ui.lm2:11451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11451)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_629408f068cd8c4f"></a>
@@ -766,7 +766,7 @@ ui\terminal\isocline\ic_completion_arg(input_cenv)
 
 Source: [isocline.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-417) · [LMX adapter: ui.lm2:11749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11749) · [isocline.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-418) · [LMX adapter: ui.lm2:11749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11749)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:418 (isocline: ic_completion_arg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-418) · [LMX adapter: ui.lm2:11749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11749)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_2ba5b3b835203e44"></a>
@@ -791,7 +791,7 @@ const char * ic_completion_input ( ic_completion_env_t * cenv , long * cursor )
 
 Source: [isocline.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-415) · [LMX description: text_hash_extra_isocline.lmx:65](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-65)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:415 (isocline: ic_completion_input)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-415) · [LMX description: text_hash_extra_isocline.lmx:65](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-65)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_8b28f10be45f8b3b"></a>
@@ -823,7 +823,7 @@ ui\terminal\isocline\ic_enable_auto_tab(input_enable)
 
 Source: [isocline.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-350) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-353) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:353 (isocline: ic_enable_auto_tab)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-353) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_80c8c2b51174a179"></a>
@@ -855,7 +855,7 @@ ui\terminal\isocline\ic_enable_beep(input_enable)
 
 Source: [isocline.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-337) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-340) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:340 (isocline: ic_enable_beep)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-340) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_e8b4777b3c3a90ca"></a>
@@ -887,7 +887,7 @@ ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
 
 Source: [isocline.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-395) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-396) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:396 (isocline: ic_enable_brace_insertion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-396) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_15dd6f79bd8d6688"></a>
@@ -919,7 +919,7 @@ ui\terminal\isocline\ic_enable_brace_matching(input_enable)
 
 Source: [isocline.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-388) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-389) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:389 (isocline: ic_enable_brace_matching)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-389) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_24d07236d0cdd56d"></a>
@@ -965,7 +965,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [isocline.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-342) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-344) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:344 (isocline: ic_enable_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-344) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_622cbac067f022e1"></a>
@@ -997,7 +997,7 @@ ui\terminal\isocline\ic_enable_completion_preview(input_enable)
 
 Source: [isocline.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-355) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-357) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:357 (isocline: ic_enable_completion_preview)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-357) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_2a95c471382a3a05"></a>
@@ -1029,7 +1029,7 @@ ui\terminal\isocline\ic_enable_highlight(input_enable)
 
 Source: [isocline.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-377) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-380) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:380 (isocline: ic_enable_highlight)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-380) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_2322d43fc14d4e73"></a>
@@ -1075,7 +1075,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [isocline.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-369) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-372) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:372 (isocline: ic_enable_hint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-372) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_a2e86ada4ec39d1c"></a>
@@ -1121,7 +1121,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [isocline.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-346) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-348) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:348 (isocline: ic_enable_history_duplicates)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-348) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_dfc58e9acc2bffe6"></a>
@@ -1153,7 +1153,7 @@ ui\terminal\isocline\ic_enable_inline_help(input_enable)
 
 Source: [isocline.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-364) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-367) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:367 (isocline: ic_enable_inline_help)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-367) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_422d348f9b1d291d"></a>
@@ -1185,7 +1185,7 @@ ui\terminal\isocline\ic_enable_multiline(input_enable)
 
 Source: [isocline.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-333) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-335) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:335 (isocline: ic_enable_multiline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-335) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_98333dcc06c73619"></a>
@@ -1217,7 +1217,7 @@ ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
 
 Source: [isocline.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-359) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528) · [isocline.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-362) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:362 (isocline: ic_enable_multiline_indent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-362) · [LMX adapter: ui.lm2:11528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_687bed36b02f2175"></a>
@@ -1260,7 +1260,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 Source: [isocline.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-612) · [LMX adapter: ui.lm2:11721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11721) · [isocline.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-613) · [LMX adapter: ui.lm2:11721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11721)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:613 (isocline: ic_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-613) · [LMX adapter: ui.lm2:11721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11721)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_5f0f01bf97f0d71a"></a>
@@ -1290,7 +1290,7 @@ ui\terminal\isocline\ic_get_continuation_prompt_marker()
 
 Source: [isocline.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-330) · [LMX adapter: ui.lm2:11638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11638) · [isocline.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-331) · [LMX adapter: ui.lm2:11638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11638)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:331 (isocline: ic_get_continuation_prompt_marker)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-331) · [LMX adapter: ui.lm2:11638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11638)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_2b0d81eabe873216"></a>
@@ -1320,7 +1320,7 @@ ui\terminal\isocline\ic_get_prompt_marker()
 
 Source: [isocline.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-327) · [LMX adapter: ui.lm2:11638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11638) · [isocline.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-328) · [LMX adapter: ui.lm2:11638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11638)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:328 (isocline: ic_get_prompt_marker)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-328) · [LMX adapter: ui.lm2:11638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11638)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_997c2493e3e5d4c7"></a>
@@ -1366,7 +1366,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [isocline.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-420) · [LMX adapter: ui.lm2:11731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11731) · [isocline.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-421) · [LMX adapter: ui.lm2:11731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11731)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:421 (isocline: ic_has_completions)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-421) · [LMX adapter: ui.lm2:11731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11731)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_9741ce80f92e34e8"></a>
@@ -1399,7 +1399,7 @@ ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
 
 Source: [isocline.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-283) · [LMX adapter: ui.lm2:11501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11501) · [isocline.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-284) · [LMX adapter: ui.lm2:11501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11501)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:284 (isocline: ic_highlight)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-284) · [LMX adapter: ui.lm2:11501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11501)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_d7f50b7bf1ecd77c"></a>
@@ -1431,7 +1431,7 @@ ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatt
 
 Source: [isocline.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-290) · [LMX adapter: ui.lm2:11485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11485) · [isocline.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-294) · [LMX adapter: ui.lm2:11485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11485)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:294 (isocline: ic_highlight_formatted)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-294) · [LMX adapter: ui.lm2:11485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11485)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_500d39e44a73e125"></a>
@@ -1461,7 +1461,7 @@ ui\terminal\isocline\ic_history_add(input_entry)
 
 Source: [isocline.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-140) · [LMX adapter: ui.lm2:10959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10959) · [isocline.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-141) · [LMX adapter: ui.lm2:10959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10959)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:141 (isocline: ic_history_add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-141) · [LMX adapter: ui.lm2:10959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10959)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_abff5f08250e384c"></a>
@@ -1489,7 +1489,7 @@ ui\terminal\isocline\ic_history_clear()
 
 Source: [isocline.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-137) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673) · [isocline.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-138) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:138 (isocline: ic_history_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-138) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_7421b425a9a54bdf"></a>
@@ -1517,7 +1517,7 @@ ui\terminal\isocline\ic_history_remove_last()
 
 Source: [isocline.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-133) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673) · [isocline.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-135) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:135 (isocline: ic_history_remove_last)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-135) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_657f2b3320c8eced"></a>
@@ -1543,7 +1543,7 @@ void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _real
 
 Source: [isocline.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-608) · [LMX description: text_hash_extra_isocline.lmx:90](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-90) · [isocline.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-610) · [LMX description: text_hash_extra_isocline.lmx:90](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-90)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:610 (isocline: ic_init_custom_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-610) · [LMX description: text_hash_extra_isocline.lmx:90](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-90)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_bfb5c7eccd0dffdb"></a>
@@ -1584,7 +1584,7 @@ Convenience: If this is a token start, returns the length (or <= 0 if not found)
 
 Source: [stringbuf.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1011) · [isocline.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-492) · [LMX adapter: ui.lm2:11201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11201) · [isocline.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-493) · [LMX adapter: ui.lm2:11201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11201)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:493 (isocline: ic_is_token)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-493) · [LMX adapter: ui.lm2:11201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11201)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_641e05dcd89c8be1"></a>
@@ -1617,7 +1617,7 @@ ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
 
 Source: [isocline.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-458) · [LMX adapter: ui.lm2:11012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11012) · [isocline.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-459) · [LMX adapter: ui.lm2:11012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11012)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:459 (isocline: ic_istarts_with)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-459) · [LMX adapter: ui.lm2:11012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11012)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_5e2f6139bac65a1b"></a>
@@ -1661,7 +1661,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [isocline.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-615) · [LMX adapter: ui.lm2:11761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11761) · [isocline.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-616) · [LMX adapter: ui.lm2:11761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11761)
 
-**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:616 (isocline: ic_malloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-616) · [LMX adapter: ui.lm2:11761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11761)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_6ec3857fc0d04bd9"></a>
@@ -1706,7 +1706,7 @@ E.g. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` r
 
 Source: [stringbuf.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1041) · [isocline.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-502) · [LMX adapter: ui.lm2:11235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11235) · [isocline.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-506) · [LMX adapter: ui.lm2:11235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11235)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:506 (isocline: ic_match_any_token)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-506) · [LMX adapter: ui.lm2:11235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11235)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_d6fdec3a5dc59fb4"></a>
@@ -1750,7 +1750,7 @@ E.g. `ic_match_token("function",0,&ic_char_is_letter,"fun")` returns 0.
 
 Source: [stringbuf.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1027) · [isocline.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-495) · [LMX adapter: ui.lm2:11216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11216) · [isocline.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-499) · [LMX adapter: ui.lm2:11216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11216)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:499 (isocline: ic_match_token)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-499) · [LMX adapter: ui.lm2:11216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11216)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_9281e5076b28b044"></a>
@@ -1783,7 +1783,7 @@ ui\terminal\isocline\ic_next_char(input_s input_pos)
 
 Source: [isocline.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-451) · [LMX adapter: ui.lm2:11179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11179) · [isocline.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-453) · [LMX adapter: ui.lm2:11179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11179)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:453 (isocline: ic_next_char)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-453) · [LMX adapter: ui.lm2:11179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11179)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 <a id="scenario-more_systems_isocline_utf8_positions"></a>
 **Move through UTF-8 characters**
@@ -1857,7 +1857,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 Source: [stringbuf.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-914) · [isocline.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-449) · [LMX adapter: ui.lm2:11179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11179)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:449 (isocline: ic_prev_char)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-449) · [LMX adapter: ui.lm2:11179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11179)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_9da3a00da448844b"></a>
@@ -1885,7 +1885,7 @@ ui\terminal\isocline\ic_print(input_s)
 
 Source: [isocline.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-92) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:92 (isocline: ic_print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-92) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_2e76b63a2d3af3e1"></a>
@@ -1921,7 +1921,7 @@ see: ic_print()
 
 Source: [isocline.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-98) · [LMX description: text_hash_extra_isocline.lmx:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-101) · [isocline.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-100) · [LMX description: text_hash_extra_isocline.lmx:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-101)
 
-**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:100 (isocline: ic_printf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-100) · [LMX description: text_hash_extra_isocline.lmx:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-101)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_8622c71372dcb45a"></a>
@@ -1971,7 +1971,7 @@ see: ic_print()
 
 Source: [isocline.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-94) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030) · [isocline.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-96) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:96 (isocline: ic_println)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-96) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_209ce23533dedb8d"></a>
@@ -2029,7 +2029,7 @@ see: ic_set_prompt_marker(), ic_style_def()
 
 Source: [isocline.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-51) · [LMX adapter: ui.lm2:10986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10986) · [isocline.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-64) · [LMX adapter: ui.lm2:10986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10986)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:64 (isocline: ic_readline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-64) · [LMX adapter: ui.lm2:10986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10986)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_3452f8f3be11817e"></a>
@@ -2065,7 +2065,7 @@ ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_comp
 
 Source: [isocline.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-455) · [isocline.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-309) · [LMX adapter: ui.lm2:11254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11254)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:309 (isocline: ic_readline_ex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-309) · [LMX adapter: ui.lm2:11254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11254)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_3393fa33dc42a126"></a>
@@ -2096,7 +2096,7 @@ ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
 
 Source: [isocline.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-167) · [LMX adapter: ui.lm2:11319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11319) · [isocline.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-172) · [LMX adapter: ui.lm2:11319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11319)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:172 (isocline: ic_set_default_completer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-172) · [LMX adapter: ui.lm2:11319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11319)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_8d62eb5031ab95ec"></a>
@@ -2127,7 +2127,7 @@ ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
 
 Source: [isocline.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-279) · [LMX adapter: ui.lm2:11516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11516) · [isocline.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-281) · [LMX adapter: ui.lm2:11516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11516)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:281 (isocline: ic_set_default_highlighter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-281) · [LMX adapter: ui.lm2:11516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11516)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_92c9323cfd89adde"></a>
@@ -2159,7 +2159,7 @@ ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
 
 Source: [isocline.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-374) · [LMX adapter: ui.lm2:11077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11077) · [isocline.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-375) · [LMX adapter: ui.lm2:11077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11077)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:375 (isocline: ic_set_hint_delay)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-375) · [LMX adapter: ui.lm2:11077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11077)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_614d49baf463b821"></a>
@@ -2188,7 +2188,7 @@ ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
 
 Source: [isocline.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-131) · [LMX adapter: ui.lm2:11100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11100)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:131 (isocline: ic_set_history)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-131) · [LMX adapter: ui.lm2:11100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11100)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_a50a297a2d4013fe"></a>
@@ -2218,7 +2218,7 @@ ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
 
 Source: [isocline.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-398) · [LMX adapter: ui.lm2:10944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10944) · [isocline.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-400) · [LMX adapter: ui.lm2:10944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10944)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:400 (isocline: ic_set_insertion_braces)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-400) · [LMX adapter: ui.lm2:10944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10944)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_80a212c5dc28c113"></a>
@@ -2248,7 +2248,7 @@ ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
 
 Source: [isocline.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-391) · [LMX adapter: ui.lm2:10944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10944) · [isocline.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-393) · [LMX adapter: ui.lm2:10944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10944)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:393 (isocline: ic_set_matching_braces)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-393) · [LMX adapter: ui.lm2:10944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10944)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_d8d999215646486a"></a>
@@ -2277,7 +2277,7 @@ ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation
 
 Source: [isocline.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-325) · [LMX adapter: ui.lm2:10977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10977)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:325 (isocline: ic_set_prompt_marker)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-325) · [LMX adapter: ui.lm2:10977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10977)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_6c5fcf7acf42bfcd"></a>
@@ -2308,7 +2308,7 @@ ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_
 
 Source: [isocline.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-383) · [LMX adapter: ui.lm2:11087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11087) · [isocline.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-386) · [LMX adapter: ui.lm2:11087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11087)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:386 (isocline: ic_set_tty_esc_delay)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-386) · [LMX adapter: ui.lm2:11087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11087)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_687d1351069a49c0"></a>
@@ -2350,7 +2350,7 @@ String matching
 
 Source: [common.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-76) · [isocline.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-455) · [LMX adapter: ui.lm2:11012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11012) · [isocline.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-456) · [LMX adapter: ui.lm2:11012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11012)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:456 (isocline: ic_starts_with)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-456) · [LMX adapter: ui.lm2:11012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11012)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_5c9430ea973b3a65"></a>
@@ -2396,7 +2396,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [isocline.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-423) · [LMX adapter: ui.lm2:11731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11731) · [isocline.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-424) · [LMX adapter: ui.lm2:11731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11731)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:424 (isocline: ic_stop_completing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-424) · [LMX adapter: ui.lm2:11731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11731)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_cbe84f70431e3246"></a>
@@ -2428,7 +2428,7 @@ ui\terminal\isocline\ic_strdup(input_s)
 
 Source: [isocline.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-618) · [LMX adapter: ui.lm2:11002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11002) · [isocline.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-619) · [LMX adapter: ui.lm2:11002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11002)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:619 (isocline: ic_strdup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-619) · [LMX adapter: ui.lm2:11002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11002)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_38e0ba10921e93bd"></a>
@@ -2469,7 +2469,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 Source: [isocline.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-116) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673) · [isocline.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-117) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:117 (isocline: ic_style_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-117) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_5f3f2441b053e3a5"></a>
@@ -2500,7 +2500,7 @@ ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
 
 Source: [isocline.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-106) · [LMX adapter: ui.lm2:11056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11056) · [isocline.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-111) · [LMX adapter: ui.lm2:11056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11056)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:111 (isocline: ic_style_def)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-111) · [LMX adapter: ui.lm2:11056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11056)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_b111cd99f579832a"></a>
@@ -2543,7 +2543,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 Source: [isocline.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-113) · [LMX adapter: ui.lm2:10968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10968) · [isocline.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-114) · [LMX adapter: ui.lm2:10968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10968)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:114 (isocline: ic_style_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-114) · [LMX adapter: ui.lm2:10968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10968)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_28cc46224cff211a"></a>
@@ -2573,7 +2573,7 @@ ui\terminal\isocline\ic_term_bold(input_enable)
 
 Source: [isocline.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-548) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611) · [isocline.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-549) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:549 (isocline: ic_term_bold)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-549) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_3006fe08e240fc02"></a>
@@ -2604,7 +2604,7 @@ ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
 
 Source: [isocline.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-560) · [LMX adapter: ui.lm2:11293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11293) · [isocline.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-562) · [LMX adapter: ui.lm2:11293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11293)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:562 (isocline: ic_term_color_ansi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-562) · [LMX adapter: ui.lm2:11293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11293)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_e466eb5c034acf7b"></a>
@@ -2635,7 +2635,7 @@ ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
 
 Source: [isocline.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-564) · [LMX adapter: ui.lm2:11306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11306) · [isocline.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-566) · [LMX adapter: ui.lm2:11306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11306)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:566 (isocline: ic_term_color_rgb)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-566) · [LMX adapter: ui.lm2:11306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11306)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_e446d263db9c2f4d"></a>
@@ -2663,7 +2663,7 @@ ui\terminal\isocline\ic_term_done()
 
 Source: [isocline.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-524) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673) · [isocline.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-525) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:525 (isocline: ic_term_done)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-525) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_a173d8b3151bc214"></a>
@@ -2691,7 +2691,7 @@ ui\terminal\isocline\ic_term_flush()
 
 Source: [isocline.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-527) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673) · [isocline.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-529) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:529 (isocline: ic_term_flush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-529) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_fbf6ed1ab4f53088"></a>
@@ -2732,7 +2732,7 @@ ui\terminal\isocline\ic_term_get_color_bits()
 
 Source: [isocline.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-571) · [LMX adapter: ui.lm2:11653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11653) · [isocline.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-580) · [LMX adapter: ui.lm2:11653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11653)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:580 (isocline: ic_term_get_color_bits)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-580) · [LMX adapter: ui.lm2:11653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11653)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_3957c08faa95c2f2"></a>
@@ -2760,7 +2760,7 @@ ui\terminal\isocline\ic_term_init()
 
 Source: [isocline.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-355) · [isocline.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-522) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:522 (isocline: ic_term_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-522) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_29f3f8112c79c04e"></a>
@@ -2790,7 +2790,7 @@ ui\terminal\isocline\ic_term_italic(input_enable)
 
 Source: [isocline.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-554) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611) · [isocline.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-555) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:555 (isocline: ic_term_italic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-555) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_fd31b148a34a0d13"></a>
@@ -2818,7 +2818,7 @@ ui\terminal\isocline\ic_term_reset()
 
 Source: [isocline.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-568) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673) · [isocline.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-569) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:569 (isocline: ic_term_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-569) · [LMX adapter: ui.lm2:11673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_e1e6569a5de43718"></a>
@@ -2848,7 +2848,7 @@ ui\terminal\isocline\ic_term_reverse(input_enable)
 
 Source: [isocline.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-557) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611) · [isocline.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-558) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:558 (isocline: ic_term_reverse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-558) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_9f547aee30db0611"></a>
@@ -2878,7 +2878,7 @@ ui\terminal\isocline\ic_term_style(input_style)
 
 Source: [isocline.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-545) · [LMX adapter: ui.lm2:11067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11067) · [isocline.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-546) · [LMX adapter: ui.lm2:11067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11067)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:546 (isocline: ic_term_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-546) · [LMX adapter: ui.lm2:11067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11067)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_726446a333202550"></a>
@@ -2908,7 +2908,7 @@ ui\terminal\isocline\ic_term_underline(input_enable)
 
 Source: [isocline.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-551) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611) · [isocline.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-552) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:552 (isocline: ic_term_underline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-552) · [LMX adapter: ui.lm2:11611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_642ef950c2bf7970"></a>
@@ -2939,7 +2939,7 @@ ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
 
 Source: [isocline.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-542) · [LMX adapter: ui.lm2:11274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11274) · [isocline.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-543) · [LMX adapter: ui.lm2:11274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11274)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:543 (isocline: ic_term_vwritef)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-543) · [LMX adapter: ui.lm2:11274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11274)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_4b36eaa0e0460bc7"></a>
@@ -2969,7 +2969,7 @@ ui\terminal\isocline\ic_term_write(input_s)
 
 Source: [isocline.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-531) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030) · [isocline.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-532) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:532 (isocline: ic_term_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-532) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_e01127a75d27b729"></a>
@@ -2998,7 +2998,7 @@ void ic_term_writef ( const char * fmt , ... )
 
 Source: [isocline.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-538) · [LMX description: text_hash_extra_isocline.lmx:134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-134) · [isocline.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-540) · [LMX description: text_hash_extra_isocline.lmx:134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-134)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:540 (isocline: ic_term_writef)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-540) · [LMX description: text_hash_extra_isocline.lmx:134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-134)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_1e4f6762a2e26e9d"></a>
@@ -3028,7 +3028,7 @@ ui\terminal\isocline\ic_term_writeln(input_s)
 
 Source: [isocline.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-534) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030) · [isocline.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-536) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:536 (isocline: ic_term_writeln)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-536) · [LMX adapter: ui.lm2:11030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_204c76298c197590"></a>
@@ -3066,4 +3066,4 @@ see: ic_print
 
 Source: [isocline.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-102) · [LMX adapter: ui.lm2:11274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11274) · [isocline.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-104) · [LMX adapter: ui.lm2:11274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11274)
 
-**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:104 (isocline: ic_vprintf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-104) · [LMX adapter: ui.lm2:11274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11274)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)

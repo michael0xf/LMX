@@ -63,7 +63,7 @@ ml\tinn\xtbuild(input_nips input_nhid input_nops)
 
 Source: [Tinn.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-32) · [LMX adapter: ml.lm2:7489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7489)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: Tinn.h:32 (tinn: xtbuild)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-32) · [LMX adapter: ml.lm2:7489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7489)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_d55539903135f7aa"></a>
@@ -91,7 +91,7 @@ ml\tinn\xtfree(input_arg1)
 
 Source: [Tinn.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-38) · [LMX adapter: ml.lm2:7470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7470)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: Tinn.h:38 (tinn: xtfree)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-38) · [LMX adapter: ml.lm2:7470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7470)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_eca9a9b4dece9642"></a>
@@ -121,7 +121,7 @@ ml\tinn\xtload(input_path)
 
 Source: [Tinn.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-36) · [LMX adapter: ml.lm2:7479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7479)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: Tinn.h:36 (tinn: xtload)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-36) · [LMX adapter: ml.lm2:7479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7479)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_443aee4db27f1894"></a>
@@ -152,7 +152,7 @@ ml\tinn\xtpredict(input_arg1 input_in)
 
 Source: [Tinn.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-28) · [LMX adapter: ml.lm2:7512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7512)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: Tinn.h:28 (tinn: xtpredict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-28) · [LMX adapter: ml.lm2:7512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7512)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="scenario-more_science_two_stage_sigmoid"></a>
 **Two successive sigmoid neurons**
@@ -218,7 +218,7 @@ ml\tinn\xtprint(input_arr input_size)
 
 Source: [Tinn.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-169) · [Tinn.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-40) · [LMX adapter: ml.lm2:7539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7539)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: Tinn.h:40 (tinn: xtprint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-40) · [LMX adapter: ml.lm2:7539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7539)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_9fbc28e9544b86e3"></a>
@@ -247,7 +247,7 @@ ml\tinn\xtsave(input_arg1 input_path)
 
 Source: [Tinn.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-34) · [LMX adapter: ml.lm2:7501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7501)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: Tinn.h:34 (tinn: xtsave)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-34) · [LMX adapter: ml.lm2:7501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7501)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_4fb2d4d5251fa733"></a>
@@ -280,4 +280,4 @@ ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)
 
 Source: [Tinn.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-30) · [LMX adapter: ml.lm2:7524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7524)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: Tinn.h:30 (tinn: xttrain)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=en#line-30) · [LMX adapter: ml.lm2:7524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-7524)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)

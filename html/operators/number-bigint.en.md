@@ -57,7 +57,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6c029f92d5d97c0f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:47 (imath: MP_DENOM_P)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-47) · [LMX adapter: number.lm2:1204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1204)
+  <a id="reading-method-capi_6c029f92d5d97c0f"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L1216)
 
@@ -75,7 +77,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_2066ad8a01c5a038).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:44 (imath: MP_NUMER_P)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-44) · [LMX adapter: number.lm2:1204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1204)
+  <a id="reading-method-capi_2066ad8a01c5a038"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L629)
 
@@ -93,7 +97,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_936f8596980e70a6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:243 (imath: mp_rat_decimal_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-243) · [LMX adapter: number.lm2:619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-619)
+  <a id="reading-method-capi_936f8596980e70a6"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L521)
 
@@ -120,7 +126,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_895d13f9d2c85fec).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:175 (imath: mp_rat_decompose)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-175) · [LMX adapter: number.lm2:509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-509)
+  <a id="reading-method-capi_895d13f9d2c85fec"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L437)
 
@@ -138,7 +146,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b8554b551bafdefc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:112 (imath: mp_rat_denom)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-112) · [LMX adapter: number.lm2:428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-428)
+  <a id="reading-method-capi_b8554b551bafdefc"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L1336)
 
@@ -156,7 +166,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_da4c46ca09d72adc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:115 (imath: mp_rat_denom_ref)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-115) · [LMX adapter: number.lm2:1330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1330)
+  <a id="reading-method-capi_da4c46ca09d72adc"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L445)
 
@@ -174,7 +186,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_e08e388871cc6a1d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:106 (imath: mp_rat_numer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-106) · [LMX adapter: number.lm2:428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-428)
+  <a id="reading-method-capi_e08e388871cc6a1d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L1342)
 
@@ -207,7 +221,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_34578fcb3935d52c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:109 (imath: mp_rat_numer_ref)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-109) · [LMX adapter: number.lm2:1330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1330)
+  <a id="reading-method-capi_34578fcb3935d52c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L579)
 
@@ -225,7 +241,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6324c619a1c48b7e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:282 (imath: mp_rat_read_cdecimal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-282) · [LMX adapter: number.lm2:565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565)
+  <a id="reading-method-capi_6324c619a1c48b7e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L590)
 
@@ -243,7 +261,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f1a0b5ecc56967b4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:255 (imath: mp_rat_read_cstring)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-255) · [LMX adapter: number.lm2:565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565)
+  <a id="reading-method-capi_f1a0b5ecc56967b4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L551)
 
@@ -261,7 +281,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b693b785233c4072).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:275 (imath: mp_rat_read_decimal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-275) · [LMX adapter: number.lm2:540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-540)
+  <a id="reading-method-capi_b693b785233c4072"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L560)
 
@@ -279,7 +301,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_5e217f5e6e1ed70a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:248 (imath: mp_rat_read_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-248) · [LMX adapter: number.lm2:540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-540)
+  <a id="reading-method-capi_5e217f5e6e1ed70a"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L600)
 
@@ -315,7 +339,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c21089cb931a2c21).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:269 (imath: mp_rat_read_ustring)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-269) · [LMX adapter: number.lm2:565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565)
+  <a id="reading-method-capi_c21089cb931a2c21"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L462)
 
@@ -342,7 +368,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_1c8f971181dceefa).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:88 (imath: mp_rat_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-88) · [LMX adapter: number.lm2:450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-450)
+  <a id="reading-method-capi_1c8f971181dceefa"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L728)
 
@@ -360,7 +388,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_3b166587f8914a12).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:96 (imath: mp_rat_set_uvalue)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-96) · [LMX adapter: number.lm2:718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-718)
+  <a id="reading-method-capi_3b166587f8914a12"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L700)
 
@@ -378,7 +408,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_bb4bf10c19d0be68).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:92 (imath: mp_rat_set_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-92) · [LMX adapter: number.lm2:690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-690)
+  <a id="reading-method-capi_bb4bf10c19d0be68"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L535)
 
@@ -396,7 +428,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_399cc43d1c10239e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:238 (imath: mp_rat_string_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-238) · [LMX adapter: number.lm2:526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-526)
+  <a id="reading-method-capi_399cc43d1c10239e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L651)
 
@@ -441,7 +475,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d9b61b5273142beb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:232 (imath: mp_rat_to_decimal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-232) · [LMX adapter: number.lm2:634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-634)
+  <a id="reading-method-capi_d9b61b5273142beb"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L743)
 
@@ -459,7 +495,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_70ad8bb14b39f78a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:197 (imath: mp_rat_to_ints)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-197) · [LMX adapter: number.lm2:733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-733)
+  <a id="reading-method-capi_70ad8bb14b39f78a"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L670)
 
@@ -477,7 +515,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b1d2133d4906fdef).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:203 (imath: mp_rat_to_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-203) · [LMX adapter: number.lm2:656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-656)
+  <a id="reading-method-capi_b1d2133d4906fdef"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="family-integers"></a>
 ### Integers
@@ -505,7 +545,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_61613ec43d1f13c1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:417 (imath: mp_error_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-417) · [LMX adapter: number.lm2:1405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1405)
+  <a id="reading-method-capi_61613ec43d1f13c1"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\error_to_string`](../../docs/core_catalog/bindings/number.lm2#L2855)
 
@@ -530,7 +572,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_55f02c9fae6fb6c6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_55f02c9fae6fb6c6"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\export`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0fc6532b84edda47)
 
@@ -544,7 +588,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0fc6532b84edda47).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_0fc6532b84edda47"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\fread`](../../docs/core_catalog/bindings/number.lm2#L2608)
 
@@ -562,7 +608,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_608cf2ee02bed00d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_608cf2ee02bed00d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2438)
 
@@ -580,7 +628,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_426a4324c0e76b23).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_426a4324c0e76b23"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2446)
 
@@ -598,7 +648,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_09b55f04473abaa4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_09b55f04473abaa4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\fwrite`](../../docs/core_catalog/bindings/number.lm2#L1786)
 
@@ -614,7 +666,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_925a00adad70bbc7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_925a00adad70bbc7"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\get_bit`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_32cab9aadde67e17)
 
@@ -628,7 +682,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_32cab9aadde67e17).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_32cab9aadde67e17"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\get_double`](../../docs/core_catalog/bindings/number.lm2#L2877)
 
@@ -646,7 +702,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_7bb8b38fbbb2da64).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_7bb8b38fbbb2da64"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\get_i32`](../../docs/core_catalog/bindings/number.lm2#L2903)
 
@@ -664,7 +722,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e7123a0906c409f3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_e7123a0906c409f3"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\get_i64`](../../docs/core_catalog/bindings/number.lm2#L2913)
 
@@ -682,7 +742,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c9350ec5cc24ef65).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_c9350ec5cc24ef65"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\get_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_08da9e5ced56110e)
 
@@ -696,7 +758,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_08da9e5ced56110e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_08da9e5ced56110e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\get_l`](../../docs/core_catalog/bindings/number.lm2#L2923)
 
@@ -714,7 +778,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_067256a088606b31).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_067256a088606b31"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\get_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_98c2e1e97bce49da)
 
@@ -728,7 +794,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_98c2e1e97bce49da).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_98c2e1e97bce49da"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\get_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e22a4119a07b9d1e)
 
@@ -740,7 +808,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e22a4119a07b9d1e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_e22a4119a07b9d1e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\get_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d8e24dc8034caa63)
 
@@ -752,7 +822,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d8e24dc8034caa63).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_d8e24dc8034caa63"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L2982)
 
@@ -770,7 +842,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2981800eef7812b1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_2981800eef7812b1"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L2991)
 
@@ -786,7 +860,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_7f39d6886f66be56).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_7f39d6886f66be56"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L3000)
 
@@ -802,7 +878,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1c72f443e540b268).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_1c72f443e540b268"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\get_mag_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_80db944468b6045c)
 
@@ -814,7 +892,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_80db944468b6045c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_80db944468b6045c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\import`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c6f34384de7490a4)
 
@@ -828,7 +908,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c6f34384de7490a4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_c6f34384de7490a4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L1142)
 
@@ -861,7 +943,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_4d775b35e5bd191f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:392 (imath: mp_int_binary_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-392) · [LMX adapter: number.lm2:1135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135)
+  <a id="reading-method-capi_4d775b35e5bd191f"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L384)
 
@@ -879,7 +963,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d847595ac8c9ac00).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:389 (imath: mp_int_read_binary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-389) · [LMX adapter: number.lm2:372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-372)
+  <a id="reading-method-capi_d847595ac8c9ac00"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L79)
 
@@ -914,7 +1000,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d6d75c8af1de6e1a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:366 (imath: mp_int_read_cstring)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-366) · [LMX adapter: number.lm2:64](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-64)
+  <a id="reading-method-capi_d6d75c8af1de6e1a"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L59)
 
@@ -948,7 +1036,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_84623b25606c0555).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:348 (imath: mp_int_read_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-348) · [LMX adapter: number.lm2:46](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-46)
+  <a id="reading-method-capi_84623b25606c0555"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L394)
 
@@ -966,7 +1056,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_0ed53a411b8f7a17).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:408 (imath: mp_int_read_unsigned)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-408) · [LMX adapter: number.lm2:372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-372)
+  <a id="reading-method-capi_0ed53a411b8f7a17"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L337)
 
@@ -984,7 +1076,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f9108b91d68b06c1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:140 (imath: mp_int_set_uvalue)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-140) · [LMX adapter: number.lm2:320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-320)
+  <a id="reading-method-capi_f9108b91d68b06c1"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L133)
 
@@ -1002,7 +1096,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_2717fa8493ff6241).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:137 (imath: mp_int_set_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-137) · [LMX adapter: number.lm2:116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-116)
+  <a id="reading-method-capi_2717fa8493ff6241"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L41)
 
@@ -1020,7 +1116,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b80bee1c7d2efbfd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:333 (imath: mp_int_string_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-333) · [LMX adapter: number.lm2:31](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-31)
+  <a id="reading-method-capi_b80bee1c7d2efbfd"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L411)
 
@@ -1052,7 +1150,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_286a280fb38ca646).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:384 (imath: mp_int_to_binary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-384) · [LMX adapter: number.lm2:398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-398)
+  <a id="reading-method-capi_286a280fb38ca646"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L352)
 
@@ -1070,7 +1170,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_473f2adc8e8f2f24).
 
-  **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:316 (imath: mp_int_to_int)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-316) · [LMX adapter: number.lm2:342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-342)
+  <a id="reading-method-capi_473f2adc8e8f2f24"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L98)
 
@@ -1096,7 +1198,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_68fcae8ec425509c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:328 (imath: mp_int_to_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-328) · [LMX adapter: number.lm2:84](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-84)
+  <a id="reading-method-capi_68fcae8ec425509c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L367)
 
@@ -1114,7 +1218,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_369b5a6d6e82f4f4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:320 (imath: mp_int_to_uint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-320) · [LMX adapter: number.lm2:357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-357)
+  <a id="reading-method-capi_369b5a6d6e82f4f4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L423)
 
@@ -1140,7 +1246,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_46528c690621ca17).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:403 (imath: mp_int_to_unsigned)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-403) · [LMX adapter: number.lm2:398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-398)
+  <a id="reading-method-capi_46528c690621ca17"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L1156)
 
@@ -1158,7 +1266,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c824387efddb610e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:412 (imath: mp_int_unsigned_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-412) · [LMX adapter: number.lm2:1135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135)
+  <a id="reading-method-capi_c824387efddb610e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\pack`](../../docs/core_catalog/bindings/number.lm2#L1772)
 
@@ -1176,7 +1286,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c27f9d4f1a89b30f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_c27f9d4f1a89b30f"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\pack_count`](../../docs/core_catalog/bindings/number.lm2#L2408)
 
@@ -1194,7 +1306,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_83901ec919793590).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_83901ec919793590"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\read_radix`](../../docs/core_catalog/bindings/number.lm2#L2423)
 
@@ -1212,7 +1326,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1d401281a99d3c40).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_1d401281a99d3c40"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\read_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9c9a7811d664895)
 
@@ -1224,7 +1340,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9c9a7811d664895).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_a9c9a7811d664895"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\read_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9efc5ed0670483a)
 
@@ -1236,7 +1354,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9efc5ed0670483a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_a9efc5ed0670483a"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\set`](../../docs/core_catalog/bindings/number.lm2#L2654)
 
@@ -1261,7 +1381,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_23260085fb192654).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_23260085fb192654"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\set_double`](../../docs/core_catalog/bindings/number.lm2#L2458)
 
@@ -1277,7 +1399,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d97b97682247eeac).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_d97b97682247eeac"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\set_i32`](../../docs/core_catalog/bindings/number.lm2#L2543)
 
@@ -1293,7 +1417,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ba41119b5e7d809f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_ba41119b5e7d809f"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\set_i64`](../../docs/core_catalog/bindings/number.lm2#L2565)
 
@@ -1309,7 +1435,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_72d23b83bfefec63).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_72d23b83bfefec63"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5144b5e315e767c4)
 
@@ -1321,7 +1449,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5144b5e315e767c4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_5144b5e315e767c4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\set_l`](../../docs/core_catalog/bindings/number.lm2#L2630)
 
@@ -1337,7 +1467,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4c4b5eaab6bdf421).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_4c4b5eaab6bdf421"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\set_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fca3e4b3bec760a3)
 
@@ -1349,7 +1481,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fca3e4b3bec760a3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_fca3e4b3bec760a3"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\set_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fe203695bb62caa7)
 
@@ -1361,7 +1495,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fe203695bb62caa7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_fe203695bb62caa7"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\set_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cfef607d4d87abd1)
 
@@ -1373,7 +1509,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cfef607d4d87abd1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_cfef607d4d87abd1"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\set_u32`](../../docs/core_catalog/bindings/number.lm2#L2798)
 
@@ -1391,7 +1529,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29c46e11ec87e5ad).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_29c46e11ec87e5ad"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\set_u64`](../../docs/core_catalog/bindings/number.lm2#L2821)
 
@@ -1409,7 +1549,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1cb43a1015d00d1c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_1cb43a1015d00d1c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\set_ul`](../../docs/core_catalog/bindings/number.lm2#L2844)
 
@@ -1427,7 +1569,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a775c3d9381ff682).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_a775c3d9381ff682"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\set_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_65d0c1ad7749ee64)
 
@@ -1441,7 +1585,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_65d0c1ad7749ee64).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_65d0c1ad7749ee64"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\to_radix`](../../docs/core_catalog/bindings/number.lm2#L1991)
 
@@ -1467,7 +1613,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5692dd8af0803e2d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_5692dd8af0803e2d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\to_sbin`](../../docs/core_catalog/bindings/number.lm2#L2385)
 
@@ -1485,7 +1633,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2cdda95ed214c5bb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_2cdda95ed214c5bb"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\to_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_73221b50acdfd89c)
 
@@ -1497,7 +1647,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_73221b50acdfd89c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_73221b50acdfd89c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\to_signed_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_129283116da75af2)
 
@@ -1509,7 +1661,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_129283116da75af2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_129283116da75af2"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\to_ubin`](../../docs/core_catalog/bindings/number.lm2#L2394)
 
@@ -1527,7 +1681,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1bfed8adc91a5f78).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_1bfed8adc91a5f78"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\to_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_dadc010eca5339ea)
 
@@ -1539,7 +1695,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_dadc010eca5339ea).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_dadc010eca5339ea"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\to_unsigned_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0ffb1d8448bd98fb)
 
@@ -1551,7 +1709,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0ffb1d8448bd98fb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_0ffb1d8448bd98fb"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\toradix`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c63dea798718a2c4)
 
@@ -1563,7 +1723,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c63dea798718a2c4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_c63dea798718a2c4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\toradix_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cae0ffc1e379c7a2)
 
@@ -1575,7 +1737,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cae0ffc1e379c7a2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_cae0ffc1e379c7a2"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\unpack`](../../docs/core_catalog/bindings/number.lm2#L2775)
 
@@ -1601,7 +1765,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ea42969b9745009f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_ea42969b9745009f"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="purpose-comparison"></a>
 ## Comparison and number classification
@@ -1626,7 +1792,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_0241d12befccdc4d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:69 (imath: MP_SIGN)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-69) · [LMX adapter: number.lm2:782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-782)
+  <a id="reading-method-capi_0241d12befccdc4d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\clamp`](../../docs/core_catalog/bindings/number.lm2#L3056)
 
@@ -1656,7 +1824,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f8d948a89afb2526).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_f8d948a89afb2526"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\cmp`](../../docs/core_catalog/bindings/number.lm2#L3011)
 
@@ -1681,7 +1851,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_704cd97626f0a092).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_704cd97626f0a092"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\cmp_d`](../../docs/core_catalog/bindings/number.lm2#L1909)
 
@@ -1706,7 +1878,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_534f0222676992be).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_534f0222676992be"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L3018)
 
@@ -1731,7 +1905,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9c6423daf619404a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_9c6423daf619404a"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L847)
 
@@ -1749,7 +1925,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_28ef9e3874b200d0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:233 (imath: mp_int_compare)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-233) · [LMX adapter: number.lm2:838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-838)
+  <a id="reading-method-capi_28ef9e3874b200d0"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L857)
 
@@ -1767,7 +1945,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_58741ae668a8c73a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:237 (imath: mp_int_compare_unsigned)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-237) · [LMX adapter: number.lm2:838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-838)
+  <a id="reading-method-capi_58741ae668a8c73a"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L316)
 
@@ -1785,7 +1965,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_ed591dcb02fc1dd1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:246 (imath: mp_int_compare_uvalue)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-246) · [LMX adapter: number.lm2:307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-307)
+  <a id="reading-method-capi_ed591dcb02fc1dd1"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L146)
 
@@ -1803,7 +1985,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_49f432690079a7f5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:243 (imath: mp_int_compare_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-243) · [LMX adapter: number.lm2:137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-137)
+  <a id="reading-method-capi_49f432690079a7f5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1113)
 
@@ -1821,7 +2005,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c005a5e48cc4df6e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:240 (imath: mp_int_compare_zero)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-240) · [LMX adapter: number.lm2:1106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1106)
+  <a id="reading-method-capi_c005a5e48cc4df6e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L1167)
 
@@ -1839,7 +2025,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c2a6fddac5e7cdd7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:111 (imath: mp_int_is_even)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-111) · [LMX adapter: number.lm2:1160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1160)
+  <a id="reading-method-capi_c2a6fddac5e7cdd7"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L1174)
 
@@ -1871,7 +2059,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_dfac7ebaa3ab30bf).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:108 (imath: mp_int_is_odd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-108) · [LMX adapter: number.lm2:1160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1160)
+  <a id="reading-method-capi_dfac7ebaa3ab30bf"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L1120)
 
@@ -1889,7 +2079,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c6478bccac6c5fc4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:253 (imath: mp_int_is_pow2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-253) · [LMX adapter: number.lm2:1106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1106)
+  <a id="reading-method-capi_c6478bccac6c5fc4"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\bigint\is_square`](../../docs/core_catalog/bindings/number.lm2#L2250)
 
@@ -1914,7 +2106,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3cb3a209ffa2e9ec).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_3cb3a209ffa2e9ec"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\iseven`](../../docs/core_catalog/bindings/number.lm2#L2939)
 
@@ -1932,7 +2126,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_61830b6d38b9039d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_61830b6d38b9039d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\isodd`](../../docs/core_catalog/bindings/number.lm2#L2944)
 
@@ -1948,7 +2144,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d7e4ae3a77aee60e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_d7e4ae3a77aee60e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L1227)
 
@@ -1966,7 +2164,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6f1c6f444a15142b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:178 (imath: mp_rat_compare)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-178) · [LMX adapter: number.lm2:1220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1220)
+  <a id="reading-method-capi_6f1c6f444a15142b"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L1235)
 
@@ -1984,7 +2184,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_24fed9fa4d24941e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:182 (imath: mp_rat_compare_unsigned)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-182) · [LMX adapter: number.lm2:1220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1220)
+  <a id="reading-method-capi_24fed9fa4d24941e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L713)
 
@@ -2002,7 +2204,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_a1086fd046ebdd7c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:189 (imath: mp_rat_compare_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-189) · [LMX adapter: number.lm2:704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-704)
+  <a id="reading-method-capi_a1086fd046ebdd7c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1326)
 
@@ -2020,7 +2224,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_2cd1b46b20b44186).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:185 (imath: mp_rat_compare_zero)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-185) · [LMX adapter: number.lm2:1320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1320)
+  <a id="reading-method-capi_2cd1b46b20b44186"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L1378)
 
@@ -2038,7 +2244,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_18774102c75c9d7c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:192 (imath: mp_rat_is_integer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-192) · [LMX adapter: number.lm2:1372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1372)
+  <a id="reading-method-capi_18774102c75c9d7c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L1368)
 
@@ -2056,7 +2264,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_a4bd8d6caacebd86).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:118 (imath: mp_rat_sign)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-118) · [LMX adapter: number.lm2:1362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1362)
+  <a id="reading-method-capi_a4bd8d6caacebd86"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\signed_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4947d9db285bfb16)
 
@@ -2068,7 +2278,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4947d9db285bfb16).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_4947d9db285bfb16"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L1880)
 
@@ -2086,7 +2298,9 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ef0347ba0b973f26).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_ef0347ba0b973f26"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="example-capi_c005a5e48cc4df6e"></a>
 ### LMX example · `mp_int_compare_zero`
@@ -2150,7 +2364,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f48f701633b0e71e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_f48f701633b0e71e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\add`](../../docs/core_catalog/bindings/number.lm2#L2088)
 
@@ -2175,7 +2391,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_03a2cbfe161da319).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_03a2cbfe161da319"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\add_d`](../../docs/core_catalog/bindings/number.lm2#L1939)
 
@@ -2200,7 +2418,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_6c2c62ecfa3479fe).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_6c2c62ecfa3479fe"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\addmod`](../../docs/core_catalog/bindings/number.lm2#L2020)
 
@@ -2218,7 +2438,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9255715cc5162f3a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_9255715cc5162f3a"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\decr`](../../docs/core_catalog/bindings/number.lm2#L3029)
 
@@ -2251,7 +2473,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4f3c05bc6a799252).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_4f3c05bc6a799252"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\div`](../../docs/core_catalog/bindings/number.lm2#L2196)
 
@@ -2269,7 +2493,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c19155abc8c40dd9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_c19155abc8c40dd9"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\div_2`](../../docs/core_catalog/bindings/number.lm2#L2323)
 
@@ -2287,7 +2513,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_64a128886b35665d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_64a128886b35665d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\div_2d`](../../docs/core_catalog/bindings/number.lm2#L1896)
 
@@ -2312,7 +2540,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d587a1e8459aa0f1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_d587a1e8459aa0f1"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\div_3`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3f7d19478fbf95a1)
 
@@ -2326,7 +2556,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3f7d19478fbf95a1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_3f7d19478fbf95a1"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\div_d`](../../docs/core_catalog/bindings/number.lm2#L1972)
 
@@ -2351,7 +2583,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_23b30b0685478908).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_23b30b0685478908"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\incr`](../../docs/core_catalog/bindings/number.lm2#L3035)
 
@@ -2369,7 +2603,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1f7658d910c8c9ee).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_1f7658d910c8c9ee"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L996)
 
@@ -2387,7 +2623,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_31a805f6f25f2a2e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:160 (imath: mp_int_abs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-160) · [LMX adapter: number.lm2:987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
+  <a id="reading-method-capi_31a805f6f25f2a2e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L872)
 
@@ -2405,7 +2643,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_8c73713c543b2e41).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:166 (imath: mp_int_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-166) · [LMX adapter: number.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
+  <a id="reading-method-capi_8c73713c543b2e41"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L179)
 
@@ -2423,7 +2663,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6c32e66a4cd2e18c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:169 (imath: mp_int_add_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-169) · [LMX adapter: number.lm2:167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167)
+  <a id="reading-method-capi_6c32e66a4cd2e18c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L983)
 
@@ -2449,7 +2691,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_31417285b56fcab7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:195 (imath: mp_int_div)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-195) · [LMX adapter: number.lm2:969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-969)
+  <a id="reading-method-capi_31417285b56fcab7"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L247)
 
@@ -2467,7 +2711,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_3f3907bcb31b2ee0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:206 (imath: mp_int_div_pow2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-206) · [LMX adapter: number.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-231)
+  <a id="reading-method-capi_3f3907bcb31b2ee0"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\bigint\mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L286)
 
@@ -2485,7 +2731,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_226aaceb3fbbdfe0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:200 (imath: mp_int_div_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-200) · [LMX adapter: number.lm2:271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-271)
+  <a id="reading-method-capi_226aaceb3fbbdfe0"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L1074)
 
@@ -2503,7 +2751,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f872e5d5283e216b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:211 (imath: mp_int_mod)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-211) · [LMX adapter: number.lm2:1050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1050)
+  <a id="reading-method-capi_f872e5d5283e216b"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L302)
 
@@ -2521,7 +2771,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_17ed5bf29462926b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:228 (imath: mp_int_mod_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-228) · [LMX adapter: number.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-291)
+  <a id="reading-method-capi_17ed5bf29462926b"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L916)
 
@@ -2539,7 +2791,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d66396d4601772dd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:178 (imath: mp_int_mul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-178) · [LMX adapter: number.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
+  <a id="reading-method-capi_d66396d4601772dd"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L163)
 
@@ -2557,7 +2811,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_e60f0ab22992d195).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:184 (imath: mp_int_mul_pow2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-184) · [LMX adapter: number.lm2:151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-151)
+  <a id="reading-method-capi_e60f0ab22992d195"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\bigint\mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L189)
 
@@ -2575,7 +2831,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_8d09e862e98daecd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:181 (imath: mp_int_mul_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-181) · [LMX adapter: number.lm2:167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167)
+  <a id="reading-method-capi_8d09e862e98daecd"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L1431)
 
@@ -2593,7 +2851,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b52ac918d1653fb7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:99 (imath: mp_int_multiply_threshold)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-99) · [LMX adapter: number.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1417)
+  <a id="reading-method-capi_b52ac918d1653fb7"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L1015)
 
@@ -2611,7 +2871,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_ba2bc2199161c812).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:163 (imath: mp_int_neg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-163) · [LMX adapter: number.lm2:987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
+  <a id="reading-method-capi_ba2bc2199161c812"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L1024)
 
@@ -2629,7 +2891,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b82de3fe9268837b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:187 (imath: mp_int_sqr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-187) · [LMX adapter: number.lm2:987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
+  <a id="reading-method-capi_b82de3fe9268837b"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L927)
 
@@ -2647,7 +2911,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_e6f519e77770ae96).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:172 (imath: mp_int_sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-172) · [LMX adapter: number.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
+  <a id="reading-method-capi_e6f519e77770ae96"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L199)
 
@@ -2665,7 +2931,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d3be7e16a782a2e5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:175 (imath: mp_int_sub_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-175) · [LMX adapter: number.lm2:167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167)
+  <a id="reading-method-capi_d3be7e16a782a2e5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L1199)
 
@@ -2683,7 +2951,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b795f89fa70a50ac).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:157 (imath: mp_int_zero)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-157) · [LMX adapter: number.lm2:1178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178)
+  <a id="reading-method-capi_b795f89fa70a50ac"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mod`](../../docs/core_catalog/bindings/number.lm2#L2128)
 
@@ -2708,7 +2978,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3eefdf9ddf1279f9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_3eefdf9ddf1279f9"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mod_2d`](../../docs/core_catalog/bindings/number.lm2#L1856)
 
@@ -2733,7 +3005,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9134862c7215b2b2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_9134862c7215b2b2"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mod_d`](../../docs/core_catalog/bindings/number.lm2#L1924)
 
@@ -2751,7 +3025,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_244c199681f044b3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_244c199681f044b3"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mul`](../../docs/core_catalog/bindings/number.lm2#L2136)
 
@@ -2776,7 +3052,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_36b2e2a232e5145c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_36b2e2a232e5145c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mul_2`](../../docs/core_catalog/bindings/number.lm2#L2330)
 
@@ -2794,7 +3072,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_486af8a475fa80f7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_486af8a475fa80f7"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mul_2d`](../../docs/core_catalog/bindings/number.lm2#L1864)
 
@@ -2819,7 +3099,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_20dda597d58ddc90).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_20dda597d58ddc90"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mul_d`](../../docs/core_catalog/bindings/number.lm2#L1947)
 
@@ -2844,7 +3126,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e80714d0610555ea).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_e80714d0610555ea"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mulmod`](../../docs/core_catalog/bindings/number.lm2#L2029)
 
@@ -2862,7 +3146,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b3cc9f9592b75f54).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_b3cc9f9592b75f54"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\neg`](../../docs/core_catalog/bindings/number.lm2#L2337)
 
@@ -2880,7 +3166,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_500cb103e5b222ac).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_500cb103e5b222ac"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\sqr`](../../docs/core_catalog/bindings/number.lm2#L2344)
 
@@ -2905,7 +3193,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29d19bbe125cfcf4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_29d19bbe125cfcf4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\sub`](../../docs/core_catalog/bindings/number.lm2#L2160)
 
@@ -2930,7 +3220,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_bd98e352b1f932dd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_bd98e352b1f932dd"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\sub_d`](../../docs/core_catalog/bindings/number.lm2#L1955)
 
@@ -2955,7 +3247,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_7d7b4366cdb86145).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_7d7b4366cdb86145"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\submod`](../../docs/core_catalog/bindings/number.lm2#L2038)
 
@@ -2973,7 +3267,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4840fb75a07decef).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_4840fb75a07decef"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\tc_div_2d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29a3ec7f5530c3d9)
 
@@ -2987,7 +3283,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29a3ec7f5530c3d9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_29a3ec7f5530c3d9"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\zero`](../../docs/core_catalog/bindings/number.lm2#L3068)
 
@@ -3005,7 +3303,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_16fed40bb227fa14).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_16fed40bb227fa14"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="family-rational-2"></a>
 ### Rational numbers
@@ -3031,7 +3331,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f07f86521bc86108).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:129 (imath: mp_rat_abs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-129) · [LMX adapter: number.lm2:1275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275)
+  <a id="reading-method-capi_f07f86521bc86108"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L1247)
 
@@ -3049,7 +3351,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c4eb05351ba24690).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:139 (imath: mp_rat_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-139) · [LMX adapter: number.lm2:1239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239)
+  <a id="reading-method-capi_c4eb05351ba24690"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
   <a id="scenario-more_science_exact_fraction_sum"></a>
   **Adding exact fractions**
@@ -3101,7 +3405,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b23fb5c0f7f1da01).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:152 (imath: mp_rat_add_int)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-152) · [LMX adapter: number.lm2:467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467)
+  <a id="reading-method-capi_b23fb5c0f7f1da01"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L1255)
 
@@ -3119,7 +3425,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_2b90c0fcb939a8b5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:149 (imath: mp_rat_div)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-149) · [LMX adapter: number.lm2:1239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239)
+  <a id="reading-method-capi_2b90c0fcb939a8b5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L487)
 
@@ -3137,7 +3445,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_7756f6525637e8ac).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:162 (imath: mp_rat_div_int)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-162) · [LMX adapter: number.lm2:467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467)
+  <a id="reading-method-capi_7756f6525637e8ac"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L1263)
 
@@ -3155,7 +3465,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_a803704972e074a1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:145 (imath: mp_rat_mul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-145) · [LMX adapter: number.lm2:1239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239)
+  <a id="reading-method-capi_a803704972e074a1"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L496)
 
@@ -3173,7 +3485,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_9105874e25186fd0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:158 (imath: mp_rat_mul_int)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-158) · [LMX adapter: number.lm2:467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467)
+  <a id="reading-method-capi_9105874e25186fd0"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L1297)
 
@@ -3191,7 +3505,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_00a85e93572b2406).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:132 (imath: mp_rat_neg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-132) · [LMX adapter: number.lm2:1275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275)
+  <a id="reading-method-capi_00a85e93572b2406"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L1304)
 
@@ -3209,7 +3525,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_093edffecb5608ac).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:136 (imath: mp_rat_recip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-136) · [LMX adapter: number.lm2:1275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275)
+  <a id="reading-method-capi_093edffecb5608ac"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L1271)
 
@@ -3227,7 +3545,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_9c2acb0d119e956d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:142 (imath: mp_rat_sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-142) · [LMX adapter: number.lm2:1239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239)
+  <a id="reading-method-capi_9c2acb0d119e956d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L505)
 
@@ -3245,7 +3565,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_46f5bce4b1b8dd63).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:155 (imath: mp_rat_sub_int)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-155) · [LMX adapter: number.lm2:467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467)
+  <a id="reading-method-capi_46f5bce4b1b8dd63"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L1400)
 
@@ -3276,7 +3598,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6b770423b24a6e73).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:126 (imath: mp_rat_zero)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-126) · [LMX adapter: number.lm2:1382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382)
+  <a id="reading-method-capi_6b770423b24a6e73"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="purpose-bits"></a>
 ## Bit operations and shifts
@@ -3302,7 +3626,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a961e3c61cc8ca81).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_a961e3c61cc8ca81"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L2887)
 
@@ -3320,7 +3646,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9670897f3a7aa1e7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_9670897f3a7aa1e7"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\complement`](../../docs/core_catalog/bindings/number.lm2#L2309)
 
@@ -3345,7 +3673,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_43aee53d3bdb5673).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_43aee53d3bdb5673"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\count_bits`](../../docs/core_catalog/bindings/number.lm2#L2893)
 
@@ -3370,7 +3700,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4bbad46bb4a08c8e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_4bbad46bb4a08c8e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1149)
 
@@ -3403,7 +3735,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_4035b2b0b90684c3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:369 (imath: mp_int_count_bits)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-369) · [LMX adapter: number.lm2:1135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135)
+  <a id="reading-method-capi_4035b2b0b90684c3"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\lshd`](../../docs/core_catalog/bindings/number.lm2#L2502)
 
@@ -3428,7 +3762,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b09432b6bd8cbebd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_b09432b6bd8cbebd"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\or`](../../docs/core_catalog/bindings/number.lm2#L2144)
 
@@ -3446,7 +3782,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3681e4c001570eff).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_3681e4c001570eff"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\rshd`](../../docs/core_catalog/bindings/number.lm2#L2521)
 
@@ -3471,7 +3809,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ec89ea52dda71902).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_ec89ea52dda71902"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\tc_and`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2b330026a0a322c8)
 
@@ -3485,7 +3825,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2b330026a0a322c8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_2b330026a0a322c8"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\tc_or`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9b41d7077a18fb99)
 
@@ -3499,7 +3841,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9b41d7077a18fb99).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_9b41d7077a18fb99"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\tc_xor`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_daec448a93946ab0)
 
@@ -3513,7 +3857,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_daec448a93946ab0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_daec448a93946ab0"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\xor`](../../docs/core_catalog/bindings/number.lm2#L2168)
 
@@ -3531,7 +3877,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2a44efa7e77c9700).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Bitwise operation](https://en.wikipedia.org/wiki/Bitwise_operation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_2a44efa7e77c9700"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="purpose-rounding"></a>
 ## Rounding and precision
@@ -3567,7 +3915,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c4a5d88c5d657b33).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:94 (imath: mp_int_default_precision)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-94) · [LMX adapter: number.lm2:1417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1417)
+  <a id="reading-method-capi_c4a5d88c5d657b33"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="purpose-transcendental"></a>
 ## Powers, roots and special functions
@@ -3604,7 +3954,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_7bf0305c58d102b4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_7bf0305c58d102b4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
   <a id="scenario-more_science_hundred_bit_integer"></a>
   **An integer wider than 64 bits**
@@ -3643,7 +3995,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e51991dbf753d87d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_e51991dbf753d87d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\expt_d_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_faa180432200c00b)
 
@@ -3655,7 +4009,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_faa180432200c00b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_faa180432200c00b"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\expt_n`](../../docs/core_catalog/bindings/number.lm2#L1848)
 
@@ -3680,7 +4036,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a780d15b3d001aeb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_a780d15b3d001aeb"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\expt_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e96d4cc438076720)
 
@@ -3692,7 +4050,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e96d4cc438076720).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_e96d4cc438076720"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L215)
 
@@ -3710,7 +4070,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f662a9524940e68c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:215 (imath: mp_int_expt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-215) · [LMX adapter: number.lm2:203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-203)
+  <a id="reading-method-capi_f662a9524940e68c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L883)
 
@@ -3728,7 +4090,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_c1beb035c3b8a404).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:223 (imath: mp_int_expt_full)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-223) · [LMX adapter: number.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
+  <a id="reading-method-capi_c1beb035c3b8a404"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L777)
 
@@ -3746,7 +4110,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_3797a1aa9e1d36b9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:219 (imath: mp_int_expt_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-219) · [LMX adapter: number.lm2:767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-767)
+  <a id="reading-method-capi_3797a1aa9e1d36b9"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L226)
 
@@ -3773,7 +4139,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d4756115fe9df6f5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:307 (imath: mp_int_root)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-307) · [LMX adapter: number.lm2:203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-203)
+  <a id="reading-method-capi_d4756115fe9df6f5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L1034)
 
@@ -3807,7 +4175,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_329d8178587c8d73).
 
-  **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:312 (imath: mp_int_sqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-312) · [LMX adapter: number.lm2:987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
+  <a id="reading-method-capi_329d8178587c8d73"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\bigint\log_n`](../../docs/core_catalog/bindings/number.lm2#L1801)
 
@@ -3825,7 +4195,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d5b4081c9fd2e24d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_d5b4081c9fd2e24d"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\bigint\log_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_77d4ecf2485fd4db)
 
@@ -3837,7 +4209,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_77d4ecf2485fd4db).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_77d4ecf2485fd4db"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\bigint\n_root`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d91ded948cc87e45)
 
@@ -3849,7 +4223,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d91ded948cc87e45).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_d91ded948cc87e45"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\n_root_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0e5e0c8808e062d)
 
@@ -3861,7 +4237,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0e5e0c8808e062d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_c0e5e0c8808e062d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L685)
 
@@ -3879,7 +4257,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6f728d6bf0d2ed23).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:166 (imath: mp_rat_expt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-166) · [LMX adapter: number.lm2:675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-675)
+  <a id="reading-method-capi_6f728d6bf0d2ed23"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\root_n`](../../docs/core_catalog/bindings/number.lm2#L1872)
 
@@ -3913,7 +4293,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_30716cd3a5c41069).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_30716cd3a5c41069"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\root_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0b572148d32896ad)
 
@@ -3925,7 +4307,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0b572148d32896ad).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_0b572148d32896ad"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\sqrt`](../../docs/core_catalog/bindings/number.lm2#L2368)
 
@@ -3950,7 +4334,9 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3961f3d228006c26).
 
-  **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_3961f3d228006c26"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 <a id="purpose-number-theory"></a>
 ## Divisibility, primes and combinatorics
@@ -3991,7 +4377,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1fcb3bc6774ec982).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_1fcb3bc6774ec982"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2725)
 
@@ -4028,7 +4416,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9978f7ce57f85710).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_9978f7ce57f85710"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2276)
 
@@ -4053,7 +4443,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9ad190ad064b1d0c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_9ad190ad064b1d0c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\exptmod`](../../docs/core_catalog/bindings/number.lm2#L2006)
 
@@ -4081,7 +4473,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5d958ebb15a49453).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_5d958ebb15a49453"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2212)
 
@@ -4107,7 +4501,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cf3d22fd7e46915b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_cf3d22fd7e46915b"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\gcd`](../../docs/core_catalog/bindings/number.lm2#L2104)
 
@@ -4132,7 +4528,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_957948db98088987).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Greatest common divisor](https://en.wikipedia.org/wiki/Greatest_common_divisor) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_957948db98088987"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L112)
 
@@ -4164,7 +4562,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_931e35ff38e82c55).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:249 (imath: mp_int_divisible_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-249) · [LMX adapter: number.lm2:103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-103)
+  <a id="reading-method-capi_931e35ff38e82c55"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L947)
 
@@ -4194,7 +4594,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_0cd46d6c9fb571c6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Greatest common divisor](https://en.wikipedia.org/wiki/Greatest_common_divisor) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:296 (imath: mp_int_egcd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-296) · [LMX adapter: number.lm2:931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-931)
+  <a id="reading-method-capi_0cd46d6c9fb571c6"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L965)
 
@@ -4212,7 +4614,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_e364ac30c62b8c42).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:257 (imath: mp_int_exptmod)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-257) · [LMX adapter: number.lm2:951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-951)
+  <a id="reading-method-capi_e364ac30c62b8c42"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L762)
 
@@ -4230,7 +4634,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b2ba632e27016e7a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:265 (imath: mp_int_exptmod_bvalue)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-265) · [LMX adapter: number.lm2:748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-748)
+  <a id="reading-method-capi_b2ba632e27016e7a"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L266)
 
@@ -4248,7 +4654,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_1310bc4b8815a33e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:261 (imath: mp_int_exptmod_evalue)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-261) · [LMX adapter: number.lm2:251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-251)
+  <a id="reading-method-capi_1310bc4b8815a33e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L834)
 
@@ -4273,7 +4681,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_fea09f096e2b1d49).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:272 (imath: mp_int_exptmod_known)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-272) · [LMX adapter: number.lm2:818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-818)
+  <a id="reading-method-capi_fea09f096e2b1d49"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L894)
 
@@ -4301,7 +4711,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f23ac49ce2bca728).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Greatest common divisor](https://en.wikipedia.org/wiki/Greatest_common_divisor) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:289 (imath: mp_int_gcd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-289) · [LMX adapter: number.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
+  <a id="reading-method-capi_f23ac49ce2bca728"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L1062)
 
@@ -4327,7 +4739,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_bfef9b59978f030f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular multiplicative inverse](https://en.wikipedia.org/wiki/Modular_multiplicative_inverse) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:283 (imath: mp_int_invmod)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-283) · [LMX adapter: number.lm2:1050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1050)
+  <a id="reading-method-capi_bfef9b59978f030f"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L905)
 
@@ -4353,7 +4767,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_24fc9dc031de6058).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Least common multiple](https://en.wikipedia.org/wiki/Least_common_multiple) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:302 (imath: mp_int_lcm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-302) · [LMX adapter: number.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
+  <a id="reading-method-capi_24fc9dc031de6058"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L1088)
 
@@ -4371,7 +4787,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_9bfc475f99818b9b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:276 (imath: mp_int_redux_const)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-276) · [LMX adapter: number.lm2:1078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1078)
+  <a id="reading-method-capi_9bfc475f99818b9b"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\invmod`](../../docs/core_catalog/bindings/number.lm2#L2112)
 
@@ -4396,7 +4814,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2c63e5d25bbf9a8d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular multiplicative inverse](https://en.wikipedia.org/wiki/Modular_multiplicative_inverse) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_2c63e5d25bbf9a8d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\jacobi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_07e0ef36e514c2ef)
 
@@ -4410,7 +4830,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_07e0ef36e514c2ef).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_07e0ef36e514c2ef"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\kronecker`](../../docs/core_catalog/bindings/number.lm2#L2052)
 
@@ -4445,7 +4867,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fad1032de6d70a03).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_fad1032de6d70a03"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\lcm`](../../docs/core_catalog/bindings/number.lm2#L2120)
 
@@ -4470,7 +4894,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fb359c2124716241).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Least common multiple](https://en.wikipedia.org/wiki/Least_common_multiple) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_fb359c2124716241"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2675)
 
@@ -4498,7 +4924,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_266cc35cff4714bc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_266cc35cff4714bc"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2711)
 
@@ -4523,7 +4951,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b5f6805170af69c2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_b5f6805170af69c2"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2289)
 
@@ -4548,7 +4978,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_049ed31fad62616e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_049ed31fad62616e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L2066)
 
@@ -4579,7 +5011,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0a71bb2daac7a72).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_c0a71bb2daac7a72"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2226)
 
@@ -4610,7 +5044,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_78856e9a69c32405).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_78856e9a69c32405"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\prime_is_divisible`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3643562065c28013)
 
@@ -4624,7 +5060,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3643562065c28013).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_3643562065c28013"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L1832)
 
@@ -4649,7 +5087,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_641289b3554a64c4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_641289b3554a64c4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L2074)
 
@@ -4679,7 +5119,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_016e56216d0bc901).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_016e56216d0bc901"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2579)
 
@@ -4704,7 +5146,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_1b4d6b38da939111).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_1b4d6b38da939111"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1747)
 
@@ -4737,7 +5181,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b86a2b9115a978ef).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_b86a2b9115a978ef"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2593)
 
@@ -4753,7 +5199,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0946b56af6bba175).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_0946b56af6bba175"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\prime_random_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0363f1f66d54e477)
 
@@ -4782,7 +5230,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0363f1f66d54e477).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_0363f1f66d54e477"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2238)
 
@@ -4800,7 +5250,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_97f5ed29ae1080d9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_97f5ed29ae1080d9"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\reduce`](../../docs/core_catalog/bindings/number.lm2#L2752)
 
@@ -4830,7 +5282,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5e685ac402914bfd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_5e685ac402914bfd"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2697)
 
@@ -4855,7 +5309,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d8f07865e7540aba).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_d8f07865e7540aba"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2739)
 
@@ -4882,7 +5338,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a7c481b0834a2316).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_a7c481b0834a2316"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2264)
 
@@ -4907,7 +5365,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_6feb6fffda545ecc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_6feb6fffda545ecc"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2356)
 
@@ -4932,7 +5392,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2870094ed61a8b14).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_2870094ed61a8b14"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L2950)
 
@@ -4957,7 +5419,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f6114f046903487d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_f6114f046903487d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2956)
 
@@ -4982,7 +5446,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ddf698368aa81c27).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_ddf698368aa81c27"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2682)
 
@@ -5008,7 +5474,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cb1c0ff43043e897).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_cb1c0ff43043e897"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\sqrmod`](../../docs/core_catalog/bindings/number.lm2#L2152)
 
@@ -5026,7 +5494,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0f563d79693cd2c7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_0f563d79693cd2c7"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L2181)
 
@@ -5053,7 +5523,9 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_20dde80af74fdca1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Primality test](https://en.wikipedia.org/wiki/Primality_test) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_20dde80af74fdca1"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="example-capi_b86a2b9115a978ef"></a>
 #### LMX example · `mp_prime_rabin_miller_trials`
@@ -5120,7 +5592,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6729cd18774009a5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:69 (imath: mp_rat_reduce)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-69) · [LMX adapter: number.lm2:1346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1346)
+  <a id="reading-method-capi_6729cd18774009a5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="purpose-random"></a>
 ## Random numbers and distributions
@@ -5146,7 +5620,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3214e93c519f4119).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_3214e93c519f4119"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\rand_digit`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5b82b6295ee2ce15)
 
@@ -5160,7 +5636,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5b82b6295ee2ce15).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_5b82b6295ee2ce15"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\rand_source`](../../docs/core_catalog/bindings/number.lm2#L2866)
 
@@ -5191,7 +5669,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_12ca1caf1f2a83a0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_12ca1caf1f2a83a0"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="purpose-context"></a>
 ## Contexts, memory and diagnostics
@@ -5221,7 +5701,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_ceb94e7caef29233).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:67 (imath: MP_ALLOC)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-67) · [LMX adapter: number.lm2:792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-792)
+  <a id="reading-method-capi_ceb94e7caef29233"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L814)
 
@@ -5237,7 +5719,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_cf43fab1583f7689).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:66 (imath: MP_DIGITS)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-66) · [LMX adapter: number.lm2:808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-808)
+  <a id="reading-method-capi_cf43fab1583f7689"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\MP_USED`](../../docs/core_catalog/bindings/number.lm2#L804)
 
@@ -5253,7 +5737,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_8259ec6d432ff155).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:68 (imath: MP_USED)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-68) · [LMX adapter: number.lm2:792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-792)
+  <a id="reading-method-capi_8259ec6d432ff155"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\clear`](../../docs/core_catalog/bindings/number.lm2#L3062)
 
@@ -5278,7 +5764,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b2d0947fc601d6d9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_b2d0947fc601d6d9"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\clear_multi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b740e224d8a03aea)
 
@@ -5292,7 +5780,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b740e224d8a03aea).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_b740e224d8a03aea"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\copy`](../../docs/core_catalog/bindings/number.lm2#L2316)
 
@@ -5310,7 +5800,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f505c364daa01929).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_f505c364daa01929"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\exch`](../../docs/core_catalog/bindings/number.lm2#L3078)
 
@@ -5336,7 +5828,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_91fa7c0c1f9a25a4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_91fa7c0c1f9a25a4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\grow`](../../docs/core_catalog/bindings/number.lm2#L2483)
 
@@ -5361,7 +5855,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_07adb676375e08b3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_07adb676375e08b3"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\init`](../../docs/core_catalog/bindings/number.lm2#L3041)
 
@@ -5386,7 +5882,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cb2a6d9bbfc3fddf).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_cb2a6d9bbfc3fddf"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\init_copy`](../../docs/core_catalog/bindings/number.lm2#L2667)
 
@@ -5411,7 +5909,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_53d36f2f4c60e9fb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_53d36f2f4c60e9fb"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\init_i32`](../../docs/core_catalog/bindings/number.lm2#L2533)
 
@@ -5427,7 +5927,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_8a5a7cf8d76bf5f0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_8a5a7cf8d76bf5f0"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\init_i64`](../../docs/core_catalog/bindings/number.lm2#L2555)
 
@@ -5443,7 +5945,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_91a9cbdd4e4e1854).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_91a9cbdd4e4e1854"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\init_l`](../../docs/core_catalog/bindings/number.lm2#L2620)
 
@@ -5459,7 +5963,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_dc50ad3b4609725e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_dc50ad3b4609725e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\init_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_599af3be7720a827)
 
@@ -5471,7 +5977,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_599af3be7720a827).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_599af3be7720a827"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\init_multi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d55bf0188cd67d83)
 
@@ -5485,7 +5993,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d55bf0188cd67d83).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_d55bf0188cd67d83"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\init_set`](../../docs/core_catalog/bindings/number.lm2#L2643)
 
@@ -5503,7 +6013,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3db1938bde4a60f0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_3db1938bde4a60f0"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\init_set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_31a7332a96b2a366)
 
@@ -5515,7 +6027,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_31a7332a96b2a366).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_31a7332a96b2a366"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\init_size`](../../docs/core_catalog/bindings/number.lm2#L2490)
 
@@ -5540,7 +6054,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e5ca473c67c58de4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_e5ca473c67c58de4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\init_u32`](../../docs/core_catalog/bindings/number.lm2#L2787)
 
@@ -5556,7 +6072,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f47b19ba33c66943).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_f47b19ba33c66943"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\init_u64`](../../docs/core_catalog/bindings/number.lm2#L2810)
 
@@ -5572,7 +6090,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_63dfcf291fca99f5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_63dfcf291fca99f5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\init_ul`](../../docs/core_catalog/bindings/number.lm2#L2833)
 
@@ -5588,7 +6108,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_dfffac776edb1703).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_dfffac776edb1703"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\init_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c355d766de326d31)
 
@@ -5600,7 +6122,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c355d766de326d31).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_c355d766de326d31"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1442)
 
@@ -5618,7 +6142,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_5d2ffadd6783e2b3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:119 (imath: mp_int_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-119) · [LMX adapter: number.lm2:1435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1435)
+  <a id="reading-method-capi_5d2ffadd6783e2b3"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L1184)
 
@@ -5636,7 +6162,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_f6555e5f00705415).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:143 (imath: mp_int_clear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-143) · [LMX adapter: number.lm2:1178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178)
+  <a id="reading-method-capi_f6555e5f00705415"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L1006)
 
@@ -5654,7 +6182,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_d243b2a5a275e3e0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:151 (imath: mp_int_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-151) · [LMX adapter: number.lm2:987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
+  <a id="reading-method-capi_d243b2a5a275e3e0"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L1192)
 
@@ -5672,7 +6202,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_1c6d156e5ad62687).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:147 (imath: mp_int_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-147) · [LMX adapter: number.lm2:1178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178)
+  <a id="reading-method-capi_1c6d156e5ad62687"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L1131)
 
@@ -5690,7 +6222,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_9cd02ab70e1ad721).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:115 (imath: mp_int_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-115) · [LMX adapter: number.lm2:1124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1124)
+  <a id="reading-method-capi_9cd02ab70e1ad721"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1102)
 
@@ -5708,7 +6242,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_70ec603aec211b81).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:128 (imath: mp_int_init_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-128) · [LMX adapter: number.lm2:1092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1092)
+  <a id="reading-method-capi_70ec603aec211b81"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L27)
 
@@ -5726,7 +6262,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_59bd4bcdd34f3bda).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:124 (imath: mp_int_init_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-124) · [LMX adapter: number.lm2:17](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17)
+  <a id="reading-method-capi_59bd4bcdd34f3bda"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L329)
 
@@ -5744,7 +6282,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_5508fc498619a890).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:134 (imath: mp_int_init_uvalue)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-134) · [LMX adapter: number.lm2:320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-320)
+  <a id="reading-method-capi_5508fc498619a890"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L125)
 
@@ -5762,7 +6302,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b56e9ea04452b660).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:131 (imath: mp_int_init_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-131) · [LMX adapter: number.lm2:116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-116)
+  <a id="reading-method-capi_b56e9ea04452b660"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L1046)
 
@@ -5780,7 +6322,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_eb88df08dc4c6244).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:154 (imath: mp_int_swap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-154) · [LMX adapter: number.lm2:1038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1038)
+  <a id="reading-method-capi_eb88df08dc4c6244"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\radix_size`](../../docs/core_catalog/bindings/number.lm2#L1815)
 
@@ -5798,7 +6342,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_ec510dbc03221436).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_ec510dbc03221436"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\sbin_size`](../../docs/core_catalog/bindings/number.lm2#L2966)
 
@@ -5828,7 +6374,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_64f7b3ffed7be063).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_64f7b3ffed7be063"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\shrink`](../../docs/core_catalog/bindings/number.lm2#L3047)
 
@@ -5853,7 +6401,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_f818a2efc282cd70).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_f818a2efc282cd70"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\ubin_size`](../../docs/core_catalog/bindings/number.lm2#L2972)
 
@@ -5871,7 +6421,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_626bb659695a1e30).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_626bb659695a1e30"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\unsigned_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_191d70292c07264e)
 
@@ -5883,7 +6435,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_191d70292c07264e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Repository: libtommath](https://github.com/libtom/libtommath)
+  <a id="reading-method-capi_191d70292c07264e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="family-rational-4"></a>
 ### Rational numbers
@@ -5909,7 +6463,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_6f86228b28f84d07).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:63 (imath: mp_rat_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-63) · [LMX adapter: number.lm2:1445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1445)
+  <a id="reading-method-capi_6f86228b28f84d07"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L1387)
 
@@ -5927,7 +6483,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_30bff19178cfebf1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:99 (imath: mp_rat_clear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-99) · [LMX adapter: number.lm2:1382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382)
+  <a id="reading-method-capi_30bff19178cfebf1"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L1290)
 
@@ -5945,7 +6503,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_7a4fc3b0b31d2e1c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:123 (imath: mp_rat_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-123) · [LMX adapter: number.lm2:1275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275)
+  <a id="reading-method-capi_7a4fc3b0b31d2e1c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L1394)
 
@@ -5963,7 +6523,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_3b6f7a46509d55ae).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:103 (imath: mp_rat_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-103) · [LMX adapter: number.lm2:1382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382)
+  <a id="reading-method-capi_3b6f7a46509d55ae"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L1352)
 
@@ -5981,7 +6543,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_207f48dc405c5b5b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:59 (imath: mp_rat_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-59) · [LMX adapter: number.lm2:1346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1346)
+  <a id="reading-method-capi_207f48dc405c5b5b"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1316)
 
@@ -5999,7 +6563,9 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_b8a62edcae53a666).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:80 (imath: mp_rat_init_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-80) · [LMX adapter: number.lm2:1308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1308)
+  <a id="reading-method-capi_b8a62edcae53a666"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\bigint\mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L615)
 
@@ -6042,6 +6608,8 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_imath.md#method-capi_99022c396b0b89b3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:76 (imath: mp_rat_init_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-76) · [LMX adapter: number.lm2:605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-605)
+  <a id="reading-method-capi_99022c396b0b89b3"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

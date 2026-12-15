@@ -78,7 +78,7 @@ document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
 
 Источник: [mat.c:2163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2163) · [matio.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-342) · [Адаптер LMX: document.lm2:68659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68659) · [matio.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-343) · [Адаптер LMX: document.lm2:68659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68659)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1bb3065c6ee5943c"></a>
@@ -121,7 +121,7 @@ document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs 
 
 Источник: [mat.c:2211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2211) · [matio.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-344) · [Адаптер LMX: document.lm2:68690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68690)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8495062b4e612b53"></a>
@@ -163,7 +163,7 @@ document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
 
 Источник: [mat.c:2253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2253) · [matio.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-346) · [Адаптер LMX: document.lm2:68674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68674)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_08e99f1257bce819"></a>
@@ -205,7 +205,7 @@ document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
 
 Источник: [mat.c:2295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2295) · [matio.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-347) · [Адаптер LMX: document.lm2:68707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68707)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_970060d7a2afaa63"></a>
@@ -244,7 +244,7 @@ document\matrix\matio\Mat_Close(input_mat)
 
 Источник: [mat.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-919) · [matio.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-276) · [Адаптер LMX: document.lm2:69263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69263)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_892d5a89fbe4c2b6"></a>
@@ -288,7 +288,7 @@ document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_v
 
 Источник: [mat.c:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-667) · [matio.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-273) · [Адаптер LMX: document.lm2:68561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68561) · [matio.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-275) · [Адаптер LMX: document.lm2:68561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68561)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_764572380f522dcf"></a>
@@ -317,7 +317,7 @@ EXTERN void Mat_Critical ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 Источник: [matio.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-257) · [Описание LMX: knowledge_extra_matio.lmx:52](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=ru#line-52) · [io.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-377)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_92577a2fdaafba24"></a>
@@ -347,7 +347,7 @@ EXTERN int Mat_DebugMessage ( int level , const char * format , ... ) MATIO_FORM
 
 Источник: [matio.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-266) · [Описание LMX: knowledge_extra_matio.lmx:53](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=ru#line-53) · [io.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-329) · [io.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-328)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_726c9349a840d28c"></a>
@@ -376,7 +376,7 @@ EXTERN MATIO_NORETURN void Mat_Error ( const char * format , ... ) MATIO_NORETUR
 
 Источник: [matio.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-258) · [Описание LMX: knowledge_extra_matio.lmx:54](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=ru#line-54) · [io.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-394)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7aace6b0c4141e69"></a>
@@ -416,7 +416,7 @@ document\matrix\matio\Mat_GetDir(input_mat input_n)
 
 Источник: [mat.c:1037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1037) · [matio.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-282) · [Адаптер LMX: document.lm2:69066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69066)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_628668d4fc2e7f43"></a>
@@ -455,7 +455,7 @@ document\matrix\matio\Mat_GetFileAccessMode(input_mat)
 
 Источник: [mat.c:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-973) · [matio.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-278) · [Адаптер LMX: document.lm2:69164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69164)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c40510c58bb2f1c4"></a>
@@ -494,7 +494,7 @@ document\matrix\matio\Mat_GetFilename(input_mat)
 
 Источник: [mat.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-989) · [matio.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-279) · [Адаптер LMX: document.lm2:69186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69186)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5e27162d17a3dbe7"></a>
@@ -533,7 +533,7 @@ document\matrix\matio\Mat_GetHeader(input_mat)
 
 Источник: [mat.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1005) · [matio.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-280) · [Адаптер LMX: document.lm2:69186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69186)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_6e2028f0726b0831"></a>
@@ -576,7 +576,7 @@ document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_releas
 
 Источник: [mat.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-649) · [matio.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-251) · [Адаптер LMX: document.lm2:69250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69250) · [matio.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-252) · [Адаптер LMX: document.lm2:69250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69250)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_dac68f6e93d5db8a"></a>
@@ -615,7 +615,7 @@ document\matrix\matio\Mat_GetVersion(input_mat)
 
 Источник: [mat.c:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1021) · [matio.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-281) · [Адаптер LMX: document.lm2:69175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69175)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_14a09d69a1866858"></a>
@@ -661,7 +661,7 @@ document\matrix\matio\Mat_Help(input_helpstr)
 
 Источник: [io.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-408) · [matio.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-260) · [Адаптер LMX: document.lm2:68491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68491)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_145845907154d34d"></a>
@@ -691,7 +691,7 @@ document\matrix\matio\Mat_LogClose()
 
 Источник: [io.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-428) · [matio.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:69144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69144)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d8c13f6aae912530"></a>
@@ -723,7 +723,7 @@ document\matrix\matio\Mat_LogInit(input_prog_name)
 
 Источник: [io.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-443) · [matio.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-261) · [Адаптер LMX: document.lm2:68479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68479)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ccef6c225b427574"></a>
@@ -756,7 +756,7 @@ document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
 
 Источник: [io.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-463) · [matio.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-263) · [Адаптер LMX: document.lm2:68547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68547)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_34106572540ce0cb"></a>
@@ -785,7 +785,7 @@ EXTERN int Mat_Message ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 Источник: [matio.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-265) · [Описание LMX: knowledge_extra_matio.lmx:65](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=ru#line-65) · [io.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-304)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a87a9710926dc74f"></a>
@@ -825,7 +825,7 @@ document\matrix\matio\Mat_Open(input_matname input_mode)
 
 Источник: [mat.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-709) · [matio.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-277) · [Адаптер LMX: document.lm2:68606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68606)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e4a0fd5db1f648b0"></a>
@@ -864,7 +864,7 @@ document\matrix\matio\Mat_Rewind(input_mat)
 
 Источник: [mat.c:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1120) · [matio.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:69263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69263)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_455163f1ae540e99"></a>
@@ -903,7 +903,7 @@ document\matrix\matio\Mat_SetDebug(input_d)
 
 Источник: [io.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-285) · [matio.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-256) · [Адаптер LMX: document.lm2:68525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68525)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a48212b0db5c35bb"></a>
@@ -945,7 +945,7 @@ document\matrix\matio\Mat_SetVerbose(input_verb input_s)
 
 Источник: [io.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-268) · [matio.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-254) · [Адаптер LMX: document.lm2:68535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68535) · [matio.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-255) · [Адаптер LMX: document.lm2:68535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68535)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_3ded817195ca9354"></a>
@@ -992,7 +992,7 @@ ReadMatSizeOf:
 
 Источник: [io.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-500) · [matio.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-269) · [Адаптер LMX: document.lm2:68502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68502)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_27196d4aa267f7d1"></a>
@@ -1031,7 +1031,7 @@ document\matrix\matio\Mat_SizeOfClass(input_class_type)
 
 Источник: [mat.c:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1148) · [matio.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-270) · [Адаптер LMX: document.lm2:68514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68514)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_62bdea1956fd1b3b"></a>
@@ -1073,7 +1073,7 @@ document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
 
 Источник: [matvar_struct.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-119) · [matio.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-304) · [Адаптер LMX: document.lm2:69080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69080)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_23f1404b2baccebe"></a>
@@ -1110,7 +1110,7 @@ document\matrix\matio\Mat_VarCalloc()
 
 Источник: [mat.c:1196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1196) · [matio.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-285) · [Адаптер LMX: document.lm2:69153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69153) · [matio.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-286) · [Адаптер LMX: document.lm2:69153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69153)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_0bc89ff60791ba18"></a>
@@ -1189,7 +1189,7 @@ matvar_t * .
 
 Источник: [mat.c:1251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1251) · [matio.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-287) · [Адаптер LMX: document.lm2:68577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68577)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c3526c350f5e7f2a"></a>
@@ -1225,7 +1225,7 @@ document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input
 
 Источник: [matvar_struct.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-80) · [matio.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-290) · [Адаптер LMX: document.lm2:68639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68639)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_73592af256724ed5"></a>
@@ -1260,7 +1260,7 @@ document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims inpu
 
 Источник: [matvar_struct.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-97) · [matio.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-293) · [Адаптер LMX: document.lm2:68621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68621)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_237f5b0c5033445d"></a>
@@ -1293,7 +1293,7 @@ document\matrix\matio\Mat_VarDelete(input_mat input_name)
 
 Источник: [mat.c:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1589) · [matio.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-295) · [Адаптер LMX: document.lm2:68915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68915)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7208cb418400d258"></a>
@@ -1333,7 +1333,7 @@ document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
 
 Источник: [mat.c:1736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1736) · [matio.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-296) · [Адаптер LMX: document.lm2:68807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68807)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d28005bff9ff7151"></a>
@@ -1372,7 +1372,7 @@ document\matrix\matio\Mat_VarFree(input_matvar)
 
 Источник: [mat.c:1976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1976) · [matio.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-297) · [Адаптер LMX: document.lm2:69300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69300)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_791506cf277c7a8a"></a>
@@ -1413,7 +1413,7 @@ document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
 
 Источник: [matvar_cell.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-13) · [matio.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-298) · [Адаптер LMX: document.lm2:68823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68823)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_239ec5a73ac5ce57"></a>
@@ -1458,7 +1458,7 @@ document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride inpu
 
 Источник: [matvar_cell.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-42) · [matio.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:68773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68773)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_cd8ffccbfb291340"></a>
@@ -1502,7 +1502,7 @@ document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_strid
 
 Источник: [matvar_cell.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-132) · [matio.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-301) · [Адаптер LMX: document.lm2:68849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68849)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_04da0cb78b52aa8b"></a>
@@ -1534,7 +1534,7 @@ document\matrix\matio\Mat_VarGetClassName(input_matvar)
 
 Источник: [mat.c:2642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2642) · [matio.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-317) · [Адаптер LMX: document.lm2:69238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69238)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9c415487db8ccc25"></a>
@@ -1573,7 +1573,7 @@ document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
 
 Источник: [matvar_struct.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-184) · [matio.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-303) · [Адаптер LMX: document.lm2:69216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69216)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_566426dd470ad09a"></a>
@@ -1620,7 +1620,7 @@ ReadMatVarGetSize:
 
 Источник: [mat.c:2339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2339) · [matio.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-302) · [Адаптер LMX: document.lm2:69205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69205)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7a91f8e86d57b5b4"></a>
@@ -1662,7 +1662,7 @@ document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index inp
 
 Источник: [matvar_struct.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-311) · [matio.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-310) · [Адаптер LMX: document.lm2:68882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68882)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1d71c3566bddee65"></a>
@@ -1703,7 +1703,7 @@ document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_inde
 
 Источник: [matvar_struct.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-225) · [matio.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-306) · [Адаптер LMX: document.lm2:68900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68900)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f2d2e7cebbf0bc28"></a>
@@ -1744,7 +1744,7 @@ document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name 
 
 Источник: [matvar_struct.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-265) · [matio.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-308) · [Адаптер LMX: document.lm2:68757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68757)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_3f3a7e3d35995321"></a>
@@ -1783,7 +1783,7 @@ document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
 
 Источник: [matvar_struct.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-205) · [matio.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-305) · [Адаптер LMX: document.lm2:69227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69227)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_33d85b3493421b06"></a>
@@ -1828,7 +1828,7 @@ document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride in
 
 Источник: [matvar_struct.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-352) · [matio.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-312) · [Адаптер LMX: document.lm2:68789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68789)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_177def12c9bebcc3"></a>
@@ -1872,7 +1872,7 @@ document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_str
 
 Источник: [matvar_struct.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-482) · [matio.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-314) · [Адаптер LMX: document.lm2:68865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68865)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e2d36f969794f612"></a>
@@ -1912,7 +1912,7 @@ document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
 
 Источник: [mat.c:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2473) · [matio.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-316) · [Адаптер LMX: document.lm2:68836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68836)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_bf36a80a4343004e"></a>
@@ -1952,7 +1952,7 @@ document\matrix\matio\Mat_VarRead(input_mat input_name)
 
 Источник: [mat.c:2931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2931) · [matio.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-318) · [Адаптер LMX: document.lm2:68928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68928)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_31f6e2ce10ae92fc"></a>
@@ -1996,7 +1996,7 @@ document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_st
 
 Источник: [mat.c:2661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2661) · [matio.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-319) · [Адаптер LMX: document.lm2:69026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69026)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f90828da1c2361cb"></a>
@@ -2036,7 +2036,7 @@ document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
 
 Источник: [mat.c:2718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2718) · [matio.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-321) · [Адаптер LMX: document.lm2:68976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68976)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9873043966bb4106"></a>
@@ -2080,7 +2080,7 @@ document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data in
 
 Источник: [mat.c:2739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2739) · [matio.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-322) · [Адаптер LMX: document.lm2:69046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69046)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b00ed6a7aa741087"></a>
@@ -2120,7 +2120,7 @@ document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
 
 Источник: [mat.c:2863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2863) · [matio.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-324) · [Адаптер LMX: document.lm2:68928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68928)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_220bffe162dc5319"></a>
@@ -2159,7 +2159,7 @@ document\matrix\matio\Mat_VarReadNext(input_mat)
 
 Источник: [mat.c:2980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2980) · [matio.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-325) · [Адаптер LMX: document.lm2:69281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69281)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a07a016d3b1b45d7"></a>
@@ -2198,7 +2198,7 @@ document\matrix\matio\Mat_VarReadNextInfo(input_mat)
 
 Источник: [mat.c:2795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2795) · [matio.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-327) · [Адаптер LMX: document.lm2:69281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69281)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ffb737e24610a0ad"></a>
@@ -2241,7 +2241,7 @@ document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_us
 
 Источник: [mat.c:2811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2811) · [matio.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-328) · [Адаптер LMX: document.lm2:68950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68950)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_66feeedd1079788b"></a>
@@ -2283,7 +2283,7 @@ document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_d
 
 Источник: [mat.c:2994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2994) · [matio.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-326) · [Адаптер LMX: document.lm2:68950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68950)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_0af762344c187dc4"></a>
@@ -2324,7 +2324,7 @@ document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
 
 Источник: [matvar_cell.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-170) · [matio.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-330) · [Адаптер LMX: document.lm2:69112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69112)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_2316a516b93fd30b"></a>
@@ -2366,7 +2366,7 @@ document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_inde
 
 Источник: [matvar_struct.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-556) · [matio.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-331) · [Адаптер LMX: document.lm2:69128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69128)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_910c71733fbca6f6"></a>
@@ -2408,7 +2408,7 @@ document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name 
 
 Источник: [matvar_struct.c:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-597) · [matio.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-333) · [Адаптер LMX: document.lm2:69094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69094)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a687c0f2eaeb2bc7"></a>
@@ -2450,7 +2450,7 @@ document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
 
 Источник: [mat.c:3088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3088) · [matio.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-335) · [Адаптер LMX: document.lm2:68990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68990)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 <a id="scenario-more_data_matio_matrix"></a>
 **Сохранить матрицу в MAT-файл**
@@ -2529,7 +2529,7 @@ document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress i
 
 Источник: [mat.c:3183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3183) · [matio.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-336) · [Адаптер LMX: document.lm2:69007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69007)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_dc8135c294f75046"></a>
@@ -2576,7 +2576,7 @@ document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_s
 
 Источник: [mat.c:3062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3062) · [matio.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-339) · [Адаптер LMX: document.lm2:68737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68737)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8fe1b55b76e3e58b"></a>
@@ -2620,7 +2620,7 @@ document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
 
 Источник: [mat.c:3041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3041) · [matio.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-338) · [Адаптер LMX: document.lm2:68723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68723)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_48e5e6df4d812756"></a>
@@ -2650,7 +2650,7 @@ EXTERN int Mat_VerbMessage ( int level , const char * format , ... ) MATIO_FORMA
 
 Источник: [matio.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-267) · [Описание LMX: knowledge_extra_matio.lmx:109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=ru#line-109) · [io.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-354) · [io.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-353)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_73704d8df1bc3a3e"></a>
@@ -2679,4 +2679,4 @@ EXTERN void Mat_Warning ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 Источник: [matio.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=ru#line-268) · [Описание LMX: knowledge_extra_matio.lmx:110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=ru#line-110) · [io.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-487)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)

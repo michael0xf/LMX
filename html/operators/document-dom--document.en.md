@@ -38,7 +38,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ddc4f6b345b30f69).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_ddc4f6b345b30f69"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_create_attribute_ns`](../../docs/core_catalog/bindings/document.lm2#L34046)
 
@@ -54,7 +56,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a2028d0e47ba53fb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_a2028d0e47ba53fb"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_create_cdata_section`](../../docs/core_catalog/bindings/document.lm2#L34113)
 
@@ -70,7 +74,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8bd5fdfe3b73597a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_8bd5fdfe3b73597a"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_create_comment`](../../docs/core_catalog/bindings/document.lm2#L34128)
 
@@ -86,7 +92,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_98fc7a2ee51d86b5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_98fc7a2ee51d86b5"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_create_document_fragment`](../../docs/core_catalog/bindings/document.lm2#L34301)
 
@@ -114,7 +122,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9b60990a77d2353f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_9b60990a77d2353f"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_create_element`](../../docs/core_catalog/bindings/document.lm2#L34160)
 
@@ -130,7 +140,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1851bbb85c0840cf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_1851bbb85c0840cf"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_create_element_ns`](../../docs/core_catalog/bindings/document.lm2#L34064)
 
@@ -146,7 +158,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f247e4be0e7e1059).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_f247e4be0e7e1059"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_create_entity_reference`](../../docs/core_catalog/bindings/document.lm2#L34176)
 
@@ -162,7 +176,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4263f8b82ae56667).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_4263f8b82ae56667"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_create_processing_instruction`](../../docs/core_catalog/bindings/document.lm2#L34029)
 
@@ -178,7 +194,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2d6e868d2ac76a12).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_2d6e868d2ac76a12"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_create_text_node`](../../docs/core_catalog/bindings/document.lm2#L34207)
 
@@ -194,7 +212,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_71d1970be4014ea5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_71d1970be4014ea5"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 ### Lookup, import and ownership
 
@@ -218,7 +238,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f653a5e9efb81b41).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_f653a5e9efb81b41"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_get_element_by_id`](../../docs/core_catalog/bindings/document.lm2#L34144)
 
@@ -234,7 +256,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c598ba829fec7a78).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_c598ba829fec7a78"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_get_elements_by_tag_name`](../../docs/core_catalog/bindings/document.lm2#L34192)
 
@@ -250,7 +274,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3678ac13be0273d7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_3678ac13be0273d7"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_get_elements_by_tag_name_ns`](../../docs/core_catalog/bindings/document.lm2#L34082)
 
@@ -266,7 +292,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1b33e7599c79e20e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_1b33e7599c79e20e"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_import_node`](../../docs/core_catalog/bindings/document.lm2#L34347)
 
@@ -282,7 +310,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7204e295937a1fcf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_7204e295937a1fcf"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_normalize`](../../docs/core_catalog/bindings/document.lm2#L35963)
 
@@ -310,7 +340,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ebbf5e7047cfd6d0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_ebbf5e7047cfd6d0"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_rename_node`](../../docs/core_catalog/bindings/document.lm2#L34368)
 
@@ -326,7 +358,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b157ca2889c79eee).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_b157ca2889c79eee"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 ### Document metadata and properties
 
@@ -350,7 +384,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0fada98327dd9abe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_0fada98327dd9abe"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_get_document_element`](../../docs/core_catalog/bindings/document.lm2#L34328)
 
@@ -366,7 +402,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1bf897f0e0832027).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_1bf897f0e0832027"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_get_dom_config`](../../docs/core_catalog/bindings/document.lm2#L34287)
 
@@ -382,7 +420,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c9ee7995830edae0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_c9ee7995830edae0"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_get_implementation`](../../docs/core_catalog/bindings/document.lm2#L34240)
 
@@ -398,7 +438,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cae7e7e37a15303e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_cae7e7e37a15303e"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_get_quirks_mode`](../../docs/core_catalog/bindings/document.lm2#L26787)
 
@@ -414,7 +456,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a1ebfcbe4a5ad8a3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_a1ebfcbe4a5ad8a3"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_get_strict_error_checking`](../../docs/core_catalog/bindings/document.lm2#L34220)
 
@@ -430,7 +474,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6efa0295ddc79b0e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_6efa0295ddc79b0e"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_get_uri`](../../docs/core_catalog/bindings/document.lm2#L34260)
 
@@ -446,7 +492,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_255d1a837001c499).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_255d1a837001c499"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_get_xml_encoding`](../../docs/core_catalog/bindings/document.lm2#L34267)
 
@@ -462,7 +510,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b67da83fdb406b51).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_b67da83fdb406b51"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_get_xml_standalone`](../../docs/core_catalog/bindings/document.lm2#L34227)
 
@@ -478,7 +528,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b8400e25db2c1d57).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_b8400e25db2c1d57"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_get_xml_version`](../../docs/core_catalog/bindings/document.lm2#L34274)
 
@@ -506,7 +558,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_67077679e279ca23).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_67077679e279ca23"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_set_quirks_mode`](../../docs/core_catalog/bindings/document.lm2#L26774)
 
@@ -522,7 +576,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d9925e1343040494).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_d9925e1343040494"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_set_strict_error_checking`](../../docs/core_catalog/bindings/document.lm2#L33987)
 
@@ -538,7 +594,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e118e5a4d721a82e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_e118e5a4d721a82e"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_set_uri`](../../docs/core_catalog/bindings/document.lm2#L34000)
 
@@ -554,7 +612,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d4ea939e7bf0e3f1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_d4ea939e7bf0e3f1"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_set_xml_standalone`](../../docs/core_catalog/bindings/document.lm2#L33975)
 
@@ -570,7 +630,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a3d47652c366015f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_a3d47652c366015f"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_set_xml_version`](../../docs/core_catalog/bindings/document.lm2#L34012)
 
@@ -586,7 +648,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2a7ceae207b74be8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_2a7ceae207b74be8"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_type_get_entities`](../../docs/core_catalog/bindings/document.lm2#L34432)
 
@@ -602,7 +666,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2cc7b6e4246aa76e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_2cc7b6e4246aa76e"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_type_get_internal_subset`](../../docs/core_catalog/bindings/document.lm2#L34398)
 
@@ -618,7 +684,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ed9678d10db7a547).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_ed9678d10db7a547"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_type_get_name`](../../docs/core_catalog/bindings/document.lm2#L34405)
 
@@ -634,7 +702,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e3dc42a6f6df72fa).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_e3dc42a6f6df72fa"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_type_get_notations`](../../docs/core_catalog/bindings/document.lm2#L34439)
 
@@ -650,7 +720,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a73cc3ddfe24f92d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_a73cc3ddfe24f92d"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_type_get_public_id`](../../docs/core_catalog/bindings/document.lm2#L34412)
 
@@ -666,7 +738,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5833d6487a7f1125).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_5833d6487a7f1125"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_document_type_get_system_id`](../../docs/core_catalog/bindings/document.lm2#L34419)
 
@@ -682,7 +756,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ee51f25d9647870c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_ee51f25d9647870c"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_close`](../../docs/core_catalog/bindings/document.lm2#L35708)
 
@@ -698,7 +774,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2d6042ca4a9a953a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_2d6042ca4a9a953a"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_get_body`](../../docs/core_catalog/bindings/document.lm2#L28362)
 
@@ -714,7 +792,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_56d95ac8aa64b198).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_56d95ac8aa64b198"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_get_cookie`](../../docs/core_catalog/bindings/document.lm2#L28270)
 
@@ -730,7 +810,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b34e55e1ee395d36).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_b34e55e1ee395d36"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_get_domain`](../../docs/core_catalog/bindings/document.lm2#L28281)
 
@@ -746,7 +828,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a71fc049f61d4f06).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_a71fc049f61d4f06"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_get_elements_by_name`](../../docs/core_catalog/bindings/document.lm2#L28258)
 
@@ -762,7 +846,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1a0b65d6f670348a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_1a0b65d6f670348a"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_get_links`](../../docs/core_catalog/bindings/document.lm2#L28350)
 
@@ -778,7 +864,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c7f1e860cde6bd7b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_c7f1e860cde6bd7b"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_get_referrer`](../../docs/core_catalog/bindings/document.lm2#L28292)
 
@@ -794,7 +882,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c31774732d48d57b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_c31774732d48d57b"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_get_title`](../../docs/core_catalog/bindings/document.lm2#L28303)
 
@@ -810,7 +900,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2266bd3d818feb4f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_2266bd3d818feb4f"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_get_url`](../../docs/core_catalog/bindings/document.lm2#L28314)
 
@@ -826,7 +918,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_40974c8e2e7ba94e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_40974c8e2e7ba94e"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_open`](../../docs/core_catalog/bindings/document.lm2#L35713)
 
@@ -842,7 +936,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_79a280436ef449d3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_79a280436ef449d3"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_set_body`](../../docs/core_catalog/bindings/document.lm2#L28374)
 
@@ -858,7 +954,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_745ecf98400d488e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_745ecf98400d488e"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_set_cookie`](../../docs/core_catalog/bindings/document.lm2#L28216)
 
@@ -874,7 +972,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cd5438b90f324930).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_cd5438b90f324930"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_set_title`](../../docs/core_catalog/bindings/document.lm2#L28244)
 
@@ -890,7 +990,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d593904c4ce769ef).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_d593904c4ce769ef"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_write`](../../docs/core_catalog/bindings/document.lm2#L28227)
 
@@ -906,7 +1008,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_83eaad055c43b203).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_83eaad055c43b203"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_document_writeln`](../../docs/core_catalog/bindings/document.lm2#L28233)
 
@@ -922,7 +1026,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8d22767131226816).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_8d22767131226816"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 ### Page structure elements
 
@@ -946,7 +1052,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_19dd6a0c35ae7ec1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_19dd6a0c35ae7ec1"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_base_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27654)
 
@@ -962,7 +1070,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1408a9bad95dd18c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_1408a9bad95dd18c"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_base_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L27620)
 
@@ -978,7 +1088,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4a409fd6f1294959).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_4a409fd6f1294959"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_base_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27631)
 
@@ -994,7 +1106,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_53d5854f8f5e6929).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_53d5854f8f5e6929"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_body_element_get_a_link`](../../docs/core_catalog/bindings/document.lm2#L27809)
 
@@ -1010,7 +1124,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7e1039fad3743f41).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_7e1039fad3743f41"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_body_element_get_background`](../../docs/core_catalog/bindings/document.lm2#L27820)
 
@@ -1026,7 +1142,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bba7c04a10b3d898).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_bba7c04a10b3d898"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_body_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L27831)
 
@@ -1042,7 +1160,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_94aed3daebf1b13f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_94aed3daebf1b13f"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_body_element_get_link`](../../docs/core_catalog/bindings/document.lm2#L27842)
 
@@ -1058,7 +1178,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_72fd89a7a796a468).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_72fd89a7a796a468"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_body_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L27853)
 
@@ -1074,7 +1196,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b78e80036c8c3c9a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_b78e80036c8c3c9a"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_body_element_get_v_link`](../../docs/core_catalog/bindings/document.lm2#L27864)
 
@@ -1090,7 +1214,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_457ba65d8a110718).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_457ba65d8a110718"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_body_element_set_a_link`](../../docs/core_catalog/bindings/document.lm2#L27742)
 
@@ -1106,7 +1232,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8e32b466b0a75950).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_8e32b466b0a75950"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_body_element_set_background`](../../docs/core_catalog/bindings/document.lm2#L27753)
 
@@ -1122,7 +1250,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f2f0ae64158fb7d9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_f2f0ae64158fb7d9"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_body_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L27764)
 
@@ -1138,7 +1268,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_46dffe23a80333bc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_46dffe23a80333bc"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_body_element_set_link`](../../docs/core_catalog/bindings/document.lm2#L27775)
 
@@ -1154,7 +1286,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2258a054e7af04dd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_2258a054e7af04dd"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_body_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L27786)
 
@@ -1170,7 +1304,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_edf560074a2de5c1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_edf560074a2de5c1"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_body_element_set_v_link`](../../docs/core_catalog/bindings/document.lm2#L27797)
 
@@ -1186,7 +1322,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7581ab1f1024b9db).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_7581ab1f1024b9db"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_element_get_class_name`](../../docs/core_catalog/bindings/document.lm2#L34862)
 
@@ -1202,7 +1340,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5d7b89e1938a1080).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_5d7b89e1938a1080"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_element_get_dir`](../../docs/core_catalog/bindings/document.lm2#L34874)
 
@@ -1218,7 +1358,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5f8ab384c83a01a9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_5f8ab384c83a01a9"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_element_get_id`](../../docs/core_catalog/bindings/document.lm2#L34886)
 
@@ -1234,7 +1376,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_efc529c4d165a2d3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_efc529c4d165a2d3"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_element_get_lang`](../../docs/core_catalog/bindings/document.lm2#L34898)
 
@@ -1250,7 +1394,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cea6d9c57a485848).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_cea6d9c57a485848"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_element_get_tag_type`](../../docs/core_catalog/bindings/document.lm2#L26658)
 
@@ -1266,7 +1412,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_838ea88fa33e7c3f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_838ea88fa33e7c3f"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_element_get_title`](../../docs/core_catalog/bindings/document.lm2#L34910)
 
@@ -1282,7 +1430,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b0b3157715cea927).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_b0b3157715cea927"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_element_set_class_name`](../../docs/core_catalog/bindings/document.lm2#L34801)
 
@@ -1298,7 +1448,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8c84e56bda071e8f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_8c84e56bda071e8f"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_element_set_dir`](../../docs/core_catalog/bindings/document.lm2#L34813)
 
@@ -1314,7 +1466,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_faa5bbbf4169e4b6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_faa5bbbf4169e4b6"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_element_set_id`](../../docs/core_catalog/bindings/document.lm2#L34825)
 
@@ -1330,7 +1484,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c511003290f86e7d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_c511003290f86e7d"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_element_set_lang`](../../docs/core_catalog/bindings/document.lm2#L34837)
 
@@ -1346,7 +1502,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b8988dd36e8f1fde).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_b8988dd36e8f1fde"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_element_set_title`](../../docs/core_catalog/bindings/document.lm2#L34849)
 
@@ -1362,7 +1520,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2a359cd288f3e06b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_2a359cd288f3e06b"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_head_element_get_profile`](../../docs/core_catalog/bindings/document.lm2#L34934)
 
@@ -1378,7 +1538,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4c6774ccef3fffde).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_4c6774ccef3fffde"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_head_element_set_profile`](../../docs/core_catalog/bindings/document.lm2#L34922)
 
@@ -1394,7 +1556,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_85027bce02526144).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_85027bce02526144"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_html_element_get_version`](../../docs/core_catalog/bindings/document.lm2#L34958)
 
@@ -1422,7 +1586,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7b6dee0ec45cb7dc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_7b6dee0ec45cb7dc"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_html_element_set_version`](../../docs/core_catalog/bindings/document.lm2#L34946)
 
@@ -1438,7 +1604,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e2c650457db8d7ed).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_e2c650457db8d7ed"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_meta_element_get_content`](../../docs/core_catalog/bindings/document.lm2#L30413)
 
@@ -1454,7 +1622,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5af734f40497c23d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_5af734f40497c23d"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_meta_element_get_http_equiv`](../../docs/core_catalog/bindings/document.lm2#L30424)
 
@@ -1470,7 +1640,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_004bc4421db0f779).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_004bc4421db0f779"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_meta_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30435)
 
@@ -1486,7 +1658,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7cbdca6dab67646a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_7cbdca6dab67646a"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_meta_element_get_scheme`](../../docs/core_catalog/bindings/document.lm2#L30446)
 
@@ -1502,7 +1676,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_eb3171381a113d44).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_eb3171381a113d44"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_meta_element_set_content`](../../docs/core_catalog/bindings/document.lm2#L30368)
 
@@ -1518,7 +1694,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c119d16d02f9cb56).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_c119d16d02f9cb56"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_meta_element_set_http_equiv`](../../docs/core_catalog/bindings/document.lm2#L30379)
 
@@ -1534,7 +1712,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_64cab9d07cabad98).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_64cab9d07cabad98"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_meta_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30390)
 
@@ -1550,7 +1730,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_25f46a2611f526b8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_25f46a2611f526b8"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_meta_element_set_scheme`](../../docs/core_catalog/bindings/document.lm2#L30401)
 
@@ -1566,7 +1748,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6f8d1c4c5877f752).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_6f8d1c4c5877f752"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_get_async`](../../docs/core_catalog/bindings/document.lm2#L31561)
 
@@ -1586,7 +1770,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_14d70a3053cc4998).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_14d70a3053cc4998"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L31586)
 
@@ -1602,7 +1788,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_140eb60c24f406d1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_140eb60c24f406d1"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_get_defer`](../../docs/core_catalog/bindings/document.lm2#L31574)
 
@@ -1622,7 +1810,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d91acd652e37defc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_d91acd652e37defc"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_get_flags`](../../docs/core_catalog/bindings/document.lm2#L31478)
 
@@ -1642,7 +1832,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0bebd2df0553fb1a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_0bebd2df0553fb1a"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L31630)
 
@@ -1658,7 +1850,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2efbf7ca99e61e2e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_2efbf7ca99e61e2e"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L31597)
 
@@ -1674,7 +1868,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c1a785346584cae6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_c1a785346584cae6"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L31643)
 
@@ -1694,7 +1890,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a18aef44e8a5188b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_a18aef44e8a5188b"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31608)
 
@@ -1710,7 +1908,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_35b32f9fbc35b974).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_35b32f9fbc35b974"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_set_async`](../../docs/core_catalog/bindings/document.lm2#L31451)
 
@@ -1730,7 +1930,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9d7db2515ec738fa).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_9d7db2515ec738fa"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L31490)
 
@@ -1746,7 +1948,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_31d803238e17a5d8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_31d803238e17a5d8"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_set_defer`](../../docs/core_catalog/bindings/document.lm2#L31464)
 
@@ -1766,7 +1970,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_12478cd0f63b29a0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_12478cd0f63b29a0"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_set_flags`](../../docs/core_catalog/bindings/document.lm2#L31437)
 
@@ -1786,7 +1992,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_13bcd835af4136e3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_13bcd835af4136e3"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L31534)
 
@@ -1802,7 +2010,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d8ec4c56e86144ff).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_d8ec4c56e86144ff"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L31512)
 
@@ -1818,7 +2028,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e9d73bd2799da372).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_e9d73bd2799da372"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L31547)
 
@@ -1838,7 +2050,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ed7a68525e8bfe1b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_ed7a68525e8bfe1b"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_script_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31523)
 
@@ -1854,7 +2068,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8035f33ac346d87f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_8035f33ac346d87f"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_style_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31972)
 
@@ -1874,7 +2090,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a953227ae1c3ade5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_a953227ae1c3ade5"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_style_element_get_media`](../../docs/core_catalog/bindings/document.lm2#L31984)
 
@@ -1890,7 +2108,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ee8e0c707531e0a7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_ee8e0c707531e0a7"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_style_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31995)
 
@@ -1906,7 +2126,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6dbfc8a4ece276c1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_6dbfc8a4ece276c1"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_style_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31935)
 
@@ -1926,7 +2148,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a126254fad832068).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_a126254fad832068"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_style_element_set_media`](../../docs/core_catalog/bindings/document.lm2#L31947)
 
@@ -1942,7 +2166,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_83a5eb617cd907ac).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_83a5eb617cd907ac"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_style_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31958)
 
@@ -1958,7 +2184,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_89ed5f2db4086f3c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_89ed5f2db4086f3c"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_title_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L33458)
 
@@ -1978,7 +2206,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_69e11e43ba218a39).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_69e11e43ba218a39"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_html_title_element_set_text`](../../docs/core_catalog/bindings/document.lm2#L33444)
 
@@ -1998,7 +2228,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7bc11c7bdbc4f44a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_7bc11c7bdbc4f44a"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_implementation_create_document`](../../docs/core_catalog/bindings/document.lm2#L35573)
 
@@ -2038,7 +2270,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f40c68b8b1831ab1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_f40c68b8b1831ab1"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_implementation_create_document_type`](../../docs/core_catalog/bindings/document.lm2#L26510)
 
@@ -2068,7 +2302,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4488c29556c01d7a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_4488c29556c01d7a"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_implementation_get_feature`](../../docs/core_catalog/bindings/document.lm2#L26560)
 
@@ -2091,7 +2327,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a9a5c73b94d1466f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_a9a5c73b94d1466f"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_implementation_has_feature`](../../docs/core_catalog/bindings/document.lm2#L26544)
 
@@ -2111,7 +2349,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_57c64d260f55ed06).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+  <a id="reading-method-capi_57c64d260f55ed06"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_node_compare_document_position`](../../docs/core_catalog/bindings/document.lm2#L35408)
 
@@ -2127,7 +2367,9 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_56d8e780256e6cb9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:466 (libdom: dom_node_compare_document_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-466) · [LMX adapter: document.lm2:35397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35397)
+  <a id="reading-method-capi_56d8e780256e6cb9"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\dom\dom_node_get_owner_document`](../../docs/core_catalog/bindings/document.lm2#L35276)
 
@@ -2143,6 +2385,8 @@ A document creates its elements, text and attributes. Import copies a node from 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b110d6b32efc671e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:319 (libdom: dom_node_get_owner_document)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-319) · [LMX adapter: document.lm2:35267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35267)
+  <a id="reading-method-capi_b110d6b32efc671e"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [DOM document trees](document-dom.en.md)

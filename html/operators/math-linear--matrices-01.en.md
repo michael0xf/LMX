@@ -48,7 +48,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f3ba3187ad62da8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6f3ba3187ad62da8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_det`](../../docs/core_catalog/bindings/math.lm2#L11642)
 
@@ -79,7 +81,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fc312f325503e453).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_fc312f325503e453"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L11673)
 
@@ -115,7 +119,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9c3f3e38929f839a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9c3f3e38929f839a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15393)
 
@@ -133,7 +139,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b2324c107c4a6d6c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b2324c107c4a6d6c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L11720)
 
@@ -151,7 +159,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dddcf16b32c43759).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_dddcf16b32c43759"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_make`](../../docs/core_catalog/bindings/math.lm2#L12818)
 
@@ -169,7 +179,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f99e2c1c4d89a026).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f99e2c1c4d89a026"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11621)
 
@@ -201,7 +213,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4a8802fe7ec36935).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4a8802fe7ec36935"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15413)
 
@@ -219,7 +233,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_58911dee7d4762f3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_58911dee7d4762f3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_print`](../../docs/core_catalog/bindings/math.lm2#L15318)
 
@@ -235,7 +251,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c614710fd9d2732c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c614710fd9d2732c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L19713)
 
@@ -265,7 +283,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_634e72baf195f76a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_634e72baf195f76a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15336)
 
@@ -283,7 +303,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_91ebbcd728aceeef).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_91ebbcd728aceeef"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15356)
 
@@ -301,7 +323,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_50e23d03ca4ba551).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_50e23d03ca4ba551"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15375)
 
@@ -319,7 +343,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a9f63c908e34a042).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a9f63c908e34a042"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L11649)
 
@@ -347,7 +373,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93825e947b21246f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_93825e947b21246f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L11679)
 
@@ -365,7 +393,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_417a4aa4f556ebce).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_417a4aa4f556ebce"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11727)
 
@@ -383,7 +413,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6da6653c48598bc3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6da6653c48598bc3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L11685)
 
@@ -401,7 +433,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e4f19bf58330250b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e4f19bf58330250b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L11694)
 
@@ -417,7 +451,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b7bd561aa40736ac).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b7bd561aa40736ac"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L11630)
 
@@ -433,7 +469,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af4afefffc387157).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_af4afefffc387157"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L11657)
 
@@ -449,7 +487,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_adeac3dd48300e22).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_adeac3dd48300e22"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15386)
 
@@ -465,7 +505,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_83f9238c645af402).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_83f9238c645af402"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L11700)
 
@@ -481,7 +523,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_874ac504dc20b2d7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_874ac504dc20b2d7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L12811)
 
@@ -497,7 +541,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a3a5e692150c5595).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a3a5e692150c5595"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11613)
 
@@ -513,7 +559,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_438a6c54540ced63).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_438a6c54540ced63"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15405)
 
@@ -529,7 +577,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93990afef9a656a3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_93990afef9a656a3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L19704)
 
@@ -545,7 +595,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9be60d9dea4dafb3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9be60d9dea4dafb3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15329)
 
@@ -561,7 +613,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0eaec5229288133e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0eaec5229288133e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15348)
 
@@ -577,7 +631,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_36b586c2af6f5616).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_36b586c2af6f5616"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15367)
 
@@ -593,7 +649,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a52d6324415fd947).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a52d6324415fd947"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L11635)
 
@@ -609,7 +667,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9aefa6e6f419d2bf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9aefa6e6f419d2bf"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L11662)
 
@@ -625,7 +685,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0494805f5214cfd3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0494805f5214cfd3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11706)
 
@@ -641,7 +703,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d1a203f86ec8e9d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8d1a203f86ec8e9d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L11667)
 
@@ -657,7 +721,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_25fefc31a227158f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_25fefc31a227158f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L11602)
 
@@ -695,7 +761,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b59347749de576ef).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b59347749de576ef"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L11761)
 
@@ -711,7 +779,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c0cfff768c4a8079).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c0cfff768c4a8079"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L23829)
 
@@ -727,7 +797,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0942bffae92199d7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0942bffae92199d7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15463)
 
@@ -743,7 +815,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b80bc6bdb72d3021).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b80bc6bdb72d3021"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L11737)
 
@@ -759,7 +833,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f10b30359ae66aa1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f10b30359ae66aa1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L8668)
 
@@ -775,7 +851,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a8ccfbc01c91d9ac).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a8ccfbc01c91d9ac"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L11752)
 
@@ -791,7 +869,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c79adfab5cd4d3f2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c79adfab5cd4d3f2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L15476)
 
@@ -807,7 +887,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9aeb644e7b519a05).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9aeb644e7b519a05"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L19972)
 
@@ -823,7 +905,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aef56ae6006b93bb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_aef56ae6006b93bb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L15425)
 
@@ -839,7 +923,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3e496a98d01c783).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f3e496a98d01c783"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15438)
 
@@ -855,7 +941,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f62c04dd8d9e8721).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f62c04dd8d9e8721"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15450)
 
@@ -871,7 +959,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5fbf08b23d9bcb94).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5fbf08b23d9bcb94"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L11766)
 
@@ -887,7 +977,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b1f48a405ab94c12).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b1f48a405ab94c12"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L11742)
 
@@ -903,7 +995,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7f60f74d1b29d98d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7f60f74d1b29d98d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L23834)
 
@@ -919,7 +1013,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bd7873c62219cc3e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_bd7873c62219cc3e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="family-rectangular"></a>
 ### Rectangular matrices
@@ -946,7 +1042,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7cc26f4f38d5d23d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7cc26f4f38d5d23d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L12836)
 
@@ -964,7 +1062,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_00d63175fe8b9701).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_00d63175fe8b9701"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L15533)
 
@@ -988,7 +1088,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0fab656baeaa16c6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0fab656baeaa16c6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L15554)
 
@@ -1006,7 +1108,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b7fbd0e718f30184).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b7fbd0e718f30184"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L15494)
 
@@ -1024,7 +1128,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c86efd9320dfe1ed).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c86efd9320dfe1ed"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L15512)
 
@@ -1042,7 +1148,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aacbab178783b73e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_aacbab178783b73e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11781)
 
@@ -1060,7 +1168,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_395fc787ae547083).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_395fc787ae547083"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L11838)
 
@@ -1078,7 +1188,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_869965dbef194194).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_869965dbef194194"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L12854)
 
@@ -1096,7 +1208,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_63e37dea0c3b288f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_63e37dea0c3b288f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L15651)
 
@@ -1120,7 +1234,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1cef7bab150ea43c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1cef7bab150ea43c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L15672)
 
@@ -1138,7 +1254,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c8cdf0a3cc5a8a11).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c8cdf0a3cc5a8a11"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L15612)
 
@@ -1156,7 +1274,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0a8b65f7a27230f0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0a8b65f7a27230f0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L15630)
 
@@ -1174,7 +1294,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e832cbec0397df7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2e832cbec0397df7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L11822)
 
@@ -1192,7 +1314,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a45618ea874ad5ea).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a45618ea874ad5ea"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12087)
 
@@ -1210,7 +1334,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c15e5a293fd5fea9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c15e5a293fd5fea9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L12890)
 
@@ -1228,7 +1354,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fd2ca841b95b3ad1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_fd2ca841b95b3ad1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16343)
 
@@ -1252,7 +1380,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4e42a53e227ec464).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4e42a53e227ec464"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16364)
 
@@ -1270,7 +1400,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3eaa33fd789add7c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3eaa33fd789add7c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16304)
 
@@ -1288,7 +1420,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_18c603244b1e8e81).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_18c603244b1e8e81"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16322)
 
@@ -1306,7 +1440,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_91ebee91f687a369).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_91ebee91f687a369"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12071)
 
@@ -1324,7 +1460,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_91b9951f82e50e3d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_91b9951f82e50e3d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12128)
 
@@ -1342,7 +1480,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_54a95d67d2df790f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_54a95d67d2df790f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L12908)
 
@@ -1360,7 +1500,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_077fd918ec3c7545).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_077fd918ec3c7545"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16461)
 
@@ -1384,7 +1526,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_758ee3a8a1f096e3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_758ee3a8a1f096e3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16482)
 
@@ -1402,7 +1546,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_54f06cf25474b22b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_54f06cf25474b22b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16422)
 
@@ -1420,7 +1566,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_66d66bfd0db850cb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_66d66bfd0db850cb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16440)
 
@@ -1438,7 +1586,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9bf341b899f730c8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9bf341b899f730c8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12112)
 
@@ -1456,7 +1606,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ec1da40543064d67).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ec1da40543064d67"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12749)
 
@@ -1474,7 +1626,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5b88cdb54d7bed9d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5b88cdb54d7bed9d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L12944)
 
@@ -1492,7 +1646,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5d4357ff05246cad).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5d4357ff05246cad"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19125)
 
@@ -1516,7 +1672,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_291e523f41d01abf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_291e523f41d01abf"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19146)
 
@@ -1534,7 +1692,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4fa55b78f0157dc8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4fa55b78f0157dc8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19082)
 
@@ -1552,7 +1712,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_21c4411e6101f384).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_21c4411e6101f384"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19094)
 
@@ -1570,7 +1732,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dd9049287cd943c3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_dd9049287cd943c3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12733)
 
@@ -1588,7 +1752,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_57c81069eca5413e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_57c81069eca5413e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12790)
 
@@ -1606,7 +1772,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d893df9b900af85c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d893df9b900af85c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L12962)
 
@@ -1624,7 +1792,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d7d74ae6dd7d88bd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d7d74ae6dd7d88bd"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19243)
 
@@ -1648,7 +1818,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ed22010a4e210767).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ed22010a4e210767"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19264)
 
@@ -1666,7 +1838,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a7ee84123b7a17a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6a7ee84123b7a17a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19204)
 
@@ -1684,7 +1858,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c8cce4fac7dbcd63).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c8cce4fac7dbcd63"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19222)
 
@@ -1702,7 +1878,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a55863dd00667228).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a55863dd00667228"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12774)
 
@@ -1720,7 +1898,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_59ccb4fad49c69d4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_59ccb4fad49c69d4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11790)
 
@@ -1736,7 +1916,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_671769b4484fe302).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_671769b4484fe302"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L12829)
 
@@ -1752,7 +1934,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_91512155a8df7e99).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_91512155a8df7e99"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L15525)
 
@@ -1768,7 +1952,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e746da63cc56c528).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e746da63cc56c528"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L15546)
 
@@ -1784,7 +1970,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dcec8ccb272f8df4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_dcec8ccb272f8df4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L15487)
 
@@ -1800,7 +1988,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d4880231784e246e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d4880231784e246e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L15505)
 
@@ -1816,7 +2006,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8c965d24fddeb85e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8c965d24fddeb85e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11775)
 
@@ -1832,7 +2024,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_eaeaad4fbcda885f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_eaeaad4fbcda885f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L11831)
 
@@ -1848,7 +2042,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa5ebbcaa355c663).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_aa5ebbcaa355c663"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L12847)
 
@@ -1864,7 +2060,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e4523752bef6a3c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2e4523752bef6a3c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L15643)
 
@@ -1880,7 +2078,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5e5d6bb7d84f4cc6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5e5d6bb7d84f4cc6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L15664)
 
@@ -1896,7 +2096,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a9cf2a3b7153ef35).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a9cf2a3b7153ef35"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L15605)
 
@@ -1912,7 +2114,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_26f0c13ff2cb0419).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_26f0c13ff2cb0419"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L15623)
 
@@ -1928,7 +2132,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d55d065dede6b89b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d55d065dede6b89b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L11816)
 
@@ -1944,7 +2150,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4043c6d4619ee746).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4043c6d4619ee746"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12080)
 
@@ -1960,7 +2168,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b2ac8bef7b055f18).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b2ac8bef7b055f18"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L12883)
 
@@ -1976,7 +2186,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d011905d742796c6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d011905d742796c6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16335)
 
@@ -1992,7 +2204,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e471ed098ed32b06).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e471ed098ed32b06"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16356)
 
@@ -2008,7 +2222,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f6bc94be61280169).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f6bc94be61280169"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16297)
 
@@ -2024,7 +2240,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_27bb171056f57dae).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_27bb171056f57dae"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L16315)
 
@@ -2040,7 +2258,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b1ff72f0b4bc9f37).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b1ff72f0b4bc9f37"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12065)
 
@@ -2056,7 +2276,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_84abc867bf421ce9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_84abc867bf421ce9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12121)
 
@@ -2072,7 +2294,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0c5ccd630d095aec).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0c5ccd630d095aec"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L12901)
 
@@ -2088,7 +2312,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_addf70237b710827).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_addf70237b710827"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16453)
 
@@ -2104,7 +2330,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2fb7ecc1b0d45f51).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2fb7ecc1b0d45f51"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16474)
 
@@ -2120,7 +2348,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a5c2885b99079cc7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a5c2885b99079cc7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16415)
 
@@ -2136,7 +2366,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_add4aca5f17ab9c1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_add4aca5f17ab9c1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16433)
 
@@ -2152,7 +2384,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4ecd1f023ffcff76).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4ecd1f023ffcff76"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12106)
 
@@ -2168,7 +2402,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_57ddd417430eabc6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_57ddd417430eabc6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12742)
 
@@ -2184,7 +2420,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_256c6bc471282264).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_256c6bc471282264"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L12937)
 
@@ -2200,7 +2438,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b4b06746283ae183).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b4b06746283ae183"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L19117)
 
@@ -2216,7 +2456,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fb841791ecfc10af).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_fb841791ecfc10af"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19138)
 
@@ -2232,7 +2474,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8c6e854fe796cf6f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8c6e854fe796cf6f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L19075)
 
@@ -2248,7 +2492,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_760b770845e3bd8f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_760b770845e3bd8f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L19104)
 
@@ -2264,7 +2510,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04511c863dd9bd21).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_04511c863dd9bd21"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12727)
 
@@ -2280,7 +2528,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e16ad93b3d68f4ea).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e16ad93b3d68f4ea"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12783)
 
@@ -2296,7 +2546,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_baadb54ca976da8e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_baadb54ca976da8e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L12955)
 
@@ -2312,7 +2564,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9fd873cba96338ef).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9fd873cba96338ef"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19235)
 
@@ -2328,7 +2582,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6dc8596a9fdbc404).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6dc8596a9fdbc404"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19256)
 
@@ -2344,7 +2600,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5f18bce21b2bd967).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5f18bce21b2bd967"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19197)
 
@@ -2360,7 +2618,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ba4caad737f6e512).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ba4caad737f6e512"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19215)
 
@@ -2376,7 +2636,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b157181eec73afb1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b157181eec73afb1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12768)
 
@@ -2392,7 +2654,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d19effaa0c0c35bb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d19effaa0c0c35bb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L28753)
 
@@ -2437,7 +2701,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2fba5cb08feb3572).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2fba5cb08feb3572"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L8678)
 
@@ -2453,7 +2719,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_84829b9925b8b4f2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_84829b9925b8b4f2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L15580)
 
@@ -2469,7 +2737,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_634eb09ae5e2d1ac).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_634eb09ae5e2d1ac"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L15594)
 
@@ -2485,7 +2755,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e635315e29362abd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e635315e29362abd"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L15567)
 
@@ -2501,7 +2773,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_997c46ee11c6574c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_997c46ee11c6574c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L11807)
 
@@ -2517,7 +2791,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2993c779352e2ef0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2993c779352e2ef0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L23842)
 
@@ -2533,7 +2809,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a665571595026521).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a665571595026521"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L28765)
 
@@ -2563,7 +2841,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dd025df74f4567f6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_dd025df74f4567f6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L8688)
 
@@ -2579,7 +2859,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0bb9a4b907e1f232).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0bb9a4b907e1f232"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L15698)
 
@@ -2595,7 +2877,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9f6f1e7d731cbd2b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9f6f1e7d731cbd2b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L15712)
 
@@ -2611,7 +2895,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b1e7b55e3cfe31f6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b1e7b55e3cfe31f6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L15685)
 
@@ -2627,7 +2913,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_198d683dd42315f0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_198d683dd42315f0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L11848)
 
@@ -2643,7 +2931,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3c16c5c5b8326a6b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3c16c5c5b8326a6b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L23850)
 
@@ -2659,7 +2949,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3fe44f7c64efd8ea).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3fe44f7c64efd8ea"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L28777)
 
@@ -2689,7 +2981,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3483386b2e3c6113).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3483386b2e3c6113"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L8708)
 
@@ -2705,7 +2999,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dadb2d5d8b974f0b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_dadb2d5d8b974f0b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L16390)
 
@@ -2721,7 +3017,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1bdfb2ca5a387303).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1bdfb2ca5a387303"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16404)
 
@@ -2737,7 +3035,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2ef6b28a7bf2b50d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2ef6b28a7bf2b50d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L16377)
 
@@ -2753,7 +3053,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b18a089d1631b607).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b18a089d1631b607"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12097)
 
@@ -2769,7 +3071,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_771fe2fd9622ed9f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_771fe2fd9622ed9f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L23871)
 
@@ -2785,7 +3089,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1f4bfedf79873f71).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1f4bfedf79873f71"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L28789)
 
@@ -2815,7 +3121,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6c09758f8503a8b5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6c09758f8503a8b5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L8718)
 
@@ -2831,7 +3139,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fb680123d07095ce).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_fb680123d07095ce"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16508)
 
@@ -2847,7 +3157,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_70c3a7b385e6bcdd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_70c3a7b385e6bcdd"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16522)
 
@@ -2863,7 +3175,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8eff33c6a705017e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8eff33c6a705017e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16495)
 
@@ -2879,7 +3193,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a493b7a4608f490).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9a493b7a4608f490"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12138)
 
@@ -2895,7 +3211,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_58204f49ab9b778b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_58204f49ab9b778b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L23879)
 
@@ -2911,7 +3229,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b00ddf40906be4d0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b00ddf40906be4d0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="family-matrix3"></a>
 ### 3 × 3 matrices
@@ -2943,7 +3263,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9acce645af0b2a93).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9acce645af0b2a93"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L11946)
 
@@ -2961,7 +3283,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6ce61dc967183e84).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6ce61dc967183e84"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_det`](../../docs/core_catalog/bindings/math.lm2#L11969)
 
@@ -2992,7 +3316,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d3d43c982222d916).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d3d43c982222d916"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L11989)
 
@@ -3019,7 +3345,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bf24e4ec330d3006).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_bf24e4ec330d3006"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15952)
 
@@ -3037,7 +3365,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_950b38fadf8067de).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_950b38fadf8067de"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L11953)
 
@@ -3055,7 +3385,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_36557cec6e5871ba).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_36557cec6e5871ba"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_make`](../../docs/core_catalog/bindings/math.lm2#L12872)
 
@@ -3073,7 +3405,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d998470c48b8040c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d998470c48b8040c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L11867)
 
@@ -3105,7 +3439,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_efef3286a4e91ac1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_efef3286a4e91ac1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16086)
 
@@ -3123,7 +3459,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3a04df81854ff11).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f3a04df81854ff11"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_print`](../../docs/core_catalog/bindings/math.lm2#L15729)
 
@@ -3139,7 +3477,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee5e1fff86f90219).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ee5e1fff86f90219"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L20750)
 
@@ -3169,7 +3509,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0164fa3a8c0aca3b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0164fa3a8c0aca3b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L15806)
 
@@ -3194,7 +3536,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_17387c8e30370e5a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_17387c8e30370e5a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15897)
 
@@ -3212,7 +3556,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1851ba834dbb2e93).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1851ba834dbb2e93"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15916)
 
@@ -3230,7 +3576,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bfc2d8bdf90cc5cf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_bfc2d8bdf90cc5cf"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13295)
 
@@ -3248,7 +3596,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f5a8d36d95dca37b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f5a8d36d95dca37b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L11898)
 
@@ -3273,7 +3623,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_05b6fe419b00ba6f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_05b6fe419b00ba6f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L11923)
 
@@ -3291,7 +3643,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3b4bbbe816feff3b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3b4bbbe816feff3b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11883)
 
@@ -3316,7 +3670,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ea520873881a52ba).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ea520873881a52ba"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L11995)
 
@@ -3334,7 +3690,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8ff903ec81a113a8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8ff903ec81a113a8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L11933)
 
@@ -3352,7 +3710,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d0a7aa6c93b8253c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d0a7aa6c93b8253c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L11962)
 
@@ -3368,7 +3728,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_33b9866f3eedd53d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_33b9866f3eedd53d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L11977)
 
@@ -3384,7 +3746,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_29915ee3524ca1a1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_29915ee3524ca1a1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L15945)
 
@@ -3400,7 +3764,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d7c19a0846022f58).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d7c19a0846022f58"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L11939)
 
@@ -3416,7 +3782,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e0aed49bfad3207d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e0aed49bfad3207d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L12865)
 
@@ -3432,7 +3800,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_227a28c1a0345835).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_227a28c1a0345835"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L11859)
 
@@ -3448,7 +3818,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0e36b6d451fbfa3f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0e36b6d451fbfa3f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16071)
 
@@ -3464,7 +3836,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3a6bb55efb4e1ce0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3a6bb55efb4e1ce0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L15723)
 
@@ -3480,7 +3854,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_66ab7c844e72e3a6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_66ab7c844e72e3a6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L20741)
 
@@ -3496,7 +3872,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8aea5f5cb894f095).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8aea5f5cb894f095"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L15793)
 
@@ -3512,7 +3890,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4deb030113f99327).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4deb030113f99327"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L15889)
 
@@ -3528,7 +3908,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_36e921260a161123).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_36e921260a161123"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L15908)
 
@@ -3544,7 +3926,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ed714067a123c365).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ed714067a123c365"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L13284)
 
@@ -3560,7 +3944,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_22b0ba1d4c8f828d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_22b0ba1d4c8f828d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L11892)
 
@@ -3576,7 +3962,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_384399c82e553aa3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_384399c82e553aa3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L11917)
 
@@ -3592,7 +3980,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_473e366fb18751b6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_473e366fb18751b6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L11876)
 
@@ -3608,7 +3998,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_11be9ec591e502a8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_11be9ec591e502a8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L11982)
 
@@ -3624,7 +4016,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ba907eaecc72ee1b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ba907eaecc72ee1b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L8635)
 
@@ -3662,7 +4056,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a2dd92748a16605).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6a2dd92748a16605"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12042)
 
@@ -3678,7 +4074,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_16ee7a2217969088).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_16ee7a2217969088"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12056)
 
@@ -3694,7 +4092,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a9d41174206a89c6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a9d41174206a89c6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L23858)
 
@@ -3710,7 +4110,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5e9f3affbda237a8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5e9f3affbda237a8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16245)
 
@@ -3726,7 +4128,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a8b4b9795b3b2ae).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6a8b4b9795b3b2ae"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12047)
 
@@ -3742,7 +4146,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2d34143a1aee75e9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2d34143a1aee75e9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L8698)
 
@@ -3758,7 +4164,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_45b49e2484f82c0c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_45b49e2484f82c0c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12015)
 
@@ -3774,7 +4182,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5d4fb722f30ebac2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5d4fb722f30ebac2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16280)
 
@@ -3790,7 +4200,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_783568032c832c72).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_783568032c832c72"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16123)
 
@@ -3806,7 +4218,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af641f6055e3de4f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_af641f6055e3de4f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L22214)
 
@@ -3822,7 +4236,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c32ef2f150a036d9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c32ef2f150a036d9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16156)
 
@@ -3838,7 +4254,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ccd02b815132c965).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ccd02b815132c965"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16205)
 
@@ -3854,7 +4272,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3f59ac46b6bfd16).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b3f59ac46b6bfd16"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16219)
 
@@ -3870,7 +4290,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a2e8e77b7af9af09).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a2e8e77b7af9af09"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L9360)
 
@@ -3886,7 +4308,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_746afeb4637c6cbb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_746afeb4637c6cbb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12024)
 
@@ -3902,7 +4326,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8f0a178bb455fa44).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8f0a178bb455fa44"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12005)
 
@@ -3918,7 +4344,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6b7bd9facda74d3c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6b7bd9facda74d3c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L23863)
 
@@ -3934,7 +4362,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f064c24fcdbf8c3f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f064c24fcdbf8c3f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="family-matrix4"></a>
 ### 4 × 4 matrices
@@ -3966,7 +4396,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_60d8b12d965d6c89).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_60d8b12d965d6c89"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12316)
 
@@ -3984,7 +4416,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ff0d447059c4003e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ff0d447059c4003e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12353)
 
@@ -4016,7 +4450,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a2860b7bf5633658).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a2860b7bf5633658"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12384)
 
@@ -4043,7 +4479,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_355bd679d6a80ea4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_355bd679d6a80ea4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17735)
 
@@ -4061,7 +4499,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d119d2ba670993e3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d119d2ba670993e3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L15934)
 
@@ -4079,7 +4519,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_84715a405a889d74).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_84715a405a889d74"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12323)
 
@@ -4097,7 +4539,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bb4b07b2f306e2cc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_bb4b07b2f306e2cc"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12330)
 
@@ -4126,7 +4570,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_65462554eecd91b0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_65462554eecd91b0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_make`](../../docs/core_catalog/bindings/math.lm2#L12926)
 
@@ -4144,7 +4590,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0909f96d80e59d45).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0909f96d80e59d45"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12172)
 
@@ -4176,7 +4624,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a4cc7e27221a3f88).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a4cc7e27221a3f88"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L17717)
 
@@ -4214,7 +4664,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_86f17b27f15a4441).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_86f17b27f15a4441"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18072)
 
@@ -4232,7 +4684,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1f7e6f3282d9e04c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1f7e6f3282d9e04c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L17921)
 
@@ -4258,7 +4712,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f14fbd7287d3fe20).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f14fbd7287d3fe20"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L17669)
 
@@ -4276,7 +4732,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cb02048ee946e482).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_cb02048ee946e482"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L17676)
 
@@ -4301,7 +4759,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_23e781e575437456).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_23e781e575437456"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_print`](../../docs/core_catalog/bindings/math.lm2#L16539)
 
@@ -4317,7 +4777,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8e6a82e30429a6be).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8e6a82e30429a6be"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L22828)
 
@@ -4347,7 +4809,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aac8747f13d29f26).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_aac8747f13d29f26"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L16591)
 
@@ -4372,7 +4836,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1ed7b2987d645d36).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1ed7b2987d645d36"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L16598)
 
@@ -4397,7 +4863,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cb6f2b27c119bfcb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_cb6f2b27c119bfcb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L17626)
 
@@ -4415,7 +4883,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8cd39844fa2e2d4e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8cd39844fa2e2d4e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L17645)
 
@@ -4433,7 +4903,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3fc973a721fb6c5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f3fc973a721fb6c5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13321)
 
@@ -4451,7 +4923,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a2f9bb0d220c2a62).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a2f9bb0d220c2a62"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12235)
 
@@ -4476,7 +4950,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d07dff840ae4f726).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d07dff840ae4f726"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12241)
 
@@ -4501,7 +4977,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b38c39ce0348e685).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b38c39ce0348e685"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12275)
 
@@ -4519,7 +4997,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_efc09ea4a688b1ea).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_efc09ea4a688b1ea"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12204)
 
@@ -4544,7 +5024,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0f2135b132e66b19).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0f2135b132e66b19"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12337)
 
@@ -4570,7 +5052,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_efa85cefd03e3092).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_efa85cefd03e3092"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12390)
 
@@ -4588,7 +5072,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_12bfb98b76ecff09).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_12bfb98b76ecff09"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L19789)
 
@@ -4606,7 +5092,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_df0278646d179916).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_df0278646d179916"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12284)
 
@@ -4622,7 +5110,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3213789def1336b3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3213789def1336b3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12346)
 
@@ -4638,7 +5128,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bdabbf5d261364c6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_bdabbf5d261364c6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L12366)
 
@@ -4654,7 +5146,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a30d7bdaa044b41).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6a30d7bdaa044b41"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17728)
 
@@ -4670,7 +5164,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c896128b3ac1588).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2c896128b3ac1588"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L15927)
 
@@ -4686,7 +5182,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d96d2043e94ead5b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d96d2043e94ead5b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12290)
 
@@ -4702,7 +5200,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a73f0eddbc6b3015).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a73f0eddbc6b3015"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12296)
 
@@ -4718,7 +5218,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_80c9827f779ecbd5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_80c9827f779ecbd5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L12302)
 
@@ -4734,7 +5236,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b82f9a839cc2f52a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b82f9a839cc2f52a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L12919)
 
@@ -4750,7 +5254,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6498661a64de2cfe).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6498661a64de2cfe"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12149)
 
@@ -4766,7 +5272,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a2f5f2d3ef418d1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9a2f5f2d3ef418d1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L17709)
 
@@ -4782,7 +5290,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4cacc0a6447e835d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4cacc0a6447e835d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18064)
 
@@ -4798,7 +5308,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_db52befa28de7620).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_db52befa28de7620"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L17912)
 
@@ -4814,7 +5326,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d682f19e481a33ca).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d682f19e481a33ca"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L17656)
 
@@ -4830,7 +5344,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a5699a557d462ccc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a5699a557d462ccc"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L17662)
 
@@ -4846,7 +5362,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3efd4daa396ab53).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f3efd4daa396ab53"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L16533)
 
@@ -4862,7 +5380,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_40a4b9ff625188bc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_40a4b9ff625188bc"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L22819)
 
@@ -4878,7 +5398,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a10cc9eb078f1c4e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a10cc9eb078f1c4e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L16572)
 
@@ -4894,7 +5416,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_428e2320b986de07).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_428e2320b986de07"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L16578)
 
@@ -4910,7 +5434,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa6bdb924b2f1511).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_aa6bdb924b2f1511"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L17618)
 
@@ -4926,7 +5452,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_33321eeebb3119f4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_33321eeebb3119f4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L17637)
 
@@ -4942,7 +5470,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d8acca9b7a7a1e82).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d8acca9b7a7a1e82"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L13310)
 
@@ -4958,7 +5488,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3047d557bed9743).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f3047d557bed9743"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12224)
 
@@ -4974,7 +5506,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aedf7fd8481f08bb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_aedf7fd8481f08bb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12229)
 
@@ -4990,7 +5524,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_90d3ea895843d49a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_90d3ea895843d49a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12269)
 
@@ -5006,7 +5542,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6ab2824c086d3789).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6ab2824c086d3789"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12197)
 
@@ -5022,7 +5560,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9eeb2a24b86b8ffb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9eeb2a24b86b8ffb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12309)
 
@@ -5040,7 +5580,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d2de2f948e8e56c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8d2de2f948e8e56c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L12371)
 
@@ -5056,7 +5598,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_01c42f042c6e41b3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_01c42f042c6e41b3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L19780)
 
@@ -5072,7 +5616,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_249d66d86f0357b2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_249d66d86f0357b2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L8657)
 
@@ -5119,7 +5665,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_895e1970b4127dfc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_895e1970b4127dfc"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L12612)
 
@@ -5135,7 +5683,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_120c9b077cc7a096).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_120c9b077cc7a096"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L12636)
 
@@ -5151,7 +5701,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_297fca80c2e428b8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_297fca80c2e428b8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L23887)
 
@@ -5167,7 +5719,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b2cdb806c8a617b5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b2cdb806c8a617b5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18895)
 
@@ -5183,7 +5737,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_72d717c85b91e357).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_72d717c85b91e357"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16233)
 
@@ -5199,7 +5755,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e8ebf636080c57cc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e8ebf636080c57cc"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L12617)
 
@@ -5215,7 +5773,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_96bdb9c393e6d4db).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_96bdb9c393e6d4db"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L12622)
 
@@ -5231,7 +5791,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7375195aa6bea46).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e7375195aa6bea46"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L8728)
 
@@ -5247,7 +5809,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c29bd63e98c87a5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2c29bd63e98c87a5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12535)
 
@@ -5263,7 +5827,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0443a9e23c4f96b0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0443a9e23c4f96b0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18883)
 
@@ -5279,7 +5845,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_815a05a8d935e49f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_815a05a8d935e49f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L18994)
 
@@ -5295,7 +5863,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b431a7ae01ffc8a2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b431a7ae01ffc8a2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18953)
 
@@ -5311,7 +5881,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_652925a7498585a0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_652925a7498585a0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L12645)
 
@@ -5327,7 +5899,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ed352ec5fa8723dd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ed352ec5fa8723dd"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L12650)
 
@@ -5343,7 +5917,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b829653aab7cb700).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b829653aab7cb700"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L18167)
 
@@ -5368,7 +5944,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ad4888263904b46e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ad4888263904b46e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23268)
 
@@ -5384,7 +5962,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_67db02e1e1ebb798).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_67db02e1e1ebb798"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L18232)
 
@@ -5400,7 +5980,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_749d9187635cb702).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_749d9187635cb702"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L18238)
 
@@ -5416,7 +5998,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a7c6138f7a86567f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a7c6138f7a86567f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18842)
 
@@ -5432,7 +6016,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fe55c4653a45c443).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_fe55c4653a45c443"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18856)
 
@@ -5448,7 +6034,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_72e29cba8eed1c2b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_72e29cba8eed1c2b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L9378)
 
@@ -5464,7 +6052,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f6142efb7075361c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f6142efb7075361c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L12571)
 
@@ -5480,7 +6070,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93126aa0c10451a8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_93126aa0c10451a8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L12576)
 
@@ -5496,7 +6088,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a7231b863ac1f01).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6a7231b863ac1f01"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12525)
 
@@ -5512,7 +6106,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04c4444955d0a31b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_04c4444955d0a31b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L12627)
 
@@ -5528,7 +6124,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3a6e8840ba194874).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3a6e8840ba194874"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L23892)
 
@@ -5544,6 +6142,8 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e5e18573c5fc1593).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e5e18573c5fc1593"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)

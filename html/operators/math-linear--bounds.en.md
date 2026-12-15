@@ -44,7 +44,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_b300240bbb38e718).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Dot product](https://en.wikipedia.org/wiki/Dot_product) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
+  <a id="reading-method-capi_b300240bbb38e718"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L32431)
 
@@ -85,7 +87,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_c894517d45a4f507).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
+  <a id="reading-method-capi_c894517d45a4f507"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L32396)
 
@@ -103,7 +107,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_4640c8884ca5e34b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
+  <a id="reading-method-capi_4640c8884ca5e34b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="family-boxes"></a>
 ### Axis-aligned bounds
@@ -131,7 +137,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6ce50acf2815dffb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6ce50acf2815dffb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19337)
 
@@ -149,7 +157,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e64e049e0b8ec2ac).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e64e049e0b8ec2ac"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19392)
 
@@ -174,7 +184,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_34995e756c6c080b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_34995e756c6c080b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24124)
 
@@ -192,7 +204,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f20727aa6b2a2f8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6f20727aa6b2a2f8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24100)
 
@@ -210,7 +224,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0add44387619f4c9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0add44387619f4c9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24083)
 
@@ -237,7 +253,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fc7e439f92baee43).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_fc7e439f92baee43"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24064)
 
@@ -264,7 +282,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cff46a17191757e3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_cff46a17191757e3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24160)
 
@@ -282,7 +302,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d17d15fc291b7f13).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d17d15fc291b7f13"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24194)
 
@@ -300,7 +322,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1790d63a15ce56cd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1790d63a15ce56cd"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24150)
 
@@ -318,7 +342,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0059f91b7a1d57b8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0059f91b7a1d57b8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24045)
 
@@ -344,7 +370,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_366cbd151b20ae34).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_366cbd151b20ae34"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19368)
 
@@ -362,7 +390,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c41524256d026b3c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c41524256d026b3c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24166)
 
@@ -380,7 +410,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_70c7cdf81efebe28).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_70c7cdf81efebe28"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19344)
 
@@ -398,7 +430,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4fbb723693997f13).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4fbb723693997f13"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19318)
 
@@ -416,7 +450,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5dc151aaf118ea24).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5dc151aaf118ea24"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24200)
 
@@ -434,7 +470,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04a567549c3a0f39).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_04a567549c3a0f39"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L25318)
 
@@ -452,7 +490,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_164da08c98386c28).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_164da08c98386c28"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20303)
 
@@ -470,7 +510,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c5e656cb24232502).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c5e656cb24232502"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L25325)
 
@@ -488,7 +530,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cc7b4afeb969b474).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_cc7b4afeb969b474"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25300)
 
@@ -515,7 +559,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d993c328a052268e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d993c328a052268e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25281)
 
@@ -542,7 +588,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ce29ef2b6e5b059c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ce29ef2b6e5b059c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25395)
 
@@ -560,7 +608,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d05e7563fd47c378).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d05e7563fd47c378"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25351)
 
@@ -578,7 +628,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6b6ab7c5a02440f9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6b6ab7c5a02440f9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25262)
 
@@ -604,7 +656,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cda4552b32831709).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_cda4552b32831709"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20321)
 
@@ -622,7 +676,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f755a9cae58c27c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6f755a9cae58c27c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb_print`](../../docs/core_catalog/bindings/math.lm2#L20032)
 
@@ -638,7 +694,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c724aec6bd95f2d7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c724aec6bd95f2d7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L25361)
 
@@ -656,7 +714,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f72151c2cab619a4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f72151c2cab619a4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb_size`](../../docs/core_catalog/bindings/math.lm2#L25367)
 
@@ -685,7 +745,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2991a9ea85b46c5e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2991a9ea85b46c5e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20369)
 
@@ -713,7 +775,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_497a394f59373836).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_497a394f59373836"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20284)
 
@@ -731,7 +795,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_221f0e7d2821e3ea).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_221f0e7d2821e3ea"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24134)
 
@@ -747,7 +813,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_69a995d926fbb135).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_69a995d926fbb135"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19350)
 
@@ -763,7 +831,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d22106a823580d46).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d22106a823580d46"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19403)
 
@@ -779,7 +849,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e1fced1a645b8278).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e1fced1a645b8278"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24140)
 
@@ -795,7 +867,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_71c1c5a79016cd4b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_71c1c5a79016cd4b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24106)
 
@@ -811,7 +885,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3092f31a0c6382f7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3092f31a0c6382f7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24090)
 
@@ -827,7 +903,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0ab4772e9b5274e8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0ab4772e9b5274e8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24072)
 
@@ -843,7 +921,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7929d382702227cd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7929d382702227cd"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24171)
 
@@ -859,7 +939,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8910433192d20747).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8910433192d20747"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24205)
 
@@ -875,7 +957,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c88db1c999ba7b2a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c88db1c999ba7b2a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24185)
 
@@ -891,7 +975,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3037a517dbcfddb1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3037a517dbcfddb1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24052)
 
@@ -907,7 +993,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_efd88be539aafa85).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_efd88be539aafa85"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19379)
 
@@ -923,7 +1011,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e8cef601fd8cb849).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e8cef601fd8cb849"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24176)
 
@@ -939,7 +1029,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f32ee43e2dde2b08).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f32ee43e2dde2b08"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19356)
 
@@ -955,7 +1047,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9d7a566c2adcad47).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9d7a566c2adcad47"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19325)
 
@@ -971,7 +1065,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_701a98564c199162).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_701a98564c199162"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24211)
 
@@ -989,7 +1085,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8752de98eceda354).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8752de98eceda354"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L25335)
 
@@ -1005,7 +1103,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_701275b47c4f527e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_701275b47c4f527e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20309)
 
@@ -1021,7 +1121,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_afd745a2f1ba8ca3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_afd745a2f1ba8ca3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L25341)
 
@@ -1037,7 +1139,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3739c87a6bf21f0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b3739c87a6bf21f0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25307)
 
@@ -1053,7 +1157,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1bb2dd3cc444f10f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1bb2dd3cc444f10f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25289)
 
@@ -1069,7 +1175,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6d1232b70b8d96aa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6d1232b70b8d96aa"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25400)
 
@@ -1085,7 +1193,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_48a6d45004febaf5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_48a6d45004febaf5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25386)
 
@@ -1101,7 +1211,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1e6e2f1b49b2ec0f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1e6e2f1b49b2ec0f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25269)
 
@@ -1117,7 +1229,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8bab67cf938fd728).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8bab67cf938fd728"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20332)
 
@@ -1133,7 +1247,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_23a3dc4c534e98f5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_23a3dc4c534e98f5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L25372)
 
@@ -1149,7 +1265,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2a45d861b958b5e5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2a45d861b958b5e5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L25377)
 
@@ -1165,7 +1283,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e4a6a4288f13c1b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2e4a6a4288f13c1b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20380)
 
@@ -1181,7 +1301,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fa45c4ecfd0e6fb9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_fa45c4ecfd0e6fb9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20291)
 
@@ -1197,7 +1319,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5dbc9cccb13019cc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5dbc9cccb13019cc"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L24011)
 
@@ -1233,7 +1357,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee2178e4b03b390c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ee2178e4b03b390c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L24019)
 
@@ -1269,7 +1395,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c91e74e3cadc005f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c91e74e3cadc005f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L27112)
 
@@ -1285,7 +1413,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d99fe93337d30443).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d99fe93337d30443"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L27197)
 
@@ -1301,7 +1431,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9b3819837b5ed58c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9b3819837b5ed58c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L27119)
 
@@ -1317,7 +1449,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6989d7677ab5cab0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6989d7677ab5cab0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L27102)
 
@@ -1333,7 +1467,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_02c4c4575e82c4b4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_02c4c4575e82c4b4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L27091)
 
@@ -1349,7 +1485,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c97a3fe6c00265b4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c97a3fe6c00265b4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L27206)
 
@@ -1365,7 +1503,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e198c112459b7baf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e198c112459b7baf"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27128)
 
@@ -1381,7 +1521,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2a5c334c8dd33eed).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2a5c334c8dd33eed"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L27079)
 
@@ -1397,7 +1539,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ad2bcb2ff621b0bf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ad2bcb2ff621b0bf"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L21962)
 
@@ -1413,7 +1557,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b830bd1a1a9433d9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b830bd1a1a9433d9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L21840)
 
@@ -1429,7 +1575,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9ee63e0e35bd067f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9ee63e0e35bd067f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L27138)
 
@@ -1445,7 +1593,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_83c7a23529a12a5c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_83c7a23529a12a5c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L27144)
 
@@ -1461,7 +1611,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_68fc20b29964a443).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_68fc20b29964a443"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L21974)
 
@@ -1477,7 +1629,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_702b0b463b24f238).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_702b0b463b24f238"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L21950)
 
@@ -1493,7 +1647,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e5731df520eee5b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2e5731df520eee5b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="family-ray"></a>
 ### Rays and intersections
@@ -1521,7 +1677,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3a438c598ed24fcb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3a438c598ed24fcb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L21519)
 
@@ -1541,7 +1699,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d61be7030c99e806).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d61be7030c99e806"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L21151)
 
@@ -1557,7 +1717,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a9d1be2722ee1fbd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a9d1be2722ee1fbd"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L21534)
 
@@ -1573,7 +1735,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa6b57a94c99d110).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_aa6b57a94c99d110"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L24033)
 
@@ -1607,7 +1771,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a7e6b3d48f352a9b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a7e6b3d48f352a9b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L22389)
 
@@ -1623,7 +1789,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e360991de0403c9d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e360991de0403c9d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22430)
 
@@ -1639,7 +1807,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0ea4c7d7c0482a54).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0ea4c7d7c0482a54"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="family-spheres"></a>
 ### Spheres and circles
@@ -1683,7 +1853,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ef4c41f693a242ad).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ef4c41f693a242ad"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L27643)
 
@@ -1709,7 +1881,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7fadeea9b2968fd6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7fadeea9b2968fd6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\sphere_point`](../../docs/core_catalog/bindings/math.lm2#L22872)
 
@@ -1727,7 +1901,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8ce141ff67e4c26b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8ce141ff67e4c26b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L27680)
 
@@ -1747,7 +1923,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7c20d9e0798da726).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7c20d9e0798da726"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L27654)
 
@@ -1765,7 +1943,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e2ad1aeca575a8dc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e2ad1aeca575a8dc"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L22848)
 
@@ -1783,7 +1963,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5c7b560c2dc5cc25).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5c7b560c2dc5cc25"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L21589)
 
@@ -1799,7 +1981,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_28493b2c09dad03b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_28493b2c09dad03b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L27635)
 
@@ -1815,7 +1999,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b76fd02cf9369839).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b76fd02cf9369839"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L22883)
 
@@ -1845,7 +2031,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5be135cb6187089f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5be135cb6187089f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L27673)
 
@@ -1861,7 +2049,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_77b5287c87616db1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_77b5287c87616db1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L27664)
 
@@ -1877,7 +2067,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d83aa1e10050efb5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d83aa1e10050efb5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L22840)
 
@@ -1893,7 +2085,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9df210a308d27562).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9df210a308d27562"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22451)
 
@@ -1909,7 +2103,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7e2a38b6fdbc0109).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7e2a38b6fdbc0109"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28248)
 
@@ -1935,7 +2131,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0846154801d91465).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0846154801d91465"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23281)
 
@@ -1953,7 +2151,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9d21bd586d1c6392).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9d21bd586d1c6392"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L28270)
 
@@ -1973,7 +2173,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0145ba8cc1e796ec).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0145ba8cc1e796ec"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28259)
 
@@ -1991,7 +2193,9 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9ce15f706395ac37).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9ce15f706395ac37"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23254)
 
@@ -2011,6 +2215,8 @@ Bounding volumes simplify object selection: an AABB specifies axis intervals, a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3aadf71d48aac879).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3aadf71d48aac879"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)

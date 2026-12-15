@@ -80,7 +80,7 @@ crypto\libsodium\crypto_aead_aegis128l_abytes()
 
 Источник: [crypto_aead_aegis128l.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_bb2f9da6d4c0f428"></a>
@@ -118,7 +118,7 @@ crypto\libsodium\crypto_aead_aegis128l_decrypt(input_m input_mlen_p input_nsec i
 
 Источник: [crypto_aead_aegis128l.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_aegis128l.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-84)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_234561cac11a3d0a"></a>
@@ -156,7 +156,7 @@ crypto\libsodium\crypto_aead_aegis128l_decrypt_detached(input_m input_nsec input
 
 Источник: [crypto_aead_aegis128l.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_aegis128l.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-128)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6aaebc68b25450fb"></a>
@@ -194,7 +194,7 @@ crypto\libsodium\crypto_aead_aegis128l_encrypt(input_c input_clen_p input_m inpu
 
 Источник: [crypto_aead_aegis128l.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_aegis128l.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-61)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7255e8edc44b6748"></a>
@@ -233,7 +233,7 @@ crypto\libsodium\crypto_aead_aegis128l_encrypt_detached(input_c input_mac input_
 
 Источник: [crypto_aead_aegis128l.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_aegis128l.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-107)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_2154608646f83f89"></a>
@@ -272,7 +272,7 @@ size_t: bytes := crypto\libsodium\crypto_aead_aegis128l_keybytes(), hexDigits :=
 
 Источник: [crypto_aead_aegis128l.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_de6a1d52380ed173"></a>
@@ -300,7 +300,7 @@ crypto\libsodium\crypto_aead_aegis128l_keygen(input_k)
 
 Источник: [crypto_aead_aegis128l.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:8369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8369) · [aead_aegis128l.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-54)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_fef71fa88ace208b"></a>
@@ -328,7 +328,7 @@ crypto\libsodium\crypto_aead_aegis128l_messagebytes_max()
 
 Источник: [crypto_aead_aegis128l.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_54ea105d344882e2"></a>
@@ -356,7 +356,7 @@ crypto\libsodium\crypto_aead_aegis128l_npubbytes()
 
 Источник: [crypto_aead_aegis128l.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_c107613b09acc96d"></a>
@@ -384,7 +384,7 @@ crypto\libsodium\crypto_aead_aegis128l_nsecbytes()
 
 Источник: [crypto_aead_aegis128l.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_dc13ee77f628a020"></a>
@@ -423,7 +423,7 @@ size_t: bytes := crypto\libsodium\crypto_aead_aegis256_abytes(), hexDigits := by
 
 Источник: [crypto_aead_aegis256.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_814b28e26d3a9c7d"></a>
@@ -461,7 +461,7 @@ crypto\libsodium\crypto_aead_aegis256_decrypt(input_m input_mlen_p input_nsec in
 
 Источник: [crypto_aead_aegis256.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_aegis256.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-84)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_117aacd77d669751"></a>
@@ -499,7 +499,7 @@ crypto\libsodium\crypto_aead_aegis256_decrypt_detached(input_m input_nsec input_
 
 Источник: [crypto_aead_aegis256.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_aegis256.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-128)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_08e00cdf68ae9da6"></a>
@@ -537,7 +537,7 @@ crypto\libsodium\crypto_aead_aegis256_encrypt(input_c input_clen_p input_m input
 
 Источник: [crypto_aead_aegis256.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_aegis256.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-61)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_020973d48fb59b38"></a>
@@ -576,7 +576,7 @@ crypto\libsodium\crypto_aead_aegis256_encrypt_detached(input_c input_mac input_m
 
 Источник: [crypto_aead_aegis256.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_aegis256.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-107)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_1c0408165a18996b"></a>
@@ -604,7 +604,7 @@ crypto\libsodium\crypto_aead_aegis256_keybytes()
 
 Источник: [crypto_aead_aegis256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_729726f8cfa5fa76"></a>
@@ -632,7 +632,7 @@ crypto\libsodium\crypto_aead_aegis256_keygen(input_k)
 
 Источник: [crypto_aead_aegis256.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:8379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8379) · [aead_aegis256.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-54)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_50180cee47645ce1"></a>
@@ -660,7 +660,7 @@ crypto\libsodium\crypto_aead_aegis256_messagebytes_max()
 
 Источник: [crypto_aead_aegis256.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_51feb6f7f1474102"></a>
@@ -688,7 +688,7 @@ crypto\libsodium\crypto_aead_aegis256_npubbytes()
 
 Источник: [crypto_aead_aegis256.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_9941f525f490b834"></a>
@@ -716,7 +716,7 @@ crypto\libsodium\crypto_aead_aegis256_nsecbytes()
 
 Источник: [crypto_aead_aegis256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_44903bc0a496862b"></a>
@@ -744,7 +744,7 @@ crypto\libsodium\crypto_aead_aes256gcm_abytes()
 
 Источник: [crypto_aead_aes256gcm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f1a782b1d1592e1a"></a>
@@ -777,7 +777,7 @@ crypto\libsodium\crypto_aead_aes256gcm_beforenm(input_ctx_ input_k)
 
 Источник: [crypto_aead_aes256gcm.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-115) · [Адаптер LMX: crypto.lm2:2593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2593) · [crypto_aead_aes256gcm.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-118) · [Адаптер LMX: crypto.lm2:2593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2593)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_452a85bc83404297"></a>
@@ -815,7 +815,7 @@ crypto\libsodium\crypto_aead_aes256gcm_decrypt(input_m input_mlen_p input_nsec i
 
 Источник: [crypto_aead_aes256gcm.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-79) · [Адаптер LMX: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_aes256gcm_aesni.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-989)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_55449e33353daba1"></a>
@@ -853,7 +853,7 @@ crypto\libsodium\crypto_aead_aes256gcm_decrypt_afternm(input_m input_mlen_p inpu
 
 Источник: [crypto_aead_aes256gcm.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-135) · [Адаптер LMX: crypto.lm2:5338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5338)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7e54e538c7886dba"></a>
@@ -891,7 +891,7 @@ crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached(input_m input_nsec input
 
 Источник: [crypto_aead_aes256gcm.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_aes256gcm_aesni.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-966)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_350e1a52217d7469"></a>
@@ -929,7 +929,7 @@ crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached_afternm(input_m input_ns
 
 Источник: [crypto_aead_aes256gcm.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-160) · [Адаптер LMX: crypto.lm2:4771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4771)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_9d467006fe7aaf24"></a>
@@ -967,7 +967,7 @@ crypto\libsodium\crypto_aead_aes256gcm_encrypt(input_c input_clen_p input_m inpu
 
 Источник: [crypto_aead_aes256gcm.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_aes256gcm_aesni.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-779)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_2750d89a355efd84"></a>
@@ -1005,7 +1005,7 @@ crypto\libsodium\crypto_aead_aes256gcm_encrypt_afternm(input_c input_clen_p inpu
 
 Источник: [crypto_aead_aes256gcm.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-123) · [Адаптер LMX: crypto.lm2:5216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5216)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b464d8ca7acf549c"></a>
@@ -1044,7 +1044,7 @@ crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached(input_c input_mac input_
 
 Источник: [crypto_aead_aes256gcm.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_aes256gcm_aesni.c:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-797)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_34de0f0bf802107f"></a>
@@ -1083,7 +1083,7 @@ crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached_afternm(input_c input_ma
 
 Источник: [crypto_aead_aes256gcm.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-147) · [Адаптер LMX: crypto.lm2:5083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5083)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d1efa0bec8bfba28"></a>
@@ -1111,7 +1111,7 @@ crypto\libsodium\crypto_aead_aes256gcm_is_available()
 
 Источник: [crypto_aead_aes256gcm.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_a5337de51a218b22"></a>
@@ -1139,7 +1139,7 @@ crypto\libsodium\crypto_aead_aes256gcm_keybytes()
 
 Источник: [crypto_aead_aes256gcm.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_5add172d04cf8753"></a>
@@ -1167,7 +1167,7 @@ crypto\libsodium\crypto_aead_aes256gcm_keygen(input_k)
 
 Источник: [crypto_aead_aes256gcm.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-172) · [Адаптер LMX: crypto.lm2:8389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8389) · [aead_aes256gcm.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-44)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_12161dbaef549de4"></a>
@@ -1195,7 +1195,7 @@ crypto\libsodium\crypto_aead_aes256gcm_messagebytes_max()
 
 Источник: [crypto_aead_aes256gcm.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0b00bbf2c9a875b7"></a>
@@ -1223,7 +1223,7 @@ crypto\libsodium\crypto_aead_aes256gcm_npubbytes()
 
 Источник: [crypto_aead_aes256gcm.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4e5cf7986cad45b5"></a>
@@ -1251,7 +1251,7 @@ crypto\libsodium\crypto_aead_aes256gcm_nsecbytes()
 
 Источник: [crypto_aead_aes256gcm.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7f87534e6d17b012"></a>
@@ -1279,7 +1279,7 @@ crypto\libsodium\crypto_aead_aes256gcm_statebytes()
 
 Источник: [crypto_aead_aes256gcm.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-64) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ec6b500cab4b0b8c"></a>
@@ -1307,7 +1307,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_abytes()
 
 Источник: [crypto_aead_chacha20poly1305.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-108) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4b7373d84e33805e"></a>
@@ -1345,7 +1345,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_decrypt(input_m input_mlen_p input
 
 Источник: [crypto_aead_chacha20poly1305.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-128) · [Адаптер LMX: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_chacha20poly1305.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-218)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_00a8cb4abd18f3be"></a>
@@ -1383,7 +1383,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_decrypt_detached(input_m input_nse
 
 Источник: [crypto_aead_chacha20poly1305.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-153) · [Адаптер LMX: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_chacha20poly1305.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-167)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ceba091c0f8ab8aa"></a>
@@ -1421,7 +1421,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_encrypt(input_c input_clen_p input
 
 Источник: [crypto_aead_chacha20poly1305.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-116) · [Адаптер LMX: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_chacha20poly1305.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-61)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7ca1f5f2c43f85f2"></a>
@@ -1460,7 +1460,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_encrypt_detached(input_c input_mac
 
 Источник: [crypto_aead_chacha20poly1305.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-140) · [Адаптер LMX: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_chacha20poly1305.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-21)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6e07036557a8bbd2"></a>
@@ -1488,7 +1488,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_abytes()
 
 Источник: [crypto_aead_chacha20poly1305.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_cd0e8b1931f5a43c"></a>
@@ -1526,7 +1526,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt(input_m input_mlen_p 
 
 Источник: [crypto_aead_chacha20poly1305.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_chacha20poly1305.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_c57a7db260736bf5"></a>
@@ -1564,7 +1564,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt_detached(input_m inpu
 
 Источник: [crypto_aead_chacha20poly1305.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-77) · [Адаптер LMX: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_chacha20poly1305.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-248)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0cedb5d10010128c"></a>
@@ -1602,7 +1602,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt(input_c input_clen_p 
 
 Источник: [crypto_aead_chacha20poly1305.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-40) · [Адаптер LMX: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_chacha20poly1305.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-136)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_3f177981f2947abb"></a>
@@ -1641,7 +1641,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(input_c inpu
 
 Источник: [crypto_aead_chacha20poly1305.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-64) · [Адаптер LMX: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_chacha20poly1305.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-92)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4760d4992a0c11b3"></a>
@@ -1671,7 +1671,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keybytes()
 
 Источник: [crypto_aead_chacha20poly1305.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-14) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_aead_chacha20poly1305.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ef5575b85e0ed58f"></a>
@@ -1699,7 +1699,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keygen(input_k)
 
 Источник: [crypto_aead_chacha20poly1305.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-89) · [Адаптер LMX: crypto.lm2:8409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8409) · [aead_chacha20poly1305.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-362)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0acf9f8bb81a184e"></a>
@@ -1727,7 +1727,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_messagebytes_max()
 
 Источник: [crypto_aead_chacha20poly1305.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e5b66c71123bc8d6"></a>
@@ -1755,7 +1755,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_npubbytes()
 
 Источник: [crypto_aead_chacha20poly1305.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_52eb74c033f5628e"></a>
@@ -1783,7 +1783,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_nsecbytes()
 
 Источник: [crypto_aead_chacha20poly1305.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_aba3d3ddede0c026"></a>
@@ -1826,7 +1826,7 @@ size_t:
 
 Источник: [crypto_aead_chacha20poly1305.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-92) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_aead_chacha20poly1305.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-96) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_8c3d884aa974354e"></a>
@@ -1854,7 +1854,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_keygen(input_k)
 
 Источник: [crypto_aead_chacha20poly1305.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-165) · [Адаптер LMX: crypto.lm2:8399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8399) · [aead_chacha20poly1305.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-398)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_32a4e02e87c4643f"></a>
@@ -1882,7 +1882,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_messagebytes_max()
 
 Источник: [crypto_aead_chacha20poly1305.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-113) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_5ebb345bc12dc41d"></a>
@@ -1910,7 +1910,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_npubbytes()
 
 Источник: [crypto_aead_chacha20poly1305.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_5016d86443e6d096"></a>
@@ -1938,7 +1938,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_nsecbytes()
 
 Источник: [crypto_aead_chacha20poly1305.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-100) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7806ee22f48ef193"></a>
@@ -1966,7 +1966,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_abytes()
 
 Источник: [crypto_aead_xchacha20poly1305.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e1ebe79f80a49c2d"></a>
@@ -2004,7 +2004,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt(input_m input_mlen_p
 
 Источник: [crypto_aead_xchacha20poly1305.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_xchacha20poly1305.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-200)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6696d433f10c6184"></a>
@@ -2042,7 +2042,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt_detached(input_m inp
 
 Источник: [crypto_aead_xchacha20poly1305.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_xchacha20poly1305.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-176)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_428380fd298fb245"></a>
@@ -2080,7 +2080,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt(input_c input_clen_p
 
 Источник: [crypto_aead_xchacha20poly1305.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_xchacha20poly1305.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-148)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_43e86c805b324b8c"></a>
@@ -2119,7 +2119,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt_detached(input_c inp
 
 Источник: [crypto_aead_xchacha20poly1305.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_xchacha20poly1305.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-122)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_736ce6f9652cffca"></a>
@@ -2147,7 +2147,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keybytes()
 
 Источник: [crypto_aead_xchacha20poly1305.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-16) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_163470819bd10f6a"></a>
@@ -2175,7 +2175,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keygen(input_k)
 
 Источник: [crypto_aead_xchacha20poly1305.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:8419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8419) · [aead_xchacha20poly1305.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-259)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7476a5909975ffaf"></a>
@@ -2203,7 +2203,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_messagebytes_max()
 
 Источник: [crypto_aead_xchacha20poly1305.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_c997018cc8004543"></a>
@@ -2231,7 +2231,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_npubbytes()
 
 Источник: [crypto_aead_xchacha20poly1305.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_9e9751b53d527f68"></a>
@@ -2259,7 +2259,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_nsecbytes()
 
 Источник: [crypto_aead_xchacha20poly1305.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-20) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_c0ba52ce84984f2c"></a>
@@ -2292,7 +2292,7 @@ crypto\libsodium\crypto_auth(input_out input_in input_inlen input_k)
 
 Источник: [crypto_auth.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [crypto_auth.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-24)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_26e022e0ce201d66"></a>
@@ -2320,7 +2320,7 @@ crypto\libsodium\crypto_auth_bytes()
 
 Источник: [crypto_auth.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_15608a5ff450979b"></a>
@@ -2353,7 +2353,7 @@ crypto\libsodium\crypto_auth_hmacsha256(input_out input_in input_inlen input_k)
 
 Источник: [crypto_auth_hmacsha256.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha256.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-101)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_bb479689fe7f751f"></a>
@@ -2381,7 +2381,7 @@ crypto\libsodium\crypto_auth_hmacsha256_bytes()
 
 Источник: [crypto_auth_hmacsha256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_8eefc3d4e6e8e138"></a>
@@ -2412,7 +2412,7 @@ crypto\libsodium\crypto_auth_hmacsha256_final(input_state input_out)
 
 Источник: [crypto_auth_hmacsha256.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2636) · [auth_hmacsha256.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-86)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_5c57e05a076ff78e"></a>
@@ -2444,7 +2444,7 @@ crypto\libsodium\crypto_auth_hmacsha256_init(input_state input_key input_keylen)
 
 Источник: [crypto_auth_hmacsha256.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2606) · [auth_hmacsha256.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-38)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_0e083b2c7e1c12b4"></a>
@@ -2472,7 +2472,7 @@ crypto\libsodium\crypto_auth_hmacsha256_keybytes()
 
 Источник: [crypto_auth_hmacsha256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_af1b42114e9ab769"></a>
@@ -2500,7 +2500,7 @@ crypto\libsodium\crypto_auth_hmacsha256_keygen(input_k)
 
 Источник: [crypto_auth_hmacsha256.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:8439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8439) · [auth_hmacsha256.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-31)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_96b912fbd8710d7d"></a>
@@ -2528,7 +2528,7 @@ crypto\libsodium\crypto_auth_hmacsha256_statebytes()
 
 Источник: [crypto_auth_hmacsha256.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_af8d29ede30e8ba5"></a>
@@ -2560,7 +2560,7 @@ crypto\libsodium\crypto_auth_hmacsha256_update(input_state input_in input_inlen)
 
 Источник: [crypto_auth_hmacsha256.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2621) · [auth_hmacsha256.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-77)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_d46596dc5f5c23c9"></a>
@@ -2593,7 +2593,7 @@ crypto\libsodium\crypto_auth_hmacsha256_verify(input_h input_in input_inlen inpu
 
 Источник: [crypto_auth_hmacsha256.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha256.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-114)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_194eab06bed6c0fb"></a>
@@ -2626,7 +2626,7 @@ crypto\libsodium\crypto_auth_hmacsha512(input_out input_in input_inlen input_k)
 
 Источник: [crypto_auth_hmacsha512.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha512.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-101)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_154adb4b3bae77f3"></a>
@@ -2659,7 +2659,7 @@ crypto\libsodium\crypto_auth_hmacsha512256(input_out input_in input_inlen input_
 
 Источник: [crypto_auth_hmacsha512256.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha512256.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-69)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_91dbbb81c5de9ef4"></a>
@@ -2687,7 +2687,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_bytes()
 
 Источник: [crypto_auth_hmacsha512256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_d4274a469239859c"></a>
@@ -2718,7 +2718,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_final(input_state input_out)
 
 Источник: [crypto_auth_hmacsha512256.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:2679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2679) · [auth_hmacsha512256.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-56)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_8eaaff07c0867f23"></a>
@@ -2750,7 +2750,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_init(input_state input_key input_keyl
 
 Источник: [crypto_auth_hmacsha512256.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2649) · [auth_hmacsha512256.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-39)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_035a9201a5bde98b"></a>
@@ -2778,7 +2778,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_keybytes()
 
 Источник: [crypto_auth_hmacsha512256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_0b8db7c5fdf895ec"></a>
@@ -2806,7 +2806,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_keygen(input_k)
 
 Источник: [crypto_auth_hmacsha512256.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:8449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8449) · [auth_hmacsha512256.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-31)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_24b60472dcd94627"></a>
@@ -2834,7 +2834,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_statebytes()
 
 Источник: [crypto_auth_hmacsha512256.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_6d401919d355cdf1"></a>
@@ -2866,7 +2866,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_update(input_state input_in input_inl
 
 Источник: [crypto_auth_hmacsha512256.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:2664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2664) · [auth_hmacsha512256.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-47)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_ec45865cab411620"></a>
@@ -2899,7 +2899,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_verify(input_h input_in input_inlen i
 
 Источник: [crypto_auth_hmacsha512256.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha512256.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-83)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_a8f4657e08dbc7f9"></a>
@@ -2927,7 +2927,7 @@ crypto\libsodium\crypto_auth_hmacsha512_bytes()
 
 Источник: [crypto_auth_hmacsha512.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_a896eb390c4b60af"></a>
@@ -2958,7 +2958,7 @@ crypto\libsodium\crypto_auth_hmacsha512_final(input_state input_out)
 
 Источник: [crypto_auth_hmacsha512.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2723) · [auth_hmacsha512.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-86)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_f4e15ae7dbe53b0c"></a>
@@ -2990,7 +2990,7 @@ crypto\libsodium\crypto_auth_hmacsha512_init(input_state input_key input_keylen)
 
 Источник: [crypto_auth_hmacsha512.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:2693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2693) · [auth_hmacsha512.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-38)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_710cae41e80c3892"></a>
@@ -3018,7 +3018,7 @@ crypto\libsodium\crypto_auth_hmacsha512_keybytes()
 
 Источник: [crypto_auth_hmacsha512.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_0cf75ed2c27946a2"></a>
@@ -3046,7 +3046,7 @@ crypto\libsodium\crypto_auth_hmacsha512_keygen(input_k)
 
 Источник: [crypto_auth_hmacsha512.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:8459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8459) · [auth_hmacsha512.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-31)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_f57a9f719c7bf6bb"></a>
@@ -3074,7 +3074,7 @@ crypto\libsodium\crypto_auth_hmacsha512_statebytes()
 
 Источник: [crypto_auth_hmacsha512.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_ccfb3e0fc234ed0f"></a>
@@ -3106,7 +3106,7 @@ crypto\libsodium\crypto_auth_hmacsha512_update(input_state input_in input_inlen)
 
 Источник: [crypto_auth_hmacsha512.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2708) · [auth_hmacsha512.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-77)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_5854a33ab64cf428"></a>
@@ -3139,7 +3139,7 @@ crypto\libsodium\crypto_auth_hmacsha512_verify(input_h input_in input_inlen inpu
 
 Источник: [crypto_auth_hmacsha512.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha512.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-114)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_f957b926af37c02a"></a>
@@ -3167,7 +3167,7 @@ crypto\libsodium\crypto_auth_keybytes()
 
 Источник: [crypto_auth.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e85cab647dfbc680"></a>
@@ -3195,7 +3195,7 @@ crypto\libsodium\crypto_auth_keygen(input_k)
 
 Источник: [crypto_auth.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:8429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8429) · [crypto_auth.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-37)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4bb59685766adba9"></a>
@@ -3223,7 +3223,7 @@ crypto\libsodium\crypto_auth_primitive()
 
 Источник: [crypto_auth.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7f6a07b9818f271c"></a>
@@ -3256,7 +3256,7 @@ crypto\libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
 
 Источник: [crypto_auth.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [crypto_auth.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-31)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f7ea63dae2d65a18"></a>
@@ -3291,7 +3291,7 @@ crypto\libsodium\crypto_box(input_c input_m input_mlen input_n input_pk input_sk
 
 Источник: [crypto_box.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-151) · [Адаптер LMX: crypto.lm2:4161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4161) · [crypto_box.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-101)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_25341e770e5b0e77"></a>
@@ -3325,7 +3325,7 @@ crypto\libsodium\crypto_box_afternm(input_c input_m input_mlen input_n input_k)
 
 Источник: [crypto_box.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-163) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_box.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-85)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_cdf9fa6e3640be40"></a>
@@ -3357,7 +3357,7 @@ crypto\libsodium\crypto_box_beforenm(input_k input_pk input_sk)
 
 Источник: [crypto_box.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-95) · [Адаптер LMX: crypto.lm2:3693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3693) · [crypto_box.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-78)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_96a8fd1c9797f2dc"></a>
@@ -3387,7 +3387,7 @@ crypto\libsodium\crypto_box_beforenmbytes()
 
 Источник: [crypto_box.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-88) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_box.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-92) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_90a67baf49fb8edb"></a>
@@ -3415,7 +3415,7 @@ crypto\libsodium\crypto_box_boxzerobytes()
 
 Источник: [crypto_box.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-148) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_41dcaa3eab80c653"></a>
@@ -3449,7 +3449,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenm(input_k input_p
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-94) · [Адаптер LMX: crypto.lm2:3693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3693) · [crypto_box_curve25519xchacha20poly1305.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-97) · [Адаптер LMX: crypto.lm2:3693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3693) · [box_curve25519xchacha20poly1305.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-41)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_2c67e4ab2f235cfc"></a>
@@ -3477,7 +3477,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenmbytes()
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_d45aa3c512685a1d"></a>
@@ -3513,7 +3513,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached(input_c input_m
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-75) · [Адаптер LMX: crypto.lm2:4734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4734) · [box_curve25519xchacha20poly1305.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-66)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_3d799db22ce972c0"></a>
@@ -3548,7 +3548,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached_afternm(input_c
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-119) · [Адаптер LMX: crypto.lm2:4795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4795) · [box_curve25519xchacha20poly1305.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-58)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_be437771e8fa0d5b"></a>
@@ -3583,7 +3583,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy(input_c input_m inp
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:4161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4161) · [box_curve25519xchacha20poly1305.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-101)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_63030973f7b3de83"></a>
@@ -3617,7 +3617,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy_afternm(input_c inp
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-103) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [box_curve25519xchacha20poly1305.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-87)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_e226c1c08335c0cc"></a>
@@ -3648,7 +3648,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_keypair(input_pk input_s
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279) · [box_curve25519xchacha20poly1305.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-32)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_8a7ec65a5ae04e80"></a>
@@ -3676,7 +3676,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_macbytes()
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_8ca7ac853c782db8"></a>
@@ -3704,7 +3704,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_messagebytes_max()
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_aba21e1f9fc78f1e"></a>
@@ -3732,7 +3732,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_noncebytes()
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_1e706948ccd5dcc2"></a>
@@ -3768,7 +3768,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached(input_m in
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:3970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3970) · [box_curve25519xchacha20poly1305.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-123)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_2ff4f378d382be1a"></a>
@@ -3803,7 +3803,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached_afternm(in
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-128) · [Адаптер LMX: crypto.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3914) · [box_curve25519xchacha20poly1305.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-114)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_2c86433b427f9950"></a>
@@ -3838,7 +3838,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy(input_m input_
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:4220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4220) · [box_curve25519xchacha20poly1305.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-155)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_03dd7d2e601bd5bb"></a>
@@ -3872,7 +3872,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy_afternm(input_
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-111) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [box_curve25519xchacha20poly1305.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-142)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_33736fcbab0ae76f"></a>
@@ -3900,7 +3900,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_publickeybytes()
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_659a4df01dede12b"></a>
@@ -3933,7 +3933,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal(input_c input_m inp
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-146) · [Адаптер LMX: crypto.lm2:4048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4048)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_a43699e8e2c3c758"></a>
@@ -3967,7 +3967,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal_open(input_m input_
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-153) · [Адаптер LMX: crypto.lm2:4558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4558)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_d43b81ae49224387"></a>
@@ -3995,7 +3995,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_sealbytes()
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-143) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_7a05c2d4f2428c4d"></a>
@@ -4023,7 +4023,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_secretkeybytes()
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_f0918f49e4a3f42c"></a>
@@ -4055,7 +4055,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seed_keypair(input_pk in
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677) · [box_curve25519xchacha20poly1305.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-18)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_b9bdc843978416e5"></a>
@@ -4083,7 +4083,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seedbytes()
 
 Источник: [crypto_box_curve25519xchacha20poly1305.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_80fa07e9c5887cac"></a>
@@ -4118,7 +4118,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305(input_c input_m input_mle
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-75) · [Адаптер LMX: crypto.lm2:4161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4161) · [box_curve25519xsalsa20poly1305.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-72)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_2d54e27c6bb58565"></a>
@@ -4152,7 +4152,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_afternm(input_c input_m i
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-93) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [box_curve25519xsalsa20poly1305.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-52)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_3366708b2ccf973a"></a>
@@ -4184,7 +4184,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenm(input_k input_pk
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:3693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3693) · [box_curve25519xsalsa20poly1305.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-35)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_40484ea358fb6f45"></a>
@@ -4212,7 +4212,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenmbytes()
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_d6adce4a84795977"></a>
@@ -4254,7 +4254,7 @@ atLeast16 :int (measured >= 16)
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_box_curve25519xsalsa20poly1305.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_b97195cdce7d0e58"></a>
@@ -4285,7 +4285,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_keypair(input_pk input_sk
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279) · [box_curve25519xsalsa20poly1305.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-26)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_28b74d98f44e99ff"></a>
@@ -4313,7 +4313,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_macbytes()
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_90af8c1dcbe8bebd"></a>
@@ -4341,7 +4341,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_messagebytes_max()
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_0118b0c7ceb0d399"></a>
@@ -4369,7 +4369,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_noncebytes()
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_f5b760a9e7fbb651"></a>
@@ -4404,7 +4404,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open(input_m input_c inpu
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-84) · [Адаптер LMX: crypto.lm2:4220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4220) · [box_curve25519xsalsa20poly1305.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-91)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_e63569c31022dede"></a>
@@ -4438,7 +4438,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open_afternm(input_m inpu
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-101) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [box_curve25519xsalsa20poly1305.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-62)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_a24c0e4da2500fc0"></a>
@@ -4466,7 +4466,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_publickeybytes()
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_ba4499e170d8b35a"></a>
@@ -4494,7 +4494,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_secretkeybytes()
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_c231c86d93785601"></a>
@@ -4526,7 +4526,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seed_keypair(input_pk inp
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677) · [box_curve25519xsalsa20poly1305.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-12)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_488be996e0cb2de9"></a>
@@ -4554,7 +4554,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seedbytes()
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_9da792742a5c7c2c"></a>
@@ -4582,7 +4582,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_zerobytes()
 
 Источник: [crypto_box_curve25519xsalsa20poly1305.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_84443439cbccdad9"></a>
@@ -4618,7 +4618,7 @@ crypto\libsodium\crypto_box_detached(input_c input_mac input_m input_mlen input_
 
 Источник: [crypto_box.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:4734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4734) · [crypto_box_easy.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-21)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ef569d53e6e290da"></a>
@@ -4653,7 +4653,7 @@ crypto\libsodium\crypto_box_detached_afternm(input_c input_mac input_m input_mle
 
 Источник: [crypto_box.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-111) · [Адаптер LMX: crypto.lm2:4795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4795) · [crypto_box_easy.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-13)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_61dfce327634c93c"></a>
@@ -4688,7 +4688,7 @@ crypto\libsodium\crypto_box_easy(input_c input_m input_mlen input_n input_pk inp
 
 Источник: [crypto_box.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:4161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4161) · [crypto_box_easy.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-52)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_fb36dd3c87632f7d"></a>
@@ -4722,7 +4722,7 @@ crypto\libsodium\crypto_box_easy_afternm(input_c input_m input_mlen input_n inpu
 
 Источник: [crypto_box.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-100) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_box_easy.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-40)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_8880c0e4885b1f72"></a>
@@ -4753,7 +4753,7 @@ crypto\libsodium\crypto_box_keypair(input_pk input_sk)
 
 Источник: [crypto_box.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279) · [crypto_box.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-72)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_5677616029ea101c"></a>
@@ -4781,7 +4781,7 @@ crypto\libsodium\crypto_box_macbytes()
 
 Источник: [crypto_box.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_040b59364b040e34"></a>
@@ -4809,7 +4809,7 @@ crypto\libsodium\crypto_box_messagebytes_max()
 
 Источник: [crypto_box.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-45) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_680d0db8ab601f4e"></a>
@@ -4837,7 +4837,7 @@ crypto\libsodium\crypto_box_noncebytes()
 
 Источник: [crypto_box.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ede653abf675cd3e"></a>
@@ -4872,7 +4872,7 @@ crypto\libsodium\crypto_box_open(input_m input_c input_clen input_n input_pk inp
 
 Источник: [crypto_box.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-157) · [Адаптер LMX: crypto.lm2:4220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4220) · [crypto_box.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-109)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e599498ea4abe2aa"></a>
@@ -4906,7 +4906,7 @@ crypto\libsodium\crypto_box_open_afternm(input_m input_c input_clen input_n inpu
 
 Источник: [crypto_box.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-168) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [crypto_box.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-93)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_23c0782bfa09636a"></a>
@@ -4942,7 +4942,7 @@ crypto\libsodium\crypto_box_open_detached(input_m input_c input_mac input_clen i
 
 Источник: [crypto_box.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:3970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3970) · [crypto_box_easy.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-74)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d89f88b5f169fb6a"></a>
@@ -4977,7 +4977,7 @@ crypto\libsodium\crypto_box_open_detached_afternm(input_m input_c input_mac inpu
 
 Источник: [crypto_box.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-117) · [Адаптер LMX: crypto.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3914) · [crypto_box_easy.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-64)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_1a2749c1c87cd27d"></a>
@@ -5012,7 +5012,7 @@ crypto\libsodium\crypto_box_open_easy(input_m input_c input_clen input_n input_p
 
 Источник: [crypto_box.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:4220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4220) · [crypto_box_easy.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-105)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e72706bb6d951477"></a>
@@ -5046,7 +5046,7 @@ crypto\libsodium\crypto_box_open_easy_afternm(input_m input_c input_clen input_n
 
 Источник: [crypto_box.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-105) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [crypto_box_easy.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-92)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_63329f1af3265a81"></a>
@@ -5074,7 +5074,7 @@ crypto\libsodium\crypto_box_primitive()
 
 Источник: [crypto_box.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_96d992bdc4473110"></a>
@@ -5102,7 +5102,7 @@ crypto\libsodium\crypto_box_publickeybytes()
 
 Источник: [crypto_box.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4f90dc5fe63b38a0"></a>
@@ -5135,7 +5135,7 @@ crypto\libsodium\crypto_box_seal(input_c input_m input_mlen input_pk)
 
 Источник: [crypto_box.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-130) · [Адаптер LMX: crypto.lm2:4048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4048)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e770a2403075e51c"></a>
@@ -5169,7 +5169,7 @@ crypto\libsodium\crypto_box_seal_open(input_m input_c input_clen input_pk input_
 
 Источник: [crypto_box.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-135) · [Адаптер LMX: crypto.lm2:4558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4558)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_39d9f51ab3f8ce99"></a>
@@ -5211,7 +5211,7 @@ atLeast16 :int (measured >= 16)
 
 Источник: [crypto_box.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-123) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_box.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-127) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d73c82280fd71d0d"></a>
@@ -5239,7 +5239,7 @@ crypto\libsodium\crypto_box_secretkeybytes()
 
 Источник: [crypto_box.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d9e73ef4971ef6e6"></a>
@@ -5271,7 +5271,7 @@ crypto\libsodium\crypto_box_seed_keypair(input_pk input_sk input_seed)
 
 Источник: [crypto_box.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677) · [crypto_box.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-65)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_604567f425eeb66d"></a>
@@ -5299,7 +5299,7 @@ crypto\libsodium\crypto_box_seedbytes()
 
 Источник: [crypto_box.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_91a7712d6e64cd44"></a>
@@ -5329,7 +5329,7 @@ crypto\libsodium\crypto_box_zerobytes()
 
 Источник: [crypto_box.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-140) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_box.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-144) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_1edd54cdf12b2223"></a>
@@ -5361,7 +5361,7 @@ crypto\libsodium\crypto_core_ed25519_add(input_r input_p input_q)
 
 Источник: [crypto_core_ed25519.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3773)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_4e7670a67d0de050"></a>
@@ -5389,7 +5389,7 @@ crypto\libsodium\crypto_core_ed25519_bytes()
 
 Источник: [crypto_core_ed25519.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_6e339f142f3fe12b"></a>
@@ -5422,7 +5422,7 @@ crypto\libsodium\crypto_core_ed25519_from_hash(input_p input_h)
 
 Источник: [core_ed25519.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-73) · [crypto_core_ed25519.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:3549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3549)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_9566338db6c46a1d"></a>
@@ -5455,7 +5455,7 @@ crypto\libsodium\crypto_core_ed25519_from_uniform(input_p input_r)
 
 Источник: [crypto_core_ed25519.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-45) · [Адаптер LMX: crypto.lm2:3572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3572) · [crypto_core_ed25519.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-50) · [Адаптер LMX: crypto.lm2:3572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3572)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_32908c08ebb373fc"></a>
@@ -5483,7 +5483,7 @@ crypto\libsodium\crypto_core_ed25519_hashbytes()
 
 Источник: [crypto_core_ed25519.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_28b967732bb4b42f"></a>
@@ -5526,7 +5526,7 @@ if: flag
 
 Источник: [crypto_core_ed25519.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:2162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2162)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_b9cb3e7a9eaa5191"></a>
@@ -5554,7 +5554,7 @@ crypto\libsodium\crypto_core_ed25519_nonreducedscalarbytes()
 
 Источник: [crypto_core_ed25519.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_8985f5e5fc4263ad"></a>
@@ -5584,7 +5584,7 @@ crypto\libsodium\crypto_core_ed25519_random(input_p)
 
 Источник: [core_ed25519.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-81) · [crypto_core_ed25519.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:8265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8265)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_fa38461222462ad6"></a>
@@ -5614,7 +5614,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
 
 Источник: [crypto_core_ed25519.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-78) · [Адаптер LMX: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_b4ce162dd678d5ff"></a>
@@ -5643,7 +5643,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
 
 Источник: [crypto_core_ed25519.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-74) · [Адаптер LMX: crypto.lm2:3495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3495)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_76421f214fef5522"></a>
@@ -5674,7 +5674,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
 
 Источник: [crypto_core_ed25519.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:3626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3626)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_6cf363b04ce9f88d"></a>
@@ -5704,7 +5704,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
 
 Источник: [crypto_core_ed25519.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-88) · [Адаптер LMX: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_efd1119ea003e1cf"></a>
@@ -5733,7 +5733,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
 
 Источник: [crypto_core_ed25519.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-70) · [Адаптер LMX: crypto.lm2:3533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3533)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_defca0679ddc5cc2"></a>
@@ -5761,7 +5761,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_random(input_r)
 
 Источник: [crypto_core_ed25519.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:8332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8332)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_00db3485b0d7759e"></a>
@@ -5792,7 +5792,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
 
 Источник: [crypto_core_ed25519.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-92) · [Адаптер LMX: crypto.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3643) · [crypto_core_ed25519.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-97) · [Адаптер LMX: crypto.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3643)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_a67842aa64e5e04b"></a>
@@ -5822,7 +5822,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
 
 Источник: [crypto_core_ed25519.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-83) · [Адаптер LMX: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_68eab4eb1d113d81"></a>
@@ -5850,7 +5850,7 @@ crypto\libsodium\crypto_core_ed25519_scalarbytes()
 
 Источник: [crypto_core_ed25519.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_067129486c90a05a"></a>
@@ -5882,7 +5882,7 @@ crypto\libsodium\crypto_core_ed25519_sub(input_r input_p input_q)
 
 Источник: [crypto_core_ed25519.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3773)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_373b222e083552bf"></a>
@@ -5910,7 +5910,7 @@ crypto\libsodium\crypto_core_ed25519_uniformbytes()
 
 Источник: [crypto_core_ed25519.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_1f3b1bfa47d9649d"></a>
@@ -5943,7 +5943,7 @@ crypto\libsodium\crypto_core_hchacha20(input_out input_in input_k input_c)
 
 Источник: [crypto_core_hchacha20.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_206212b173409fff"></a>
@@ -5971,7 +5971,7 @@ crypto\libsodium\crypto_core_hchacha20_constbytes()
 
 Источник: [crypto_core_hchacha20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_549267bcd2933f29"></a>
@@ -5999,7 +5999,7 @@ crypto\libsodium\crypto_core_hchacha20_inputbytes()
 
 Источник: [crypto_core_hchacha20.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f0894491ba821875"></a>
@@ -6027,7 +6027,7 @@ crypto\libsodium\crypto_core_hchacha20_keybytes()
 
 Источник: [crypto_core_hchacha20.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0d99c88e9a18b73a"></a>
@@ -6055,7 +6055,7 @@ crypto\libsodium\crypto_core_hchacha20_outputbytes()
 
 Источник: [crypto_core_hchacha20.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_1a9a5444b7022c9a"></a>
@@ -6090,7 +6090,7 @@ crypto\libsodium\crypto_core_hsalsa20(input_out input_in input_k input_c)
 
 Источник: [core_hsalsa20_ref2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fref2%2Fcore_hsalsa20_ref2.c&lang=ru#line-1) · [crypto_core_hsalsa20.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_82855fe6662d504e"></a>
@@ -6118,7 +6118,7 @@ crypto\libsodium\crypto_core_hsalsa20_constbytes()
 
 Источник: [crypto_core_hsalsa20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6e4f35127a90479e"></a>
@@ -6146,7 +6146,7 @@ crypto\libsodium\crypto_core_hsalsa20_inputbytes()
 
 Источник: [crypto_core_hsalsa20.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6192808ca2fd20fe"></a>
@@ -6174,7 +6174,7 @@ crypto\libsodium\crypto_core_hsalsa20_keybytes()
 
 Источник: [crypto_core_hsalsa20.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7ae86fccd823f1a0"></a>
@@ -6202,7 +6202,7 @@ crypto\libsodium\crypto_core_hsalsa20_outputbytes()
 
 Источник: [crypto_core_hsalsa20.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_fd746443603983d8"></a>
@@ -6233,7 +6233,7 @@ crypto\libsodium\crypto_core_keccak1600_extract_bytes(input_state input_bytes in
 
 Источник: [crypto_core_keccak1600.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:2579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2579)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_807fd9887812d7b3"></a>
@@ -6261,7 +6261,7 @@ crypto\libsodium\crypto_core_keccak1600_init(input_state)
 
 Источник: [crypto_core_keccak1600.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8134)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_77de5e3beb292894"></a>
@@ -6289,7 +6289,7 @@ crypto\libsodium\crypto_core_keccak1600_permute_12(input_state)
 
 Источник: [crypto_core_keccak1600.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8134)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d2fba2af27313a62"></a>
@@ -6317,7 +6317,7 @@ crypto\libsodium\crypto_core_keccak1600_permute_24(input_state)
 
 Источник: [crypto_core_keccak1600.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8134)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6146eb8bcf25c1c2"></a>
@@ -6358,7 +6358,7 @@ size_t:
 
 Источник: [crypto_core_keccak1600.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f97ea33bfc7bf0d5"></a>
@@ -6389,7 +6389,7 @@ crypto\libsodium\crypto_core_keccak1600_xor_bytes(input_state input_bytes input_
 
 Источник: [crypto_core_keccak1600.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2736)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_fa09f55e4f29a9af"></a>
@@ -6421,7 +6421,7 @@ crypto\libsodium\crypto_core_ristretto255_add(input_r input_p input_q)
 
 Источник: [crypto_core_ristretto255.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3773)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_8d86b97837ee45d8"></a>
@@ -6449,7 +6449,7 @@ crypto\libsodium\crypto_core_ristretto255_bytes()
 
 Источник: [crypto_core_ristretto255.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_a4f00f67c2fa2cc5"></a>
@@ -6480,7 +6480,7 @@ crypto\libsodium\crypto_core_ristretto255_from_hash(input_p input_r)
 
 Источник: [crypto_core_ristretto255.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:3572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3572)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_5934a33e30e39748"></a>
@@ -6508,7 +6508,7 @@ crypto\libsodium\crypto_core_ristretto255_hashbytes()
 
 Источник: [crypto_core_ristretto255.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_a1428480f3d53039"></a>
@@ -6551,7 +6551,7 @@ if: flag
 
 Источник: [crypto_core_ristretto255.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:2162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2162)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_c4c9d6a27845016e"></a>
@@ -6579,7 +6579,7 @@ crypto\libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
 
 Источник: [crypto_core_ristretto255.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e6aa843818e6bbff"></a>
@@ -6607,7 +6607,7 @@ crypto\libsodium\crypto_core_ristretto255_random(input_p)
 
 Источник: [crypto_core_ristretto255.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:8265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8265)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_8aefb97de31e4e12"></a>
@@ -6637,7 +6637,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
 
 Источник: [crypto_core_ristretto255.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-70) · [Адаптер LMX: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_34a1560d42fd138d"></a>
@@ -6666,7 +6666,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
 
 Источник: [crypto_core_ristretto255.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-65) · [Адаптер LMX: crypto.lm2:3495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3495)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_cb9613ab41f1c34a"></a>
@@ -6697,7 +6697,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
 
 Источник: [crypto_core_ristretto255.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:3626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3626)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_99289ff30783b5cc"></a>
@@ -6727,7 +6727,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
 
 Источник: [crypto_core_ristretto255.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-82) · [Адаптер LMX: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6575a66e45724680"></a>
@@ -6756,7 +6756,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
 
 Источник: [crypto_core_ristretto255.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:3533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3533)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f18b096d42366ae8"></a>
@@ -6784,7 +6784,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_random(input_r)
 
 Источник: [crypto_core_ristretto255.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:8332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8332)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_9d11dfc02f116f33"></a>
@@ -6815,7 +6815,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
 
 Источник: [crypto_core_ristretto255.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-87) · [Адаптер LMX: crypto.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3643) · [crypto_core_ristretto255.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-92) · [Адаптер LMX: crypto.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3643)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_35d8a7241f35facd"></a>
@@ -6845,7 +6845,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
 
 Источник: [crypto_core_ristretto255.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-76) · [Адаптер LMX: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_31dd8ac3e730cb23"></a>
@@ -6873,7 +6873,7 @@ crypto\libsodium\crypto_core_ristretto255_scalarbytes()
 
 Источник: [crypto_core_ristretto255.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_71473e681d50c944"></a>
@@ -6905,7 +6905,7 @@ crypto\libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
 
 Источник: [crypto_core_ristretto255.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3773)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_18a9331a30457c7f"></a>
@@ -6938,7 +6938,7 @@ crypto\libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
 
 Источник: [crypto_core_salsa20.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_9d136b21fcc90c73"></a>
@@ -6973,7 +6973,7 @@ crypto\libsodium\crypto_core_salsa2012(input_out input_in input_k input_c)
 
 Источник: [core_salsa_ref.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-130) · [crypto_core_salsa2012.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_cb8cb04330182cfd"></a>
@@ -7001,7 +7001,7 @@ crypto\libsodium\crypto_core_salsa2012_constbytes()
 
 Источник: [crypto_core_salsa2012.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_5090b3a6f7afc523"></a>
@@ -7029,7 +7029,7 @@ crypto\libsodium\crypto_core_salsa2012_inputbytes()
 
 Источник: [crypto_core_salsa2012.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_321ccd37d9081077"></a>
@@ -7057,7 +7057,7 @@ crypto\libsodium\crypto_core_salsa2012_keybytes()
 
 Источник: [crypto_core_salsa2012.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_5c1ea835dfeb86a2"></a>
@@ -7085,7 +7085,7 @@ crypto\libsodium\crypto_core_salsa2012_outputbytes()
 
 Источник: [crypto_core_salsa2012.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0adbd05d22354684"></a>
@@ -7118,7 +7118,7 @@ crypto\libsodium\crypto_core_salsa208(input_out input_in input_k input_c)
 
 Источник: [crypto_core_salsa208.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_857ea85f2da72f06"></a>
@@ -7146,7 +7146,7 @@ crypto\libsodium\crypto_core_salsa208_constbytes()
 
 Источник: [crypto_core_salsa208.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_67710e5f31e5a5ab"></a>
@@ -7174,7 +7174,7 @@ crypto\libsodium\crypto_core_salsa208_inputbytes()
 
 Источник: [crypto_core_salsa208.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6247f1886a2a8bc9"></a>
@@ -7202,7 +7202,7 @@ crypto\libsodium\crypto_core_salsa208_keybytes()
 
 Источник: [crypto_core_salsa208.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0e38b61f242bf06d"></a>
@@ -7230,7 +7230,7 @@ crypto\libsodium\crypto_core_salsa208_outputbytes()
 
 Источник: [crypto_core_salsa208.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0a3c0be5972a7087"></a>
@@ -7258,7 +7258,7 @@ crypto\libsodium\crypto_core_salsa20_constbytes()
 
 Источник: [crypto_core_salsa20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4675867fa2bc66b5"></a>
@@ -7286,7 +7286,7 @@ crypto\libsodium\crypto_core_salsa20_inputbytes()
 
 Источник: [crypto_core_salsa20.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b9f86283934f5dd5"></a>
@@ -7314,7 +7314,7 @@ crypto\libsodium\crypto_core_salsa20_keybytes()
 
 Источник: [crypto_core_salsa20.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_fd66b557a475f73f"></a>
@@ -7342,7 +7342,7 @@ crypto\libsodium\crypto_core_salsa20_outputbytes()
 
 Источник: [crypto_core_salsa20.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_c8a6c632c84db84a"></a>
@@ -7377,7 +7377,7 @@ crypto\libsodium\crypto_generichash(input_out input_outlen input_in input_inlen 
 
 Источник: [crypto_generichash.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:5570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5570)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_d806aa9ec556a34b"></a>
@@ -7412,7 +7412,7 @@ crypto\libsodium\crypto_generichash_blake2b(input_out input_outlen input_in inpu
 
 Источник: [crypto_generichash_blake2b.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:5570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5570)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_72b3843556087515"></a>
@@ -7440,7 +7440,7 @@ crypto\libsodium\crypto_generichash_blake2b_bytes()
 
 Источник: [crypto_generichash_blake2b.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_7f9e82d6aa8a7d7f"></a>
@@ -7468,7 +7468,7 @@ crypto\libsodium\crypto_generichash_blake2b_bytes_max()
 
 Источник: [crypto_generichash_blake2b.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_e6b416c7ee16636b"></a>
@@ -7496,7 +7496,7 @@ crypto\libsodium\crypto_generichash_blake2b_bytes_min()
 
 Источник: [crypto_generichash_blake2b.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_3f4abf1f7e8a0eb3"></a>
@@ -7528,7 +7528,7 @@ crypto\libsodium\crypto_generichash_blake2b_final(input_state input_out input_ou
 
 Источник: [crypto_generichash_blake2b.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-110) · [Адаптер LMX: crypto.lm2:2797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2797)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_48d556df15562733"></a>
@@ -7561,7 +7561,7 @@ crypto\libsodium\crypto_generichash_blake2b_init(input_state input_key input_key
 
 Источник: [crypto_generichash_blake2b.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-90) · [Адаптер LMX: crypto.lm2:2768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2768)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_09290d29072afe9d"></a>
@@ -7596,7 +7596,7 @@ crypto\libsodium\crypto_generichash_blake2b_init_salt_personal(input_state input
 
 Источник: [crypto_generichash_blake2b.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-96) · [Адаптер LMX: crypto.lm2:2750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2750)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_37e756dafb32657b"></a>
@@ -7624,7 +7624,7 @@ crypto\libsodium\crypto_generichash_blake2b_keybytes()
 
 Источник: [crypto_generichash_blake2b.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_9615c21f0ae27bdd"></a>
@@ -7652,7 +7652,7 @@ crypto\libsodium\crypto_generichash_blake2b_keybytes_max()
 
 Источник: [crypto_generichash_blake2b.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_5cf782cf8c7c8182"></a>
@@ -7680,7 +7680,7 @@ crypto\libsodium\crypto_generichash_blake2b_keybytes_min()
 
 Источник: [crypto_generichash_blake2b.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_2df59edb54659bf3"></a>
@@ -7708,7 +7708,7 @@ crypto\libsodium\crypto_generichash_blake2b_keygen(input_k)
 
 Источник: [crypto_generichash_blake2b.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-115) · [Адаптер LMX: crypto.lm2:8478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8478)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_bde5f69321a76126"></a>
@@ -7736,7 +7736,7 @@ crypto\libsodium\crypto_generichash_blake2b_personalbytes()
 
 Источник: [crypto_generichash_blake2b.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_4063df9357bae65c"></a>
@@ -7773,7 +7773,7 @@ crypto\libsodium\crypto_generichash_blake2b_salt_personal(input_out input_outlen
 
 Источник: [crypto_generichash_blake2b.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:5547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5547)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_cdcf74da9d8e831e"></a>
@@ -7801,7 +7801,7 @@ crypto\libsodium\crypto_generichash_blake2b_saltbytes()
 
 Источник: [crypto_generichash_blake2b.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_6e71cf5c8a43e194"></a>
@@ -7829,7 +7829,7 @@ crypto\libsodium\crypto_generichash_blake2b_statebytes()
 
 Источник: [crypto_generichash_blake2b.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-70) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_54f52e316d308e19"></a>
@@ -7861,7 +7861,7 @@ crypto\libsodium\crypto_generichash_blake2b_update(input_state input_in input_in
 
 Источник: [crypto_generichash_blake2b.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2783)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_28e5aa1bee01d7ed"></a>
@@ -7900,7 +7900,7 @@ size_t: bytes := crypto\libsodium\crypto_generichash_bytes(), hexDigits := bytes
 
 Источник: [crypto_generichash.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_2a17499bfce61233"></a>
@@ -7928,7 +7928,7 @@ crypto\libsodium\crypto_generichash_bytes_max()
 
 Источник: [crypto_generichash.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_63f80d14249275be"></a>
@@ -7956,7 +7956,7 @@ crypto\libsodium\crypto_generichash_bytes_min()
 
 Источник: [crypto_generichash.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_55211ebc650d742e"></a>
@@ -7988,7 +7988,7 @@ crypto\libsodium\crypto_generichash_final(input_state input_out input_outlen)
 
 Источник: [crypto_generichash.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:2840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2840)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_ae3b449211c373f6"></a>
@@ -8021,7 +8021,7 @@ crypto\libsodium\crypto_generichash_init(input_state input_key input_keylen inpu
 
 Источник: [crypto_generichash.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:2811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2811)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_a6440a958585e948"></a>
@@ -8049,7 +8049,7 @@ crypto\libsodium\crypto_generichash_keybytes()
 
 Источник: [crypto_generichash.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_98b5e18c9b1476f2"></a>
@@ -8077,7 +8077,7 @@ crypto\libsodium\crypto_generichash_keybytes_max()
 
 Источник: [crypto_generichash.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_a5aa1648340c067c"></a>
@@ -8105,7 +8105,7 @@ crypto\libsodium\crypto_generichash_keybytes_min()
 
 Источник: [crypto_generichash.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_de3b10edf5ccb5fc"></a>
@@ -8133,7 +8133,7 @@ crypto\libsodium\crypto_generichash_keygen(input_k)
 
 Источник: [crypto_generichash.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-77) · [Адаптер LMX: crypto.lm2:8469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8469)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_3b43a6c244ba6260"></a>
@@ -8161,7 +8161,7 @@ crypto\libsodium\crypto_generichash_primitive()
 
 Источник: [crypto_generichash.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_f36cc9305a2e29d3"></a>
@@ -8189,7 +8189,7 @@ crypto\libsodium\crypto_generichash_statebytes()
 
 Источник: [crypto_generichash.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_a56ccc7ef5044c09"></a>
@@ -8221,7 +8221,7 @@ crypto\libsodium\crypto_generichash_update(input_state input_in input_inlen)
 
 Источник: [crypto_generichash.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:2826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2826)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_5d8e52e8566b5e2b"></a>
@@ -8253,7 +8253,7 @@ crypto\libsodium\crypto_hash(input_out input_in input_inlen)
 
 Источник: [crypto_hash.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [crypto_hash.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fcrypto_hash.c&lang=ru#line-11)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_00579edfd8132c1d"></a>
@@ -8281,7 +8281,7 @@ crypto\libsodium\crypto_hash_bytes()
 
 Источник: [crypto_hash.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_d349983683efb6ca"></a>
@@ -8309,7 +8309,7 @@ crypto\libsodium\crypto_hash_primitive()
 
 Источник: [crypto_hash.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_95f857204b37b4fc"></a>
@@ -8341,7 +8341,7 @@ crypto\libsodium\crypto_hash_sha256(input_out input_in input_inlen)
 
 Источник: [crypto_hash_sha256.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [hash_sha256_cp.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-246)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_b69266aa468fc95e"></a>
@@ -8380,7 +8380,7 @@ size_t: bytes := crypto\libsodium\crypto_hash_sha256_bytes(), hexDigits := bytes
 
 Источник: [crypto_hash_sha256.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_ea5d2941a3f7f43c"></a>
@@ -8411,7 +8411,7 @@ crypto\libsodium\crypto_hash_sha256_final(input_state input_out)
 
 Источник: [crypto_hash_sha256.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:2868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2868) · [hash_sha256_cp.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-233)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_f366ff213529d8d2"></a>
@@ -8441,7 +8441,7 @@ crypto\libsodium\crypto_hash_sha256_init(input_state)
 
 Источник: [crypto_hash_sha256.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:8153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8153) · [hash_sha256_cp.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-177)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_0f0c8c4409573354"></a>
@@ -8469,7 +8469,7 @@ crypto\libsodium\crypto_hash_sha256_statebytes()
 
 Источник: [crypto_hash_sha256.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_df6c8df17efedd20"></a>
@@ -8501,7 +8501,7 @@ crypto\libsodium\crypto_hash_sha256_update(input_state input_in input_inlen)
 
 Источник: [crypto_hash_sha256.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:2854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2854) · [hash_sha256_cp.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-191)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_d57bb3043ad5fbe9"></a>
@@ -8533,7 +8533,7 @@ crypto\libsodium\crypto_hash_sha3256(input_out input_in input_inlen)
 
 Источник: [crypto_hash_sha3.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [hash_sha3.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-153)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_1170f6d3d2021fea"></a>
@@ -8572,7 +8572,7 @@ size_t: bytes := crypto\libsodium\crypto_hash_sha3256_bytes(), hexDigits := byte
 
 Источник: [crypto_hash_sha3.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_89104bc4c8b0a7df"></a>
@@ -8603,7 +8603,7 @@ crypto\libsodium\crypto_hash_sha3256_final(input_state input_out)
 
 Источник: [crypto_hash_sha3.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:2895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2895) · [hash_sha3.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-147)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_086b121892e32ee7"></a>
@@ -8633,7 +8633,7 @@ crypto\libsodium\crypto_hash_sha3256_init(input_state)
 
 Источник: [crypto_hash_sha3.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:8163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8163) · [hash_sha3.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-132)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_a69894b7b3632f56"></a>
@@ -8661,7 +8661,7 @@ crypto\libsodium\crypto_hash_sha3256_statebytes()
 
 Источник: [crypto_hash_sha3.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_30b164620f72ae91"></a>
@@ -8693,7 +8693,7 @@ crypto\libsodium\crypto_hash_sha3256_update(input_state input_in input_inlen)
 
 Источник: [crypto_hash_sha3.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:2880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2880) · [hash_sha3.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-140)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_0407636f120105f4"></a>
@@ -8725,7 +8725,7 @@ crypto\libsodium\crypto_hash_sha3512(input_out input_in input_inlen)
 
 Источник: [crypto_hash_sha3.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [hash_sha3.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-199)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_22023f12c73f53f4"></a>
@@ -8753,7 +8753,7 @@ crypto\libsodium\crypto_hash_sha3512_bytes()
 
 Источник: [crypto_hash_sha3.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_5a0870bf61a990a1"></a>
@@ -8784,7 +8784,7 @@ crypto\libsodium\crypto_hash_sha3512_final(input_state input_out)
 
 Источник: [crypto_hash_sha3.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:2922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2922) · [hash_sha3.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-193)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_3305ed985fa3d92e"></a>
@@ -8814,7 +8814,7 @@ crypto\libsodium\crypto_hash_sha3512_init(input_state)
 
 Источник: [crypto_hash_sha3.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:8173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8173) · [hash_sha3.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-178)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_8061f4dab2a138a5"></a>
@@ -8842,7 +8842,7 @@ crypto\libsodium\crypto_hash_sha3512_statebytes()
 
 Источник: [crypto_hash_sha3.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_868943eed543030f"></a>
@@ -8874,7 +8874,7 @@ crypto\libsodium\crypto_hash_sha3512_update(input_state input_in input_inlen)
 
 Источник: [crypto_hash_sha3.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2907) · [hash_sha3.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-186)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_e9838d728a64b785"></a>
@@ -8906,7 +8906,7 @@ crypto\libsodium\crypto_hash_sha512(input_out input_in input_inlen)
 
 Источник: [crypto_hash_sha512.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [hash_sha512_cp.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-274)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_7f051f5c2bcd74c8"></a>
@@ -8934,7 +8934,7 @@ crypto\libsodium\crypto_hash_sha512_bytes()
 
 Источник: [crypto_hash_sha512.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_4e1756a23d8a7cec"></a>
@@ -8965,7 +8965,7 @@ crypto\libsodium\crypto_hash_sha512_final(input_state input_out)
 
 Источник: [crypto_hash_sha512.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:2948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2948) · [hash_sha512_cp.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-261)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_3ef79d7b64756e47"></a>
@@ -8995,7 +8995,7 @@ crypto\libsodium\crypto_hash_sha512_init(input_state)
 
 Источник: [crypto_hash_sha512.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:8183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8183) · [hash_sha512_cp.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-196)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_470548968e84e85f"></a>
@@ -9023,7 +9023,7 @@ crypto\libsodium\crypto_hash_sha512_statebytes()
 
 Источник: [crypto_hash_sha512.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_92a09b6955b1f336"></a>
@@ -9055,7 +9055,7 @@ crypto\libsodium\crypto_hash_sha512_update(input_state input_in input_inlen)
 
 Источник: [crypto_hash_sha512.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:2934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2934) · [hash_sha512_cp.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-211)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_b591a47b11475341"></a>
@@ -9094,7 +9094,7 @@ size_t: bytes := crypto\libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2
 
 Источник: [crypto_ipcrypt.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_180b17e032fbbb4d"></a>
@@ -9124,7 +9124,7 @@ crypto\libsodium\crypto_ipcrypt_decrypt(input_out input_in input_k)
 
 Источник: [crypto_ipcrypt.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:5858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5858)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7725907f9c1986f2"></a>
@@ -9154,7 +9154,7 @@ crypto\libsodium\crypto_ipcrypt_encrypt(input_out input_in input_k)
 
 Источник: [crypto_ipcrypt.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-79) · [Адаптер LMX: crypto.lm2:5858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5858)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b3397bcf2995b478"></a>
@@ -9182,7 +9182,7 @@ crypto\libsodium\crypto_ipcrypt_keybytes()
 
 Источник: [crypto_ipcrypt.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_9dbeffaef6d6af8e"></a>
@@ -9210,7 +9210,7 @@ crypto\libsodium\crypto_ipcrypt_keygen(input_k)
 
 Источник: [crypto_ipcrypt.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-64) · [Адаптер LMX: crypto.lm2:8487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8487)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_908093c40f7c9ee1"></a>
@@ -9240,7 +9240,7 @@ crypto\libsodium\crypto_ipcrypt_nd_decrypt(input_out input_in input_k)
 
 Источник: [crypto_ipcrypt.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-98) · [Адаптер LMX: crypto.lm2:5909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5909)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_79ae2369ce33cd86"></a>
@@ -9271,7 +9271,7 @@ crypto\libsodium\crypto_ipcrypt_nd_encrypt(input_out input_in input_t input_k)
 
 Источник: [crypto_ipcrypt.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:5923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5923)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7b6cf59d14627927"></a>
@@ -9299,7 +9299,7 @@ crypto\libsodium\crypto_ipcrypt_nd_inputbytes()
 
 Источник: [crypto_ipcrypt.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_48090b2117914d19"></a>
@@ -9327,7 +9327,7 @@ crypto\libsodium\crypto_ipcrypt_nd_keybytes()
 
 Источник: [crypto_ipcrypt.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f8cbc26f3cf5851d"></a>
@@ -9355,7 +9355,7 @@ crypto\libsodium\crypto_ipcrypt_nd_keygen(input_k)
 
 Источник: [crypto_ipcrypt.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:8505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8505)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d306f5ff7a064a4c"></a>
@@ -9383,7 +9383,7 @@ crypto\libsodium\crypto_ipcrypt_nd_outputbytes()
 
 Источник: [crypto_ipcrypt.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_1056380849142d95"></a>
@@ -9411,7 +9411,7 @@ crypto\libsodium\crypto_ipcrypt_nd_tweakbytes()
 
 Источник: [crypto_ipcrypt.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_5c078d34cbb36e4b"></a>
@@ -9441,7 +9441,7 @@ crypto\libsodium\crypto_ipcrypt_ndx_decrypt(input_out input_in input_k)
 
 Источник: [crypto_ipcrypt.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-111) · [Адаптер LMX: crypto.lm2:5879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5879)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_5848ac0a9e01802c"></a>
@@ -9472,7 +9472,7 @@ crypto\libsodium\crypto_ipcrypt_ndx_encrypt(input_out input_in input_t input_k)
 
 Источник: [crypto_ipcrypt.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:5893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5893)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_531e3c5e9099bd8b"></a>
@@ -9500,7 +9500,7 @@ crypto\libsodium\crypto_ipcrypt_ndx_inputbytes()
 
 Источник: [crypto_ipcrypt.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_a306db5f91d4c64b"></a>
@@ -9528,7 +9528,7 @@ crypto\libsodium\crypto_ipcrypt_ndx_keybytes()
 
 Источник: [crypto_ipcrypt.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7816aec9fbf3eee4"></a>
@@ -9556,7 +9556,7 @@ crypto\libsodium\crypto_ipcrypt_ndx_keygen(input_k)
 
 Источник: [crypto_ipcrypt.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-71) · [Адаптер LMX: crypto.lm2:8496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8496)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_a77f84785069214a"></a>
@@ -9584,7 +9584,7 @@ crypto\libsodium\crypto_ipcrypt_ndx_outputbytes()
 
 Источник: [crypto_ipcrypt.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_eff7ca2132b0c1fd"></a>
@@ -9612,7 +9612,7 @@ crypto\libsodium\crypto_ipcrypt_ndx_tweakbytes()
 
 Источник: [crypto_ipcrypt.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-45) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ffb179dc66f4a731"></a>
@@ -9640,7 +9640,7 @@ crypto\libsodium\crypto_ipcrypt_pfx_bytes()
 
 Источник: [crypto_ipcrypt.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_2858feb66334b31d"></a>
@@ -9670,7 +9670,7 @@ crypto\libsodium\crypto_ipcrypt_pfx_decrypt(input_out input_in input_k)
 
 Источник: [crypto_ipcrypt.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-123) · [Адаптер LMX: crypto.lm2:5939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5939)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_836944de67556f55"></a>
@@ -9700,7 +9700,7 @@ crypto\libsodium\crypto_ipcrypt_pfx_encrypt(input_out input_in input_k)
 
 Источник: [crypto_ipcrypt.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-117) · [Адаптер LMX: crypto.lm2:5939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5939)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b78a2e4bbc6334bb"></a>
@@ -9728,7 +9728,7 @@ crypto\libsodium\crypto_ipcrypt_pfx_keybytes()
 
 Источник: [crypto_ipcrypt.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e8b665ff16308ba6"></a>
@@ -9756,7 +9756,7 @@ crypto\libsodium\crypto_ipcrypt_pfx_keygen(input_k)
 
 Источник: [crypto_ipcrypt.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-75) · [Адаптер LMX: crypto.lm2:8514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8514)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_1619d7b83e6d8931"></a>
@@ -9784,7 +9784,7 @@ crypto\libsodium\crypto_kdf_blake2b_bytes_max()
 
 Источник: [crypto_kdf_blake2b.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_d3fd4687f2599436"></a>
@@ -9812,7 +9812,7 @@ crypto\libsodium\crypto_kdf_blake2b_bytes_min()
 
 Источник: [crypto_kdf_blake2b.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_2c071fd297575f50"></a>
@@ -9840,7 +9840,7 @@ crypto\libsodium\crypto_kdf_blake2b_contextbytes()
 
 Источник: [crypto_kdf_blake2b.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_d7718089b83fb59d"></a>
@@ -9874,7 +9874,7 @@ crypto\libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_le
 
 Источник: [crypto_kdf_blake2b.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:5619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5619)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_c029dd1a84038832"></a>
@@ -9902,7 +9902,7 @@ crypto\libsodium\crypto_kdf_blake2b_keybytes()
 
 Источник: [crypto_kdf_blake2b.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_c9e7d3cc37df892f"></a>
@@ -9930,7 +9930,7 @@ crypto\libsodium\crypto_kdf_bytes_max()
 
 Источник: [crypto_kdf.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b1025be23f553c8a"></a>
@@ -9958,7 +9958,7 @@ crypto\libsodium\crypto_kdf_bytes_min()
 
 Источник: [crypto_kdf.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_85567a7eda122d4e"></a>
@@ -9986,7 +9986,7 @@ crypto\libsodium\crypto_kdf_contextbytes()
 
 Источник: [crypto_kdf.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_c1263ef774ba3c78"></a>
@@ -10020,7 +10020,7 @@ crypto\libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_
 
 Источник: [crypto_kdf.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5600)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_38d75f164add473a"></a>
@@ -10048,7 +10048,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_max()
 
 Источник: [crypto_kdf_hkdf_sha256.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_b8397e7828a74e6b"></a>
@@ -10076,7 +10076,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_min()
 
 Источник: [crypto_kdf_hkdf_sha256.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_56e834be3ed0327a"></a>
@@ -10110,7 +10110,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx
 
 Источник: [crypto_kdf_hkdf_sha256.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:5466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5466)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_5b94c12038119255"></a>
@@ -10144,7 +10144,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_
 
 Источник: [crypto_kdf_hkdf_sha256.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5962)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_7f65557ae95be84a"></a>
@@ -10175,7 +10175,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
 
 Источник: [crypto_kdf_hkdf_sha256.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:2987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2987)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_7b0a63c22483cabc"></a>
@@ -10207,7 +10207,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt inpu
 
 Источник: [crypto_kdf_hkdf_sha256.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-56) · [Адаптер LMX: crypto.lm2:2973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2973)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_eafab61bc37c5fac"></a>
@@ -10239,7 +10239,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm inp
 
 Источник: [crypto_kdf_hkdf_sha256.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:2960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2960)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_9a9c67a15c857a86"></a>
@@ -10280,7 +10280,7 @@ size_t:
 
 Источник: [crypto_kdf_hkdf_sha256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_431bfc436726991f"></a>
@@ -10308,7 +10308,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
 
 Источник: [crypto_kdf_hkdf_sha256.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:8532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8532)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_f1ff2d5696381dc2"></a>
@@ -10336,7 +10336,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_statebytes()
 
 Источник: [crypto_kdf_hkdf_sha256.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_060e4e9b4ef52ee0"></a>
@@ -10364,7 +10364,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_max()
 
 Источник: [crypto_kdf_hkdf_sha512.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_5f1675d3b5b6b682"></a>
@@ -10392,7 +10392,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_min()
 
 Источник: [crypto_kdf_hkdf_sha512.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_81291d6bfcce8a79"></a>
@@ -10426,7 +10426,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx
 
 Источник: [crypto_kdf_hkdf_sha512.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:5485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5485)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_f291b5b86eade9f6"></a>
@@ -10460,7 +10460,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_
 
 Источник: [crypto_kdf_hkdf_sha512.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:5981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5981)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_9a1a650d1b46a55c"></a>
@@ -10491,7 +10491,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
 
 Источник: [crypto_kdf_hkdf_sha512.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:3027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3027)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_47fa46365d384b3f"></a>
@@ -10523,7 +10523,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt inpu
 
 Источник: [crypto_kdf_hkdf_sha512.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:3013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3013)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_1c17e54670902303"></a>
@@ -10555,7 +10555,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm inp
 
 Источник: [crypto_kdf_hkdf_sha512.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:3000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3000)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_e177a372776592ca"></a>
@@ -10583,7 +10583,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_keybytes()
 
 Источник: [crypto_kdf_hkdf_sha512.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_d44998fee53d5486"></a>
@@ -10611,7 +10611,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
 
 Источник: [crypto_kdf_hkdf_sha512.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:8542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8542)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_06e37249b61f094d"></a>
@@ -10639,7 +10639,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_statebytes()
 
 Источник: [crypto_kdf_hkdf_sha512.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HKDF (англ.)](https://en.wikipedia.org/wiki/HKDF) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Википедия: Функция формирования ключа](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_%D0%BA%D0%BB%D1%8E%D1%87%D0%B0) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_b66efed617127f94"></a>
@@ -10667,7 +10667,7 @@ crypto\libsodium\crypto_kdf_keybytes()
 
 Источник: [crypto_kdf.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d93ab2862c3b5409"></a>
@@ -10695,7 +10695,7 @@ crypto\libsodium\crypto_kdf_keygen(input_k)
 
 Источник: [crypto_kdf.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:8523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8523)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_bedff9519fb84c08"></a>
@@ -10723,7 +10723,7 @@ crypto\libsodium\crypto_kdf_primitive()
 
 Источник: [crypto_kdf.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ed5b587a38202c0c"></a>
@@ -10751,7 +10751,7 @@ crypto\libsodium\crypto_kem_ciphertextbytes()
 
 Источник: [crypto_kem.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_cf7dc0358fbc897f"></a>
@@ -10783,7 +10783,7 @@ crypto\libsodium\crypto_kem_dec(input_ss input_ct input_sk)
 
 Источник: [crypto_kem.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:3806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3806)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_2ce5feaa4a4b782f"></a>
@@ -10815,7 +10815,7 @@ crypto\libsodium\crypto_kem_enc(input_ct input_ss input_pk)
 
 Источник: [crypto_kem.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:4664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4664)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_5de46926a51e1e7f"></a>
@@ -10846,7 +10846,7 @@ crypto\libsodium\crypto_kem_keypair(input_pk input_sk)
 
 Источник: [crypto_kem.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b748aa34f98f4f3d"></a>
@@ -10874,7 +10874,7 @@ crypto\libsodium\crypto_kem_mlkem768_ciphertextbytes()
 
 Источник: [crypto_kem_mlkem768.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7a6c23682ed7acc3"></a>
@@ -10906,7 +10906,7 @@ crypto\libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
 
 Источник: [crypto_kem_mlkem768.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:6060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6060)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_73cc8b943eab5831"></a>
@@ -10938,7 +10938,7 @@ crypto\libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
 
 Источник: [crypto_kem_mlkem768.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6000)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_103a5f7c66edaf53"></a>
@@ -10971,7 +10971,7 @@ crypto\libsodium\crypto_kem_mlkem768_enc_deterministic(input_ct input_ss input_p
 
 Источник: [crypto_kem_mlkem768.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:6016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6016)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0fdce1470adf3ae8"></a>
@@ -11002,7 +11002,7 @@ crypto\libsodium\crypto_kem_mlkem768_keypair(input_pk input_sk)
 
 Источник: [crypto_kem_mlkem768.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6048)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_5c8c3cd9a31e69ae"></a>
@@ -11030,7 +11030,7 @@ crypto\libsodium\crypto_kem_mlkem768_publickeybytes()
 
 Источник: [crypto_kem_mlkem768.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b8596708f69e6302"></a>
@@ -11058,7 +11058,7 @@ crypto\libsodium\crypto_kem_mlkem768_secretkeybytes()
 
 Источник: [crypto_kem_mlkem768.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f34c612a1c149b22"></a>
@@ -11090,7 +11090,7 @@ crypto\libsodium\crypto_kem_mlkem768_seed_keypair(input_pk input_sk input_seed)
 
 Источник: [crypto_kem_mlkem768.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6033)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_96bec7459757ed16"></a>
@@ -11118,7 +11118,7 @@ crypto\libsodium\crypto_kem_mlkem768_seedbytes()
 
 Источник: [crypto_kem_mlkem768.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b0608a8673f2283a"></a>
@@ -11146,7 +11146,7 @@ crypto\libsodium\crypto_kem_mlkem768_sharedsecretbytes()
 
 Источник: [crypto_kem_mlkem768.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_60c050c7625725ca"></a>
@@ -11174,7 +11174,7 @@ crypto\libsodium\crypto_kem_primitive()
 
 Источник: [crypto_kem.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-45) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_26e1642efecc152f"></a>
@@ -11202,7 +11202,7 @@ crypto\libsodium\crypto_kem_publickeybytes()
 
 Источник: [crypto_kem.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b4c08504ed965d12"></a>
@@ -11230,7 +11230,7 @@ crypto\libsodium\crypto_kem_secretkeybytes()
 
 Источник: [crypto_kem.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4b8e12107d1e6f3b"></a>
@@ -11262,7 +11262,7 @@ crypto\libsodium\crypto_kem_seed_keypair(input_pk input_sk input_seed)
 
 Источник: [crypto_kem.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_baa304d239a9b5b6"></a>
@@ -11301,7 +11301,7 @@ size_t: bytes := crypto\libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2
 
 Источник: [crypto_kem.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_386499b5508372e1"></a>
@@ -11329,7 +11329,7 @@ crypto\libsodium\crypto_kem_sharedsecretbytes()
 
 Источник: [crypto_kem.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_bf8bf6376330ead4"></a>
@@ -11357,7 +11357,7 @@ crypto\libsodium\crypto_kem_xwing_ciphertextbytes()
 
 Источник: [crypto_kem_xwing.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e249b994dbd2e30a"></a>
@@ -11389,7 +11389,7 @@ crypto\libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
 
 Источник: [crypto_kem_xwing.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:6134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6134)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_c14754f4454be148"></a>
@@ -11421,7 +11421,7 @@ crypto\libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
 
 Источник: [crypto_kem_xwing.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6076)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_083a3b5cf25a3772"></a>
@@ -11454,7 +11454,7 @@ crypto\libsodium\crypto_kem_xwing_enc_deterministic(input_ct input_ss input_pk i
 
 Источник: [crypto_kem_xwing.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:6091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6091)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_955b1af980cf9e49"></a>
@@ -11485,7 +11485,7 @@ crypto\libsodium\crypto_kem_xwing_keypair(input_pk input_sk)
 
 Источник: [crypto_kem_xwing.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6122)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_5f5bcde4486fcaab"></a>
@@ -11513,7 +11513,7 @@ crypto\libsodium\crypto_kem_xwing_publickeybytes()
 
 Источник: [crypto_kem_xwing.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_384428c86de8222f"></a>
@@ -11541,7 +11541,7 @@ crypto\libsodium\crypto_kem_xwing_secretkeybytes()
 
 Источник: [crypto_kem_xwing.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_c44e11a3866f420b"></a>
@@ -11573,7 +11573,7 @@ crypto\libsodium\crypto_kem_xwing_seed_keypair(input_pk input_sk input_seed)
 
 Источник: [crypto_kem_xwing.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6107)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_93c3381bc75052d7"></a>
@@ -11601,7 +11601,7 @@ crypto\libsodium\crypto_kem_xwing_seedbytes()
 
 Источник: [crypto_kem_xwing.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_39ab17741e8e32c1"></a>
@@ -11629,7 +11629,7 @@ crypto\libsodium\crypto_kem_xwing_sharedsecretbytes()
 
 Источник: [crypto_kem_xwing.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_71772a08077e8b9b"></a>
@@ -11663,7 +11663,7 @@ crypto\libsodium\crypto_kx_client_session_keys(input_rx input_tx input_client_pk
 
 Источник: [crypto_kx.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6175)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7d50767ae7769312"></a>
@@ -11694,7 +11694,7 @@ crypto\libsodium\crypto_kx_keypair(input_pk input_sk)
 
 Источник: [crypto_kx.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6150)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_151cc178675cf2b8"></a>
@@ -11722,7 +11722,7 @@ crypto\libsodium\crypto_kx_primitive()
 
 Источник: [crypto_kx.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_8748a7d48209f00e"></a>
@@ -11750,7 +11750,7 @@ crypto\libsodium\crypto_kx_publickeybytes()
 
 Источник: [crypto_kx.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0b776d79e737ce07"></a>
@@ -11778,7 +11778,7 @@ crypto\libsodium\crypto_kx_secretkeybytes()
 
 Источник: [crypto_kx.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ea00f13feea4d622"></a>
@@ -11810,7 +11810,7 @@ crypto\libsodium\crypto_kx_seed_keypair(input_pk input_sk input_seed)
 
 Источник: [crypto_kx.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6161)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_2e9791bb3578b8af"></a>
@@ -11849,7 +11849,7 @@ size_t: bytes := crypto\libsodium\crypto_kx_seedbytes(), hexDigits := bytes * 2
 
 Источник: [crypto_kx.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_cfdebc6301b469e8"></a>
@@ -11883,7 +11883,7 @@ crypto\libsodium\crypto_kx_server_session_keys(input_rx input_tx input_server_pk
 
 Источник: [crypto_kx.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6193)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_36e6b0a8f6c1d4d3"></a>
@@ -11911,7 +11911,7 @@ crypto\libsodium\crypto_kx_sessionkeybytes()
 
 Источник: [crypto_kx.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_3e0a08d902c238b9"></a>
@@ -11944,7 +11944,7 @@ crypto\libsodium\crypto_onetimeauth(input_out input_in input_inlen input_k)
 
 Источник: [crypto_onetimeauth.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [crypto_onetimeauth.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-24)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0a742400fb68cc48"></a>
@@ -11972,7 +11972,7 @@ crypto\libsodium\crypto_onetimeauth_bytes()
 
 Источник: [crypto_onetimeauth.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_32d7ceed00ce6a7d"></a>
@@ -12003,7 +12003,7 @@ crypto\libsodium\crypto_onetimeauth_final(input_state input_out)
 
 Источник: [crypto_onetimeauth.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:3111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3111) · [crypto_onetimeauth.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-55)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d6461aa8bc98b8aa"></a>
@@ -12034,7 +12034,7 @@ crypto\libsodium\crypto_onetimeauth_init(input_state input_key)
 
 Источник: [crypto_onetimeauth.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:3083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3083) · [crypto_onetimeauth.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-38)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_31b504a35716f19b"></a>
@@ -12062,7 +12062,7 @@ crypto\libsodium\crypto_onetimeauth_keybytes()
 
 Источник: [crypto_onetimeauth.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_70e827b411095391"></a>
@@ -12090,7 +12090,7 @@ crypto\libsodium\crypto_onetimeauth_keygen(input_k)
 
 Источник: [crypto_onetimeauth.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:8552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8552) · [crypto_onetimeauth.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-68)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6fba656353272e5c"></a>
@@ -12123,7 +12123,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305(input_out input_in input_inlen inpu
 
 Источник: [crypto_onetimeauth_poly1305.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [onetimeauth_poly1305.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-18)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_3ac714b5a1391fe1"></a>
@@ -12151,7 +12151,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_bytes()
 
 Источник: [crypto_onetimeauth_poly1305.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_5a32bbdb92e5f34a"></a>
@@ -12182,7 +12182,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_final(input_state input_out)
 
 Источник: [crypto_onetimeauth_poly1305.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:3069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3069) · [onetimeauth_poly1305.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-49)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_33704822936188a7"></a>
@@ -12213,7 +12213,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_init(input_state input_key)
 
 Источник: [crypto_onetimeauth_poly1305.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:3040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3040) · [onetimeauth_poly1305.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-34)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_46921b4e2afd74a5"></a>
@@ -12241,7 +12241,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_keybytes()
 
 Источник: [crypto_onetimeauth_poly1305.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_25cf44e617415305"></a>
@@ -12269,7 +12269,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_keygen(input_k)
 
 Источник: [crypto_onetimeauth_poly1305.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-65) · [Адаптер LMX: crypto.lm2:8562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8562) · [onetimeauth_poly1305.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-73)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_9a10a8278da76c41"></a>
@@ -12297,7 +12297,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_statebytes()
 
 Источник: [crypto_onetimeauth_poly1305.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_a68eb2f1f134d535"></a>
@@ -12329,7 +12329,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_update(input_state input_in input_i
 
 Источник: [crypto_onetimeauth_poly1305.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:3054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3054) · [onetimeauth_poly1305.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-41)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_55b5aa61e2facc05"></a>
@@ -12362,7 +12362,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_verify(input_h input_in input_inlen
 
 Источник: [crypto_onetimeauth_poly1305.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [onetimeauth_poly1305.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-25)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_96d99ddd863829df"></a>
@@ -12390,7 +12390,7 @@ crypto\libsodium\crypto_onetimeauth_primitive()
 
 Источник: [crypto_onetimeauth.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7552414123145dd1"></a>
@@ -12418,7 +12418,7 @@ crypto\libsodium\crypto_onetimeauth_statebytes()
 
 Источник: [crypto_onetimeauth.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_19ad26f4909f76bb"></a>
@@ -12450,7 +12450,7 @@ crypto\libsodium\crypto_onetimeauth_update(input_state input_in input_inlen)
 
 Источник: [crypto_onetimeauth.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:3097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3097) · [crypto_onetimeauth.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-46)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0d7a4634071b7538"></a>
@@ -12483,7 +12483,7 @@ crypto\libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
 
 Источник: [crypto_onetimeauth.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [crypto_onetimeauth.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-31)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_3e0d22a24ca60e8b"></a>
@@ -12522,7 +12522,7 @@ crypto\libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdl
 
 Источник: [crypto_pwhash.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-97) · [Адаптер LMX: crypto.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808) · [crypto_pwhash.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_dcc24781dac94f5d"></a>
@@ -12550,7 +12550,7 @@ crypto\libsodium\crypto_pwhash_alg_argon2i13()
 
 Источник: [crypto_pwhash.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_c60a76e3863a31bc"></a>
@@ -12578,7 +12578,7 @@ crypto\libsodium\crypto_pwhash_alg_argon2id13()
 
 Источник: [crypto_pwhash.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_462ebf0d292edb79"></a>
@@ -12606,7 +12606,7 @@ crypto\libsodium\crypto_pwhash_alg_default()
 
 Источник: [crypto_pwhash.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_1b3b04342955c580"></a>
@@ -12643,7 +12643,7 @@ crypto\libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input
 
 Источник: [crypto_pwhash_argon2i.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_395acf7fa0fb036a"></a>
@@ -12671,7 +12671,7 @@ crypto\libsodium\crypto_pwhash_argon2i_alg_argon2i13()
 
 Источник: [crypto_pwhash_argon2i.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_8598a375b1ee9722"></a>
@@ -12699,7 +12699,7 @@ crypto\libsodium\crypto_pwhash_argon2i_bytes_max()
 
 Источник: [crypto_pwhash_argon2i.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_7227bc505a5cf7ad"></a>
@@ -12727,7 +12727,7 @@ crypto\libsodium\crypto_pwhash_argon2i_bytes_min()
 
 Источник: [crypto_pwhash_argon2i.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_583a4c9aae5d55e5"></a>
@@ -12755,7 +12755,7 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_interactive()
 
 Источник: [crypto_pwhash_argon2i.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_07be4f3a23c0f9c4"></a>
@@ -12783,7 +12783,7 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_max()
 
 Источник: [crypto_pwhash_argon2i.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-64) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_4a746d5b651c5a43"></a>
@@ -12811,7 +12811,7 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_min()
 
 Источник: [crypto_pwhash_argon2i.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_f155883aac27aa83"></a>
@@ -12839,7 +12839,7 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_moderate()
 
 Источник: [crypto_pwhash_argon2i.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_911838eb5a2a225c"></a>
@@ -12867,7 +12867,7 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
 
 Источник: [crypto_pwhash_argon2i.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-88) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_3ad31b8bd742c2dd"></a>
@@ -12895,7 +12895,7 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_interactive()
 
 Источник: [crypto_pwhash_argon2i.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-68) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_697526603beb562f"></a>
@@ -12923,7 +12923,7 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_max()
 
 Источник: [crypto_pwhash_argon2i.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_3150234ac34f0b9e"></a>
@@ -12951,7 +12951,7 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_min()
 
 Источник: [crypto_pwhash_argon2i.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_8745c2ce5ff3be4c"></a>
@@ -12979,7 +12979,7 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_moderate()
 
 Источник: [crypto_pwhash_argon2i.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-76) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_da3e16fdd06cc600"></a>
@@ -13007,7 +13007,7 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
 
 Источник: [crypto_pwhash_argon2i.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-84) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_3253e273c3409d40"></a>
@@ -13035,7 +13035,7 @@ crypto\libsodium\crypto_pwhash_argon2i_passwd_max()
 
 Источник: [crypto_pwhash_argon2i.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_9defaa42f57fe75b"></a>
@@ -13063,7 +13063,7 @@ crypto\libsodium\crypto_pwhash_argon2i_passwd_min()
 
 Источник: [crypto_pwhash_argon2i.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_21ea4b56c1dff81d"></a>
@@ -13091,7 +13091,7 @@ crypto\libsodium\crypto_pwhash_argon2i_saltbytes()
 
 Источник: [crypto_pwhash_argon2i.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_e45c94511910ca69"></a>
@@ -13125,7 +13125,7 @@ crypto\libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdle
 
 Источник: [crypto_pwhash_argon2i.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-101) · [Адаптер LMX: crypto.lm2:2239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2239)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_554bb3b02d59ee3e"></a>
@@ -13157,7 +13157,7 @@ crypto\libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit
 
 Источник: [crypto_pwhash_argon2i.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-114) · [Адаптер LMX: crypto.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_da1133c3298e42ef"></a>
@@ -13189,7 +13189,7 @@ crypto\libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_p
 
 Источник: [crypto_pwhash_argon2i.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-108) · [Адаптер LMX: crypto.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_df799ca12c52ef72"></a>
@@ -13229,7 +13229,7 @@ atLeast16 :int (measured >= 16)
 
 Источник: [crypto_pwhash_argon2i.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_9767667f50beb2e5"></a>
@@ -13257,7 +13257,7 @@ crypto\libsodium\crypto_pwhash_argon2i_strprefix()
 
 Источник: [crypto_pwhash_argon2i.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_5fee9e0711941ec0"></a>
@@ -13294,7 +13294,7 @@ crypto\libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd inpu
 
 Источник: [crypto_pwhash_argon2id.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_0c22c1891d171433"></a>
@@ -13322,7 +13322,7 @@ crypto\libsodium\crypto_pwhash_argon2id_alg_argon2id13()
 
 Источник: [crypto_pwhash_argon2id.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_13bb9553631dec1c"></a>
@@ -13350,7 +13350,7 @@ crypto\libsodium\crypto_pwhash_argon2id_bytes_max()
 
 Источник: [crypto_pwhash_argon2id.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_16c40e0591b4c8f0"></a>
@@ -13378,7 +13378,7 @@ crypto\libsodium\crypto_pwhash_argon2id_bytes_min()
 
 Источник: [crypto_pwhash_argon2id.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_8fead4cac59e58d0"></a>
@@ -13406,7 +13406,7 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_interactive()
 
 Источник: [crypto_pwhash_argon2id.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_d4704c7f96beb590"></a>
@@ -13434,7 +13434,7 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_max()
 
 Источник: [crypto_pwhash_argon2id.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-64) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_d973cb2baad79e98"></a>
@@ -13462,7 +13462,7 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_min()
 
 Источник: [crypto_pwhash_argon2id.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_ae8031a172111465"></a>
@@ -13490,7 +13490,7 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_moderate()
 
 Источник: [crypto_pwhash_argon2id.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_8de48d923bf20e18"></a>
@@ -13518,7 +13518,7 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
 
 Источник: [crypto_pwhash_argon2id.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-88) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_2f87dd5bab364025"></a>
@@ -13546,7 +13546,7 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_interactive()
 
 Источник: [crypto_pwhash_argon2id.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-68) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_0e338a175c96c300"></a>
@@ -13574,7 +13574,7 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_max()
 
 Источник: [crypto_pwhash_argon2id.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_d57359cd2e9417ec"></a>
@@ -13602,7 +13602,7 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_min()
 
 Источник: [crypto_pwhash_argon2id.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_803061d855ed43a2"></a>
@@ -13630,7 +13630,7 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_moderate()
 
 Источник: [crypto_pwhash_argon2id.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-76) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_5152039162c9f07d"></a>
@@ -13658,7 +13658,7 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
 
 Источник: [crypto_pwhash_argon2id.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-84) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_dce9e92f2fa3e92a"></a>
@@ -13686,7 +13686,7 @@ crypto\libsodium\crypto_pwhash_argon2id_passwd_max()
 
 Источник: [crypto_pwhash_argon2id.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_dc958171ca833fb1"></a>
@@ -13714,7 +13714,7 @@ crypto\libsodium\crypto_pwhash_argon2id_passwd_min()
 
 Источник: [crypto_pwhash_argon2id.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_01e7a85deb6823f6"></a>
@@ -13742,7 +13742,7 @@ crypto\libsodium\crypto_pwhash_argon2id_saltbytes()
 
 Источник: [crypto_pwhash_argon2id.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_092e8b9e2219a0a2"></a>
@@ -13776,7 +13776,7 @@ crypto\libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdl
 
 Источник: [crypto_pwhash_argon2id.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-101) · [Адаптер LMX: crypto.lm2:2257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2257)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_823c81712694244a"></a>
@@ -13808,7 +13808,7 @@ crypto\libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimi
 
 Источник: [crypto_pwhash_argon2id.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-114) · [Адаптер LMX: crypto.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_e429f4ff4397af81"></a>
@@ -13840,7 +13840,7 @@ crypto\libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_
 
 Источник: [crypto_pwhash_argon2id.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-108) · [Адаптер LMX: crypto.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_38876971f833cb8a"></a>
@@ -13868,7 +13868,7 @@ crypto\libsodium\crypto_pwhash_argon2id_strbytes()
 
 Источник: [crypto_pwhash_argon2id.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_230ffc520549a12a"></a>
@@ -13896,7 +13896,7 @@ crypto\libsodium\crypto_pwhash_argon2id_strprefix()
 
 Источник: [crypto_pwhash_argon2id.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_641ab7449bbc48b6"></a>
@@ -13924,7 +13924,7 @@ crypto\libsodium\crypto_pwhash_bytes_max()
 
 Источник: [crypto_pwhash.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_e47bc0e0fd235559"></a>
@@ -13952,7 +13952,7 @@ crypto\libsodium\crypto_pwhash_bytes_min()
 
 Источник: [crypto_pwhash.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_b47549ead5916342"></a>
@@ -13980,7 +13980,7 @@ crypto\libsodium\crypto_pwhash_memlimit_interactive()
 
 Источник: [crypto_pwhash.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-79) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_3edc9818b711d4cb"></a>
@@ -14008,7 +14008,7 @@ crypto\libsodium\crypto_pwhash_memlimit_max()
 
 Источник: [crypto_pwhash.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-71) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_6b3683bb6ef66d78"></a>
@@ -14036,7 +14036,7 @@ crypto\libsodium\crypto_pwhash_memlimit_min()
 
 Источник: [crypto_pwhash.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_01ab61afd90aaba5"></a>
@@ -14064,7 +14064,7 @@ crypto\libsodium\crypto_pwhash_memlimit_moderate()
 
 Источник: [crypto_pwhash.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-87) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_b8aa12e6db681b50"></a>
@@ -14092,7 +14092,7 @@ crypto\libsodium\crypto_pwhash_memlimit_sensitive()
 
 Источник: [crypto_pwhash.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-95) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_488a42e56b223b3c"></a>
@@ -14120,7 +14120,7 @@ crypto\libsodium\crypto_pwhash_opslimit_interactive()
 
 Источник: [crypto_pwhash.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-75) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_7fdbd2235227aa1c"></a>
@@ -14148,7 +14148,7 @@ crypto\libsodium\crypto_pwhash_opslimit_max()
 
 Источник: [crypto_pwhash.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_54aad7121a08a62f"></a>
@@ -14176,7 +14176,7 @@ crypto\libsodium\crypto_pwhash_opslimit_min()
 
 Источник: [crypto_pwhash.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_48238ae2fec5fc08"></a>
@@ -14204,7 +14204,7 @@ crypto\libsodium\crypto_pwhash_opslimit_moderate()
 
 Источник: [crypto_pwhash.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-83) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_a71ed2656325badf"></a>
@@ -14232,7 +14232,7 @@ crypto\libsodium\crypto_pwhash_opslimit_sensitive()
 
 Источник: [crypto_pwhash.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_0b7f91844ec94b70"></a>
@@ -14260,7 +14260,7 @@ crypto\libsodium\crypto_pwhash_passwd_max()
 
 Источник: [crypto_pwhash.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_ed350b5cba3a1a2a"></a>
@@ -14288,7 +14288,7 @@ crypto\libsodium\crypto_pwhash_passwd_min()
 
 Источник: [crypto_pwhash.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_71608ed385645ed9"></a>
@@ -14316,7 +14316,7 @@ crypto\libsodium\crypto_pwhash_primitive()
 
 Источник: [crypto_pwhash.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-140) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_3b0f4f2b473dc68f"></a>
@@ -14344,7 +14344,7 @@ crypto\libsodium\crypto_pwhash_saltbytes()
 
 Источник: [crypto_pwhash.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_09add31a8de09e8d"></a>
@@ -14380,7 +14380,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:5786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5786)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_7139a1267eef2e0c"></a>
@@ -14408,7 +14408,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_f350bb8da6bfa8c4"></a>
@@ -14436,7 +14436,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_63fb6d1ef35a9559"></a>
@@ -14474,7 +14474,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwd
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:2525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2525)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_ac61a7386161c6df"></a>
@@ -14502,7 +14502,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-69) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_c99ca2a6d79b330d"></a>
@@ -14530,7 +14530,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_a4343603bd190822"></a>
@@ -14558,7 +14558,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-56) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_860812f33189d01b"></a>
@@ -14586,7 +14586,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-77) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_c4c554f10bc4b504"></a>
@@ -14614,7 +14614,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-65) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_63275bc51d8461e6"></a>
@@ -14642,7 +14642,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_7aaf81cc09a39f20"></a>
@@ -14670,7 +14670,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_84fa5403bda99924"></a>
@@ -14698,7 +14698,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_4faf2549121cccfa"></a>
@@ -14726,7 +14726,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_d3c090d0eafce45a"></a>
@@ -14754,7 +14754,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_f8cdd2e63dbd01d8"></a>
@@ -14782,7 +14782,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_59713471c680310c"></a>
@@ -14816,7 +14816,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd i
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-90) · [Адаптер LMX: crypto.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2275)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_cf0c4b208d0812ef"></a>
@@ -14848,7 +14848,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str i
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-111) · [Адаптер LMX: crypto.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_5563b58084b3cc2a"></a>
@@ -14880,7 +14880,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_p
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-98) · [Адаптер LMX: crypto.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_d24a59b115457b86"></a>
@@ -14920,7 +14920,7 @@ atLeast16 :int (measured >= 16)
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-40) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_877eed32ca1de9ef"></a>
@@ -14948,7 +14948,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
 
 Источник: [crypto_pwhash_scryptsalsa208sha256.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_fa4a2d7eb34af807"></a>
@@ -14984,7 +14984,7 @@ crypto\libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_
 
 Источник: [crypto_pwhash.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-110) · [Адаптер LMX: crypto.lm2:2219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2219) · [crypto_pwhash.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-116) · [Адаптер LMX: crypto.lm2:2219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2219)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_c3d97821a6b58b39"></a>
@@ -15019,7 +15019,7 @@ crypto\libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen in
 
 Источник: [crypto_pwhash.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-122) · [Адаптер LMX: crypto.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2199)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_5450c06c674d3172"></a>
@@ -15051,7 +15051,7 @@ crypto\libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_m
 
 Источник: [crypto_pwhash.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-134) · [Адаптер LMX: crypto.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_6ecd6e766b26d4b4"></a>
@@ -15083,7 +15083,7 @@ crypto\libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen
 
 Источник: [crypto_pwhash.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-128) · [Адаптер LMX: crypto.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_efefb980a5ccbc1a"></a>
@@ -15123,7 +15123,7 @@ atLeast16 :int (measured >= 16)
 
 Источник: [crypto_pwhash.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_dafc0c6063816ab1"></a>
@@ -15151,7 +15151,7 @@ crypto\libsodium\crypto_pwhash_strprefix()
 
 Источник: [crypto_pwhash.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_5c4ccb01e98572c3"></a>
@@ -15194,7 +15194,7 @@ crypto\libsodium\crypto_scalarmult(input_q input_n input_p)
 
 Источник: [crypto_scalarmult.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729) · [crypto_scalarmult.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4dbe1b778c7fc29e"></a>
@@ -15225,7 +15225,7 @@ crypto\libsodium\crypto_scalarmult_base(input_q input_n)
 
 Источник: [crypto_scalarmult.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_9e9209d0ac8436cc"></a>
@@ -15253,7 +15253,7 @@ crypto\libsodium\crypto_scalarmult_bytes()
 
 Источник: [crypto_scalarmult.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-15) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_81ff33abd79bf195"></a>
@@ -15296,7 +15296,7 @@ crypto\libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
 
 Источник: [crypto_scalarmult_curve25519.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-20) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729) · [crypto_scalarmult_curve25519.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_906ae1f67710f387"></a>
@@ -15327,7 +15327,7 @@ crypto\libsodium\crypto_scalarmult_curve25519_base(input_q input_n)
 
 Источник: [crypto_scalarmult_curve25519.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_03d04b6964d23d99"></a>
@@ -15355,7 +15355,7 @@ crypto\libsodium\crypto_scalarmult_curve25519_bytes()
 
 Источник: [crypto_scalarmult_curve25519.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-14) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_d4107c57c416e135"></a>
@@ -15383,7 +15383,7 @@ crypto\libsodium\crypto_scalarmult_curve25519_scalarbytes()
 
 Источник: [crypto_scalarmult_curve25519.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_a8be56e6988ce8d9"></a>
@@ -15426,7 +15426,7 @@ crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
 
 Источник: [crypto_scalarmult_ed25519.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729) · [crypto_scalarmult_ed25519.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_b524a891e1e09077"></a>
@@ -15457,7 +15457,7 @@ crypto\libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
 
 Источник: [crypto_scalarmult_ed25519.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-40) · [Адаптер LMX: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_f8893937c329d29f"></a>
@@ -15488,7 +15488,7 @@ crypto\libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
 
 Источник: [crypto_scalarmult_ed25519.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_775d9a54866f5668"></a>
@@ -15529,7 +15529,7 @@ size_t:
 
 Источник: [crypto_scalarmult_ed25519.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-15) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_173817948c980ff9"></a>
@@ -15561,7 +15561,7 @@ crypto\libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
 
 Источник: [crypto_scalarmult_ed25519.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_1bb96ad1865c21c7"></a>
@@ -15589,7 +15589,7 @@ crypto\libsodium\crypto_scalarmult_ed25519_scalarbytes()
 
 Источник: [crypto_scalarmult_ed25519.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_260a04dcca335ace"></a>
@@ -15617,7 +15617,7 @@ crypto\libsodium\crypto_scalarmult_primitive()
 
 Источник: [crypto_scalarmult.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_eb11abe146ab3a3b"></a>
@@ -15660,7 +15660,7 @@ crypto\libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
 
 Источник: [crypto_scalarmult_ristretto255.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729) · [crypto_scalarmult_ristretto255.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6b794fc5e2f7d5ea"></a>
@@ -15691,7 +15691,7 @@ crypto\libsodium\crypto_scalarmult_ristretto255_base(input_q input_n)
 
 Источник: [crypto_scalarmult_ristretto255.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_33e7500d6061f8f0"></a>
@@ -15719,7 +15719,7 @@ crypto\libsodium\crypto_scalarmult_ristretto255_bytes()
 
 Источник: [crypto_scalarmult_ristretto255.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-15) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d7da76e9c4f5ec47"></a>
@@ -15747,7 +15747,7 @@ crypto\libsodium\crypto_scalarmult_ristretto255_scalarbytes()
 
 Источник: [crypto_scalarmult_ristretto255.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_1ca5b40ff9e44101"></a>
@@ -15775,7 +15775,7 @@ crypto\libsodium\crypto_scalarmult_scalarbytes()
 
 Источник: [crypto_scalarmult.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7f10e1bec0a0c406"></a>
@@ -15809,7 +15809,7 @@ crypto\libsodium\crypto_secretbox(input_c input_m input_mlen input_n input_k)
 
 Источник: [crypto_secretbox.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-79) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_secretbox.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-48)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f1c42a2e6bfe928e"></a>
@@ -15837,7 +15837,7 @@ crypto\libsodium\crypto_secretbox_boxzerobytes()
 
 Источник: [crypto_secretbox.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-76) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f76ba4d2ebabf72a"></a>
@@ -15872,7 +15872,7 @@ crypto\libsodium\crypto_secretbox_detached(input_c input_mac input_m input_mlen 
 
 Источник: [crypto_secretbox.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:4795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4795) · [crypto_secretbox_easy.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-17)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ec4583545c41e0fe"></a>
@@ -15906,7 +15906,7 @@ crypto\libsodium\crypto_secretbox_easy(input_c input_m input_mlen input_n input_
 
 Источник: [crypto_secretbox.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_secretbox_easy.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-71)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4e3c943d64ee5de6"></a>
@@ -15934,7 +15934,7 @@ crypto\libsodium\crypto_secretbox_keybytes()
 
 Источник: [crypto_secretbox.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0e5f28845d38ea58"></a>
@@ -15962,7 +15962,7 @@ crypto\libsodium\crypto_secretbox_keygen(input_k)
 
 Источник: [crypto_secretbox.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-65) · [Адаптер LMX: crypto.lm2:8572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8572) · [crypto_secretbox.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-63)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_892145b3988c65f1"></a>
@@ -15990,7 +15990,7 @@ crypto\libsodium\crypto_secretbox_macbytes()
 
 Источник: [crypto_secretbox.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_adf7766535931a6c"></a>
@@ -16018,7 +16018,7 @@ crypto\libsodium\crypto_secretbox_messagebytes_max()
 
 Источник: [crypto_secretbox.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_a932b334201e64dd"></a>
@@ -16046,7 +16046,7 @@ crypto\libsodium\crypto_secretbox_noncebytes()
 
 Источник: [crypto_secretbox.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_1889b68b0fbca317"></a>
@@ -16080,7 +16080,7 @@ crypto\libsodium\crypto_secretbox_open(input_m input_c input_clen input_n input_
 
 Источник: [crypto_secretbox.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-84) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [crypto_secretbox.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-56)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_9f91ce49971552f1"></a>
@@ -16115,7 +16115,7 @@ crypto\libsodium\crypto_secretbox_open_detached(input_m input_c input_mac input_
 
 Источник: [crypto_secretbox.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-56) · [Адаптер LMX: crypto.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3914) · [crypto_secretbox_easy.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-83)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ac9f204d57e340d5"></a>
@@ -16149,7 +16149,7 @@ crypto\libsodium\crypto_secretbox_open_easy(input_m input_c input_clen input_n i
 
 Источник: [crypto_secretbox.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [crypto_secretbox_easy.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-138)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_443ecbd2bfb9e203"></a>
@@ -16177,7 +16177,7 @@ crypto\libsodium\crypto_secretbox_primitive()
 
 Источник: [crypto_secretbox.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_90adee2b03990c5b"></a>
@@ -16212,7 +16212,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_detached(input_c input_mac i
 
 Источник: [crypto_secretbox_xchacha20poly1305.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:4795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4795) · [secretbox_xchacha20poly1305.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-19)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_acbaf4d945e6004a"></a>
@@ -16246,7 +16246,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_easy(input_c input_m input_m
 
 Источник: [crypto_secretbox_xchacha20poly1305.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [secretbox_xchacha20poly1305.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-75)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ec2818a1186acc56"></a>
@@ -16274,7 +16274,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_keybytes()
 
 Источник: [crypto_secretbox_xchacha20poly1305.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6f81f4e6582f5ed2"></a>
@@ -16302,7 +16302,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_macbytes()
 
 Источник: [crypto_secretbox_xchacha20poly1305.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_05d0d678723038d0"></a>
@@ -16330,7 +16330,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_messagebytes_max()
 
 Источник: [crypto_secretbox_xchacha20poly1305.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_2da6d858905c496d"></a>
@@ -16358,7 +16358,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_noncebytes()
 
 Источник: [crypto_secretbox_xchacha20poly1305.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_c378a6708ba4044e"></a>
@@ -16393,7 +16393,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_detached(input_m input_
 
 Источник: [crypto_secretbox_xchacha20poly1305.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3914) · [secretbox_xchacha20poly1305.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-89)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6b91931ceab6b49a"></a>
@@ -16427,7 +16427,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_easy(input_m input_c in
 
 Источник: [crypto_secretbox_xchacha20poly1305.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [secretbox_xchacha20poly1305.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-144)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_04f9902e451073bc"></a>
@@ -16461,7 +16461,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305(input_c input_m input_mlen in
 
 Источник: [crypto_secretbox_xsalsa20poly1305.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [secretbox_xsalsa20poly1305.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-8)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_2a00a65d01672793"></a>
@@ -16491,7 +16491,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_boxzerobytes()
 
 Источник: [crypto_secretbox_xsalsa20poly1305.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_secretbox_xsalsa20poly1305.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_30b06352fbb6d978"></a>
@@ -16519,7 +16519,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keybytes()
 
 Источник: [crypto_secretbox_xsalsa20poly1305.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_7d1155d5b06310e4"></a>
@@ -16547,7 +16547,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keygen(input_k)
 
 Источник: [crypto_secretbox_xsalsa20poly1305.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-50) · [Адаптер LMX: crypto.lm2:8582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8582) · [secretbox_xsalsa20poly1305.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-87)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_6290ff64d5d84300"></a>
@@ -16575,7 +16575,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_macbytes()
 
 Источник: [crypto_secretbox_xsalsa20poly1305.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_de64e3701bbda3a1"></a>
@@ -16603,7 +16603,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_messagebytes_max()
 
 Источник: [crypto_secretbox_xsalsa20poly1305.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_3ffb4bf0d877aebc"></a>
@@ -16631,7 +16631,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_noncebytes()
 
 Источник: [crypto_secretbox_xsalsa20poly1305.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_df53f2eedb95e476"></a>
@@ -16665,7 +16665,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_open(input_m input_c input_cl
 
 Источник: [crypto_secretbox_xsalsa20poly1305.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [secretbox_xsalsa20poly1305.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-27)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_21db877a58a73f53"></a>
@@ -16693,7 +16693,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_zerobytes()
 
 Источник: [crypto_secretbox_xsalsa20poly1305.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_dee361a7066b698f"></a>
@@ -16723,7 +16723,7 @@ crypto\libsodium\crypto_secretbox_zerobytes()
 
 Источник: [crypto_secretbox.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-68) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_secretbox.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_129ebac4408885bd"></a>
@@ -16764,7 +16764,7 @@ size_t:
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-20) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_2626b7d5dec43b92"></a>
@@ -16792,7 +16792,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_headerbytes()
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_53d0f60891f050ae"></a>
@@ -16824,7 +16824,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_pull(input_state inp
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-86) · [Адаптер LMX: crypto.lm2:3124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3124)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b64db7543d27a40d"></a>
@@ -16856,7 +16856,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_push(input_state inp
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-71) · [Адаптер LMX: crypto.lm2:3188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3188)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_94231f0d2a95bb91"></a>
@@ -16884,7 +16884,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_keybytes()
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e7e41a104bdb9b2b"></a>
@@ -16912,7 +16912,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_keygen(input_k)
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:8592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8592)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_2a015ac5d27bc007"></a>
@@ -16940,7 +16940,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_messagebytes_max()
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_152e09fea7aeacef"></a>
@@ -16977,7 +16977,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_pull(input_state input_m 
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-93) · [Адаптер LMX: crypto.lm2:3139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3139)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b24ee97ff44b32cc"></a>
@@ -17014,7 +17014,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_push(input_state input_c 
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-78) · [Адаптер LMX: crypto.lm2:3164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3164)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ca372a9e9888eb6f"></a>
@@ -17042,7 +17042,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_rekey(input_state)
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-101) · [Адаптер LMX: crypto.lm2:8193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8193)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_9803c6142137e14e"></a>
@@ -17070,7 +17070,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_statebytes()
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_9df39aa25ba84d7d"></a>
@@ -17098,7 +17098,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_final()
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_922c8d4c5faac1d5"></a>
@@ -17126,7 +17126,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_message()
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-40) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f8c73247af09ee71"></a>
@@ -17154,7 +17154,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_push()
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ac611aa1cc7f12b6"></a>
@@ -17182,7 +17182,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_rekey()
 
 Источник: [crypto_secretstream_xchacha20poly1305.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_1382e5ff597851f8"></a>
@@ -17215,7 +17215,7 @@ crypto\libsodium\crypto_shorthash(input_out input_in input_inlen input_k)
 
 Источник: [crypto_shorthash.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_adbf3548fef99c63"></a>
@@ -17243,7 +17243,7 @@ crypto\libsodium\crypto_shorthash_bytes()
 
 Источник: [crypto_shorthash.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_401e4b237c1345b7"></a>
@@ -17271,7 +17271,7 @@ crypto\libsodium\crypto_shorthash_keybytes()
 
 Источник: [crypto_shorthash.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_94ae35f17f5baa62"></a>
@@ -17299,7 +17299,7 @@ crypto\libsodium\crypto_shorthash_keygen(input_k)
 
 Источник: [crypto_shorthash.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:8602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8602)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_183f7e2526bf8917"></a>
@@ -17327,7 +17327,7 @@ crypto\libsodium\crypto_shorthash_primitive()
 
 Источник: [crypto_shorthash.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_4bb7ee347a69aeee"></a>
@@ -17360,7 +17360,7 @@ crypto\libsodium\crypto_shorthash_siphash24(input_out input_in input_inlen input
 
 Источник: [crypto_shorthash_siphash24.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_22acf1124dc20a15"></a>
@@ -17403,7 +17403,7 @@ size_t:
 
 Источник: [crypto_shorthash_siphash24.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-14) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_shorthash_siphash24.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_ed5a34d677bc745e"></a>
@@ -17431,7 +17431,7 @@ crypto\libsodium\crypto_shorthash_siphash24_keybytes()
 
 Источник: [crypto_shorthash_siphash24.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_b01501328ec63eb3"></a>
@@ -17464,7 +17464,7 @@ crypto\libsodium\crypto_shorthash_siphashx24(input_out input_in input_inlen inpu
 
 Источник: [crypto_shorthash_siphash24.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_61db3ef0fcc848b9"></a>
@@ -17494,7 +17494,7 @@ crypto\libsodium\crypto_shorthash_siphashx24_bytes()
 
 Источник: [crypto_shorthash_siphash24.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_shorthash_siphash24.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_ab59f782e415a476"></a>
@@ -17522,7 +17522,7 @@ crypto\libsodium\crypto_shorthash_siphashx24_keybytes()
 
 Источник: [crypto_shorthash_siphash24.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_cf6466e23bdff68b"></a>
@@ -17556,7 +17556,7 @@ crypto\libsodium\crypto_sign(input_sm input_smlen_p input_m input_mlen input_sk)
 
 Источник: [crypto_sign.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:5302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5302)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_8a501c1cdc87c9eb"></a>
@@ -17595,7 +17595,7 @@ size_t: bytes := crypto\libsodium\crypto_sign_bytes(), hexDigits := bytes * 2
 
 Источник: [crypto_sign.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_62635e0dd688d303"></a>
@@ -17629,7 +17629,7 @@ crypto\libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mle
 
 Источник: [crypto_sign.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:5276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5276)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_afb45f8c4158ed9d"></a>
@@ -17663,7 +17663,7 @@ crypto\libsodium\crypto_sign_ed25519(input_sm input_smlen_p input_m input_mlen i
 
 Источник: [crypto_sign_ed25519.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:5302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5302)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_794507d2d698b7fa"></a>
@@ -17691,7 +17691,7 @@ crypto\libsodium\crypto_sign_ed25519_bytes()
 
 Источник: [crypto_sign_ed25519.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_c4242ee3164ed2ec"></a>
@@ -17725,7 +17725,7 @@ crypto\libsodium\crypto_sign_ed25519_detached(input_sig input_siglen_p input_m i
 
 Источник: [crypto_sign_ed25519.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:5276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5276)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_453ab15a2dc30db0"></a>
@@ -17756,7 +17756,7 @@ crypto\libsodium\crypto_sign_ed25519_keypair(input_pk input_sk)
 
 Источник: [crypto_sign_ed25519.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-70) · [Адаптер LMX: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_b60dd59bd05c47fc"></a>
@@ -17784,7 +17784,7 @@ crypto\libsodium\crypto_sign_ed25519_messagebytes_max()
 
 Источник: [crypto_sign_ed25519.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-40) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_98819c66a57a5d7d"></a>
@@ -17818,7 +17818,7 @@ crypto\libsodium\crypto_sign_ed25519_open(input_m input_mlen_p input_sm input_sm
 
 Источник: [crypto_sign_ed25519.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:5241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5241)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_67897461798d4aa7"></a>
@@ -17849,7 +17849,7 @@ crypto\libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_
 
 Источник: [crypto_sign_ed25519.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-79) · [Адаптер LMX: crypto.lm2:3511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3511)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_f65d935006711180"></a>
@@ -17877,7 +17877,7 @@ crypto\libsodium\crypto_sign_ed25519_publickeybytes()
 
 Источник: [crypto_sign_ed25519.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_ff03864e6c86360f"></a>
@@ -17905,7 +17905,7 @@ crypto\libsodium\crypto_sign_ed25519_secretkeybytes()
 
 Источник: [crypto_sign_ed25519.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_8a66c83e5362cc0e"></a>
@@ -17937,7 +17937,7 @@ crypto\libsodium\crypto_sign_ed25519_seed_keypair(input_pk input_sk input_seed)
 
 Источник: [crypto_sign_ed25519.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-74) · [Адаптер LMX: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_d2a5d48b54ba8861"></a>
@@ -17965,7 +17965,7 @@ crypto\libsodium\crypto_sign_ed25519_seedbytes()
 
 Источник: [crypto_sign_ed25519.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_56d8d936ef8e13f7"></a>
@@ -17996,7 +17996,7 @@ crypto\libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_
 
 Источник: [crypto_sign_ed25519.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-84) · [Адаптер LMX: crypto.lm2:3522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3522)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_d0425c29ebd86f96"></a>
@@ -18027,7 +18027,7 @@ crypto\libsodium\crypto_sign_ed25519_sk_to_pk(input_pk input_sk)
 
 Источник: [crypto_sign_ed25519.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-94) · [Адаптер LMX: crypto.lm2:3561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3561)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_18ded24660b15fb5"></a>
@@ -18058,7 +18058,7 @@ crypto\libsodium\crypto_sign_ed25519_sk_to_seed(input_seed input_sk)
 
 Источник: [crypto_sign_ed25519.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-89) · [Адаптер LMX: crypto.lm2:3661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3661)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_f0787149371a62cf"></a>
@@ -18091,7 +18091,7 @@ crypto\libsodium\crypto_sign_ed25519_verify_detached(input_sig input_m input_mle
 
 Источник: [crypto_sign_ed25519.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:2502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2502)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_e28b01c0acb6ee09"></a>
@@ -18124,7 +18124,7 @@ crypto\libsodium\crypto_sign_ed25519ph_final_create(input_state input_sig input_
 
 Источник: [crypto_sign_ed25519.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-108) · [Адаптер LMX: crypto.lm2:3231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3231)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_30034df8d6261474"></a>
@@ -18156,7 +18156,7 @@ crypto\libsodium\crypto_sign_ed25519ph_final_verify(input_state input_sig input_
 
 Источник: [crypto_sign_ed25519.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-115) · [Адаптер LMX: crypto.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3204)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_5a7161a5250e1262"></a>
@@ -18186,7 +18186,7 @@ crypto\libsodium\crypto_sign_ed25519ph_init(input_state)
 
 Источник: [crypto_sign_ed25519.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-98) · [Адаптер LMX: crypto.lm2:8202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8202)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_55c5e740b23b148d"></a>
@@ -18214,7 +18214,7 @@ crypto\libsodium\crypto_sign_ed25519ph_statebytes()
 
 Источник: [crypto_sign_ed25519.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-20) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_dbde8dc087dfe443"></a>
@@ -18246,7 +18246,7 @@ crypto\libsodium\crypto_sign_ed25519ph_update(input_state input_m input_mlen)
 
 Источник: [crypto_sign_ed25519.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-102) · [Адаптер LMX: crypto.lm2:3217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3217)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
 
 <a id="method-capi_bd9152bd04129abf"></a>
@@ -18280,7 +18280,7 @@ crypto\libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p inpu
 
 Источник: [crypto_sign_edwards25519sha512batch.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_edwards25519sha512batch.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:5302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5302)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_809d4cb687597562"></a>
@@ -18313,7 +18313,7 @@ crypto\libsodium\crypto_sign_edwards25519sha512batch_keypair(input_pk input_sk)
 
 Источник: [obsolete.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=ru#line-13) · [crypto_sign_edwards25519sha512batch.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_edwards25519sha512batch.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_067601e59ab7bcf8"></a>
@@ -18347,7 +18347,7 @@ crypto\libsodium\crypto_sign_edwards25519sha512batch_open(input_m input_mlen_p i
 
 Источник: [crypto_sign_edwards25519sha512batch.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_edwards25519sha512batch.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:5241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5241)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: SHA-2](https://ru.wikipedia.org/wiki/SHA-2) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 
 <a id="method-capi_c811036db2bdf5d0"></a>
@@ -18380,7 +18380,7 @@ crypto\libsodium\crypto_sign_final_create(input_state input_sig input_siglen_p i
 
 Источник: [crypto_sign.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-93) · [Адаптер LMX: crypto.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3274)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_acab75be5cc25759"></a>
@@ -18412,7 +18412,7 @@ crypto\libsodium\crypto_sign_final_verify(input_state input_sig input_pk)
 
 Источник: [crypto_sign.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-99) · [Адаптер LMX: crypto.lm2:3247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3247)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d47244f4a9a9459c"></a>
@@ -18442,7 +18442,7 @@ crypto\libsodium\crypto_sign_init(input_state)
 
 Источник: [crypto_sign.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:8212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8212)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ec4aa024b096adb7"></a>
@@ -18473,7 +18473,7 @@ crypto\libsodium\crypto_sign_keypair(input_pk input_sk)
 
 Источник: [crypto_sign.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_353e847bfb09d589"></a>
@@ -18501,7 +18501,7 @@ crypto\libsodium\crypto_sign_messagebytes_max()
 
 Источник: [crypto_sign.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_2f2eec9bf3d88508"></a>
@@ -18535,7 +18535,7 @@ crypto\libsodium\crypto_sign_open(input_m input_mlen_p input_sm input_smlen inpu
 
 Источник: [crypto_sign.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:5241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5241)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_75239c7e6dfd8d2b"></a>
@@ -18563,7 +18563,7 @@ crypto\libsodium\crypto_sign_primitive()
 
 Источник: [crypto_sign.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-50) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_c9d638df1f19722b"></a>
@@ -18591,7 +18591,7 @@ crypto\libsodium\crypto_sign_publickeybytes()
 
 Источник: [crypto_sign.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_93cae8478e61b619"></a>
@@ -18619,7 +18619,7 @@ crypto\libsodium\crypto_sign_secretkeybytes()
 
 Источник: [crypto_sign.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_8e08f7d33e339091"></a>
@@ -18651,7 +18651,7 @@ crypto\libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
 
 Источник: [crypto_sign.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_8e0dbffbcb135965"></a>
@@ -18679,7 +18679,7 @@ crypto\libsodium\crypto_sign_seedbytes()
 
 Источник: [crypto_sign.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_534ff95bdb5404a6"></a>
@@ -18707,7 +18707,7 @@ crypto\libsodium\crypto_sign_statebytes()
 
 Источник: [crypto_sign.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0baf56c99e9c5675"></a>
@@ -18739,7 +18739,7 @@ crypto\libsodium\crypto_sign_update(input_state input_m input_mlen)
 
 Источник: [crypto_sign.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-88) · [Адаптер LMX: crypto.lm2:3260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3260)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_070adc1cf1742d75"></a>
@@ -18772,7 +18772,7 @@ crypto\libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_
 
 Источник: [crypto_sign.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-78) · [Адаптер LMX: crypto.lm2:2502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2502)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e96bfbf04d6e3d84"></a>
@@ -18805,7 +18805,7 @@ crypto\libsodium\crypto_stream(input_c input_clen input_n input_k)
 
 Источник: [crypto_stream.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [crypto_stream.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-30)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_bc64b56d7f4d306c"></a>
@@ -18840,7 +18840,7 @@ crypto\libsodium\crypto_stream_chacha20(input_c input_clen input_n input_k)
 
 Источник: [crypto_stream_chacha20.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [crypto_stream_chacha20.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_chacha20.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-60)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d7242f529a0e2c55"></a>
@@ -18873,7 +18873,7 @@ crypto\libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
 
 Источник: [crypto_stream_chacha20.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-75) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_chacha20.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-126)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_04fb3d65982a0ea6"></a>
@@ -18916,7 +18916,7 @@ size_t:
 
 Источник: [crypto_stream_chacha20.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_stream_chacha20.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f2bc6d32c93487a0"></a>
@@ -18944,7 +18944,7 @@ crypto\libsodium\crypto_stream_chacha20_ietf_keygen(input_k)
 
 Источник: [crypto_stream_chacha20.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-93) · [Адаптер LMX: crypto.lm2:8631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8631) · [stream_chacha20.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-159)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_c9e237a2e9300137"></a>
@@ -18972,7 +18972,7 @@ crypto\libsodium\crypto_stream_chacha20_ietf_messagebytes_max()
 
 Источник: [crypto_stream_chacha20.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_012e45976910afea"></a>
@@ -19000,7 +19000,7 @@ crypto\libsodium\crypto_stream_chacha20_ietf_noncebytes()
 
 Источник: [crypto_stream_chacha20.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7f2c83ecd18380a7"></a>
@@ -19034,7 +19034,7 @@ crypto\libsodium\crypto_stream_chacha20_ietf_xor(input_c input_m input_mlen inpu
 
 Источник: [crypto_stream_chacha20.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_chacha20.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-149)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6855d3d0f9239fd2"></a>
@@ -19069,7 +19069,7 @@ crypto\libsodium\crypto_stream_chacha20_ietf_xor_ic(input_c input_m input_mlen i
 
 Источник: [crypto_stream_chacha20.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-86) · [Адаптер LMX: crypto.lm2:4584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4584) · [stream_chacha20.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-136)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_bdc39adb65838817"></a>
@@ -19097,7 +19097,7 @@ crypto\libsodium\crypto_stream_chacha20_keybytes()
 
 Источник: [crypto_stream_chacha20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_1c603cdfcc8b93a8"></a>
@@ -19125,7 +19125,7 @@ crypto\libsodium\crypto_stream_chacha20_keygen(input_k)
 
 Источник: [crypto_stream_chacha20.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-56) · [Адаптер LMX: crypto.lm2:8621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8621) · [stream_chacha20.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-165)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_2f98c8ae0ce2057c"></a>
@@ -19153,7 +19153,7 @@ crypto\libsodium\crypto_stream_chacha20_messagebytes_max()
 
 Источник: [crypto_stream_chacha20.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_3e56f4f2b10b0379"></a>
@@ -19181,7 +19181,7 @@ crypto\libsodium\crypto_stream_chacha20_noncebytes()
 
 Источник: [crypto_stream_chacha20.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_9a6dce278186bbe7"></a>
@@ -19215,7 +19215,7 @@ crypto\libsodium\crypto_stream_chacha20_xor(input_c input_m input_mlen input_n i
 
 Источник: [crypto_stream_chacha20.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_chacha20.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-82)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_08cd364944ae1414"></a>
@@ -19250,7 +19250,7 @@ crypto\libsodium\crypto_stream_chacha20_xor_ic(input_c input_m input_mlen input_
 
 Источник: [crypto_stream_chacha20.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4606) · [stream_chacha20.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-70)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f293857cdcc5cce1"></a>
@@ -19289,7 +19289,7 @@ size_t: bytes := crypto\libsodium\crypto_stream_keybytes(), hexDigits := bytes *
 
 Источник: [crypto_stream.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_56570987913717a4"></a>
@@ -19317,7 +19317,7 @@ crypto\libsodium\crypto_stream_keygen(input_k)
 
 Источник: [crypto_stream.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:8611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8611) · [crypto_stream.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-45)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d05b46461c71c201"></a>
@@ -19345,7 +19345,7 @@ crypto\libsodium\crypto_stream_messagebytes_max()
 
 Источник: [crypto_stream.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_03fe4c3df302fa53"></a>
@@ -19373,7 +19373,7 @@ crypto\libsodium\crypto_stream_noncebytes()
 
 Источник: [crypto_stream.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_758f32917bb28931"></a>
@@ -19401,7 +19401,7 @@ crypto\libsodium\crypto_stream_primitive()
 
 Источник: [crypto_stream.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6c2e3e83075b992a"></a>
@@ -19434,7 +19434,7 @@ crypto\libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
 
 Источник: [crypto_stream_salsa20.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_salsa20.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-53)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_72b7f4ea5564347c"></a>
@@ -19469,7 +19469,7 @@ crypto\libsodium\crypto_stream_salsa2012(input_c input_clen input_n input_k)
 
 Источник: [stream_salsa2012_ref.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-1) · [crypto_stream_salsa2012.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_salsa2012_ref.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-14)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e9ce3af841caef74"></a>
@@ -19497,7 +19497,7 @@ crypto\libsodium\crypto_stream_salsa2012_keybytes()
 
 Источник: [crypto_stream_salsa2012.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b261ded5f138e606"></a>
@@ -19525,7 +19525,7 @@ crypto\libsodium\crypto_stream_salsa2012_keygen(input_k)
 
 Источник: [crypto_stream_salsa2012.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:8641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8641) · [stream_salsa2012.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-22)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_8e12a0172e22f536"></a>
@@ -19553,7 +19553,7 @@ crypto\libsodium\crypto_stream_salsa2012_messagebytes_max()
 
 Источник: [crypto_stream_salsa2012.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_eecabb60d1829637"></a>
@@ -19581,7 +19581,7 @@ crypto\libsodium\crypto_stream_salsa2012_noncebytes()
 
 Источник: [crypto_stream_salsa2012.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b157686558d233bc"></a>
@@ -19615,7 +19615,7 @@ crypto\libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n 
 
 Источник: [crypto_stream_salsa2012.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-40) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_salsa2012_ref.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-59)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7906d9610e000348"></a>
@@ -19650,7 +19650,7 @@ crypto\libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
 
 Источник: [stream_salsa208_ref.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-13) · [crypto_stream_salsa208.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_salsa208_ref.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-16)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_47edd2f31d67d4c3"></a>
@@ -19693,7 +19693,7 @@ size_t:
 
 Источник: [stream_salsa208.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-4) · [crypto_stream_salsa208.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4df8cba490295d0d"></a>
@@ -19721,7 +19721,7 @@ crypto\libsodium\crypto_stream_salsa208_keygen(input_k)
 
 Источник: [crypto_stream_salsa208.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:8651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8651) · [stream_salsa208.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-24)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_a155bdcc4d6a7146"></a>
@@ -19749,7 +19749,7 @@ crypto\libsodium\crypto_stream_salsa208_messagebytes_max()
 
 Источник: [crypto_stream_salsa208.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_92d2beb187843869"></a>
@@ -19777,7 +19777,7 @@ crypto\libsodium\crypto_stream_salsa208_noncebytes()
 
 Источник: [crypto_stream_salsa208.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_99a03131d0fc3b0d"></a>
@@ -19811,7 +19811,7 @@ crypto\libsodium\crypto_stream_salsa208_xor(input_c input_m input_mlen input_n i
 
 Источник: [crypto_stream_salsa208.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_salsa208_ref.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-61)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_61814b008aef9b96"></a>
@@ -19839,7 +19839,7 @@ crypto\libsodium\crypto_stream_salsa20_keybytes()
 
 Источник: [crypto_stream_salsa20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_fb35c69ad7695ce3"></a>
@@ -19867,7 +19867,7 @@ crypto\libsodium\crypto_stream_salsa20_keygen(input_k)
 
 Источник: [crypto_stream_salsa20.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:8661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8661) · [stream_salsa20.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-76)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_98d478dfe647e7f0"></a>
@@ -19895,7 +19895,7 @@ crypto\libsodium\crypto_stream_salsa20_messagebytes_max()
 
 Источник: [crypto_stream_salsa20.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4bc12eb32e1860a7"></a>
@@ -19923,7 +19923,7 @@ crypto\libsodium\crypto_stream_salsa20_noncebytes()
 
 Источник: [crypto_stream_salsa20.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_a258c60c035ea761"></a>
@@ -19957,7 +19957,7 @@ crypto\libsodium\crypto_stream_salsa20_xor(input_c input_m input_mlen input_n in
 
 Источник: [crypto_stream_salsa20.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_salsa20.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-69)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_aaf1bc3caad986ce"></a>
@@ -19992,7 +19992,7 @@ crypto\libsodium\crypto_stream_salsa20_xor_ic(input_c input_m input_mlen input_n
 
 Источник: [crypto_stream_salsa20.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4606) · [stream_salsa20.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-60)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_8ebc10ecdff6a2d8"></a>
@@ -20025,7 +20025,7 @@ crypto\libsodium\crypto_stream_xchacha20(input_c input_clen input_n input_k)
 
 Источник: [crypto_stream_xchacha20.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_xchacha20.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-29)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f7b7e64153d553da"></a>
@@ -20053,7 +20053,7 @@ crypto\libsodium\crypto_stream_xchacha20_keybytes()
 
 Источник: [crypto_stream_xchacha20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ceb4864399c58710"></a>
@@ -20081,7 +20081,7 @@ crypto\libsodium\crypto_stream_xchacha20_keygen(input_k)
 
 Источник: [crypto_stream_xchacha20.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:8671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8671) · [stream_xchacha20.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-64)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_aea88c8a30be51ca"></a>
@@ -20109,7 +20109,7 @@ crypto\libsodium\crypto_stream_xchacha20_messagebytes_max()
 
 Источник: [crypto_stream_xchacha20.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_9b679bdc788a652f"></a>
@@ -20137,7 +20137,7 @@ crypto\libsodium\crypto_stream_xchacha20_noncebytes()
 
 Источник: [crypto_stream_xchacha20.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_819352fda1fcf165"></a>
@@ -20171,7 +20171,7 @@ crypto\libsodium\crypto_stream_xchacha20_xor(input_c input_m input_mlen input_n 
 
 Источник: [crypto_stream_xchacha20.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_xchacha20.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-57)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_20679c5c83c220a6"></a>
@@ -20206,7 +20206,7 @@ crypto\libsodium\crypto_stream_xchacha20_xor_ic(input_c input_m input_mlen input
 
 Источник: [crypto_stream_xchacha20.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4606) · [stream_xchacha20.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-45)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: ChaCha20-Poly1305](https://ru.wikipedia.org/wiki/ChaCha20-Poly1305) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_a6d2bf04cf9b6cf2"></a>
@@ -20240,7 +20240,7 @@ crypto\libsodium\crypto_stream_xor(input_c input_m input_mlen input_n input_k)
 
 Источник: [crypto_stream.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_stream.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-38)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f66d96d5d562ffe9"></a>
@@ -20273,7 +20273,7 @@ crypto\libsodium\crypto_stream_xsalsa20(input_c input_clen input_n input_k)
 
 Источник: [crypto_stream_xsalsa20.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_xsalsa20.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-8)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e7e30a3b856fe0ed"></a>
@@ -20301,7 +20301,7 @@ crypto\libsodium\crypto_stream_xsalsa20_keybytes()
 
 Источник: [crypto_stream_xsalsa20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_847fef1b6787e704"></a>
@@ -20329,7 +20329,7 @@ crypto\libsodium\crypto_stream_xsalsa20_keygen(input_k)
 
 Источник: [crypto_stream_xsalsa20.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:8681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8681) · [stream_xsalsa20.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-62)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e2c8a55e1e4e2557"></a>
@@ -20357,7 +20357,7 @@ crypto\libsodium\crypto_stream_xsalsa20_messagebytes_max()
 
 Источник: [crypto_stream_xsalsa20.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d9a5557eb144c791"></a>
@@ -20385,7 +20385,7 @@ crypto\libsodium\crypto_stream_xsalsa20_noncebytes()
 
 Источник: [crypto_stream_xsalsa20.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4a347cd530edef59"></a>
@@ -20419,7 +20419,7 @@ crypto\libsodium\crypto_stream_xsalsa20_xor(input_c input_m input_mlen input_n i
 
 Источник: [crypto_stream_xsalsa20.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_xsalsa20.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-37)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0dbc69dc8e510604"></a>
@@ -20454,7 +20454,7 @@ crypto\libsodium\crypto_stream_xsalsa20_xor_ic(input_c input_m input_mlen input_
 
 Источник: [crypto_stream_xsalsa20.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4606) · [stream_xsalsa20.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-22)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b6c75ca8553a4d67"></a>
@@ -20485,7 +20485,7 @@ crypto\libsodium\crypto_verify_16(input_x input_y)
 
 Источник: [crypto_verify_16.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_16.h&lang=ru#line-16) · [Адаптер LMX: crypto.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2176)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ea70b7ae1d6ad8db"></a>
@@ -20513,7 +20513,7 @@ crypto\libsodium\crypto_verify_16_bytes()
 
 Источник: [crypto_verify_16.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_16.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_38bdeb86fed346cb"></a>
@@ -20544,7 +20544,7 @@ crypto\libsodium\crypto_verify_32(input_x input_y)
 
 Источник: [crypto_verify_32.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_32.h&lang=ru#line-16) · [Адаптер LMX: crypto.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2176)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b4888334451b8e5b"></a>
@@ -20572,7 +20572,7 @@ crypto\libsodium\crypto_verify_32_bytes()
 
 Источник: [crypto_verify_32.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_32.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d563051360da473e"></a>
@@ -20603,7 +20603,7 @@ crypto\libsodium\crypto_verify_64(input_x input_y)
 
 Источник: [crypto_verify_64.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_64.h&lang=ru#line-16) · [Адаптер LMX: crypto.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2176)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_86e069041f382bba"></a>
@@ -20631,7 +20631,7 @@ crypto\libsodium\crypto_verify_64_bytes()
 
 Источник: [crypto_verify_64.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_64.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_93a836c5988702f1"></a>
@@ -20664,7 +20664,7 @@ crypto\libsodium\crypto_xof_shake128(input_out input_outlen input_in input_inlen
 
 Источник: [crypto_xof_shake128.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e644f993f2530e0d"></a>
@@ -20704,7 +20704,7 @@ atLeast16 :int (measured >= 16)
 
 Источник: [crypto_xof_shake128.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_79ea91219824f03f"></a>
@@ -20732,7 +20732,7 @@ crypto\libsodium\crypto_xof_shake128_domain_standard()
 
 Источник: [crypto_xof_shake128.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_fa465ecf37413e94"></a>
@@ -20762,7 +20762,7 @@ crypto\libsodium\crypto_xof_shake128_init(input_state)
 
 Источник: [crypto_xof_shake128.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:8222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8222)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_57982193ec5716dd"></a>
@@ -20793,7 +20793,7 @@ crypto\libsodium\crypto_xof_shake128_init_with_domain(input_state input_domain)
 
 Источник: [crypto_xof_shake128.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:3318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3318)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_5ff996e491230b8c"></a>
@@ -20825,7 +20825,7 @@ crypto\libsodium\crypto_xof_shake128_squeeze(input_state input_out input_outlen)
 
 Источник: [crypto_xof_shake128.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:3304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3304)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_56c9e7bf4e8f431d"></a>
@@ -20853,7 +20853,7 @@ crypto\libsodium\crypto_xof_shake128_statebytes()
 
 Источник: [crypto_xof_shake128.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6b66edf1330c0f2f"></a>
@@ -20885,7 +20885,7 @@ crypto\libsodium\crypto_xof_shake128_update(input_state input_in input_inlen)
 
 Источник: [crypto_xof_shake128.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:3290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3290)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_3783f8d2f82e4bd6"></a>
@@ -20920,7 +20920,7 @@ crypto\libsodium\crypto_xof_shake256(input_out input_outlen input_in input_inlen
 
 Источник: [crypto_xof_shake256.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504) · [crypto_xof_shake256.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_2e97c50700611d79"></a>
@@ -20948,7 +20948,7 @@ crypto\libsodium\crypto_xof_shake256_blockbytes()
 
 Источник: [crypto_xof_shake256.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_9a259f870aec4a94"></a>
@@ -20976,7 +20976,7 @@ crypto\libsodium\crypto_xof_shake256_domain_standard()
 
 Источник: [crypto_xof_shake256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_8264828249d86d9f"></a>
@@ -21008,7 +21008,7 @@ crypto\libsodium\crypto_xof_shake256_init(input_state)
 
 Источник: [crypto_xof_shake256.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8232) · [crypto_xof_shake256.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8232)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_a5d959876c1caa51"></a>
@@ -21041,7 +21041,7 @@ crypto\libsodium\crypto_xof_shake256_init_with_domain(input_state input_domain)
 
 Источник: [crypto_xof_shake256.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:3358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3358) · [crypto_xof_shake256.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:3358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3358)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_30de41b83d1de438"></a>
@@ -21073,7 +21073,7 @@ crypto\libsodium\crypto_xof_shake256_squeeze(input_state input_out input_outlen)
 
 Источник: [crypto_xof_shake256.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:3344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3344)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6ecc471b820c0130"></a>
@@ -21101,7 +21101,7 @@ crypto\libsodium\crypto_xof_shake256_statebytes()
 
 Источник: [crypto_xof_shake256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_21a66c96a811a4b6"></a>
@@ -21133,7 +21133,7 @@ crypto\libsodium\crypto_xof_shake256_update(input_state input_in input_inlen)
 
 Источник: [crypto_xof_shake256.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:3330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3330)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e908d5477c3661cf"></a>
@@ -21168,7 +21168,7 @@ crypto\libsodium\crypto_xof_turboshake128(input_out input_outlen input_in input_
 
 Источник: [crypto_xof_turboshake128.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504) · [crypto_xof_turboshake128.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_f41998f4f8ab1c89"></a>
@@ -21196,7 +21196,7 @@ crypto\libsodium\crypto_xof_turboshake128_blockbytes()
 
 Источник: [crypto_xof_turboshake128.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4f3184d46e464c7f"></a>
@@ -21224,7 +21224,7 @@ crypto\libsodium\crypto_xof_turboshake128_domain_standard()
 
 Источник: [crypto_xof_turboshake128.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_326fdb0e88f76312"></a>
@@ -21256,7 +21256,7 @@ crypto\libsodium\crypto_xof_turboshake128_init(input_state)
 
 Источник: [crypto_xof_turboshake128.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:8243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8243) · [crypto_xof_turboshake128.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:8243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8243)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_8d21f64eb02fb234"></a>
@@ -21289,7 +21289,7 @@ crypto\libsodium\crypto_xof_turboshake128_init_with_domain(input_state input_dom
 
 Источник: [crypto_xof_turboshake128.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:3399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3399) · [crypto_xof_turboshake128.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:3399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3399)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d273fac014618487"></a>
@@ -21321,7 +21321,7 @@ crypto\libsodium\crypto_xof_turboshake128_squeeze(input_state input_out input_ou
 
 Источник: [crypto_xof_turboshake128.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:3385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3385)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_a60dc5e9a26c7a50"></a>
@@ -21349,7 +21349,7 @@ crypto\libsodium\crypto_xof_turboshake128_statebytes()
 
 Источник: [crypto_xof_turboshake128.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7507491dfbbd387e"></a>
@@ -21381,7 +21381,7 @@ crypto\libsodium\crypto_xof_turboshake128_update(input_state input_in input_inle
 
 Источник: [crypto_xof_turboshake128.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:3371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3371)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_38fe4972efe96d07"></a>
@@ -21416,7 +21416,7 @@ crypto\libsodium\crypto_xof_turboshake256(input_out input_outlen input_in input_
 
 Источник: [crypto_xof_turboshake256.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504) · [crypto_xof_turboshake256.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b0ddad6d96311bc2"></a>
@@ -21444,7 +21444,7 @@ crypto\libsodium\crypto_xof_turboshake256_blockbytes()
 
 Источник: [crypto_xof_turboshake256.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_bd0eb82f2ac1d396"></a>
@@ -21472,7 +21472,7 @@ crypto\libsodium\crypto_xof_turboshake256_domain_standard()
 
 Источник: [crypto_xof_turboshake256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_6fcaf065b23f19f7"></a>
@@ -21504,7 +21504,7 @@ crypto\libsodium\crypto_xof_turboshake256_init(input_state)
 
 Источник: [crypto_xof_turboshake256.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:8254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8254) · [crypto_xof_turboshake256.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:8254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8254)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_51dde345cd220eb3"></a>
@@ -21537,7 +21537,7 @@ crypto\libsodium\crypto_xof_turboshake256_init_with_domain(input_state input_dom
 
 Источник: [crypto_xof_turboshake256.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:3440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3440) · [crypto_xof_turboshake256.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:3440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3440)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_848f1f02a905bfeb"></a>
@@ -21569,7 +21569,7 @@ crypto\libsodium\crypto_xof_turboshake256_squeeze(input_state input_out input_ou
 
 Источник: [crypto_xof_turboshake256.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:3426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3426)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_507d295a6f5a4429"></a>
@@ -21597,7 +21597,7 @@ crypto\libsodium\crypto_xof_turboshake256_statebytes()
 
 Источник: [crypto_xof_turboshake256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_91153fc25fc102bc"></a>
@@ -21629,7 +21629,7 @@ crypto\libsodium\crypto_xof_turboshake256_update(input_state input_in input_inle
 
 Источник: [crypto_xof_turboshake256.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:3412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3412)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_7b510d3d3aada5a0"></a>
@@ -21660,7 +21660,7 @@ random\libsodium\randombytes(input_buf input_buf_len)
 
 Источник: [randombytes.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-62) · [Адаптер LMX: random.lm2:478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-478) · [randombytes.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-65) · [Адаптер LMX: random.lm2:478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-478)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_74b85365313baa3d"></a>
@@ -21689,7 +21689,7 @@ random\libsodium\randombytes_buf(input_buf input_size)
 
 Источник: [randombytes.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-35) · [Адаптер LMX: random.lm2:490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-490)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_fc17fa4684b3cc68"></a>
@@ -21719,7 +21719,7 @@ random\libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
 
 Источник: [randombytes.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-39) · [Адаптер LMX: random.lm2:501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-501)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_b7ffeccd4b7a8b99"></a>
@@ -21747,7 +21747,7 @@ random\libsodium\randombytes_close()
 
 Источник: [randombytes.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-53) · [Адаптер LMX: random.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-522)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_cb11e2acdde2aa59"></a>
@@ -21775,7 +21775,7 @@ random\libsodium\randombytes_implementation_name()
 
 Источник: [randombytes.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-60) · [Адаптер LMX: random.lm2:514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-514)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_7bc7907883e6a844"></a>
@@ -21803,7 +21803,7 @@ random\libsodium\randombytes_random()
 
 Источник: [randombytes.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-44) · [Адаптер LMX: random.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-538)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_f32bb24173b1fc87"></a>
@@ -21831,7 +21831,7 @@ random\libsodium\randombytes_seedbytes()
 
 Источник: [randombytes.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-32) · [Адаптер LMX: random.lm2:530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-530)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_f6d31744785b325a"></a>
@@ -21861,7 +21861,7 @@ random\libsodium\randombytes_set_implementation(input_impl)
 
 Источник: [randombytes.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-56) · [Адаптер LMX: random.lm2:555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-555)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_48a83c6137a1c246"></a>
@@ -21887,7 +21887,7 @@ random\libsodium\randombytes_stir()
 
 Источник: [randombytes.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-50) · [Адаптер LMX: random.lm2:546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-546)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_3e4b0ab1000ae1ad"></a>
@@ -21931,7 +21931,7 @@ uint32_t:
 
 Источник: [randombytes.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-47) · [Адаптер LMX: random.lm2:468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-468)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографически стойкий генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8_%D1%81%D1%82%D0%BE%D0%B9%D0%BA%D0%B8%D0%B9_%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
 
 <a id="method-capi_b343b2679054f5b6"></a>
@@ -21961,7 +21961,7 @@ crypto\libsodium\add(input_a input_b input_len)
 
 Источник: [utils.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-56) · [Адаптер LMX: crypto.lm2:3673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3673)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0bdc4cae31a5f6ab"></a>
@@ -21992,7 +21992,7 @@ crypto\libsodium\allocarray(input_count input_size)
 
 Источник: [utils.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-154) · [Адаптер LMX: crypto.lm2:8346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8346)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_c6f8421c3e9b7cc4"></a>
@@ -22029,7 +22029,7 @@ crypto\libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len i
 
 Источник: [utils.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-98) · [Адаптер LMX: crypto.lm2:5762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5762)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как Base64 переносит binary data через текстовый канал](../../../../html/read.html?doc=html/reading/base64.ru.md&lang=ru)
 
 
 <a id="method-capi_877015e106ee25e7"></a>
@@ -22060,7 +22060,7 @@ crypto\libsodium\base64_encoded_len(input_bin_len input_variant)
 
 Источник: [utils.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:2397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2397)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как Base64 переносит binary data через текстовый канал](../../../../html/read.html?doc=html/reading/base64.ru.md&lang=ru)
 
 
 <a id="method-capi_81e4990d27c77c73"></a>
@@ -22094,7 +22094,7 @@ crypto\libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len i
 
 Источник: [utils.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-94) · [Адаптер LMX: crypto.lm2:2310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2310)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как Base64 переносит binary data через текстовый канал](../../../../html/read.html?doc=html/reading/base64.ru.md&lang=ru)
 
 
 <a id="method-capi_7ee23b0a0163d6d9"></a>
@@ -22129,7 +22129,7 @@ crypto\libsodium\bin2hex(input_hex input_hex_maxlen input_bin input_bin_len)
 
 Источник: [codecs.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-13) · [utils.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:2293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2293)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_67d48b9107110418"></a>
@@ -22161,7 +22161,7 @@ crypto\libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
 
 Источник: [utils.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-107) · [Адаптер LMX: crypto.lm2:2565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2565)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e3048d654678ee29"></a>
@@ -22195,7 +22195,7 @@ crypto\libsodium\compare(input_b1_ input_b2_ input_len)
 
 Источник: [utils.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2421) · [utils.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2421)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_9324cacd5eb5c486"></a>
@@ -22223,7 +22223,7 @@ crypto\libsodium\free(input_ptr)
 
 Источник: [utils.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-157) · [Адаптер LMX: crypto.lm2:8125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8125)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_c902136004ea86d1"></a>
@@ -22259,7 +22259,7 @@ crypto\libsodium\hex2bin(input_bin input_bin_maxlen input_hex input_hex_len inpu
 
 Источник: [utils.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:5740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5740)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e95343e13602e7d8"></a>
@@ -22288,7 +22288,7 @@ crypto\libsodium\increment(input_n input_nlen)
 
 Источник: [utils.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:3484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3484)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_868b576cb986a044"></a>
@@ -22316,7 +22316,7 @@ crypto\libsodium\init()
 
 Источник: [core.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcore.h&lang=ru#line-12) · [Адаптер LMX: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 <a id="scenario-more_systems_sodium_authentication"></a>
 **Проверить сообщение по ключевой контрольной метке**
@@ -22386,7 +22386,7 @@ crypto\libsodium\ip2bin(input_bin input_ip input_ip_len_)
 
 Источник: [utils.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-103) · [Адаптер LMX: crypto.lm2:5726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5726)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_3b7fa8c38651c23e"></a>
@@ -22417,7 +22417,7 @@ crypto\libsodium\is_zero(input_n input_nlen)
 
 Источник: [utils.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-50) · [Адаптер LMX: crypto.lm2:2409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2409)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b457e144ef0bce0e"></a>
@@ -22475,7 +22475,7 @@ structure crypto_generichash_state упакована, ее длина равн�
 
 Источник: [utils.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-116) · [Адаптер LMX: crypto.lm2:2151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2151) · [utils.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-151) · [Адаптер LMX: crypto.lm2:2151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2151)
 
-**По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_e4ae2c1100fa775e"></a>
@@ -22509,7 +22509,7 @@ crypto\libsodium\memcmp(input_b1_ input_b2_ input_len)
 
 Источник: [utils.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2550) · [utils.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2550)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_389c19e5a11ae6ca"></a>
@@ -22553,7 +22553,7 @@ if: hasItem
 
 Источник: [utils.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-120) · [utils.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6229)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b6e9e06b2fbae2d6"></a>
@@ -22579,7 +22579,7 @@ crypto\libsodium\misuse()
 
 Источник: [core.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcore.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:8097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8097)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_03697c8e597209c5"></a>
@@ -22610,7 +22610,7 @@ crypto\libsodium\mlock(input_addr input_len)
 
 Источник: [utils.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-111) · [Адаптер LMX: crypto.lm2:6212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6212)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_69ee2d858cbb870a"></a>
@@ -22640,7 +22640,7 @@ crypto\libsodium\mprotect_noaccess(input_ptr)
 
 Источник: [utils.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-160) · [Адаптер LMX: crypto.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8106)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_73035ab3af21ae9d"></a>
@@ -22670,7 +22670,7 @@ crypto\libsodium\mprotect_readonly(input_ptr)
 
 Источник: [utils.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-163) · [Адаптер LMX: crypto.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8106)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d0bbf7e9dc7fcec4"></a>
@@ -22700,7 +22700,7 @@ crypto\libsodium\mprotect_readwrite(input_ptr)
 
 Источник: [utils.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-166) · [Адаптер LMX: crypto.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8106)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_014c5d752a960059"></a>
@@ -22731,7 +22731,7 @@ crypto\libsodium\munlock(input_addr input_len)
 
 Источник: [utils.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-114) · [Адаптер LMX: crypto.lm2:6212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6212)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_a453fb7e01628caa"></a>
@@ -22765,7 +22765,7 @@ crypto\libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input
 
 Источник: [utils.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-169) · [Адаптер LMX: crypto.lm2:3468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3468)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_d3989f537c8a1c9a"></a>
@@ -22793,7 +22793,7 @@ crypto\libsodium\runtime_has_aesni()
 
 Источник: [runtime.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_b86173be463e3863"></a>
@@ -22821,7 +22821,7 @@ crypto\libsodium\runtime_has_armcrypto()
 
 Источник: [runtime.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-15) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_0acb62567b9b5e24"></a>
@@ -22849,7 +22849,7 @@ crypto\libsodium\runtime_has_avx()
 
 Источник: [runtime.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_3319ddff1a1b6cd7"></a>
@@ -22877,7 +22877,7 @@ crypto\libsodium\runtime_has_avx2()
 
 Источник: [runtime.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_23f4c5c1d34583dc"></a>
@@ -22905,7 +22905,7 @@ crypto\libsodium\runtime_has_avx512f()
 
 Источник: [runtime.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_2d11267ce918bf82"></a>
@@ -22933,7 +22933,7 @@ crypto\libsodium\runtime_has_neon()
 
 Источник: [runtime.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-12) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4270b6461070611c"></a>
@@ -22961,7 +22961,7 @@ crypto\libsodium\runtime_has_pclmul()
 
 Источник: [runtime.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_2df2816a3a1b38a0"></a>
@@ -22989,7 +22989,7 @@ crypto\libsodium\runtime_has_rdrand()
 
 Источник: [runtime.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-45) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_8a1c33c4928cdcb4"></a>
@@ -23017,7 +23017,7 @@ crypto\libsodium\runtime_has_sse2()
 
 Источник: [runtime.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_ad4b527602306498"></a>
@@ -23045,7 +23045,7 @@ crypto\libsodium\runtime_has_sse3()
 
 Источник: [runtime.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_4dbae95d4824451f"></a>
@@ -23073,7 +23073,7 @@ crypto\libsodium\runtime_has_sse41()
 
 Источник: [runtime.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_cf18d33646c49e2c"></a>
@@ -23101,7 +23101,7 @@ crypto\libsodium\runtime_has_ssse3()
 
 Источник: [runtime.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_39977212e73887f4"></a>
@@ -23133,7 +23133,7 @@ crypto\libsodium\set_misuse_handler(input_handler)
 
 Источник: [core.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-206) · [core.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcore.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:8357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8357)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_9d01efda56ef8ca4"></a>
@@ -23161,7 +23161,7 @@ crypto\libsodium\stackzero(input_len)
 
 Источник: [utils.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:2143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2143)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_8b308f12298b51f7"></a>
@@ -23191,7 +23191,7 @@ crypto\libsodium\sub(input_a input_b input_len)
 
 Источник: [utils.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:3673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3673)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 
 <a id="method-capi_a251d085ed9225b6"></a>
@@ -23224,4 +23224,4 @@ crypto\libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen inp
 
 Источник: [utils.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-173) · [Адаптер LMX: crypto.lm2:3453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3453)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+[По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)

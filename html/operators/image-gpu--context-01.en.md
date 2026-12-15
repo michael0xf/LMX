@@ -72,7 +72,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_26204e4daf4a2afc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_CreateGPUDevice](https://wiki.libsdl.org/SDL3/SDL_CreateGPUDevice) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_26204e4daf4a2afc"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\CreateGPUDeviceWithProperties`](../../docs/core_catalog/bindings/image.lm2#L10068)
 
@@ -203,7 +205,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5faf67029ae8d9a9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_CreateGPUDeviceWithProperties](https://wiki.libsdl.org/SDL3/SDL_CreateGPUDeviceWithProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5faf67029ae8d9a9"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\CreateRenderer`](../../docs/core_catalog/bindings/image.lm2#L45661)
 
@@ -253,7 +257,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f59d28df6c71de3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateRenderer](https://wiki.libsdl.org/SDL3/SDL_CreateRenderer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9f59d28df6c71de3"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\gpu\CreateRendererWithProperties`](../../docs/core_catalog/bindings/image.lm2#L10079)
 
@@ -346,7 +352,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a20834f9274d360e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateRendererWithProperties](https://wiki.libsdl.org/SDL3/SDL_CreateRendererWithProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a20834f9274d360e"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\gpu\CreateWindowAndRenderer`](../../docs/core_catalog/bindings/image.lm2#L43196)
 
@@ -379,7 +387,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a18861130f24a825).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateWindowAndRenderer](https://wiki.libsdl.org/SDL3/SDL_CreateWindowAndRenderer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a18861130f24a825"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\gpu\DestroyGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L46504)
 
@@ -406,7 +416,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e655f4dfc3367e3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_DestroyGPUDevice](https://wiki.libsdl.org/SDL3/SDL_DestroyGPUDevice) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9e655f4dfc3367e3"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\DestroyRenderer`](../../docs/core_catalog/bindings/image.lm2#L46661)
 
@@ -437,7 +449,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c282c5e4470067c5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DestroyRenderer](https://wiki.libsdl.org/SDL3/SDL_DestroyRenderer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c282c5e4470067c5"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\gpu\Metal_CreateView`](../../docs/core_catalog/bindings/image.lm2#L46735)
 
@@ -475,7 +489,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1989e42c9a3e9c9c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_Metal_CreateView](https://wiki.libsdl.org/SDL3/SDL_Metal_CreateView) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1989e42c9a3e9c9c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\Metal_DestroyView`](../../docs/core_catalog/bindings/image.lm2#L10032)
 
@@ -507,7 +523,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dff96527f562768d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_Metal_DestroyView](https://wiki.libsdl.org/SDL3/SDL_Metal_DestroyView) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_dff96527f562768d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\ReleaseWindowFromGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L44052)
 
@@ -534,7 +552,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bf6f75dfeeb34f46).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_ReleaseWindowFromGPUDevice](https://wiki.libsdl.org/SDL3/SDL_ReleaseWindowFromGPUDevice) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_bf6f75dfeeb34f46"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\Vulkan_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L45647)
 
@@ -572,7 +592,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b96da2ef43159a23).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vulkan](https://en.wikipedia.org/wiki/Vulkan) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_Vulkan_CreateSurface](https://wiki.libsdl.org/SDL3/SDL_Vulkan_CreateSurface) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b96da2ef43159a23"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\Vulkan_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L43175)
 
@@ -610,7 +632,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16b282c6567d0369).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Vulkan](https://en.wikipedia.org/wiki/Vulkan) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_Vulkan_DestroySurface](https://wiki.libsdl.org/SDL3/SDL_Vulkan_DestroySurface) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_16b282c6567d0369"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\eglCreateContext`](../../docs/core_catalog/bindings/image.lm2#L10238)
 
@@ -624,7 +648,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38f1afe03ba3ee35).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_38f1afe03ba3ee35"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L11813)
 
@@ -638,7 +664,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_edd6adb4012d2b5a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_edd6adb4012d2b5a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateFenceSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11606)
 
@@ -652,7 +680,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9bb02722c026a8d2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9bb02722c026a8d2"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateImage`](../../docs/core_catalog/bindings/image.lm2#L10446)
 
@@ -666,7 +696,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c22d1c1827bd2c98).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c22d1c1827bd2c98"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateImageKHR`](../../docs/core_catalog/bindings/image.lm2#L10464)
 
@@ -680,7 +712,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a8bdced82d567450).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a8bdced82d567450"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L46769)
 
@@ -694,7 +728,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55db9b9fe25014fe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_55db9b9fe25014fe"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreatePbufferFromClientBuffer`](../../docs/core_catalog/bindings/image.lm2#L11548)
 
@@ -708,7 +744,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9171566abef70749).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9171566abef70749"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreatePbufferSurface`](../../docs/core_catalog/bindings/image.lm2#L10402)
 
@@ -722,7 +760,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_982c62c8700db0d4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_982c62c8700db0d4"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreatePixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L10254)
 
@@ -736,7 +776,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b5e8d23736f7b828).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b5e8d23736f7b828"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreatePixmapSurfaceHI`](../../docs/core_catalog/bindings/image.lm2#L10416)
 
@@ -750,7 +792,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_565790107e0894d2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_565790107e0894d2"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreatePlatformPixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L10318)
 
@@ -764,7 +808,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2bfd70533e5b6f87).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2bfd70533e5b6f87"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreatePlatformPixmapSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L10351)
 
@@ -778,7 +824,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d8843da2e358674).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7d8843da2e358674"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreatePlatformWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L10335)
 
@@ -792,7 +840,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_371fb568ecc4b1a6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_371fb568ecc4b1a6"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreatePlatformWindowSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L10366)
 
@@ -806,7 +856,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a1936c364cfdda89).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a1936c364cfdda89"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11765)
 
@@ -820,7 +872,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_09ae6b1d0cd8b210).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_09ae6b1d0cd8b210"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateStreamFromFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L10577)
 
@@ -834,7 +888,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7c511b3722d6a48f).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7c511b3722d6a48f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L11824)
 
@@ -848,7 +904,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aa4d0fab086dd3fd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_aa4d0fab086dd3fd"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateStreamProducerSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L10286)
 
@@ -862,7 +920,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_54b527e282a85df0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_54b527e282a85df0"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateStreamSyncNV`](../../docs/core_catalog/bindings/image.lm2#L10916)
 
@@ -876,7 +936,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a24634ec9f080f46).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a24634ec9f080f46"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateSync`](../../docs/core_catalog/bindings/image.lm2#L11578)
 
@@ -890,7 +952,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5175e6615f3c64d9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5175e6615f3c64d9"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateSync64KHR`](../../docs/core_catalog/bindings/image.lm2#L11592)
 
@@ -904,7 +968,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f8f2ce21d31bf72).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8f8f2ce21d31bf72"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11619)
 
@@ -918,7 +984,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad9b89ee930bd333).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ad9b89ee930bd333"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateWaylandBufferFromImageWL`](../../docs/core_catalog/bindings/image.lm2#L10515)
 
@@ -932,7 +1000,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c62e5603addd6902).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c62e5603addd6902"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCreateWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L10270)
 
@@ -946,7 +1016,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e79ffc8635e69698).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e79ffc8635e69698"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglDestroyContext`](../../docs/core_catalog/bindings/image.lm2#L10428)
 
@@ -960,7 +1032,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_30e318bf6ae61d77).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_30e318bf6ae61d77"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglDestroyImage`](../../docs/core_catalog/bindings/image.lm2#L10492)
 
@@ -974,7 +1048,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d759ff97f806896).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1d759ff97f806896"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglDestroyImageKHR`](../../docs/core_catalog/bindings/image.lm2#L10504)
 
@@ -988,7 +1064,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0fdb3d25d35cd8d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f0fdb3d25d35cd8d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglDestroyStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L10695)
 
@@ -1002,7 +1080,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_936de90d0a0a858f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_936de90d0a0a858f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglDestroySurface`](../../docs/core_catalog/bindings/image.lm2#L11008)
 
@@ -1016,7 +1096,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ef122713e1d8dd7).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5ef122713e1d8dd7"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglDestroySync`](../../docs/core_catalog/bindings/image.lm2#L11377)
 
@@ -1030,7 +1112,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5d3e04820bde60d5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5d3e04820bde60d5"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglDestroySyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11389)
 
@@ -1044,7 +1128,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f1001a3a41255367).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f1001a3a41255367"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglDestroySyncNV`](../../docs/core_catalog/bindings/image.lm2#L4622)
 
@@ -1058,7 +1144,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b56682725dfa050).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1b56682725dfa050"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglInitialize`](../../docs/core_catalog/bindings/image.lm2#L11753)
 
@@ -1072,7 +1160,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7181ea6ed18121a6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7181ea6ed18121a6"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglReleaseTexImage`](../../docs/core_catalog/bindings/image.lm2#L11070)
 
@@ -1086,7 +1176,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f8f35d4abaf1e1b0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f8f35d4abaf1e1b0"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglReleaseThread`](../../docs/core_catalog/bindings/image.lm2#L45889)
 
@@ -1100,7 +1192,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f120cba710f7b22).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2f120cba710f7b22"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglStreamConsumerReleaseAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10996)
 
@@ -1114,7 +1208,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c019dadbd54661eb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c019dadbd54661eb"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglStreamConsumerReleaseKHR`](../../docs/core_catalog/bindings/image.lm2#L10719)
 
@@ -1128,7 +1224,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a5cffa9378635bbc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a5cffa9378635bbc"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglStreamReleaseImageNV`](../../docs/core_catalog/bindings/image.lm2#L10752)
 
@@ -1142,7 +1240,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_53230f7e38c893b1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_53230f7e38c893b1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 <a id="family-context-present"></a>
 ### Surfaces and presentation
@@ -1217,7 +1317,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_167c46efdcead039).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_AcquireGPUSwapchainTexture](https://wiki.libsdl.org/SDL3/SDL_AcquireGPUSwapchainTexture) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_167c46efdcead039"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\ClaimWindowForGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L44020)
 
@@ -1262,7 +1364,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b1aaca0286ed11e9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_ClaimWindowForGPUDevice](https://wiki.libsdl.org/SDL3/SDL_ClaimWindowForGPUDevice) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b1aaca0286ed11e9"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\GetGPUSwapchainTextureFormat`](../../docs/core_catalog/bindings/image.lm2#L44007)
 
@@ -1291,7 +1395,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9de218b180dcd6f5).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_GetGPUSwapchainTextureFormat](https://wiki.libsdl.org/SDL3/SDL_GetGPUSwapchainTextureFormat) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9de218b180dcd6f5"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\GetRenderWindow`](../../docs/core_catalog/bindings/image.lm2#L46652)
 
@@ -1321,7 +1427,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52c331739395bf1b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetRenderWindow](https://wiki.libsdl.org/SDL3/SDL_GetRenderWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_52c331739395bf1b"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\gpu\RenderCoordinatesFromWindow`](../../docs/core_catalog/bindings/image.lm2#L44670)
 
@@ -1361,7 +1469,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f64398f70dac1b18).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RenderCoordinatesFromWindow](https://wiki.libsdl.org/SDL3/SDL_RenderCoordinatesFromWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f64398f70dac1b18"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\gpu\RenderCoordinatesToWindow`](../../docs/core_catalog/bindings/image.lm2#L44687)
 
@@ -1402,7 +1512,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1772e3b4e4657f6e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RenderCoordinatesToWindow](https://wiki.libsdl.org/SDL3/SDL_RenderCoordinatesToWindow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1772e3b4e4657f6e"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\gpu\SetGPUSwapchainParameters`](../../docs/core_catalog/bindings/image.lm2#L44102)
 
@@ -1441,7 +1553,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16a4262fd84e55ff).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_SetGPUSwapchainParameters](https://wiki.libsdl.org/SDL3/SDL_SetGPUSwapchainParameters) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_16a4262fd84e55ff"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\Vulkan_GetPresentationSupport`](../../docs/core_catalog/bindings/image.lm2#L43160)
 
@@ -1487,7 +1601,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c63d4c01fba76858).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vulkan](https://en.wikipedia.org/wiki/Vulkan) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_Vulkan_GetPresentationSupport](https://wiki.libsdl.org/SDL3/SDL_Vulkan_GetPresentationSupport) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c63d4c01fba76858"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\WaitAndAcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L43526)
 
@@ -1540,7 +1656,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_119c32a498577973).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_WaitAndAcquireGPUSwapchainTexture](https://wiki.libsdl.org/SDL3/SDL_WaitAndAcquireGPUSwapchainTexture) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_119c32a498577973"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\WaitForGPUSwapchain`](../../docs/core_catalog/bindings/image.lm2#L44028)
 
@@ -1575,7 +1693,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9338b756b647821b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_WaitForGPUSwapchain](https://wiki.libsdl.org/SDL3/SDL_WaitForGPUSwapchain) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9338b756b647821b"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\WindowSupportsGPUPresentMode`](../../docs/core_catalog/bindings/image.lm2#L44068)
 
@@ -1606,7 +1726,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f632a4203167f714).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_WindowSupportsGPUPresentMode](https://wiki.libsdl.org/SDL3/SDL_WindowSupportsGPUPresentMode) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f632a4203167f714"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\WindowSupportsGPUSwapchainComposition`](../../docs/core_catalog/bindings/image.lm2#L44084)
 
@@ -1639,7 +1761,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4a57a05983b2c1cf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_WindowSupportsGPUSwapchainComposition](https://wiki.libsdl.org/SDL3/SDL_WindowSupportsGPUSwapchainComposition) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4a57a05983b2c1cf"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\eglCompositorBindTexWindowEXT`](../../docs/core_catalog/bindings/image.lm2#L4666)
 
@@ -1653,7 +1777,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d666df53f68b1961).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d666df53f68b1961"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCompositorSetWindowAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L12015)
 
@@ -1667,7 +1793,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6ad8503a390908cf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6ad8503a390908cf"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCompositorSetWindowListEXT`](../../docs/core_catalog/bindings/image.lm2#L12002)
 
@@ -1681,7 +1809,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eb4de40e338b1a7c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_eb4de40e338b1a7c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCompositorSwapPolicyEXT`](../../docs/core_catalog/bindings/image.lm2#L4657)
 
@@ -1695,7 +1825,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_92ee11db2f261533).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_92ee11db2f261533"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetCurrentSurface`](../../docs/core_catalog/bindings/image.lm2#L4686)
 
@@ -1709,7 +1841,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1c893627e12d17f9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1c893627e12d17f9"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglLockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L11341)
 
@@ -1723,7 +1857,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cdd85a00799aad41).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_cdd85a00799aad41"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglPresentationTimeANDROID`](../../docs/core_catalog/bindings/image.lm2#L11233)
 
@@ -1737,7 +1873,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ffb58995c2a714f1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ffb58995c2a714f1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryNativeWindowNV`](../../docs/core_catalog/bindings/image.lm2#L11282)
 
@@ -1751,7 +1889,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3462df56baf1c063).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_3462df56baf1c063"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQuerySurface`](../../docs/core_catalog/bindings/image.lm2#L11160)
 
@@ -1765,7 +1905,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ba4094ab34627753).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ba4094ab34627753"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQuerySurface64KHR`](../../docs/core_catalog/bindings/image.lm2#L11144)
 
@@ -1779,7 +1921,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b78cd51c515e0b62).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b78cd51c515e0b62"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQuerySurfacePointerANGLE`](../../docs/core_catalog/bindings/image.lm2#L11219)
 
@@ -1793,7 +1937,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_70d63d0b9b7ae362).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_70d63d0b9b7ae362"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglSurfaceAttrib`](../../docs/core_catalog/bindings/image.lm2#L11111)
 
@@ -1807,7 +1953,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_160c83c84fac4f5d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_160c83c84fac4f5d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglSwapBuffers`](../../docs/core_catalog/bindings/image.lm2#L11014)
 
@@ -1821,7 +1969,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8747871c1e17ce7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c8747871c1e17ce7"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglSwapBuffersRegion2NOK`](../../docs/core_catalog/bindings/image.lm2#L11176)
 
@@ -1835,7 +1985,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0e84e9cad279f4d2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0e84e9cad279f4d2"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglSwapBuffersRegionNOK`](../../docs/core_catalog/bindings/image.lm2#L11184)
 
@@ -1849,7 +2001,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_24692a229e4d3560).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_24692a229e4d3560"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglSwapBuffersWithDamageEXT`](../../docs/core_catalog/bindings/image.lm2#L11357)
 
@@ -1863,7 +2017,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_36eec64f2f201c19).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_36eec64f2f201c19"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglSwapBuffersWithDamageKHR`](../../docs/core_catalog/bindings/image.lm2#L11365)
 
@@ -1877,7 +2033,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f03df279bd2324a8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f03df279bd2324a8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglSwapInterval`](../../docs/core_catalog/bindings/image.lm2#L11632)
 
@@ -1891,7 +2049,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc74160211de13c4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_dc74160211de13c4"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglUnlockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L11020)
 
@@ -1905,7 +2065,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b78e2afabd8ad065).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b78e2afabd8ad065"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2d`](../../docs/core_catalog/bindings/image.lm2#L5330)
 
@@ -1919,7 +2081,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af9d1d86483c02dd).
 
-  **Further reading:** [DevDocs: glWindowPos2d](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos2d) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_af9d1d86483c02dd"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2dARB`](../../docs/core_catalog/bindings/image.lm2#L5336)
 
@@ -1933,7 +2097,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b6bd85ad9357dbd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0b6bd85ad9357dbd"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2dMESA`](../../docs/core_catalog/bindings/image.lm2#L5342)
 
@@ -1947,7 +2113,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db0bca9f7238e68b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_db0bca9f7238e68b"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2dv`](../../docs/core_catalog/bindings/image.lm2#L47001)
 
@@ -1961,7 +2129,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ace40d6f646bb5bc).
 
-  **Further reading:** [DevDocs: glWindowPos2dv](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos2dv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ace40d6f646bb5bc"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2dvARB`](../../docs/core_catalog/bindings/image.lm2#L47007)
 
@@ -1975,7 +2145,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0b0378399ed71b9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f0b0378399ed71b9"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2dvMESA`](../../docs/core_catalog/bindings/image.lm2#L47013)
 
@@ -1989,7 +2161,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5460cb40d831be5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c5460cb40d831be5"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2f`](../../docs/core_catalog/bindings/image.lm2#L7348)
 
@@ -2003,7 +2177,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02952d612169e92e).
 
-  **Further reading:** [DevDocs: glWindowPos2f](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos2f) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_02952d612169e92e"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2fARB`](../../docs/core_catalog/bindings/image.lm2#L7354)
 
@@ -2017,7 +2193,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_846f27cfb95cc6fd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_846f27cfb95cc6fd"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2fMESA`](../../docs/core_catalog/bindings/image.lm2#L7360)
 
@@ -2031,7 +2209,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f1b2f2faf058d058).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f1b2f2faf058d058"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2fv`](../../docs/core_catalog/bindings/image.lm2#L47454)
 
@@ -2045,7 +2225,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_450e592010a2e50b).
 
-  **Further reading:** [DevDocs: glWindowPos2fv](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos2fv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_450e592010a2e50b"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2fvARB`](../../docs/core_catalog/bindings/image.lm2#L47460)
 
@@ -2059,7 +2241,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_039af14ffa71c585).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_039af14ffa71c585"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2fvMESA`](../../docs/core_catalog/bindings/image.lm2#L47466)
 
@@ -2073,7 +2257,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_53165858bc9d64f1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_53165858bc9d64f1"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2i`](../../docs/core_catalog/bindings/image.lm2#L8001)
 
@@ -2087,7 +2273,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_902ee04c0b1dda2b).
 
-  **Further reading:** [DevDocs: glWindowPos2i](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos2i) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_902ee04c0b1dda2b"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2iARB`](../../docs/core_catalog/bindings/image.lm2#L8007)
 
@@ -2101,7 +2289,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3e5b0c5852feeee).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c3e5b0c5852feeee"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2iMESA`](../../docs/core_catalog/bindings/image.lm2#L8013)
 
@@ -2115,7 +2305,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_345a92efb0811fd0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_345a92efb0811fd0"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2iv`](../../docs/core_catalog/bindings/image.lm2#L47709)
 
@@ -2129,7 +2321,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_558d646701edb072).
 
-  **Further reading:** [DevDocs: glWindowPos2iv](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos2iv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_558d646701edb072"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2ivARB`](../../docs/core_catalog/bindings/image.lm2#L47715)
 
@@ -2143,7 +2337,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fa4a6b779ba58077).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_fa4a6b779ba58077"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2ivMESA`](../../docs/core_catalog/bindings/image.lm2#L47721)
 
@@ -2157,7 +2353,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b4e0e46fe7f09e7c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b4e0e46fe7f09e7c"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2s`](../../docs/core_catalog/bindings/image.lm2#L8301)
 
@@ -2171,7 +2369,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3ba0e9f83c3ac70b).
 
-  **Further reading:** [DevDocs: glWindowPos2s](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos2s) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_3ba0e9f83c3ac70b"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2sARB`](../../docs/core_catalog/bindings/image.lm2#L8307)
 
@@ -2185,7 +2385,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bf6b11f49c18389e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_bf6b11f49c18389e"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2sMESA`](../../docs/core_catalog/bindings/image.lm2#L8313)
 
@@ -2199,7 +2401,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c77f9bebff0c405d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c77f9bebff0c405d"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2sv`](../../docs/core_catalog/bindings/image.lm2#L47877)
 
@@ -2213,7 +2417,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f120445fe018e017).
 
-  **Further reading:** [DevDocs: glWindowPos2sv](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos2sv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f120445fe018e017"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2svARB`](../../docs/core_catalog/bindings/image.lm2#L47883)
 
@@ -2227,7 +2433,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c366c909f7046907).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c366c909f7046907"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos2svMESA`](../../docs/core_catalog/bindings/image.lm2#L47889)
 
@@ -2241,7 +2449,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_70a1ead431ea2bf4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_70a1ead431ea2bf4"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3d`](../../docs/core_catalog/bindings/image.lm2#L5371)
 
@@ -2255,7 +2465,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_96e8c778a512b3f5).
 
-  **Further reading:** [DevDocs: glWindowPos3d](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos3d) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_96e8c778a512b3f5"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3dARB`](../../docs/core_catalog/bindings/image.lm2#L5378)
 
@@ -2269,7 +2481,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97d5e34e34a344f6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_97d5e34e34a344f6"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3dMESA`](../../docs/core_catalog/bindings/image.lm2#L5385)
 
@@ -2283,7 +2497,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1195c5702351856).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e1195c5702351856"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3dv`](../../docs/core_catalog/bindings/image.lm2#L47019)
 
@@ -2297,7 +2513,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90160f55433b0666).
 
-  **Further reading:** [DevDocs: glWindowPos3dv](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos3dv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_90160f55433b0666"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3dvARB`](../../docs/core_catalog/bindings/image.lm2#L47025)
 
@@ -2311,7 +2529,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2c3c9c32eab0dd7a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2c3c9c32eab0dd7a"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3dvMESA`](../../docs/core_catalog/bindings/image.lm2#L47031)
 
@@ -2325,7 +2545,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_70fe03361e5462cf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_70fe03361e5462cf"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3f`](../../docs/core_catalog/bindings/image.lm2#L7389)
 
@@ -2339,7 +2561,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37a324de5c924af8).
 
-  **Further reading:** [DevDocs: glWindowPos3f](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos3f) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_37a324de5c924af8"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3fARB`](../../docs/core_catalog/bindings/image.lm2#L7396)
 
@@ -2353,7 +2577,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8b9120b36b66873).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c8b9120b36b66873"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3fMESA`](../../docs/core_catalog/bindings/image.lm2#L7403)
 
@@ -2367,7 +2593,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_23d5c56b1aad73df).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_23d5c56b1aad73df"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3fv`](../../docs/core_catalog/bindings/image.lm2#L47472)
 
@@ -2381,7 +2609,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_44dab9b7eecac233).
 
-  **Further reading:** [DevDocs: glWindowPos3fv](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos3fv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_44dab9b7eecac233"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3fvARB`](../../docs/core_catalog/bindings/image.lm2#L47478)
 
@@ -2395,7 +2625,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bf8b3cabfa664709).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_bf8b3cabfa664709"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3fvMESA`](../../docs/core_catalog/bindings/image.lm2#L47484)
 
@@ -2409,7 +2641,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f292029fbfdcbd9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9f292029fbfdcbd9"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3i`](../../docs/core_catalog/bindings/image.lm2#L8042)
 
@@ -2423,7 +2657,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e30bdab71f4ab56).
 
-  **Further reading:** [DevDocs: glWindowPos3i](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos3i) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7e30bdab71f4ab56"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3iARB`](../../docs/core_catalog/bindings/image.lm2#L8049)
 
@@ -2437,7 +2673,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1c18f88d098da870).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1c18f88d098da870"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3iMESA`](../../docs/core_catalog/bindings/image.lm2#L8056)
 
@@ -2451,7 +2689,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b5a4e69552e366f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_3b5a4e69552e366f"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3iv`](../../docs/core_catalog/bindings/image.lm2#L47727)
 
@@ -2465,7 +2705,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8654ba83bae63f08).
 
-  **Further reading:** [DevDocs: glWindowPos3iv](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos3iv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8654ba83bae63f08"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3ivARB`](../../docs/core_catalog/bindings/image.lm2#L47733)
 
@@ -2479,7 +2721,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_efd0bdf137f84726).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_efd0bdf137f84726"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3ivMESA`](../../docs/core_catalog/bindings/image.lm2#L47739)
 
@@ -2493,7 +2737,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a01c5b81a7f8929a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a01c5b81a7f8929a"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3s`](../../docs/core_catalog/bindings/image.lm2#L8342)
 
@@ -2507,7 +2753,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c72e4ca3a47bd11).
 
-  **Further reading:** [DevDocs: glWindowPos3s](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos3s) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0c72e4ca3a47bd11"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3sARB`](../../docs/core_catalog/bindings/image.lm2#L8349)
 
@@ -2521,7 +2769,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0bf3ad50b0bb4920).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0bf3ad50b0bb4920"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3sMESA`](../../docs/core_catalog/bindings/image.lm2#L8356)
 
@@ -2535,7 +2785,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe64270083d72eac).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_fe64270083d72eac"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3sv`](../../docs/core_catalog/bindings/image.lm2#L47895)
 
@@ -2549,7 +2801,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d153fb7dbacfa8bd).
 
-  **Further reading:** [DevDocs: glWindowPos3sv](https://devdocs.io/opengl~2.1/glwindowpos.xml#glWindowPos3sv) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d153fb7dbacfa8bd"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3svARB`](../../docs/core_catalog/bindings/image.lm2#L47901)
 
@@ -2563,7 +2817,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_64eea527d6605257).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_64eea527d6605257"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos3svMESA`](../../docs/core_catalog/bindings/image.lm2#L47907)
 
@@ -2577,7 +2833,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d74f39cca44b5ff6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d74f39cca44b5ff6"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos4dMESA`](../../docs/core_catalog/bindings/image.lm2#L5432)
 
@@ -2591,7 +2849,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d9c0b7a10c4c8f89).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d9c0b7a10c4c8f89"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos4dvMESA`](../../docs/core_catalog/bindings/image.lm2#L47036)
 
@@ -2605,7 +2865,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eeaef94130e75ac6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_eeaef94130e75ac6"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos4fMESA`](../../docs/core_catalog/bindings/image.lm2#L7450)
 
@@ -2619,7 +2881,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38273e95e9c9e1c8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_38273e95e9c9e1c8"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos4fvMESA`](../../docs/core_catalog/bindings/image.lm2#L47489)
 
@@ -2633,7 +2897,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17b0ca8b39600851).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_17b0ca8b39600851"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos4iMESA`](../../docs/core_catalog/bindings/image.lm2#L8089)
 
@@ -2647,7 +2913,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5e3f3e435c0e1d3f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5e3f3e435c0e1d3f"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos4ivMESA`](../../docs/core_catalog/bindings/image.lm2#L47744)
 
@@ -2661,7 +2929,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d482c19d1246cde4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d482c19d1246cde4"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos4sMESA`](../../docs/core_catalog/bindings/image.lm2#L8389)
 
@@ -2675,7 +2945,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ee7731d9b195fc8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4ee7731d9b195fc8"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowPos4svMESA`](../../docs/core_catalog/bindings/image.lm2#L47912)
 
@@ -2689,7 +2961,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2fce9def3eb6e48e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2fce9def3eb6e48e"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\glWindowRectanglesEXT`](../../docs/core_catalog/bindings/image.lm2#L21934)
 
@@ -2703,7 +2977,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_374453245da453b6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_374453245da453b6"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_acquire_swapchain`](../../docs/core_catalog/bindings/image.lm2#L55954)
 
@@ -2721,7 +2997,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ea5fcb05c0ab645d).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2201 (sokol: sapp_acquire_swapchain)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2201) · [LMX adapter: image.lm2:55948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55948)
+  <a id="reading-method-capi_ea5fcb05c0ab645d"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_android_get_native_window`](../../docs/core_catalog/bindings/image.lm2#L55609)
 
@@ -2739,7 +3017,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1caa34253c77e7de).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2319 (sokol: sapp_android_get_native_window)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2319) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
+  <a id="reading-method-capi_1caa34253c77e7de"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_d3d11_get_swap_chain`](../../docs/core_catalog/bindings/image.lm2#L55615)
 
@@ -2757,7 +3037,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_56db0f47188acfa0).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2299 (sokol: sapp_d3d11_get_swap_chain)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2299) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
+  <a id="reading-method-capi_56db0f47188acfa0"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_ios_get_window`](../../docs/core_catalog/bindings/image.lm2#L55633)
 
@@ -2775,7 +3057,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c6812a963cca1085).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2296 (sokol: sapp_ios_get_window)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2296) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
+  <a id="reading-method-capi_c6812a963cca1085"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_is_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L55848)
 
@@ -2793,7 +3077,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a8952dcd462fe061).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2228 (sokol: sapp_is_fullscreen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2228) · [LMX adapter: image.lm2:55830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
+  <a id="reading-method-capi_a8952dcd462fe061"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_macos_get_window`](../../docs/core_catalog/bindings/image.lm2#L55639)
 
@@ -2811,7 +3097,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_cb8db6d5b7fc4ce9).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2294 (sokol: sapp_macos_get_window)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2294) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
+  <a id="reading-method-capi_cb8db6d5b7fc4ce9"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 <a id="family-context-binding"></a>
 ### Current contexts and native handles
@@ -2873,7 +3161,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff85759048bc7c25).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AddVulkanRenderSemaphores](https://wiki.libsdl.org/SDL3/SDL_AddVulkanRenderSemaphores) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ff85759048bc7c25"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\gpu\GetRenderMetalCommandEncoder`](../../docs/core_catalog/bindings/image.lm2#L46611)
 
@@ -2913,7 +3203,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e31d5e05cd17a2fc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetRenderMetalCommandEncoder](https://wiki.libsdl.org/SDL3/SDL_GetRenderMetalCommandEncoder) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e31d5e05cd17a2fc"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\gpu\GetRenderMetalLayer`](../../docs/core_catalog/bindings/image.lm2#L46618)
 
@@ -2948,7 +3240,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_69a13b30f640408d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetRenderMetalLayer](https://wiki.libsdl.org/SDL3/SDL_GetRenderMetalLayer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_69a13b30f640408d"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\gpu\Metal_GetLayer`](../../docs/core_catalog/bindings/image.lm2#L10023)
 
@@ -2977,7 +3271,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ff9d1a675b80aa5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_Metal_GetLayer](https://wiki.libsdl.org/SDL3/SDL_Metal_GetLayer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8ff9d1a675b80aa5"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\Vulkan_GetInstanceExtensions`](../../docs/core_catalog/bindings/image.lm2#L46759)
 
@@ -3018,7 +3314,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da331fce399f40c0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vulkan](https://en.wikipedia.org/wiki/Vulkan) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_Vulkan_GetInstanceExtensions](https://wiki.libsdl.org/SDL3/SDL_Vulkan_GetInstanceExtensions) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_da331fce399f40c0"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\Vulkan_GetVkGetInstanceProcAddr`](../../docs/core_catalog/bindings/image.lm2#L46288)
 
@@ -3057,7 +3355,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5feaaa2a1cf5798).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vulkan](https://en.wikipedia.org/wiki/Vulkan) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_Vulkan_GetVkGetInstanceProcAddr](https://wiki.libsdl.org/SDL3/SDL_Vulkan_GetVkGetInstanceProcAddr) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c5feaaa2a1cf5798"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\Vulkan_LoadLibrary`](../../docs/core_catalog/bindings/image.lm2#L10125)
 
@@ -3140,7 +3440,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_13a030c667f565b5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vulkan](https://en.wikipedia.org/wiki/Vulkan) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_Vulkan_LoadLibrary](https://wiki.libsdl.org/SDL3/SDL_Vulkan_LoadLibrary) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_13a030c667f565b5"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\Vulkan_UnloadLibrary`](../../docs/core_catalog/bindings/image.lm2#L46313)
 
@@ -3180,7 +3482,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c06199c5d4f35b81).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vulkan](https://en.wikipedia.org/wiki/Vulkan) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_Vulkan_UnloadLibrary](https://wiki.libsdl.org/SDL3/SDL_Vulkan_UnloadLibrary) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c06199c5d4f35b81"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\eglBindAPI`](../../docs/core_catalog/bindings/image.lm2#L4637)
 
@@ -3194,7 +3498,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02ff8a4d25b10983).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_02ff8a4d25b10983"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglBindTexImage`](../../docs/core_catalog/bindings/image.lm2#L11063)
 
@@ -3208,7 +3514,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_acdd6a7035213800).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_acdd6a7035213800"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglBindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L11858)
 
@@ -3222,7 +3530,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28e82c32f1599d79).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_28e82c32f1599d79"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglChooseConfig`](../../docs/core_catalog/bindings/image.lm2#L11846)
 
@@ -3236,7 +3546,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8b67e40ca8786a7b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8b67e40ca8786a7b"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglClientSignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L11520)
 
@@ -3250,7 +3562,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9cf1637caff23144).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9cf1637caff23144"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L11490)
 
@@ -3264,7 +3578,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_99d9b2d8d7cf793d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_99d9b2d8d7cf793d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglClientWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11444)
 
@@ -3278,7 +3594,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_73e4648a7988e49d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_73e4648a7988e49d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglClientWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11906)
 
@@ -3292,7 +3610,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3640ea2667cd59d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d3640ea2667cd59d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCompositorSetContextAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L11989)
 
@@ -3306,7 +3626,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e66565d37613f046).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e66565d37613f046"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCompositorSetContextListEXT`](../../docs/core_catalog/bindings/image.lm2#L45673)
 
@@ -3320,7 +3642,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2cfdd9b639b12574).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2cfdd9b639b12574"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCompositorSetSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L4677)
 
@@ -3334,7 +3658,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_24b4406c7edf4399).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_24b4406c7edf4399"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglCopyBuffers`](../../docs/core_catalog/bindings/image.lm2#L11034)
 
@@ -3348,7 +3674,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c37e95e2b34b0d90).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c37e95e2b34b0d90"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L10176)
 
@@ -3362,7 +3690,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98571b849c3c91b5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_98571b849c3c91b5"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglDupNativeFenceFDANDROID`](../../docs/core_catalog/bindings/image.lm2#L11400)
 
@@ -3376,7 +3706,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5f7cd0661362d713).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5f7cd0661362d713"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglExportDMABUFImageMESA`](../../docs/core_catalog/bindings/image.lm2#L10548)
 
@@ -3390,7 +3722,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_352ca68283566aa5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_352ca68283566aa5"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglExportDMABUFImageQueryMESA`](../../docs/core_catalog/bindings/image.lm2#L10565)
 
@@ -3404,7 +3738,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3de6e5d21d1d9b4b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_3de6e5d21d1d9b4b"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglExportDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L10531)
 
@@ -3418,7 +3754,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bc99abc5b933bb6d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_bc99abc5b933bb6d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglFenceNV`](../../docs/core_catalog/bindings/image.lm2#L4627)
 
@@ -3432,7 +3770,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1e8d2965dcf8c0be).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1e8d2965dcf8c0be"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetCompositorTimingANDROID`](../../docs/core_catalog/bindings/image.lm2#L11203)
 
@@ -3446,7 +3786,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_094b715e8147cc7c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_094b715e8147cc7c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetCompositorTimingSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L11083)
 
@@ -3460,7 +3802,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_463b11863bb588ba).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_463b11863bb588ba"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetConfigAttrib`](../../docs/core_catalog/bindings/image.lm2#L10302)
 
@@ -3474,7 +3818,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4c8d39630269c996).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4c8d39630269c996"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetConfigs`](../../docs/core_catalog/bindings/image.lm2#L11728)
 
@@ -3488,7 +3834,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7adc493f897365f7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7adc493f897365f7"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetCurrentContext`](../../docs/core_catalog/bindings/image.lm2#L45907)
 
@@ -3502,7 +3850,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ab5a3a363a74aa45).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ab5a3a363a74aa45"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetCurrentDisplay`](../../docs/core_catalog/bindings/image.lm2#L45915)
 
@@ -3516,7 +3866,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_54ee7147a83a1121).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_54ee7147a83a1121"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetDisplay`](../../docs/core_catalog/bindings/image.lm2#L4612)
 
@@ -3530,7 +3882,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e3275b578cadc97).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9e3275b578cadc97"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetDisplayDriverConfig`](../../docs/core_catalog/bindings/image.lm2#L4593)
 
@@ -3544,7 +3898,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42c148a00f9aca83).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_42c148a00f9aca83"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetDisplayDriverName`](../../docs/core_catalog/bindings/image.lm2#L4602)
 
@@ -3558,7 +3914,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_91854af948eca44e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_91854af948eca44e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetError`](../../docs/core_catalog/bindings/image.lm2#L45931)
 
@@ -3572,7 +3930,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e85821253b9e5969).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e85821253b9e5969"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetFrameTimestampSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L11096)
 
@@ -3586,7 +3946,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5197d802c32c6150).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5197d802c32c6150"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetFrameTimestampsANDROID`](../../docs/core_catalog/bindings/image.lm2#L11254)
 
@@ -3600,7 +3962,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5aa11ab7f5dd62c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d5aa11ab7f5dd62c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetMscRateANGLE`](../../docs/core_catalog/bindings/image.lm2#L11313)
 
@@ -3614,7 +3978,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a59b65810a58003f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a59b65810a58003f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L48145)
 
@@ -3628,7 +3994,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c5d4deb6204f75b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5c5d4deb6204f75b"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetNextFrameIdANDROID`](../../docs/core_catalog/bindings/image.lm2#L11327)
 
@@ -3642,7 +4010,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b4f8eb1a017d47a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6b4f8eb1a017d47a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetOutputLayersEXT`](../../docs/core_catalog/bindings/image.lm2#L11783)
 
@@ -3656,7 +4026,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dfa941e5d1410ce4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_dfa941e5d1410ce4"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetOutputPortsEXT`](../../docs/core_catalog/bindings/image.lm2#L11801)
 
@@ -3670,7 +4042,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_64c68904a6b7749e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_64c68904a6b7749e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetPlatformDisplay`](../../docs/core_catalog/bindings/image.lm2#L11934)
 
@@ -3684,7 +4058,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9432aca6bfeb9bbd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9432aca6bfeb9bbd"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetPlatformDisplayEXT`](../../docs/core_catalog/bindings/image.lm2#L11948)
 
@@ -3698,7 +4074,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_21909c6637748dac).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_21909c6637748dac"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetProcAddress`](../../docs/core_catalog/bindings/image.lm2#L10134)
 
@@ -3712,7 +4090,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52d0bdfee9a587d9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_52d0bdfee9a587d9"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetStreamFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L10736)
 
@@ -3726,7 +4106,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5d67df6de337c54e).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5d67df6de337c54e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetSyncAttrib`](../../docs/core_catalog/bindings/image.lm2#L11506)
 
@@ -3740,7 +4122,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6410fe2e956a774a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6410fe2e956a774a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetSyncAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11460)
 
@@ -3754,7 +4138,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_724b889b7a70ce6d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_724b889b7a70ce6d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetSyncAttribNV`](../../docs/core_catalog/bindings/image.lm2#L11920)
 
@@ -3768,7 +4154,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cc6045eb88ee89cb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_cc6045eb88ee89cb"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetSystemTimeFrequencyNV`](../../docs/core_catalog/bindings/image.lm2#L45939)
 
@@ -3782,7 +4170,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5844014b1a6080c8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5844014b1a6080c8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglGetSystemTimeNV`](../../docs/core_catalog/bindings/image.lm2#L45944)
 
@@ -3796,7 +4186,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_31568d14dd3f5e8c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_31568d14dd3f5e8c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglLabelObjectKHR`](../../docs/core_catalog/bindings/image.lm2#L11564)
 
@@ -3810,7 +4202,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8b1c41703cb9110d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8b1c41703cb9110d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglMakeCurrent`](../../docs/core_catalog/bindings/image.lm2#L11049)
 
@@ -3824,7 +4218,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_774ae5dfcc26c862).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_774ae5dfcc26c862"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10607)
 
@@ -3838,7 +4234,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca433c8c33a43473).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ca433c8c33a43473"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10653)
 
@@ -3852,7 +4250,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4430342bed1c90ff).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4430342bed1c90ff"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglPostSubBufferNV`](../../docs/core_catalog/bindings/image.lm2#L11128)
 
@@ -3866,7 +4266,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37d04b1e6e173cc4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_37d04b1e6e173cc4"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryAPI`](../../docs/core_catalog/bindings/image.lm2#L45923)
 
@@ -3880,7 +4282,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ed0edb11bff6bbe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8ed0edb11bff6bbe"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryContext`](../../docs/core_catalog/bindings/image.lm2#L10480)
 
@@ -3894,7 +4298,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98f121e519c96138).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_98f121e519c96138"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryDebugKHR`](../../docs/core_catalog/bindings/image.lm2#L11960)
 
@@ -3908,7 +4314,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_06f5f8f3304237e8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_06f5f8f3304237e8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryDeviceAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10219)
 
@@ -3922,7 +4330,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f4e8a32203bb723).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4f4e8a32203bb723"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryDeviceBinaryEXT`](../../docs/core_catalog/bindings/image.lm2#L10205)
 
@@ -3936,7 +4346,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bc87f8bc8e3115f1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_bc87f8bc8e3115f1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryDeviceStringEXT`](../../docs/core_catalog/bindings/image.lm2#L10188)
 
@@ -3950,7 +4362,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28d6363a7fee9a95).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_28d6363a7fee9a95"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryDevicesEXT`](../../docs/core_catalog/bindings/image.lm2#L11974)
 
@@ -3964,7 +4378,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_584dc2cdc15921d2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_584dc2cdc15921d2"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryDisplayAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L11677)
 
@@ -3978,7 +4394,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a9bcc98d12ec94e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7a9bcc98d12ec94e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryDisplayAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11697)
 
@@ -3992,7 +4410,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5752b2c7fe9ebaa0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5752b2c7fe9ebaa0"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryDisplayAttribNV`](../../docs/core_catalog/bindings/image.lm2#L11684)
 
@@ -4006,7 +4426,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bd4ebbb615eafef9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_bd4ebbb615eafef9"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryDmaBufFormatsEXT`](../../docs/core_catalog/bindings/image.lm2#L11712)
 
@@ -4020,7 +4442,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d79880b85aa41c4c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d79880b85aa41c4c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryDmaBufModifiersEXT`](../../docs/core_catalog/bindings/image.lm2#L11663)
 
@@ -4034,7 +4458,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8705e521907f6d3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c8705e521907f6d3"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryNativeDisplayNV`](../../docs/core_catalog/bindings/image.lm2#L11740)
 
@@ -4048,7 +4474,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6215f27a607ce014).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6215f27a607ce014"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryNativePixmapNV`](../../docs/core_catalog/bindings/image.lm2#L11268)
 
@@ -4062,7 +4490,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_71c8724274c6dd3e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_71c8724274c6dd3e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10623)
 
@@ -4076,7 +4506,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_13614f7fff67564b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_13614f7fff67564b"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryOutputLayerStringEXT`](../../docs/core_catalog/bindings/image.lm2#L10591)
 
@@ -4090,7 +4522,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_225c3c5823455319).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_225c3c5823455319"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10669)
 
@@ -4104,7 +4538,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42cd17d55b4c5b7a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_42cd17d55b4c5b7a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryOutputPortStringEXT`](../../docs/core_catalog/bindings/image.lm2#L10637)
 
@@ -4118,7 +4554,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_05c074c60018df34).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_05c074c60018df34"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10852)
 
@@ -4132,7 +4570,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8c6fea6b29387086).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8c6fea6b29387086"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryStreamConsumerEventNV`](../../docs/core_catalog/bindings/image.lm2#L10784)
 
@@ -4146,7 +4586,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b94d2788741d4a2b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b94d2788741d4a2b"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L10884)
 
@@ -4160,7 +4602,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29d89e5146fe58d7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_29d89e5146fe58d7"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L10836)
 
@@ -4174,7 +4618,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff61588a7d636219).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ff61588a7d636219"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryStreamTimeKHR`](../../docs/core_catalog/bindings/image.lm2#L10868)
 
@@ -4188,7 +4634,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f3d4cb47dd5097d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7f3d4cb47dd5097d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryStreamu64KHR`](../../docs/core_catalog/bindings/image.lm2#L10900)
 
@@ -4202,7 +4650,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_04b0e0acb9ff515e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_04b0e0acb9ff515e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryString`](../../docs/core_catalog/bindings/image.lm2#L11644)
 
@@ -4216,7 +4666,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee52b00a4ce4a142).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ee52b00a4ce4a142"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQuerySupportedCompressionRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L10386)
 
@@ -4230,7 +4682,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_04ed6e04b8567fcd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_04ed6e04b8567fcd"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglQueryWaylandBufferWL`](../../docs/core_catalog/bindings/image.lm2#L11880)
 
@@ -4244,7 +4698,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8791fc6d52033524).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8791fc6d52033524"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglResetStreamNV`](../../docs/core_catalog/bindings/image.lm2#L10701)
 
@@ -4258,7 +4714,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3bb42adc307cbad4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_3bb42adc307cbad4"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglSetBlobCacheFuncsANDROID`](../../docs/core_catalog/bindings/image.lm2#L10683)
 
@@ -4272,7 +4730,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a52b91bb2a20eb56).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a52b91bb2a20eb56"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglSetDamageRegionKHR`](../../docs/core_catalog/bindings/image.lm2#L11298)
 
@@ -4286,7 +4746,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c794fb7758c7ad8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0c794fb7758c7ad8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglSetStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10800)
 
@@ -4300,7 +4762,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_46eb99aacb8c6adc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_46eb99aacb8c6adc"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglSetStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L10934)
 
@@ -4314,7 +4778,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5decf05daf5e8cc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e5decf05daf5e8cc"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglSignalSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11414)
 
@@ -4328,7 +4794,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a4ef8b4a12aaf0dc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a4ef8b4a12aaf0dc"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglSignalSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11892)
 
@@ -4342,7 +4810,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_390c0be95c56aff9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_390c0be95c56aff9"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglStreamAcquireImageNV`](../../docs/core_catalog/bindings/image.lm2#L10968)
 
@@ -4356,7 +4826,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2b219ae3fbf269aa).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2b219ae3fbf269aa"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10816)
 
@@ -4370,7 +4842,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f6aa49eb42bf131).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6f6aa49eb42bf131"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglStreamConsumerAcquireAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10982)
 
@@ -4384,7 +4858,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_855233d3db5f5daf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_855233d3db5f5daf"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglStreamConsumerAcquireKHR`](../../docs/core_catalog/bindings/image.lm2#L10707)
 
@@ -4398,7 +4874,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67d99719f59b49b6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_67d99719f59b49b6"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglStreamConsumerGLTextureExternalAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L10989)
 
@@ -4412,7 +4890,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_47baf6dd795c2636).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_47baf6dd795c2636"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglStreamConsumerGLTextureExternalKHR`](../../docs/core_catalog/bindings/image.lm2#L10713)
 
@@ -4426,7 +4906,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e8afed72a0428db1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e8afed72a0428db1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglStreamConsumerOutputEXT`](../../docs/core_catalog/bindings/image.lm2#L10766)
 
@@ -4440,7 +4922,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b94ffe1c6133cb1d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b94ffe1c6133cb1d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglStreamFlushNV`](../../docs/core_catalog/bindings/image.lm2#L10725)
 
@@ -4454,7 +4938,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d464b27844a3761).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1d464b27844a3761"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglStreamImageConsumerConnectNV`](../../docs/core_catalog/bindings/image.lm2#L10952)
 
@@ -4468,7 +4954,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d65b5f934b4b85a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_3d65b5f934b4b85a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglTerminate`](../../docs/core_catalog/bindings/image.lm2#L4584)
 
@@ -4482,7 +4970,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_633462e1bcea5d1c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_633462e1bcea5d1c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglUnbindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L11864)
 
@@ -4496,7 +4986,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bfba6186f9744452).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_bfba6186f9744452"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglUnsignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L11527)
 
@@ -4510,7 +5002,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ea7329d53a067c0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4ea7329d53a067c0"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglWaitClient`](../../docs/core_catalog/bindings/image.lm2#L45894)
 
@@ -4524,7 +5018,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3205d64c8342ab79).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_3205d64c8342ab79"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglWaitGL`](../../docs/core_catalog/bindings/image.lm2#L45899)
 
@@ -4538,7 +5034,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e53c107c7874eeaa).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e53c107c7874eeaa"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglWaitNative`](../../docs/core_catalog/bindings/image.lm2#L4647)
 
@@ -4552,7 +5050,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_769e33f6e30797e9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_769e33f6e30797e9"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglWaitSync`](../../docs/core_catalog/bindings/image.lm2#L11474)
 
@@ -4566,7 +5066,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7357477a05f92287).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7357477a05f92287"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\eglWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L11428)
 
@@ -4580,7 +5082,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_69e5607e8ffac7ae).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_69e5607e8ffac7ae"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\gpu\sapp_android_get_native_activity`](../../docs/core_catalog/bindings/image.lm2#L55603)
 
@@ -4598,7 +5102,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_0dc38fbfb164aaeb).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2317 (sokol: sapp_android_get_native_activity)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2317) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
+  <a id="reading-method-capi_0dc38fbfb164aaeb"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_bind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L55122)
 
@@ -4616,7 +5122,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4280226fe6e1f2d1).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2244 (sokol: sapp_bind_mouse_cursor_image)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2244) · [LMX adapter: image.lm2:55114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55114)
+  <a id="reading-method-capi_4280226fe6e1f2d1"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_egl_get_context`](../../docs/core_catalog/bindings/image.lm2#L55621)
 
@@ -4634,7 +5142,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_88a795716111079c).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2284 (sokol: sapp_egl_get_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2284) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
+  <a id="reading-method-capi_88a795716111079c"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_egl_get_display`](../../docs/core_catalog/bindings/image.lm2#L55627)
 
@@ -4652,7 +5162,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_2e1b6fe12d0bd646).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2282 (sokol: sapp_egl_get_display)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2282) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
+  <a id="reading-method-capi_2e1b6fe12d0bd646"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 <a id="family-context-input"></a>
 ### Cursor and input
@@ -4681,7 +5193,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f719405f94d55f13).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2268 (sokol: sapp_get_clipboard_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2268) · [LMX adapter: image.lm2:55588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55588)
+  <a id="reading-method-capi_f719405f94d55f13"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_get_dropped_file_path`](../../docs/core_catalog/bindings/image.lm2#L54604)
 
@@ -4699,7 +5213,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f67e8a425105e334).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2276 (sokol: sapp_get_dropped_file_path)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2276) · [LMX adapter: image.lm2:54598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54598)
+  <a id="reading-method-capi_f67e8a425105e334"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_get_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L55930)
 
@@ -4717,7 +5233,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_37d26a94174446af).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2242 (sokol: sapp_get_mouse_cursor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2242) · [LMX adapter: image.lm2:55924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55924)
+  <a id="reading-method-capi_37d26a94174446af"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_get_num_dropped_files`](../../docs/core_catalog/bindings/image.lm2#L55768)
 
@@ -4735,7 +5253,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4a53f0adacf3d09f).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2274 (sokol: sapp_get_num_dropped_files)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2274) · [LMX adapter: image.lm2:55762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
+  <a id="reading-method-capi_4a53f0adacf3d09f"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_html5_fetch_dropped_file`](../../docs/core_catalog/bindings/image.lm2#L56449)
 
@@ -4753,7 +5273,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f9c702824701754a).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2291 (sokol: sapp_html5_fetch_dropped_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2291) · [LMX adapter: image.lm2:56443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56443)
+  <a id="reading-method-capi_f9c702824701754a"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_html5_get_dropped_file_size`](../../docs/core_catalog/bindings/image.lm2#L54626)
 
@@ -4783,7 +5305,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_083771a9cc950cc0).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2289 (sokol: sapp_html5_get_dropped_file_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2289) · [LMX adapter: image.lm2:54620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54620)
+  <a id="reading-method-capi_083771a9cc950cc0"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_keyboard_shown`](../../docs/core_catalog/bindings/image.lm2#L55860)
 
@@ -4801,7 +5325,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_09b7d6954ccbf63e).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2226 (sokol: sapp_keyboard_shown)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2226) · [LMX adapter: image.lm2:55830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
+  <a id="reading-method-capi_09b7d6954ccbf63e"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_lock_mouse`](../../docs/core_catalog/bindings/image.lm2#L55569)
 
@@ -4819,7 +5345,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ba882ce11468e55a).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2236 (sokol: sapp_lock_mouse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2236) · [LMX adapter: image.lm2:55564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55564)
+  <a id="reading-method-capi_ba882ce11468e55a"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_mouse_locked`](../../docs/core_catalog/bindings/image.lm2#L55866)
 
@@ -4837,7 +5365,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_855b2eeaa5fe6064).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2238 (sokol: sapp_mouse_locked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2238) · [LMX adapter: image.lm2:55830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
+  <a id="reading-method-capi_855b2eeaa5fe6064"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_mouse_shown`](../../docs/core_catalog/bindings/image.lm2#L55872)
 
@@ -4855,7 +5385,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6c5c5270c1bb6cbc).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2234 (sokol: sapp_mouse_shown)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2234) · [LMX adapter: image.lm2:55830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
+  <a id="reading-method-capi_6c5c5270c1bb6cbc"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_set_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L54121)
 
@@ -4873,7 +5405,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_8876c61ce2715fb6).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2266 (sokol: sapp_set_clipboard_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2266) · [LMX adapter: image.lm2:54116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54116)
+  <a id="reading-method-capi_8876c61ce2715fb6"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 <a id="family-context-properties"></a>
 ### Window settings and capabilities
@@ -4913,7 +5447,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad759623fa6b061e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_GPUSupportsProperties](https://wiki.libsdl.org/SDL3/SDL_GPUSupportsProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ad759623fa6b061e"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\GPUSupportsShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L43112)
 
@@ -4942,7 +5478,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d2ba5973fde80cd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_GPUSupportsShaderFormats](https://wiki.libsdl.org/SDL3/SDL_GPUSupportsShaderFormats) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6d2ba5973fde80cd"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\GetGPUDeviceDriver`](../../docs/core_catalog/bindings/image.lm2#L46473)
 
@@ -4969,7 +5507,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb87f3ac1dcc4be0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_GetGPUDeviceDriver](https://wiki.libsdl.org/SDL3/SDL_GetGPUDeviceDriver) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_fb87f3ac1dcc4be0"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\GetGPUDeviceProperties`](../../docs/core_catalog/bindings/image.lm2#L46462)
 
@@ -5090,7 +5630,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a88584c9abe50328).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_GetGPUDeviceProperties](https://wiki.libsdl.org/SDL3/SDL_GetGPUDeviceProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a88584c9abe50328"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\GetGPURendererDevice`](../../docs/core_catalog/bindings/image.lm2#L46630)
 
@@ -5120,7 +5662,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_27184c2d7def8607).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Documentation: SDL_GetGPURendererDevice](https://wiki.libsdl.org/SDL3/SDL_GetGPURendererDevice) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_27184c2d7def8607"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\GetRenderer`](../../docs/core_catalog/bindings/image.lm2#L46746)
 
@@ -5150,7 +5694,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_118141c35c2b3609).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetRenderer](https://wiki.libsdl.org/SDL3/SDL_GetRenderer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_118141c35c2b3609"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\gpu\GetRendererFromTexture`](../../docs/core_catalog/bindings/image.lm2#L46708)
 
@@ -5180,7 +5726,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_63578cd71f6d8a33).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetRendererFromTexture](https://wiki.libsdl.org/SDL3/SDL_GetRendererFromTexture) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_63578cd71f6d8a33"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\gpu\GetRendererName`](../../docs/core_catalog/bindings/image.lm2#L46559)
 
@@ -5213,7 +5761,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a3cf8819ad0d6a20).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetRendererName](https://wiki.libsdl.org/SDL3/SDL_GetRendererName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a3cf8819ad0d6a20"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\gpu\GetRendererProperties`](../../docs/core_catalog/bindings/image.lm2#L46548)
 
@@ -5318,7 +5868,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d3c9f24319558dc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetRendererProperties](https://wiki.libsdl.org/SDL3/SDL_GetRendererProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9d3c9f24319558dc"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\gpu\sapp_cancel_quit`](../../docs/core_catalog/bindings/image.lm2#L56191)
 
@@ -5336,7 +5888,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_20d3718a1efdda46).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2254 (sokol: sapp_cancel_quit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2254) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
+  <a id="reading-method-capi_20d3718a1efdda46"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_color_format`](../../docs/core_catalog/bindings/image.lm2#L55939)
 
@@ -5354,7 +5908,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c82c74ae38032841).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2214 (sokol: sapp_color_format)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2214) · [LMX adapter: image.lm2:55933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55933)
+  <a id="reading-method-capi_c82c74ae38032841"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_depth_format`](../../docs/core_catalog/bindings/image.lm2#L55945)
 
@@ -5372,7 +5928,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_fa045acd9bd93e4f).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2216 (sokol: sapp_depth_format)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2216) · [LMX adapter: image.lm2:55933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55933)
+  <a id="reading-method-capi_fa045acd9bd93e4f"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_dpi_scale`](../../docs/core_catalog/bindings/image.lm2#L55747)
 
@@ -5390,7 +5948,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9080c6cabed50b03).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2222 (sokol: sapp_dpi_scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2222) · [LMX adapter: image.lm2:55741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55741)
+  <a id="reading-method-capi_9080c6cabed50b03"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_get_environment`](../../docs/core_catalog/bindings/image.lm2#L55921)
 
@@ -5408,7 +5968,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_7fd7ba67608b0f7f).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2199 (sokol: sapp_get_environment)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2199) · [LMX adapter: image.lm2:55915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55915)
+  <a id="reading-method-capi_7fd7ba67608b0f7f"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_gl_get_major_version`](../../docs/core_catalog/bindings/image.lm2#L55774)
 
@@ -5426,7 +5988,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c4b7cf648a223473).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2305 (sokol: sapp_gl_get_major_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2305) · [LMX adapter: image.lm2:55762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
+  <a id="reading-method-capi_c4b7cf648a223473"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_gl_get_minor_version`](../../docs/core_catalog/bindings/image.lm2#L55780)
 
@@ -5444,7 +6008,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5f5665eced2a0e2a).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2307 (sokol: sapp_gl_get_minor_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2307) · [LMX adapter: image.lm2:55762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
+  <a id="reading-method-capi_5f5665eced2a0e2a"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_height`](../../docs/core_catalog/bindings/image.lm2#L55786)
 
@@ -5462,7 +6028,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_49df59d9cce996ad).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2210 (sokol: sapp_height)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2210) · [LMX adapter: image.lm2:55762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
+  <a id="reading-method-capi_49df59d9cce996ad"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_heightf`](../../docs/core_catalog/bindings/image.lm2#L55753)
 
@@ -5491,7 +6059,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_92c9b5f64733519e).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2212 (sokol: sapp_heightf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2212) · [LMX adapter: image.lm2:55741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55741)
+  <a id="reading-method-capi_92c9b5f64733519e"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_high_dpi`](../../docs/core_catalog/bindings/image.lm2#L55842)
 
@@ -5509,7 +6079,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_61014fbc9ed4db07).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2220 (sokol: sapp_high_dpi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2220) · [LMX adapter: image.lm2:55830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
+  <a id="reading-method-capi_61014fbc9ed4db07"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_isvalid`](../../docs/core_catalog/bindings/image.lm2#L55854)
 
@@ -5527,7 +6099,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_8258145ffae37235).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2204 (sokol: sapp_isvalid)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2204) · [LMX adapter: image.lm2:55830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
+  <a id="reading-method-capi_8258145ffae37235"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_query_desc`](../../docs/core_catalog/bindings/image.lm2#L55912)
 
@@ -5545,7 +6119,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_8357d0cbe844e672).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2250 (sokol: sapp_query_desc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2250) · [LMX adapter: image.lm2:55906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55906)
+  <a id="reading-method-capi_8357d0cbe844e672"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_quit`](../../docs/core_catalog/bindings/image.lm2#L56203)
 
@@ -5563,7 +6139,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_490a09576b9fb415).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2256 (sokol: sapp_quit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2256) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
+  <a id="reading-method-capi_490a09576b9fb415"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_request_quit`](../../docs/core_catalog/bindings/image.lm2#L56209)
 
@@ -5581,7 +6159,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_da473aa61e98e4e4).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2252 (sokol: sapp_request_quit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2252) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
+  <a id="reading-method-capi_da473aa61e98e4e4"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_run`](../../docs/core_catalog/bindings/image.lm2#L56438)
 
@@ -5599,7 +6179,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_235e5a78a9c0715a).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2279 (sokol: sapp_run)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2279) · [LMX adapter: image.lm2:56433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56433)
+  <a id="reading-method-capi_235e5a78a9c0715a"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_sample_count`](../../docs/core_catalog/bindings/image.lm2#L55792)
 
@@ -5617,7 +6199,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_0d9435c8130395e8).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2218 (sokol: sapp_sample_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2218) · [LMX adapter: image.lm2:55762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
+  <a id="reading-method-capi_0d9435c8130395e8"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 <a id="family-context-events"></a>
 ### Events and frame timing
@@ -5644,7 +6228,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_80674dcc4a1400e8).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2258 (sokol: sapp_consume_event)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2258) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
+  <a id="reading-method-capi_80674dcc4a1400e8"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_frame_count`](../../docs/core_catalog/bindings/image.lm2#L56178)
 
@@ -5662,7 +6248,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_8f6d09523ef35872).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2260 (sokol: sapp_frame_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2260) · [LMX adapter: image.lm2:56172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56172)
+  <a id="reading-method-capi_8f6d09523ef35872"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_frame_duration`](../../docs/core_catalog/bindings/image.lm2#L55732)
 
@@ -5691,7 +6279,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a6411ebad487be8d).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2262 (sokol: sapp_frame_duration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2262) · [LMX adapter: image.lm2:55726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55726)
+  <a id="reading-method-capi_a6411ebad487be8d"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_frame_duration_unfiltered`](../../docs/core_catalog/bindings/image.lm2#L55738)
 
@@ -5709,7 +6299,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_27d99a95fa7349c7).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2264 (sokol: sapp_frame_duration_unfiltered)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2264) · [LMX adapter: image.lm2:55726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55726)
+  <a id="reading-method-capi_27d99a95fa7349c7"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_html5_ask_leave_site`](../../docs/core_catalog/bindings/image.lm2#L55560)
 
@@ -5727,7 +6319,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_115d6c5f6c6f923e).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2287 (sokol: sapp_html5_ask_leave_site)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2287) · [LMX adapter: image.lm2:55555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55555)
+  <a id="reading-method-capi_115d6c5f6c6f923e"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 <a id="family-context-environment"></a>
 ### Application backend and environment
@@ -5750,7 +6344,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5016b781c111bbe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: OpenGL](https://en.wikipedia.org/wiki/OpenGL) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e5016b781c111bbe"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\lmx_sokol_compiled_backend`](../../docs/core_catalog/bindings/image.lm2#L56029)
 
@@ -5768,7 +6364,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d8a3397a06caea26).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: sokol](https://github.com/floooh/sokol)
+  <a id="reading-method-capi_d8a3397a06caea26"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sapp_gl_is_gles`](../../docs/core_catalog/bindings/image.lm2#L55836)
 
@@ -5800,6 +6398,8 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e07b2847eda459da).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_app.h:2309 (sokol: sapp_gl_is_gles)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-2309) · [LMX adapter: image.lm2:55830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
+  <a id="reading-method-capi_e07b2847eda459da"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)

@@ -71,7 +71,7 @@ archive\zlib\adler32(input_adler input_buf input_len)
 
 Source: [zlib.h:1813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1813) · [LMX adapter: archive.lm2:12421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12421) · [zlib.h:1819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1819) · [LMX adapter: archive.lm2:12421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12421)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How checksums help detect damaged data](../../../../html/read.html?doc=html/reading/checksums.en.md&lang=en)
 
 <a id="scenario-zlib-incremental-adler"></a>
 **Update Adler-32 while reading chunks**
@@ -133,7 +133,7 @@ archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
 
 Source: [zlib.h:2030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2030) · [LMX adapter: archive.lm2:12509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12509) · [adler32.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-158)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How checksums help detect damaged data](../../../../html/read.html?doc=html/reading/checksums.en.md&lang=en)
 
 
 <a id="method-capi_6f13e96144726dd7"></a>
@@ -165,7 +165,7 @@ archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
 
 Source: [zlib.h:1993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1993) · [LMX adapter: archive.lm2:12489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12489) · [adler32.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-162)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How checksums help detect damaged data](../../../../html/read.html?doc=html/reading/checksums.en.md&lang=en)
 
 
 <a id="method-capi_7c929f7e26849776"></a>
@@ -216,7 +216,7 @@ if (adler != original_adler) error();
 
 Source: [zlib.h:1820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1820) · [LMX adapter: archive.lm2:12453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12453) · [zlib.h:1839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1839) · [LMX adapter: archive.lm2:12453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12453)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How checksums help detect damaged data](../../../../html/read.html?doc=html/reading/checksums.en.md&lang=en)
 
 
 <a id="method-capi_f8a226c7916c7675"></a>
@@ -251,7 +251,7 @@ archive\zlib\compress(input_dest input_destLen input_source input_sourceLen)
 
 Source: [zlib.h:1266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1266) · [LMX adapter: archive.lm2:12302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12302) · [zlib.h:1275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1275) · [LMX adapter: archive.lm2:12302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12302)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_0732eecb50673d02"></a>
@@ -296,7 +296,7 @@ buffer.
 
 Source: [zlib.h:1279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1279) · [LMX adapter: archive.lm2:12332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12332) · [zlib.h:1292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1292) · [LMX adapter: archive.lm2:12332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12332)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 <a id="scenario-zlib-message-roundtrip"></a>
 **Compress a message and restore every byte**
@@ -382,7 +382,7 @@ The _z versions of the functions take size_t length arguments.
 
 Source: [compress.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-11) · [zlib.h:1295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1295) · [LMX adapter: archive.lm2:12399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12399)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_c96172ff21b7735e"></a>
@@ -423,7 +423,7 @@ Z_STREAM_ERROR if the level parameter is invalid.
 
 Source: [zlib.h:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1298) · [LMX adapter: archive.lm2:12991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12991) · [zlib.h:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1311) · [LMX adapter: archive.lm2:12991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12991)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_c30b04673b66d467"></a>
@@ -455,7 +455,7 @@ archive\zlib\compressBound_z(input_sourceLen)
 
 Source: [compress.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-87) · [zlib.h:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1312) · [LMX adapter: archive.lm2:13025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13025)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a9a44b5bf4e2afda"></a>
@@ -488,7 +488,7 @@ archive\zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
 
 Source: [zlib.h:1277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1277) · [LMX adapter: archive.lm2:12375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12375)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_339deaaf0dc42c50"></a>
@@ -534,7 +534,7 @@ negative, the result has no meaning or utility.
 
 Source: [zlib.h:1846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1846) · [LMX adapter: archive.lm2:12437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12437) · [zlib.h:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1858) · [LMX adapter: archive.lm2:12437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12437)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How checksums help detect damaged data](../../../../html/read.html?doc=html/reading/checksums.en.md&lang=en)
 
 
 <a id="method-capi_1ed8b56517cc7169"></a>
@@ -566,7 +566,7 @@ archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
 
 Source: [zlib.h:2031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2031) · [LMX adapter: archive.lm2:12509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12509) · [crc32.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-981)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How checksums help detect damaged data](../../../../html/read.html?doc=html/reading/checksums.en.md&lang=en)
 
 <a id="scenario-zlib-combine-checksums"></a>
 **Combine checksums of two blocks**
@@ -631,7 +631,7 @@ archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
 
 Source: [zlib.h:1994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1994) · [LMX adapter: archive.lm2:12489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12489) · [crc32.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-976)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How checksums help detect damaged data](../../../../html/read.html?doc=html/reading/checksums.en.md&lang=en)
 
 
 <a id="method-capi_1edb3d5c722d3869"></a>
@@ -661,7 +661,7 @@ archive\zlib\crc32_combine_gen(input_arg1)
 
 Source: [zlib.h:2032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2032) · [LMX adapter: archive.lm2:13015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13015) · [crc32.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-964)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How checksums help detect damaged data](../../../../html/read.html?doc=html/reading/checksums.en.md&lang=en)
 
 
 <a id="method-capi_593e8de0636544ff"></a>
@@ -691,7 +691,7 @@ archive\zlib\crc32_combine_gen64(input_arg1)
 
 Source: [zlib.h:1995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1995) · [LMX adapter: archive.lm2:13005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13005) · [crc32.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-954)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How checksums help detect damaged data](../../../../html/read.html?doc=html/reading/checksums.en.md&lang=en)
 
 
 <a id="method-capi_b5abdd00091862fc"></a>
@@ -733,7 +733,7 @@ crc32_combine_op(). len2 must be non-negative, otherwise zero is returned.
 
 Source: [zlib.h:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1893) · [LMX adapter: archive.lm2:12979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12979) · [zlib.h:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1900) · [LMX adapter: archive.lm2:12979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12979)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How checksums help detect damaged data](../../../../html/read.html?doc=html/reading/checksums.en.md&lang=en)
 
 
 <a id="method-capi_b0e53a585b0dc546"></a>
@@ -781,7 +781,7 @@ if (crc != original_crc) error();
 
 Source: [zlib.h:1859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1859) · [LMX adapter: archive.lm2:12470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12470) · [zlib.h:1876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1876) · [LMX adapter: archive.lm2:12470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12470)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How checksums help detect damaged data](../../../../html/read.html?doc=html/reading/checksums.en.md&lang=en)
 
 
 <a id="method-capi_7ab0247d4e073e7f"></a>
@@ -837,7 +837,7 @@ this will be done by deflate().
 
 Source: [zlib.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-231) · [LMX adapter: archive.lm2:12643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12643) · [zlib.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-254) · [LMX adapter: archive.lm2:12643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12643)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_2f397ebbe75c4840"></a>
@@ -878,7 +878,7 @@ returns Z_OK on success, or Z_STREAM_ERROR for an invalid deflate stream.
 
 Source: [zlib.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-758) · [LMX adapter: archive.lm2:12919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12919) · [zlib.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-770) · [LMX adapter: archive.lm2:12919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12919)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_e2879a1aa3425556"></a>
@@ -935,7 +935,7 @@ Shifts are used to approximate divisions, for speed.
 
 Source: [deflate.c:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-851) · [zlib.h:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-771) · [LMX adapter: archive.lm2:12935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12935)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_e82eb228d2f5d3e6"></a>
@@ -988,7 +988,7 @@ doesn't have enough memory anyway to duplicate compression states).
 
 Source: [deflate.c:1331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1331) · [zlib.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-665) · [LMX adapter: archive.lm2:13069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13069) · [zlib.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-684) · [LMX adapter: archive.lm2:13069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13069)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_1ffcad38347ab4e5"></a>
@@ -1129,7 +1129,7 @@ continue compressing.
 
 Source: [zlib.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-255) · [LMX adapter: archive.lm2:13091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091) · [zlib.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-367) · [LMX adapter: archive.lm2:13091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_d8ae9843d9ba0e0a"></a>
@@ -1198,7 +1198,7 @@ not perform any compression: this will be done by deflate().
 
 Source: [zlib.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-621) · [LMX adapter: archive.lm2:12831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12831) · [zlib.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-662) · [LMX adapter: archive.lm2:12831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12831)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_c302209dfbb81ea5"></a>
@@ -1235,7 +1235,7 @@ archive\zlib\deflateInit2_(input_strm input_level input_method input_windowBits 
 
 Source: [zlib.h:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1917) · [LMX adapter: archive.lm2:12789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12789)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_db085480176c5ee7"></a>
@@ -1270,7 +1270,7 @@ archive\zlib\deflateInit_(input_strm input_level input_version input_stream_size
 
 Source: [zlib.h:1910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1910) · [LMX adapter: archive.lm2:12694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12694) · [zlib.h:1913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1913) · [LMX adapter: archive.lm2:12694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12694)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_dac5e153fedd9bb1"></a>
@@ -1312,7 +1312,7 @@ stream state was inconsistent (such as zalloc or state being Z_NULL).
 
 Source: [zlib.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-705) · [LMX adapter: archive.lm2:12753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12753) · [zlib.h:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-715) · [LMX adapter: archive.lm2:12753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12753)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_c9b9bfdb872fe6a4"></a>
@@ -1358,7 +1358,7 @@ that a long is 32 bits on Windows.
 
 Source: [zlib.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-772) · [LMX adapter: archive.lm2:12902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12902) · [zlib.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-788) · [LMX adapter: archive.lm2:12902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12902)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_5b4cc48e2fc4e58c"></a>
@@ -1400,7 +1400,7 @@ stream state was inconsistent.
 
 Source: [zlib.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-808) · [LMX adapter: archive.lm2:12727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12727) · [zlib.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-818) · [LMX adapter: archive.lm2:12727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12727)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_0199d8daa46d846b"></a>
@@ -1462,7 +1462,7 @@ be called safely, though dest is not a usable stream.
 
 Source: [zlib.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-686) · [LMX adapter: archive.lm2:13091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091) · [zlib.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-704) · [LMX adapter: archive.lm2:13091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_d4317138babdac47"></a>
@@ -1492,7 +1492,7 @@ archive\zlib\deflateResetKeep(input_arg1)
 
 Source: [zlib.h:2051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2051) · [LMX adapter: archive.lm2:13037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13037) · [deflate.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-644)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_0c48af9d462f9377"></a>
@@ -1614,7 +1614,7 @@ compression: this will be done by deflate().
 
 Source: [zlib.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-542) · [LMX adapter: archive.lm2:12859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12859) · [zlib.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-618) · [LMX adapter: archive.lm2:12859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12859)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b5680217daa75adf"></a>
@@ -1656,7 +1656,7 @@ source stream state was inconsistent.
 
 Source: [zlib.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-821) · [LMX adapter: archive.lm2:12578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12578) · [zlib.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-835) · [LMX adapter: archive.lm2:12578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12578)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_6a181ca348b0264d"></a>
@@ -1722,7 +1722,7 @@ retried with more output space.
 
 Source: [zlib.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-718) · [LMX adapter: archive.lm2:12770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12770) · [zlib.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-753) · [LMX adapter: archive.lm2:12770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12770)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_892497a51e2ef979"></a>
@@ -1766,7 +1766,7 @@ of an unsigned.
 
 Source: [zlib.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-791) · [LMX adapter: archive.lm2:12885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12885) · [zlib.h:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-806) · [LMX adapter: archive.lm2:12885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12885)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_556216ec025c953e"></a>
@@ -1796,7 +1796,7 @@ archive\zlib\get_crc_table()
 
 Source: [crc32.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-478) · [zlib.h:2046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2046) · [LMX adapter: archive.lm2:12958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12958)
 
-**Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a1e00c410ab43255"></a>
@@ -1852,7 +1852,7 @@ will not detect if fd is invalid (unless fd is -1).
 
 Source: [gzlib.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-326) · [zlib.h:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1409) · [LMX adapter: archive.lm2:12175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12175) · [zlib.h:1433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1433) · [LMX adapter: archive.lm2:12175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12175)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_1810fb9c7e729028"></a>
@@ -1897,7 +1897,7 @@ functions above that do not distinguish those cases in their return values.
 
 Source: [gzlib.c:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-534) · [zlib.h:1785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1785) · [LMX adapter: archive.lm2:12026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12026) · [zlib.h:1802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1802) · [LMX adapter: archive.lm2:12026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12026)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_6d54667e67cd07d8"></a>
@@ -1956,7 +1956,7 @@ unneeded compression or decompression routines.
 
 Source: [gzclose.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzclose.c&lang=en#line-8) · [zlib.h:1736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1736) · [LMX adapter: archive.lm2:11967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11967) · [zlib.h:1759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1759) · [LMX adapter: archive.lm2:11967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11967)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_79a3d1a6a6c1cc3e"></a>
@@ -1999,7 +1999,7 @@ last read ended in the middle of a gzip stream, or Z_OK on success.
 
 Source: [gzread.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-703) · [zlib.h:1760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1760) · [LMX adapter: archive.lm2:11967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11967) · [zlib.h:1772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1772) · [LMX adapter: archive.lm2:11967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11967)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_031f6828d460df24"></a>
@@ -2031,7 +2031,7 @@ archive\zlib\gzclose_w(input_file)
 
 Source: [gzwrite.c:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-701) · [zlib.h:1773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1773) · [LMX adapter: archive.lm2:11967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11967)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_0a6af755a632c4c0"></a>
@@ -2074,7 +2074,7 @@ has grown since the previous end of file was detected.
 
 Source: [gzread.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-683) · [zlib.h:1721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1721) · [LMX adapter: archive.lm2:11967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11967) · [zlib.h:1735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1735) · [LMX adapter: archive.lm2:11967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11967)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_9a76d5faa4712f98"></a>
@@ -2164,7 +2164,7 @@ blocking.
 
 Source: [gzlib.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-302) · [zlib.h:1360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1360) · [LMX adapter: archive.lm2:12255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12255) · [zlib.h:1408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1408) · [LMX adapter: archive.lm2:12255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12255)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_170b26f56b8111e3"></a>
@@ -2209,7 +2209,7 @@ be used for a progress indicator.  On error, gzoffset() returns -1.
 
 Source: [gzlib.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-501) · [zlib.h:1710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1710) · [LMX adapter: archive.lm2:11967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11967) · [zlib.h:1720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1720) · [LMX adapter: archive.lm2:11967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11967)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_2e5cfd16b44b5c42"></a>
@@ -2249,7 +2249,7 @@ archive\zlib\gzerror(input_file input_errnum)
 
 Source: [gzlib.c:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-516) · [zlib.h:1774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1774) · [LMX adapter: archive.lm2:12159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12159) · [zlib.h:1784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1784) · [LMX adapter: archive.lm2:12159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12159)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_39c9b673b8c6afb6"></a>
@@ -2294,7 +2294,7 @@ file without having to read it into a buffer.
 
 Source: [gzwrite.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-637) · [zlib.h:1638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1638) · [LMX adapter: archive.lm2:12109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12109) · [zlib.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1654) · [LMX adapter: archive.lm2:12109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12109)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_9098d5c5caac5b42"></a>
@@ -2368,7 +2368,7 @@ returned until exhausted, after which the next call will signal the error.
 
 Source: [gzread.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-473) · [zlib.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1461) · [LMX adapter: archive.lm2:12529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12529) · [zlib.h:1496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1496) · [LMX adapter: archive.lm2:12529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12529)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a868d4771011d947"></a>
@@ -2412,7 +2412,7 @@ If len does not fit in an int, then 0 is returned and nothing is written.
 
 Source: [gzwrite.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-294) · [zlib.h:1527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1527) · [LMX adapter: archive.lm2:12546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12546) · [zlib.h:1536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1536) · [LMX adapter: archive.lm2:12546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12546)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_be5fc5f0501c8383"></a>
@@ -2451,7 +2451,7 @@ archive\zlib\gzgetc(input_file)
 
 Source: [gzread.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-509) · [zlib.h:1615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1615) · [LMX adapter: archive.lm2:11967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11967) · [zlib.h:1620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1620) · [LMX adapter: archive.lm2:11967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11967)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_d9c28913cbc51c6e"></a>
@@ -2483,7 +2483,7 @@ archive\zlib\gzgetc_(input_file)
 
 Source: [zlib.h:1971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1971) · [LMX adapter: archive.lm2:11967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11967)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_286f3946baacb07a"></a>
@@ -2531,7 +2531,7 @@ and nothing is written.
 
 Source: [gzread.c:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-617) · [zlib.h:1583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1583) · [LMX adapter: archive.lm2:12144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12144) · [zlib.h:1595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1595) · [LMX adapter: archive.lm2:12144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12144)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_823ffe2616e2fc21"></a>
@@ -2578,7 +2578,7 @@ Calling `run` yields a `z_off_t` value that another method of the same input typ
 
 Source: [gzlib.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-493) · [zlib.h:2029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2029) · [LMX adapter: archive.lm2:11951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11951) · [gzlib.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-494)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_18ac386cd974b6da"></a>
@@ -2610,7 +2610,7 @@ archive\zlib\gzoffset64(input_arg1)
 
 Source: [gzlib.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-472) · [zlib.h:1992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1992) · [LMX adapter: archive.lm2:11935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11935) · [gzlib.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-473)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_17cd3a7d21342928"></a>
@@ -2643,7 +2643,7 @@ archive\zlib\gzopen(input_arg1 input_arg2)
 
 Source: [gzlib.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-292) · [zlib.h:2026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2026) · [LMX adapter: archive.lm2:11914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11914) · [gzlib.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-293)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_51bf3d064f33db40"></a>
@@ -2683,7 +2683,7 @@ archive\zlib\gzopen64(input_arg1 input_arg2)
 
 Source: [gzlib.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-297) · [zlib.h:1981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1981) · [LMX adapter: archive.lm2:11914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11914) · [zlib.h:1989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1989) · [LMX adapter: archive.lm2:11914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11914) · [gzlib.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-298)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_08c1d54b709ca484"></a>
@@ -2716,7 +2716,7 @@ archive\zlib\gzopen_w(input_path input_mode)
 
 Source: [gzlib.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-319) · [zlib.h:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2053) · [LMX adapter: archive.lm2:12050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12050)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_5b87b4f410281082"></a>
@@ -2763,7 +2763,7 @@ gzwrite() instead.
 
 Source: [zlib.h:1538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1538) · [LMX description: base_zlib.lmx:116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_zlib.lmx&lang=en#line-116) · [zlib.h:1556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1556) · [LMX description: base_zlib.lmx:116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_zlib.lmx&lang=en#line-116)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_3d5b0067bcb615e0"></a>
@@ -2812,7 +2812,7 @@ middle, leaving it up to the application to reassemble them as needed.
 
 Source: [gzwrite.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-321) · [zlib.h:1596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1596) · [LMX adapter: archive.lm2:12094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12094) · [zlib.h:1614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1614) · [LMX adapter: archive.lm2:12094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12094)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_35d590cff62f0579"></a>
@@ -2864,7 +2864,7 @@ the non-blocking write destination. The operation can be retried.
 
 Source: [gzwrite.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-364) · [zlib.h:1560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1560) · [LMX adapter: archive.lm2:12063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12063) · [zlib.h:1582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1582) · [LMX adapter: archive.lm2:12063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12063)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_7dbf06d55aafa756"></a>
@@ -2909,7 +2909,7 @@ or Z_MEM_ERROR if there is a memory allocation error.
 
 Source: [gzread.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-424) · [zlib.h:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1450) · [LMX adapter: archive.lm2:12191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12191) · [zlib.h:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1460) · [LMX adapter: archive.lm2:12191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12191)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_39d5fe2fcc1c1a22"></a>
@@ -2966,7 +2966,7 @@ position is unchanged.
 
 Source: [gzlib.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-350) · [zlib.h:1669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1669) · [LMX adapter: archive.lm2:11967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11967) · [zlib.h:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1692) · [LMX adapter: archive.lm2:11967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11967)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_87e00f770687a721"></a>
@@ -3000,7 +3000,7 @@ archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
 
 Source: [gzlib.c:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-441) · [zlib.h:2027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2027) · [LMX adapter: archive.lm2:12240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12240) · [gzlib.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-442)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_0b19132193476a02"></a>
@@ -3034,7 +3034,7 @@ archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
 
 Source: [gzlib.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-371) · [zlib.h:1990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1990) · [LMX adapter: archive.lm2:12225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12225) · [gzlib.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-372)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_f2ad655befc6e27c"></a>
@@ -3080,7 +3080,7 @@ too late.
 
 Source: [gzwrite.c:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-664) · [zlib.h:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1434) · [LMX adapter: archive.lm2:12126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12126) · [zlib.h:1449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1449) · [LMX adapter: archive.lm2:12126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12126)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_298564dd244a2d0a"></a>
@@ -3112,7 +3112,7 @@ archive\zlib\gztell(input_arg1)
 
 Source: [gzlib.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-464) · [zlib.h:2028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2028) · [LMX adapter: archive.lm2:11951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11951) · [gzlib.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-465)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_d7b505a2f7facb20"></a>
@@ -3144,7 +3144,7 @@ archive\zlib\gztell64(input_arg1)
 
 Source: [gzlib.c:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-449) · [zlib.h:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1991) · [LMX adapter: archive.lm2:11935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11935) · [gzlib.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-450)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_4ae43767855c2781"></a>
@@ -3193,7 +3193,7 @@ called again.
 
 Source: [gzread.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-550) · [zlib.h:1621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1621) · [LMX adapter: archive.lm2:12268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12268) · [zlib.h:1637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1637) · [LMX adapter: archive.lm2:12268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12268)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a065b82e35cc92ed"></a>
@@ -3227,7 +3227,7 @@ archive\zlib\gzvprintf(input_file input_format input_va)
 
 Source: [gzwrite.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-419) · [zlib.h:2058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2058) · [LMX adapter: archive.lm2:12079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12079)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_941515acb3004feb"></a>
@@ -3288,7 +3288,7 @@ instead.
 
 Source: [gzwrite.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-269) · [zlib.h:1498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1498) · [LMX adapter: archive.lm2:12207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12207) · [zlib.h:1526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1526) · [LMX adapter: archive.lm2:12207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12207)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a554bff72fc1c357"></a>
@@ -3433,7 +3433,7 @@ would all have to actually be part of the saved state in case NEEDBITS()
 
 Source: [inflate.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-400) · [zlib.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-381) · [LMX adapter: archive.lm2:12643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12643) · [zlib.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-405) · [LMX adapter: archive.lm2:12643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12643)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_57021f75b7730042"></a>
@@ -3496,7 +3496,7 @@ are not correct, i.e. strm is Z_NULL or the state was not initialized.
 
 Source: [infback.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-164) · [zlib.h:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1142) · [LMX adapter: archive.lm2:12605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12605)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_4a01498f10b76792"></a>
@@ -3594,7 +3594,7 @@ cannot return Z_OK.
 
 Source: [zlib.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1145) · [LMX adapter: archive.lm2:13091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091) · [zlib.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1212) · [LMX adapter: archive.lm2:13091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_9953739ba03a2b26"></a>
@@ -3638,7 +3638,7 @@ window and output buffer that is 2**windowBits bytes.
 
 Source: [infback.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-18) · [zlib.h:1923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1923) · [LMX adapter: archive.lm2:12810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12810)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_d23ff18223153a5e"></a>
@@ -3668,7 +3668,7 @@ archive\zlib\inflateCodesUsed(input_arg1)
 
 Source: [zlib.h:2049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2049) · [LMX adapter: archive.lm2:13060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13060) · [inflate.c:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1438)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_664606b37b67bffc"></a>
@@ -3718,7 +3718,7 @@ time, until success or end of the input data.
 
 Source: [zlib.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-953) · [LMX adapter: archive.lm2:13069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13069) · [zlib.h:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-971) · [LMX adapter: archive.lm2:13069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13069)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_2607f21c261c4951"></a>
@@ -3871,7 +3871,7 @@ recovery of the data is to be attempted.
 
 Source: [zlib.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-406) · [LMX adapter: archive.lm2:13091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091) · [zlib.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-525) · [LMX adapter: archive.lm2:13091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_0d3f0be93261f3f3"></a>
@@ -3923,7 +3923,7 @@ inflate().
 
 Source: [zlib.h:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-917) · [LMX adapter: archive.lm2:12831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12831) · [zlib.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-937) · [LMX adapter: archive.lm2:12831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12831)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_05da648a2748092c"></a>
@@ -3978,7 +3978,7 @@ source stream state was inconsistent.
 
 Source: [zlib.h:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1046) · [LMX adapter: archive.lm2:12578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12578) · [zlib.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1073) · [LMX adapter: archive.lm2:12578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12578)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_16a6e3d99ab36f24"></a>
@@ -4011,7 +4011,7 @@ archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_strea
 
 Source: [zlib.h:1921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1921) · [LMX adapter: archive.lm2:12711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12711)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_621ee93a0b2addcd"></a>
@@ -4043,7 +4043,7 @@ archive\zlib\inflateInit_(input_strm input_version input_stream_size)
 
 Source: [zlib.h:1915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1915) · [LMX adapter: archive.lm2:12564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12564)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b68b4064ff145a96"></a>
@@ -4099,7 +4099,7 @@ data_type with the new number of bits in buffer.
 
 Source: [zlib.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1017) · [LMX adapter: archive.lm2:13141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13141) · [zlib.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1045) · [LMX adapter: archive.lm2:13141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13141)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_cf96981af11e46b2"></a>
@@ -4142,7 +4142,7 @@ the windowBits parameter is invalid.
 
 Source: [zlib.h:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1002) · [LMX adapter: archive.lm2:12727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12727) · [zlib.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1014) · [LMX adapter: archive.lm2:12727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12727)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b378aa4274160a42"></a>
@@ -4191,7 +4191,7 @@ be called safely, though dest is not a usable stream.
 
 Source: [zlib.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-973) · [LMX adapter: archive.lm2:13091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091) · [zlib.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-989) · [LMX adapter: archive.lm2:13091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b46cc13a6d16ac72"></a>
@@ -4232,7 +4232,7 @@ stream state was inconsistent (such as zalloc or state being Z_NULL).
 
 Source: [zlib.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-990) · [LMX adapter: archive.lm2:12679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12679) · [zlib.h:1000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1000) · [LMX adapter: archive.lm2:12679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12679)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_8e2859bd4f74975b"></a>
@@ -4262,7 +4262,7 @@ archive\zlib\inflateResetKeep(input_arg1)
 
 Source: [zlib.h:2050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2050) · [LMX adapter: archive.lm2:13037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13037) · [inflate.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-100)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_145ab89df2254791"></a>
@@ -4369,7 +4369,7 @@ deferred until inflate() is called.
 
 Source: [zlib.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-860) · [LMX adapter: archive.lm2:12859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12859) · [zlib.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-914) · [LMX adapter: archive.lm2:12859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12859)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_ee375976dbb4d324"></a>
@@ -4409,7 +4409,7 @@ stream state is inconsistent.
 
 Source: [zlib.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-940) · [LMX adapter: archive.lm2:13091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091) · [zlib.h:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-952) · [LMX adapter: archive.lm2:13091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13091)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_3278cf11cf1a5cda"></a>
@@ -4441,7 +4441,7 @@ archive\zlib\inflateSyncPoint(input_arg1)
 
 Source: [inflate.c:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1330) · [zlib.h:2045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2045) · [LMX adapter: archive.lm2:13037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13037) · [inflate.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1338)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_9bb0967a4b8064e8"></a>
@@ -4472,7 +4472,7 @@ archive\zlib\inflateUndermine(input_arg1 input_arg2)
 
 Source: [zlib.h:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2047) · [LMX adapter: archive.lm2:12625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12625) · [inflate.c:1396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1396)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_473ff69ba9e1e63f"></a>
@@ -4503,7 +4503,7 @@ archive\zlib\inflateValidate(input_arg1 input_arg2)
 
 Source: [zlib.h:2048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2048) · [LMX adapter: archive.lm2:12625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12625) · [inflate.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1411)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_1b2367fd3fbb099e"></a>
@@ -4538,7 +4538,7 @@ archive\zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
 
 Source: [zlib.h:1313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1313) · [LMX adapter: archive.lm2:12302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12302) · [zlib.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1319) · [LMX adapter: archive.lm2:12302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12302)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_fd975ff62d3200b7"></a>
@@ -4584,7 +4584,7 @@ buffer with the uncompressed data up to that point.
 
 Source: [zlib.h:1323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1323) · [LMX adapter: archive.lm2:12283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12283) · [zlib.h:1339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1339) · [LMX adapter: archive.lm2:12283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12283)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_20877c6265cc66a2"></a>
@@ -4633,7 +4633,7 @@ The _z versions of the functions take size_t length arguments.
 
 Source: [uncompr.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-11) · [zlib.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1341) · [LMX adapter: archive.lm2:12355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12355)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_dbaa616433522d1d"></a>
@@ -4666,7 +4666,7 @@ archive\zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
 
 Source: [zlib.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1321) · [LMX adapter: archive.lm2:12375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12375)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_8b91dc377e55149b"></a>
@@ -4706,7 +4706,7 @@ uncompress()
 
 Source: [zutil.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-136) · [zlib.h:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2043) · [LMX adapter: archive.lm2:12039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12039) · [zlib.h:2044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-2044) · [LMX adapter: archive.lm2:12039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12039) · [zutil.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-139)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_348355c35ddef6e6"></a>
@@ -4744,7 +4744,7 @@ state was inconsistent.
 
 Source: [zlib.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1213) · [LMX adapter: archive.lm2:12968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12968) · [zlib.h:1220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-1220) · [LMX adapter: archive.lm2:12968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12968)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_c55900f765c0a145"></a>
@@ -4774,4 +4774,4 @@ archive\zlib\zlibVersion()
 
 Source: [zlib.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-222) · [LMX adapter: archive.lm2:12949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12949) · [zlib.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=en#line-224) · [LMX adapter: archive.lm2:12949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12949)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)

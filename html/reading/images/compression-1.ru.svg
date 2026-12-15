@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">Повтор можно описать короче</title>
+<desc id="description">Условная схема показывает идею замены повторений; реальные форматы используют собственные коды.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">Повтор можно описать короче</tspan>
+</text>
+<rect x="80" y="145" width="75" height="70" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="117.5" y="187.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="117.5" dy="0">A</tspan>
+</text>
+<rect x="164" y="145" width="75" height="70" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="201.5" y="187.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="201.5" dy="0">A</tspan>
+</text>
+<rect x="248" y="145" width="75" height="70" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="285.5" y="187.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="285.5" dy="0">A</tspan>
+</text>
+<rect x="332" y="145" width="75" height="70" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="369.5" y="187.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="369.5" dy="0">A</tspan>
+</text>
+<rect x="416" y="145" width="75" height="70" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="453.5" y="187.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="453.5" dy="0">B</tspan>
+</text>
+<rect x="500" y="145" width="75" height="70" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="537.5" y="187.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="537.5" dy="0">B</tspan>
+</text>
+<rect x="584" y="145" width="75" height="70" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="621.5" y="187.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="621.5" dy="0">B</tspan>
+</text>
+<rect x="668" y="145" width="75" height="70" rx="15" fill="#8bd47b" stroke="#24324a" stroke-width="5"/>
+<text x="705.5" y="187.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="705.5" dy="0">C</tspan>
+</text>
+<rect x="752" y="145" width="75" height="70" rx="15" fill="#8bd47b" stroke="#24324a" stroke-width="5"/>
+<text x="789.5" y="187.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="789.5" dy="0">C</tspan>
+</text>
+<line x1="460" y1="235" x2="460" y2="295" stroke="#24324a" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="170" y="325" width="180" height="70" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="260" y="367.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="260" dy="0">4 × A</tspan>
+</text>
+<rect x="370" y="325" width="180" height="70" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="460" y="367.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="460" dy="0">3 × B</tspan>
+</text>
+<rect x="570" y="325" width="180" height="70" rx="15" fill="#8bd47b" stroke="#24324a" stroke-width="5"/>
+<text x="660" y="367.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="660" dy="0">2 × C</tspan>
+</text>
+<text x="460" y="455" text-anchor="middle" font-size="23" fill="#24324a">
+<tspan x="460" dy="0">Повторяющиеся данные · Один фрагмент · Число повторов</tspan>
+</text>
+</g>
+</svg>

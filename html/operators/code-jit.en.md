@@ -102,7 +102,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_296c709d002e404d).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1711 (sljit: sljit_emit_aligned_label)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1711) · [LMX adapter: code.lm2:977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-977)
+  <a id="reading-method-capi_296c709d002e404d"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L2085)
 
@@ -133,7 +135,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_2d956b71920baa4d).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2604 (sljit: sljit_jump_is_mov_addr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2604) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
+  <a id="reading-method-capi_2d956b71920baa4d"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 ### SIMD and atomic access
 
@@ -199,7 +203,9 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_6aa5a5f908f7baf1).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2401 (sljit: sljit_emit_atomic_load)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2401) · [LMX adapter: code.lm2:1042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1042)
+  <a id="reading-method-capi_6aa5a5f908f7baf1"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1148)
 
@@ -250,7 +256,9 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_22365a0f0e1ca400).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2422 (sljit: sljit_emit_atomic_store)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2422) · [LMX adapter: code.lm2:1135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1135)
+  <a id="reading-method-capi_22365a0f0e1ca400"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1340)
 
@@ -298,7 +306,9 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_24434f760eb220a0).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2313 (sljit: sljit_emit_simd_extend)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2313) · [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1327)
+  <a id="reading-method-capi_24434f760eb220a0"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L1232)
 
@@ -355,7 +365,9 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_f4e79027b1601892).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2261 (sljit: sljit_emit_simd_lane_mov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2261) · [LMX adapter: code.lm2:1218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1218)
+  <a id="reading-method-capi_f4e79027b1601892"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1163)
 
@@ -402,7 +414,9 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_35d416cd69e0bd0f).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2280 (sljit: sljit_emit_simd_lane_replicate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2280) · [LMX adapter: code.lm2:1152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1152)
+  <a id="reading-method-capi_35d416cd69e0bd0f"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1366)
 
@@ -472,7 +486,9 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_fe406532e63186fd).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2201 (sljit: sljit_emit_simd_mov)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2201) · [LMX adapter: code.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1354)
+  <a id="reading-method-capi_fe406532e63186fd"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L1214)
 
@@ -520,7 +536,9 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_44249766b2c6bf1a).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2361 (sljit: sljit_emit_simd_op2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2361) · [LMX adapter: code.lm2:1201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1201)
+  <a id="reading-method-capi_44249766b2c6bf1a"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1350)
 
@@ -570,7 +588,9 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_62fad6277fa678c6).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2223 (sljit: sljit_emit_simd_replicate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2223) · [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1327)
+  <a id="reading-method-capi_62fad6277fa678c6"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1323)
 
@@ -616,7 +636,9 @@ SIMD processes multiple register elements, while atomic forms provide specific m
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_df1a6fd74c14c05f).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2331 (sljit: sljit_emit_simd_sign)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2331) · [LMX adapter: code.lm2:1311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1311)
+  <a id="reading-method-capi_df1a6fd74c14c05f"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 ### Integer instructions
 
@@ -654,7 +676,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_bf11b4c3cd5e9b56).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1875 (sljit: sljit_emit_cmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1875) · [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1556)
+  <a id="reading-method-capi_bf11b4c3cd5e9b56"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1295)
 
@@ -719,7 +743,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_ddc85f4a8ee2b31e).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2079 (sljit: sljit_emit_mem)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2079) · [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1283)
+  <a id="reading-method-capi_ddc85f4a8ee2b31e"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1307)
 
@@ -758,7 +784,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_e53b20a91e5cd4b5).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2100 (sljit: sljit_emit_mem_update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2100) · [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1283)
+  <a id="reading-method-capi_e53b20a91e5cd4b5"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L911)
 
@@ -806,7 +834,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_3d0c4359f8810532).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1230 (sljit: sljit_emit_op0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1230) · [LMX adapter: code.lm2:902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-902)
+  <a id="reading-method-capi_3d0c4359f8810532"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1533)
 
@@ -849,7 +879,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_e9f435b919df9c97).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1319 (sljit: sljit_emit_op1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1319) · [LMX adapter: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1505)
+  <a id="reading-method-capi_e9f435b919df9c97"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1651)
 
@@ -881,7 +913,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_cee8276803d6605e).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1400 (sljit: sljit_emit_op2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1400) · [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1618)
+  <a id="reading-method-capi_cee8276803d6605e"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1613)
 
@@ -922,7 +956,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_cd75c21c3dc411b2).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1482 (sljit: sljit_emit_op2_shift)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1482) · [LMX adapter: code.lm2:1593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1593)
+  <a id="reading-method-capi_cd75c21c3dc411b2"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1677)
 
@@ -954,7 +990,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_6544ad6fbf9e7e21).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1911 (sljit: sljit_emit_op2cmpz)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1911) · [LMX adapter: code.lm2:1655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1655)
+  <a id="reading-method-capi_6544ad6fbf9e7e21"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1110)
 
@@ -986,7 +1024,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_e65778ab4885b559).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1420 (sljit: sljit_emit_op2r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1420) · [LMX adapter: code.lm2:1094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1094)
+  <a id="reading-method-capi_e65778ab4885b559"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1552)
 
@@ -1018,7 +1058,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_7c9af844d1b221d1).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1408 (sljit: sljit_emit_op2u)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1408) · [LMX adapter: code.lm2:1537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1537)
+  <a id="reading-method-capi_7c9af844d1b221d1"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1439)
 
@@ -1050,7 +1092,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b5375daf8329889f).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2465 (sljit: sljit_emit_op_addr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2465) · [LMX adapter: code.lm2:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1428)
+  <a id="reading-method-capi_b5375daf8329889f"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L883)
 
@@ -1093,7 +1137,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_bada82f2c1c0695b).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2540 (sljit: sljit_emit_op_custom)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2540) · [LMX adapter: code.lm2:872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-872)
+  <a id="reading-method-capi_bada82f2c1c0695b"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1424)
 
@@ -1125,7 +1171,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_505ea03dc1f47d16).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1538 (sljit: sljit_emit_op_dst)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1538) · [LMX adapter: code.lm2:1412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1412)
+  <a id="reading-method-capi_505ea03dc1f47d16"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1500)
 
@@ -1170,7 +1218,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_74952049f64c7b61).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1951 (sljit: sljit_emit_op_flags)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1951) · [LMX adapter: code.lm2:1485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1485)
+  <a id="reading-method-capi_74952049f64c7b61"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1456)
 
@@ -1213,7 +1263,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b018c06c5401ee25).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1525 (sljit: sljit_emit_op_src)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1525) · [LMX adapter: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1443)
+  <a id="reading-method-capi_b018c06c5401ee25"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1407)
 
@@ -1281,7 +1333,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_710286f6686cd228).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1995 (sljit: sljit_emit_select)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1995) · [LMX adapter: code.lm2:1391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1391)
+  <a id="reading-method-capi_710286f6686cd228"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1130)
 
@@ -1313,7 +1367,9 @@ This family specifies operations on registers, immediate values and memory opera
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_32703b839d146144).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1464 (sljit: sljit_emit_shift_into)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1464) · [LMX adapter: code.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1115)
+  <a id="reading-method-capi_32703b839d146144"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 ### Floating-point instructions
 
@@ -1351,7 +1407,9 @@ These variants use floating-point registers, values and comparisons.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_e0c4f88879c156c9).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1889 (sljit: sljit_emit_fcmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1889) · [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1556)
+  <a id="reading-method-capi_e0c4f88879c156c9"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1069)
 
@@ -1414,7 +1472,9 @@ These variants use floating-point registers, values and comparisons.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_57c4dfc0095f6ae5).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1662 (sljit: sljit_emit_fcopy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1662) · [LMX adapter: code.lm2:1059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1059)
+  <a id="reading-method-capi_57c4dfc0095f6ae5"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1269)
 
@@ -1456,7 +1516,9 @@ These variants use floating-point registers, values and comparisons.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_12710799cc4f94d4).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2116 (sljit: sljit_emit_fmem)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2116) · [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1257)
+  <a id="reading-method-capi_12710799cc4f94d4"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1279)
 
@@ -1487,7 +1549,9 @@ These variants use floating-point registers, values and comparisons.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_58369f4d532d513e).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2130 (sljit: sljit_emit_fmem_update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2130) · [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1257)
+  <a id="reading-method-capi_58369f4d532d513e"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1520)
 
@@ -1519,7 +1583,9 @@ These variants use floating-point registers, values and comparisons.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_83b455229edfb9da).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1582 (sljit: sljit_emit_fop1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1582) · [LMX adapter: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1505)
+  <a id="reading-method-capi_83b455229edfb9da"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1637)
 
@@ -1551,7 +1617,9 @@ These variants use floating-point registers, values and comparisons.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b340ec0317bbb8ec).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1602 (sljit: sljit_emit_fop2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1602) · [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1618)
+  <a id="reading-method-capi_b340ec0317bbb8ec"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1090)
 
@@ -1569,7 +1637,9 @@ These variants use floating-point registers, values and comparisons.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b9f62ba062960d38).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1615 (sljit: sljit_emit_fop2r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1615) · [LMX adapter: code.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1074)
+  <a id="reading-method-capi_b9f62ba062960d38"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1387)
 
@@ -1617,7 +1687,9 @@ These variants use floating-point registers, values and comparisons.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_731e65a0d6314bfa).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2015 (sljit: sljit_emit_fselect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2015) · [LMX adapter: code.lm2:1371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1371)
+  <a id="reading-method-capi_731e65a0d6314bfa"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 <a id="purpose-flow"></a>
 ## Branches, calls and labels
@@ -1649,7 +1721,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_5a839b5f4ebd55b6).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2578 (sljit: sljit_get_first_jump)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2578) · [LMX adapter: code.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1979)
+  <a id="reading-method-capi_5a839b5f4ebd55b6"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L1996)
 
@@ -1667,7 +1741,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_d095412b00b097f6).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2577 (sljit: sljit_get_first_label)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2577) · [LMX adapter: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1988)
+  <a id="reading-method-capi_d095412b00b097f6"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L2106)
 
@@ -1685,7 +1761,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_aee8914cb283a0d3).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2487 (sljit: sljit_get_jump_addr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2487) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098)
+  <a id="reading-method-capi_aee8914cb283a0d3"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L2142)
 
@@ -1701,7 +1779,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_0f1a0192338594a0).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2478 (sljit: sljit_get_label_abs_addr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2478) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137)
+  <a id="reading-method-capi_0f1a0192338594a0"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L2149)
 
@@ -1728,7 +1808,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_1d168eeab7ab7dd9).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2476 (sljit: sljit_get_label_addr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2476) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137)
+  <a id="reading-method-capi_1d168eeab7ab7dd9"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L2133)
 
@@ -1755,7 +1837,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_3e1db3cf0361fb88).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2594 (sljit: sljit_get_label_index)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2594) · [LMX adapter: code.lm2:2125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2125)
+  <a id="reading-method-capi_3e1db3cf0361fb88"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L2063)
 
@@ -1771,7 +1855,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_2f7cc0cfca1c0862).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2582 (sljit: sljit_get_next_jump)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2582) · [LMX adapter: code.lm2:2058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2058)
+  <a id="reading-method-capi_2f7cc0cfca1c0862"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L2121)
 
@@ -1787,7 +1873,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_0f5e97140ac38178).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2581 (sljit: sljit_get_next_label)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2581) · [LMX adapter: code.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2116)
+  <a id="reading-method-capi_0f5e97140ac38178"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L2094)
 
@@ -1803,7 +1891,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_20f5537baa7c3a08).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2601 (sljit: sljit_jump_get_label)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2601) · [LMX adapter: code.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2089)
+  <a id="reading-method-capi_20f5537baa7c3a08"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L2111)
 
@@ -1819,7 +1909,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b4def31a1a0d27b6).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2603 (sljit: sljit_jump_get_target)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2603) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098)
+  <a id="reading-method-capi_b4def31a1a0d27b6"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L2075)
 
@@ -1837,7 +1929,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_2fd3eb74e4e623bc).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2600 (sljit: sljit_jump_has_label)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2600) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
+  <a id="reading-method-capi_2fd3eb74e4e623bc"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L2080)
 
@@ -1853,7 +1947,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_32cc30e5e6f91921).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2602 (sljit: sljit_jump_has_target)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2602) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
+  <a id="reading-method-capi_32cc30e5e6f91921"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1835)
 
@@ -1888,7 +1984,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_47e5e6375a190554).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2492 (sljit: sljit_set_jump_addr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2492) · [LMX adapter: code.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1824)
+  <a id="reading-method-capi_47e5e6375a190554"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1744)
 
@@ -1906,7 +2004,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_4c91f95f854e2630).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1917 (sljit: sljit_set_label)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1917) · [LMX adapter: code.lm2:1736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1736)
+  <a id="reading-method-capi_4c91f95f854e2630"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1037)
 
@@ -1947,7 +2047,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_6b9ddf9c8f47f674).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1864 (sljit: sljit_emit_call)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1864) · [LMX adapter: code.lm2:1025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1025)
+  <a id="reading-method-capi_6b9ddf9c8f47f674"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1253)
 
@@ -1988,7 +2090,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_49bae83f20a9a67e).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1937 (sljit: sljit_emit_icall)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1937) · [LMX adapter: code.lm2:1237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1237)
+  <a id="reading-method-capi_49bae83f20a9a67e"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1480)
 
@@ -2027,7 +2131,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_749a507ea3af7d07).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1927 (sljit: sljit_emit_ijump)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1927) · [LMX adapter: code.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1468)
+  <a id="reading-method-capi_749a507ea3af7d07"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L939)
 
@@ -2066,7 +2172,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_13cfe4257a58a99d).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1856 (sljit: sljit_emit_jump)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1856) · [LMX adapter: code.lm2:930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-930)
+  <a id="reading-method-capi_13cfe4257a58a99d"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L1966)
 
@@ -2110,7 +2218,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_d88ccb833f6ff19b).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1669 (sljit: sljit_emit_label)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1669) · [LMX adapter: code.lm2:1960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1960)
+  <a id="reading-method-capi_d88ccb833f6ff19b"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1464)
 
@@ -2126,7 +2236,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_27c67c56ff6514d4).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:967 (sljit: sljit_emit_return)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-967) · [LMX adapter: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1443)
+  <a id="reading-method-capi_27c67c56ff6514d4"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1713)
 
@@ -2159,7 +2271,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_37a2c9f6df6f1bf7).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:978 (sljit: sljit_emit_return_to)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-978) · [LMX adapter: code.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1700)
+  <a id="reading-method-capi_37a2c9f6df6f1bf7"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L1923)
 
@@ -2192,7 +2306,9 @@ Branches are bound to labels or addresses; return completes a generated call.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_f57e898c45e43f9c).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:965 (sljit: sljit_emit_return_void)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-965) · [LMX adapter: code.lm2:1914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1914)
+  <a id="reading-method-capi_f57e898c45e43f9c"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 <a id="purpose-registers"></a>
 ## Registers, stack and constants
@@ -2234,7 +2350,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_c0d0ccc561e36951).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2716 (sljit: sljit_allocate_stack)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2716) · [LMX adapter: code.lm2:1809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1809)
+  <a id="reading-method-capi_c0d0ccc561e36951"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1769)
 
@@ -2250,7 +2368,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_4f0fb179182bcbb8).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2717 (sljit: sljit_free_stack)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2717) · [LMX adapter: code.lm2:1762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1762)
+  <a id="reading-method-capi_4f0fb179182bcbb8"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L2053)
 
@@ -2266,7 +2386,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_15d73ba7aaf58862).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2488 (sljit: sljit_get_const_addr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2488) · [LMX adapter: code.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2047)
+  <a id="reading-method-capi_15d73ba7aaf58862"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L1975)
 
@@ -2282,7 +2404,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_46300508dc8ab139).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2579 (sljit: sljit_get_first_const)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2579) · [LMX adapter: code.lm2:1970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1970)
+  <a id="reading-method-capi_46300508dc8ab139"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1731)
 
@@ -2310,7 +2434,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_a59a49327611f990).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2438 (sljit: sljit_get_local_base)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2438) · [LMX adapter: code.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1718)
+  <a id="reading-method-capi_a59a49327611f990"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L2043)
 
@@ -2326,7 +2452,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_15e35a565499d4c7).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2583 (sljit: sljit_get_next_const)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2583) · [LMX adapter: code.lm2:2037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2037)
+  <a id="reading-method-capi_15e35a565499d4c7"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L2171)
 
@@ -2375,7 +2503,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_c1043f8d4f46cc27).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2527 (sljit: sljit_get_register_index)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2527) · [LMX adapter: code.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2163)
+  <a id="reading-method-capi_c1043f8d4f46cc27"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1804)
 
@@ -2407,7 +2537,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_2cd05aab0b797262).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2494 (sljit: sljit_set_const)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2494) · [LMX adapter: code.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1792)
+  <a id="reading-method-capi_2cd05aab0b797262"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1196)
 
@@ -2451,7 +2583,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_0e16c90d30ed64b3).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:954 (sljit: sljit_set_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-954) · [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1168)
+  <a id="reading-method-capi_0e16c90d30ed64b3"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L824)
 
@@ -2476,7 +2610,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_97843b57a7cf1127).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2771 (sljit: sljit_set_function_context)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2771) · [LMX adapter: code.lm2:810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-810)
+  <a id="reading-method-capi_97843b57a7cf1127"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1757)
 
@@ -2494,7 +2630,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_d811d6781fc64e0e).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1919 (sljit: sljit_set_target)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1919) · [LMX adapter: code.lm2:1749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1749)
+  <a id="reading-method-capi_d811d6781fc64e0e"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1787)
 
@@ -2550,7 +2688,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_118ab28167165076).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2743 (sljit: sljit_stack_resize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2743) · [LMX adapter: code.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1774)
+  <a id="reading-method-capi_118ab28167165076"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1695)
 
@@ -2595,7 +2735,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_f8269fd3ab88345d).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2450 (sljit: sljit_emit_const)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2450) · [LMX adapter: code.lm2:1682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1682)
+  <a id="reading-method-capi_f8269fd3ab88345d"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1181)
 
@@ -2628,7 +2770,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b9e11618c06dbbf5).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:937 (sljit: sljit_emit_enter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-937) · [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1168)
+  <a id="reading-method-capi_b9e11618c06dbbf5"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L1006)
 
@@ -2661,7 +2805,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_a9ad0efac3ae5827).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1622 (sljit: sljit_emit_fset32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1622) · [LMX adapter: code.lm2:996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-996)
+  <a id="reading-method-capi_a9ad0efac3ae5827"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1020)
 
@@ -2695,7 +2841,9 @@ The call context defines available registers and stack space, while constants an
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_6da5fc994adf04f6).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1624 (sljit: sljit_emit_fset64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1624) · [LMX adapter: code.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1011)
+  <a id="reading-method-capi_6da5fc994adf04f6"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 <a id="purpose-code"></a>
 ## Code, memory and execution
@@ -2733,7 +2881,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_e89b0a52ecf8cbb8).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:699 (sljit: sljit_alloc_memory)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-699) · [LMX adapter: code.lm2:915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-915)
+  <a id="reading-method-capi_e89b0a52ecf8cbb8"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L1951)
 
@@ -2751,7 +2901,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_fe7cf6c412eca20e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:702 (sljit: sljit_compiler_get_allocator_data)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-702) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945)
+  <a id="reading-method-capi_fe7cf6c412eca20e"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L1956)
 
@@ -2767,7 +2919,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b1e07e9c1248f388).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:705 (sljit: sljit_compiler_get_user_data)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-705) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945)
+  <a id="reading-method-capi_b1e07e9c1248f388"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L854)
 
@@ -2785,7 +2939,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_48c07dc146d75ffa).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:704 (sljit: sljit_compiler_set_user_data)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-704) · [LMX adapter: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-847)
+  <a id="reading-method-capi_48c07dc146d75ffa"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L867)
 
@@ -2803,7 +2959,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_06b5b0ec035a99da).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:709 (sljit: sljit_compiler_verbose)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-709) · [LMX adapter: code.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-859)
+  <a id="reading-method-capi_06b5b0ec035a99da"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L1898)
 
@@ -2828,7 +2986,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_a4af95035a7ed909).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:670 (sljit: sljit_create_compiler)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-670) · [LMX adapter: code.lm2:1890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1890)
+  <a id="reading-method-capi_a4af95035a7ed909"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
   <a id="scenario-more_systems_sljit_sum"></a>
   **Compile an addition of two arguments in memory**
@@ -2903,7 +3063,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_872a5a2a475c00bb).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2661 (sljit: sljit_deserialize_compiler)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2661) · [LMX adapter: code.lm2:829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-829)
+  <a id="reading-method-capi_872a5a2a475c00bb"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L1909)
 
@@ -2921,7 +3083,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_9501204662de9933).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:735 (sljit: sljit_free_code)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-735) · [LMX adapter: code.lm2:1902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1902)
+  <a id="reading-method-capi_9501204662de9933"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L1933)
 
@@ -2939,7 +3103,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_7dfaf473734e3b73).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:673 (sljit: sljit_free_compiler)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-673) · [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1927)
+  <a id="reading-method-capi_7dfaf473734e3b73"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L1875)
 
@@ -2957,7 +3123,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_56bef411404977c5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2781 (sljit: sljit_free_unused_memory_exec)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2781) · [LMX adapter: code.lm2:1867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1867)
+  <a id="reading-method-capi_56bef411404977c5"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L955)
 
@@ -2998,7 +3166,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_19caaac27d8c7c51).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:731 (sljit: sljit_generate_code)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-731) · [LMX adapter: code.lm2:944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-944)
+  <a id="reading-method-capi_19caaac27d8c7c51"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L2008)
 
@@ -3016,7 +3186,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_b9a63a4225f0c477).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:680 (sljit: sljit_get_compiler_error)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680) · [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2000)
+  <a id="reading-method-capi_b9a63a4225f0c477"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L2021)
 
@@ -3041,7 +3213,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_37f7766a0f632dd7).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:746 (sljit: sljit_get_executable_offset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-746) · [LMX adapter: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2012)
+  <a id="reading-method-capi_37f7766a0f632dd7"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L2032)
 
@@ -3081,7 +3255,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_406080f344b99a1e).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:752 (sljit: sljit_get_generated_code_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-752) · [LMX adapter: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2025)
+  <a id="reading-method-capi_406080f344b99a1e"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L972)
 
@@ -3119,7 +3295,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_e2201e439a5d8198).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2634 (sljit: sljit_serialize_compiler)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2634) · [LMX adapter: code.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-960)
+  <a id="reading-method-capi_e2201e439a5d8198"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L1941)
 
@@ -3137,7 +3315,9 @@ After emitting instructions, obtain an executable block. Retain its memory durin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_7c032810fffdca05).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:688 (sljit: sljit_set_compiler_memory_error)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-688) · [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1927)
+  <a id="reading-method-capi_7c032810fffdca05"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 <a id="example-capi_b9a63a4225f0c477"></a>
 ### LMX example · `sljit_get_compiler_error`
@@ -3211,7 +3391,9 @@ Check compiler state and required instruction support before using a code varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_242972bdfcc2c16c).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:828 (sljit: sljit_cmp_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-828) · [LMX adapter: code.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2175)
+  <a id="reading-method-capi_242972bdfcc2c16c"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L1885)
 
@@ -3243,7 +3425,9 @@ Check compiler state and required instruction support before using a code varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_33ffb3378d7e33f7).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2671 (sljit: sljit_get_platform_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2671) · [LMX adapter: code.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1878)
+  <a id="reading-method-capi_33ffb3378d7e33f7"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L2159)
 
@@ -3288,7 +3472,9 @@ Check compiler state and required instruction support before using a code varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_fa5718aae5b7d38b).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:816 (sljit: sljit_has_cpu_feature)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-816) · [LMX adapter: code.lm2:2154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2154)
+  <a id="reading-method-capi_fa5718aae5b7d38b"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1848)
 
@@ -3304,7 +3490,9 @@ Check compiler state and required instruction support before using a code varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_a79ca1cd787517cf).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2499 (sljit: sljit_read_only_buffer_end_writing)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2499) · [LMX adapter: code.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1839)
+  <a id="reading-method-capi_a79ca1cd787517cf"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1863)
 
@@ -3322,7 +3510,9 @@ Check compiler state and required instruction support before using a code varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_ce2eda03dea317c4).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2498 (sljit: sljit_read_only_buffer_start_writing)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2498) · [LMX adapter: code.lm2:1852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1852)
+  <a id="reading-method-capi_ce2eda03dea317c4"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 - [`code\jit\sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L898)
 
@@ -3348,6 +3538,8 @@ Check compiler state and required instruction support before using a code varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sljit.md#method-capi_bfc39a8d1d233241).
 
-  **Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2565 (sljit: sljit_set_current_flags)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2565) · [LMX adapter: code.lm2:888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-888)
+  <a id="reading-method-capi_bfc39a8d1d233241"></a>
+
+  [Explore: How source operations become executable machine code](../read.html?doc=html/reading/jit-executables.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

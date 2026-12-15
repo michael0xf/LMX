@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">У элемента есть номер</title>
+<desc id="description">В регулярной раскладке положение элемента вычисляется по его номеру и размеру.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">У элемента есть номер</tspan>
+</text>
+<rect x="105" y="205" width="80" height="85" rx="8" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="145" y="180" text-anchor="middle" font-size="28" fill="#24324a">
+<tspan x="145" dy="0">0</tspan>
+</text>
+<text x="145" y="259" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="145" dy="0">10</tspan>
+</text>
+<rect x="193" y="205" width="80" height="85" rx="8" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="233" y="180" text-anchor="middle" font-size="28" fill="#24324a">
+<tspan x="233" dy="0">1</tspan>
+</text>
+<text x="233" y="259" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="233" dy="0">20</tspan>
+</text>
+<rect x="281" y="205" width="80" height="85" rx="8" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="321" y="180" text-anchor="middle" font-size="28" fill="#24324a">
+<tspan x="321" dy="0">2</tspan>
+</text>
+<text x="321" y="259" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="321" dy="0">30</tspan>
+</text>
+<rect x="369" y="205" width="80" height="85" rx="8" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="409" y="180" text-anchor="middle" font-size="28" fill="#24324a">
+<tspan x="409" dy="0">3</tspan>
+</text>
+<text x="409" y="259" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="409" dy="0">40</tspan>
+</text>
+<rect x="457" y="205" width="80" height="85" rx="8" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="497" y="180" text-anchor="middle" font-size="28" fill="#24324a">
+<tspan x="497" dy="0">4</tspan>
+</text>
+<text x="497" y="259" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="497" dy="0">50</tspan>
+</text>
+<rect x="545" y="205" width="80" height="85" rx="8" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="585" y="180" text-anchor="middle" font-size="28" fill="#24324a">
+<tspan x="585" dy="0">5</tspan>
+</text>
+<text x="585" y="259" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="585" dy="0">60</tspan>
+</text>
+<rect x="633" y="205" width="80" height="85" rx="8" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="673" y="180" text-anchor="middle" font-size="28" fill="#24324a">
+<tspan x="673" dy="0">6</tspan>
+</text>
+<text x="673" y="259" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="673" dy="0">70</tspan>
+</text>
+<rect x="721" y="205" width="80" height="85" rx="8" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="761" y="180" text-anchor="middle" font-size="28" fill="#24324a">
+<tspan x="761" dy="0">7</tspan>
+</text>
+<text x="761" y="259" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="761" dy="0">80</tspan>
+</text>
+<line x1="409" y1="380" x2="409" y2="310" stroke="#24324a" stroke-width="6" marker-end="url(#arrow)"/>
+<text x="460" y="435" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="460" dy="0">Index → элемент · Array</tspan>
+</text>
+<text x="460" y="125" text-anchor="middle" font-size="23" fill="#24324a">
+<tspan x="460" dy="0">index</tspan>
+</text>
+</g>
+</svg>

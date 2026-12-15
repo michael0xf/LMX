@@ -48,7 +48,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9a2d321a9ed965e3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_9a2d321a9ed965e3"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56583)
 
@@ -64,7 +66,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_fd889c1c40dec4e1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_fd889c1c40dec4e1"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56649)
 
@@ -80,7 +84,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_3c31c1e8402d1976).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_3c31c1e8402d1976"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56175)
 
@@ -96,7 +102,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_3c19bf963eba24b6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_3c19bf963eba24b6"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56572)
 
@@ -112,7 +120,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_dacde40c894fc75f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_dacde40c894fc75f"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L56163)
 
@@ -128,7 +138,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9eef1bfd920a1ec3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_9eef1bfd920a1ec3"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L56189)
 
@@ -144,7 +156,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_315b95c4a19a7db9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_315b95c4a19a7db9"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L56660)
 
@@ -160,7 +174,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c67cceae77bb1d7a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_c67cceae77bb1d7a"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56053)
 
@@ -176,7 +192,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_4e27ed8befbe9208).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Signal modulation](https://en.wikipedia.org/wiki/Signal_modulation) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_4e27ed8befbe9208"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56061)
 
@@ -192,7 +210,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_d1ba5239c587908a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_d1ba5239c587908a"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56594)
 
@@ -208,7 +228,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_7048fe1bb98890e1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:3 (quiet: modulator_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-3) · [LMX adapter: audio.lm2:56588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56588)
+  <a id="reading-method-capi_7048fe1bb98890e1"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56680)
 
@@ -224,7 +246,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_1ff71332100634c9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:14 (quiet: modulator_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-14) · [LMX adapter: audio.lm2:56675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56675)
+  <a id="reading-method-capi_1ff71332100634c9"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L56208)
 
@@ -242,7 +266,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_45da342ff200580f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:9 (quiet: modulator_emit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-9) · [LMX adapter: audio.lm2:56194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56194)
+  <a id="reading-method-capi_45da342ff200580f"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56221)
 
@@ -258,7 +284,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_18ca618c9d3453c1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:12 (quiet: modulator_flush)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-12) · [LMX adapter: audio.lm2:56213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56213)
+  <a id="reading-method-capi_18ca618c9d3453c1"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56671)
 
@@ -274,7 +302,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9c69919fed5f4ddd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:11 (quiet: modulator_flush_sample_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-11) · [LMX adapter: audio.lm2:56665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56665)
+  <a id="reading-method-capi_9c69919fed5f4ddd"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L56686)
 
@@ -290,7 +320,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_0785965b2c132645).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:13 (quiet: modulator_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-13) · [LMX adapter: audio.lm2:56675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56675)
+  <a id="reading-method-capi_0785965b2c132645"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56086)
 
@@ -306,7 +338,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c31771ff710cb99b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:4 (quiet: modulator_sample_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-4) · [LMX adapter: audio.lm2:56078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56078)
+  <a id="reading-method-capi_c31771ff710cb99b"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56074)
 
@@ -322,7 +356,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_22afed423bac5b92).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: modulator.h:5 (quiet: modulator_symbol_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=en#line-5) · [LMX adapter: audio.lm2:56066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56066)
+  <a id="reading-method-capi_22afed423bac5b92"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56402)
 
@@ -342,7 +378,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_bf1513a5b19bd7f6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:842 (quiet: quiet_encoder_clamp_frame_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-842) · [LMX adapter: audio.lm2:56386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56386)
+  <a id="reading-method-capi_bf1513a5b19bd7f6"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56785)
 
@@ -360,7 +398,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_04c6aa9866c0aebf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:905 (quiet: quiet_encoder_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-905) · [LMX adapter: audio.lm2:56778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56778)
+  <a id="reading-method-capi_04c6aa9866c0aebf"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56118)
 
@@ -380,7 +420,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_0cf4aaedea334428).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:720 (quiet: quiet_encoder_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-720) · [LMX adapter: audio.lm2:56107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56107)
+  <a id="reading-method-capi_0cf4aaedea334428"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56793)
 
@@ -398,7 +440,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_fd0caecb7e4273ca).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:915 (quiet: quiet_encoder_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-915) · [LMX adapter: audio.lm2:56778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56778)
+  <a id="reading-method-capi_fd0caecb7e4273ca"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L56369)
 
@@ -428,7 +472,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9cccdb2085f8c4f3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:893 (quiet: quiet_encoder_emit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-893) · [LMX adapter: audio.lm2:56343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56343)
+  <a id="reading-method-capi_9cccdb2085f8c4f3"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56629)
 
@@ -449,7 +495,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c3ffab0581b752ae).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:851 (quiet: quiet_encoder_get_frame_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-851) · [LMX adapter: audio.lm2:56622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56622)
+  <a id="reading-method-capi_c3ffab0581b752ae"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L56002)
 
@@ -470,7 +518,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_96c829dc57bc8c24).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:622 (quiet: quiet_encoder_profile_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-622) · [LMX adapter: audio.lm2:55991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55991)
+  <a id="reading-method-capi_96c829dc57bc8c24"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55905)
 
@@ -503,7 +553,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_7b5d017764978fc6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:638 (quiet: quiet_encoder_profile_filename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-638) · [LMX adapter: audio.lm2:55893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55893)
+  <a id="reading-method-capi_7b5d017764978fc6"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55933)
 
@@ -524,7 +576,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_024e421095b591bb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:652 (quiet: quiet_encoder_profile_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-652) · [LMX adapter: audio.lm2:55923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55923)
+  <a id="reading-method-capi_024e421095b591bb"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56382)
 
@@ -540,7 +594,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_0e21f3df7db26238).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_0e21f3df7db26238"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L56338)
 
@@ -561,7 +617,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f89c64e4ade5c11f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:754 (quiet: quiet_encoder_send)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-754) · [LMX adapter: audio.lm2:56318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56318)
+  <a id="reading-method-capi_f89c64e4ade5c11f"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
   <a id="scenario-more_science_pcm_message_roundtrip"></a>
   **Sending a message through audio samples**
@@ -638,7 +696,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_d0957d499448584d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:774 (quiet: quiet_encoder_set_blocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-774) · [LMX adapter: audio.lm2:56407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56407)
+  <a id="reading-method-capi_d0957d499448584d"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_encoder_set_emit_blocking`](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_92bd1a36c7925ba7)
 
@@ -650,7 +710,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_92bd1a36c7925ba7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:809 (quiet: quiet_encoder_set_emit_blocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-809) · [LMX description: acoustic_quiet.lmx:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=en#line-101)
+  <a id="reading-method-capi_92bd1a36c7925ba7"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_encoder_set_emit_nonblocking`](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f012e4e3e11e5ee1)
 
@@ -662,7 +724,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f012e4e3e11e5ee1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:820 (quiet: quiet_encoder_set_emit_nonblocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-820) · [LMX description: acoustic_quiet.lmx:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=en#line-102)
+  <a id="reading-method-capi_f012e4e3e11e5ee1"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56801)
 
@@ -680,7 +744,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_8810d6f56293753f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:786 (quiet: quiet_encoder_set_nonblocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-786) · [LMX adapter: audio.lm2:56778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56778)
+  <a id="reading-method-capi_8810d6f56293753f"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56512)
 
@@ -698,7 +764,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_bbfd7803707643d4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:31 (quiet: ring_set_writer_blocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-31) · [LMX adapter: audio.lm2:56491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56491)
+  <a id="reading-method-capi_bbfd7803707643d4"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56867)
 
@@ -716,7 +784,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_9723e856999ee46c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:32 (quiet: ring_set_writer_nonblocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-32) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+  <a id="reading-method-capi_9723e856999ee46c"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_write`](../../docs/core_catalog/bindings/audio.lm2#L56436)
 
@@ -734,7 +804,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_ce916305adad7817).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:18 (quiet: ring_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-18) · [LMX adapter: audio.lm2:56425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56425)
+  <a id="reading-method-capi_ce916305adad7817"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L56444)
 
@@ -750,7 +822,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_4d3da08581ea7e5a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:25 (quiet: ring_write_partial)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-25) · [LMX adapter: audio.lm2:56425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56425)
+  <a id="reading-method-capi_4d3da08581ea7e5a"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L56823)
 
@@ -766,7 +840,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_399beb87027a9a63).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:26 (quiet: ring_write_partial_commit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-26) · [LMX adapter: audio.lm2:56817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56817)
+  <a id="reading-method-capi_399beb87027a9a63"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L56474)
 
@@ -784,7 +860,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_3389c9d9dc929d62).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:24 (quiet: ring_write_partial_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-24) · [LMX adapter: audio.lm2:56465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56465)
+  <a id="reading-method-capi_3389c9d9dc929d62"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L56876)
 
@@ -802,7 +880,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_ac1e1fa6bd4b09d2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:35 (quiet: ring_writer_lock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-35) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+  <a id="reading-method-capi_ac1e1fa6bd4b09d2"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56882)
 
@@ -818,7 +898,9 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_24c942741dff2696).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:36 (quiet: ring_writer_unlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-36) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+  <a id="reading-method-capi_24c942741dff2696"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 <a id="example-capi_c3ffab0581b752ae"></a>
 ### LMX example · `quiet_encoder_get_frame_len`
@@ -869,7 +951,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_ad517e877569b058).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_ad517e877569b058"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56032)
 
@@ -885,7 +969,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_52fa8c626a83b4a8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Signal modulation](https://en.wikipedia.org/wiki/Signal_modulation) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_52fa8c626a83b4a8"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56040)
 
@@ -901,7 +987,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_b20186b8f100856a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_b20186b8f100856a"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L56552)
 
@@ -917,7 +1005,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_8389ebb082ab214c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_8389ebb082ab214c"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L56617)
 
@@ -937,7 +1027,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_bdecd1db82e8fb92).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1083 (quiet: quiet_decoder_checksum_fails)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1083) · [LMX adapter: audio.lm2:56609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56609)
+  <a id="reading-method-capi_bdecd1db82e8fb92"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56726)
 
@@ -955,7 +1047,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_fe5577b0148ecc62).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1072 (quiet: quiet_decoder_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1072) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717)
+  <a id="reading-method-capi_fe5577b0148ecc62"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L56241)
 
@@ -975,7 +1069,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c6f5cf553f50c19e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1025 (quiet: quiet_decoder_consume)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1025) · [LMX adapter: audio.lm2:56226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56226)
+  <a id="reading-method-capi_c6f5cf553f50c19e"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L56260)
 
@@ -996,7 +1092,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_db2a165a7edcd4a0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1106 (quiet: quiet_decoder_consume_stats)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1106) · [LMX adapter: audio.lm2:56246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56246)
+  <a id="reading-method-capi_db2a165a7edcd4a0"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56102)
 
@@ -1016,7 +1114,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_ba4d7f20467a9a84).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:937 (quiet: quiet_decoder_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-937) · [LMX adapter: audio.lm2:56091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56091)
+  <a id="reading-method-capi_ba4d7f20467a9a84"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56734)
 
@@ -1034,7 +1134,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f1c752e91ae89f36).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1145 (quiet: quiet_decoder_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1145) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717)
+  <a id="reading-method-capi_f1c752e91ae89f36"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56741)
 
@@ -1052,7 +1154,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c980e43f2e54ca8b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1131 (quiet: quiet_decoder_disable_stats)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1131) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717)
+  <a id="reading-method-capi_c980e43f2e54ca8b"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56750)
 
@@ -1070,7 +1174,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_6fab40cb7b8d23ca).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1122 (quiet: quiet_decoder_enable_stats)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1122) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717)
+  <a id="reading-method-capi_6fab40cb7b8d23ca"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L56759)
 
@@ -1088,7 +1194,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_cc7c34e4bb9b11a3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1058 (quiet: quiet_decoder_flush)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1058) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717)
+  <a id="reading-method-capi_cc7c34e4bb9b11a3"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L56703)
 
@@ -1122,7 +1230,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_e38f27c7853fe360).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1045 (quiet: quiet_decoder_frame_in_progress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1045) · [LMX adapter: audio.lm2:56691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56691)
+  <a id="reading-method-capi_e38f27c7853fe360"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L55987)
 
@@ -1143,7 +1253,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_116906d8215329f8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:578 (quiet: quiet_decoder_profile_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-578) · [LMX adapter: audio.lm2:55971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55971)
+  <a id="reading-method-capi_116906d8215329f8"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55889)
 
@@ -1164,7 +1276,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_fce922f326d371fb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:594 (quiet: quiet_decoder_profile_filename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-594) · [LMX adapter: audio.lm2:55877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55877)
+  <a id="reading-method-capi_fce922f326d371fb"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55919)
 
@@ -1185,7 +1299,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_cb9d5f4e8999fd09).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:608 (quiet: quiet_decoder_profile_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-608) · [LMX adapter: audio.lm2:55909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55909)
+  <a id="reading-method-capi_cb9d5f4e8999fd09"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L56286)
 
@@ -1206,7 +1322,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_25304eb5bd013e0e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:974 (quiet: quiet_decoder_recv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-974) · [LMX adapter: audio.lm2:56265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56265)
+  <a id="reading-method-capi_25304eb5bd013e0e"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L56713)
 
@@ -1222,7 +1340,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_209876bbc360b3d2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1108 (quiet: quiet_decoder_recv_stats)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1108) · [LMX adapter: audio.lm2:56707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56707)
+  <a id="reading-method-capi_209876bbc360b3d2"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56304)
 
@@ -1240,7 +1360,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_a069770c8eb9942b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:994 (quiet: quiet_decoder_set_blocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-994) · [LMX adapter: audio.lm2:56291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56291)
+  <a id="reading-method-capi_a069770c8eb9942b"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56767)
 
@@ -1258,7 +1380,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_cc0dd1c4e0d9d505).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1006 (quiet: quiet_decoder_set_nonblocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1006) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717)
+  <a id="reading-method-capi_cc0dd1c4e0d9d505"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56313)
 
@@ -1274,7 +1398,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_0ba3cb5deca45c8a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1133 (quiet: quiet_decoder_set_stats_blocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1133) · [LMX adapter: audio.lm2:56291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56291)
+  <a id="reading-method-capi_0ba3cb5deca45c8a"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56773)
 
@@ -1290,7 +1416,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c7b5de3b0577df43).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:1135 (quiet: quiet_decoder_set_stats_nonblocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-1135) · [LMX adapter: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56717)
+  <a id="reading-method-capi_c7b5de3b0577df43"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L56486)
 
@@ -1308,7 +1436,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_6a1831984dcd9879).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:22 (quiet: ring_advance_reader)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-22) · [LMX adapter: audio.lm2:56478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56478)
+  <a id="reading-method-capi_6a1831984dcd9879"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_read`](../../docs/core_catalog/bindings/audio.lm2#L56460)
 
@@ -1326,7 +1456,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_5ad96b39223401c1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:19 (quiet: ring_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-19) · [LMX adapter: audio.lm2:56449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56449)
+  <a id="reading-method-capi_5ad96b39223401c1"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L56847)
 
@@ -1344,7 +1476,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_8ba6a8b3130faf4f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:37 (quiet: ring_reader_lock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-37) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+  <a id="reading-method-capi_8ba6a8b3130faf4f"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56853)
 
@@ -1360,7 +1494,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_e2d472afd3dc9949).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:38 (quiet: ring_reader_unlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-38) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+  <a id="reading-method-capi_e2d472afd3dc9949"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56502)
 
@@ -1378,7 +1514,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_c834c70651edaae6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:29 (quiet: ring_set_reader_blocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-29) · [LMX adapter: audio.lm2:56491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56491)
+  <a id="reading-method-capi_c834c70651edaae6"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56860)
 
@@ -1396,7 +1534,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_aed6be02968ea959).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:30 (quiet: ring_set_reader_nonblocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-30) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+  <a id="reading-method-capi_aed6be02968ea959"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 <a id="purpose-framing"></a>
 ## Frames, synchronization and errors
@@ -1424,7 +1564,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f56657d99d0acccc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:39 (quiet: quiet_get_last_error)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-39) · [LMX description: acoustic_quiet.lmx:104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=en#line-104)
+  <a id="reading-method-capi_f56657d99d0acccc"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L56561)
 
@@ -1453,7 +1595,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_d204261396b003a6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_d204261396b003a6"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 <a id="purpose-configuration"></a>
 ## Modem contexts and options
@@ -1478,7 +1622,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f4085ccd11cfc023).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [Repository: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_f4085ccd11cfc023"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L56019)
 
@@ -1500,7 +1646,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_46a44a880fe38e18).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:668 (quiet: quiet_profile_keys_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-668) · [LMX adapter: audio.lm2:56007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56007)
+  <a id="reading-method-capi_46a44a880fe38e18"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L55950)
 
@@ -1534,7 +1682,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_8a4f9dcad6189c63).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:684 (quiet: quiet_profile_keys_filename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-684) · [LMX adapter: audio.lm2:55938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55938)
+  <a id="reading-method-capi_8a4f9dcad6189c63"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L55966)
 
@@ -1556,7 +1706,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_69f4f83cb92fc607).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: quiet.h:699 (quiet: quiet_profile_keys_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=en#line-699) · [LMX adapter: audio.lm2:55954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55954)
+  <a id="reading-method-capi_69f4f83cb92fc607"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L56147)
 
@@ -1572,7 +1724,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_3fc302e92b57ec10).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:17 (quiet: ring_calculate_advance)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-17) · [LMX adapter: audio.lm2:56137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56137)
+  <a id="reading-method-capi_3fc302e92b57ec10"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L56132)
 
@@ -1588,7 +1742,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_d19f3a99be573f06).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:16 (quiet: ring_calculate_distance)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-16) · [LMX adapter: audio.lm2:56123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56123)
+  <a id="reading-method-capi_d19f3a99be573f06"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_close`](../../docs/core_catalog/bindings/audio.lm2#L56833)
 
@@ -1606,7 +1762,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_82672a658ef653fe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:20 (quiet: ring_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-20) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+  <a id="reading-method-capi_82672a658ef653fe"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_create`](../../docs/core_catalog/bindings/audio.lm2#L56892)
 
@@ -1622,7 +1780,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_4b09f9d6e2f37df2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:14 (quiet: ring_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-14) · [LMX adapter: audio.lm2:56887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56887)
+  <a id="reading-method-capi_4b09f9d6e2f37df2"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56840)
 
@@ -1640,7 +1800,9 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_7b4316fe0baabaf9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:15 (quiet: ring_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-15) · [LMX adapter: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56827)
+  <a id="reading-method-capi_7b4316fe0baabaf9"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`audio\modem\ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L56813)
 
@@ -1658,6 +1820,8 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_3cd48b2be2d8226b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Modem](https://en.wikipedia.org/wiki/Modem) · [C source: ring.h:21 (quiet: ring_is_closed)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=en#line-21) · [LMX adapter: audio.lm2:56806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56806)
+  <a id="reading-method-capi_3cd48b2be2d8226b"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

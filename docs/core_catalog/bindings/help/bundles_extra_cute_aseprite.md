@@ -57,7 +57,7 @@ image\sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
 
 Source: [cute_aseprite.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-109) · [LMX adapter: image.lm2:73430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73430)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_aseprite](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 
 <a id="method-capi_b2567857a78fadec"></a>
@@ -88,7 +88,7 @@ image\sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx
 
 Source: [cute_aseprite.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-107) · [LMX adapter: image.lm2:73404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73404)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_aseprite](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 
 <a id="method-capi_99b452c5565428c3"></a>
@@ -120,7 +120,7 @@ image\sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_siz
 
 Source: [cute_aseprite.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-108) · [LMX adapter: image.lm2:73416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73416)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_aseprite](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 <a id="scenario-more_systems_aseprite_pixel"></a>
 **Read an Aseprite layer and pixel**

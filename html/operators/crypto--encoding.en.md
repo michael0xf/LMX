@@ -50,7 +50,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a8fa03a87f232825).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_a8fa03a87f232825"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L21764)
 
@@ -78,7 +80,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6d5bea8b242b2231).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_6d5bea8b242b2231"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L22727)
 
@@ -96,7 +100,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8c9b7fd7edc29831).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_8c9b7fd7edc29831"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L21774)
 
@@ -114,7 +120,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_314a74a07d10da9f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_314a74a07d10da9f"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L20318)
 
@@ -134,7 +142,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d28b87d7ef15a641).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_d28b87d7ef15a641"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L20298)
 
@@ -154,7 +164,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7df1da18cc68ac4f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_7df1da18cc68ac4f"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20280)
 
@@ -178,7 +190,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d5bef2acae08c78a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_d5bef2acae08c78a"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L20400)
 
@@ -209,7 +223,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_26dcec48bcc7861b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_26dcec48bcc7861b"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20240)
 
@@ -231,7 +247,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ec2361df68e763cb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_ec2361df68e763cb"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20251)
 
@@ -255,7 +273,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_52b2099bf364df6c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_52b2099bf364df6c"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L20262)
 
@@ -279,7 +299,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a9de755443b8945e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_a9de755443b8945e"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L20412)
 
@@ -320,7 +342,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e01732b891deb179).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_e01732b891deb179"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20365)
 
@@ -345,7 +369,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d9b893ab901685d9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_d9b893ab901685d9"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20346)
 
@@ -395,7 +421,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a0161113dae0d593).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_a0161113dae0d593"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20435)
 
@@ -420,7 +448,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_abd6a5a53c27d32c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_abd6a5a53c27d32c"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L21785)
 
@@ -456,7 +486,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1b5ccad93a494b8b).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_1b5ccad93a494b8b"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L19980)
 
@@ -486,7 +518,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_019bd70f1832308e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_019bd70f1832308e"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L20505)
 
@@ -560,7 +594,9 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bf390e65ba85e87c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_bf390e65ba85e87c"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 ### ASN.1 writing
 
@@ -602,7 +638,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_209ce75bffb2db15).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_209ce75bffb2db15"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L20093)
 
@@ -630,7 +668,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1dd86e00f0e62aa6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_1dd86e00f0e62aa6"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20110)
 
@@ -658,7 +698,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_049f00d9df764666).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_049f00d9df764666"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L20162)
 
@@ -686,7 +728,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2a42ad638c5939c7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_2a42ad638c5939c7"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L20177)
 
@@ -714,7 +758,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8d7b893fdf773e2e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_8d7b893fdf773e2e"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L20030)
 
@@ -742,7 +788,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bc81f94eac8ec4fa).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_bc81f94eac8ec4fa"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L20186)
 
@@ -770,7 +818,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7fe02abff3278861).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_7fe02abff3278861"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L20451)
 
@@ -811,7 +861,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b433f1b00a1f97c1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_b433f1b00a1f97c1"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L20223)
 
@@ -839,7 +891,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_74b5929925d2d9f2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_74b5929925d2d9f2"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L20120)
 
@@ -870,7 +924,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6367514b60f3be5b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_6367514b60f3be5b"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L19994)
 
@@ -898,7 +954,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_02463a0423024ea2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_02463a0423024ea2"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L20136)
 
@@ -926,7 +984,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1ad0aa28cd5ed4d8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_1ad0aa28cd5ed4d8"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L20012)
 
@@ -954,7 +1014,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7d5ac4e3b7fb8c0e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_7d5ac4e3b7fb8c0e"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L20041)
 
@@ -982,7 +1044,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8ed550740c13c556).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_8ed550740c13c556"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L20146)
 
@@ -1010,7 +1074,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b970276e9e5e49fc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_b970276e9e5e49fc"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L20467)
 
@@ -1038,7 +1104,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d8682c79d2e058ea).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_d8682c79d2e058ea"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L20207)
 
@@ -1066,7 +1134,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac3214a2165f23fc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_ac3214a2165f23fc"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L20052)
 
@@ -1094,7 +1164,9 @@ The result is the byte count written or a negative error code. The next call con
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9aa234c4e33397a8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9aa234c4e33397a8"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 ### Text and binary representations
 
@@ -1140,7 +1212,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_64f8e213c87f1545).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_64f8e213c87f1545"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L20634)
 
@@ -1173,7 +1247,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_55baa4e72d26a738).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_55baa4e72d26a738"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
   <a id="scenario-more_systems_mbedtls_base64"></a>
   **Represent binary bytes as Base64 text**
@@ -1228,7 +1304,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8a9257ac33190176).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_8a9257ac33190176"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L13910)
 
@@ -1259,7 +1337,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6364a6c70bd7babd).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_6364a6c70bd7babd"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L12029)
 
@@ -1279,7 +1359,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f77a47511e6dec68).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_f77a47511e6dec68"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L12000)
 
@@ -1299,7 +1381,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_552f12b1117706bb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: X.509](https://en.wikipedia.org/wiki/X.509) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_552f12b1117706bb"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L12128)
 
@@ -1319,7 +1403,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_84c1ec87d474201e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_84c1ec87d474201e"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L12137)
 
@@ -1339,7 +1425,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c112fb61b8a173cc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_c112fb61b8a173cc"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12151)
 
@@ -1359,7 +1447,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9aa8dd7ed681759c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9aa8dd7ed681759c"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L11986)
 
@@ -1400,7 +1490,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_24e946bc69923319).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_24e946bc69923319"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L10804)
 
@@ -1420,7 +1512,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bba7b195d54f33b3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_bba7b195d54f33b3"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L10813)
 
@@ -1440,7 +1534,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_823b45cb8a8dc5d8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_823b45cb8a8dc5d8"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L10907)
 
@@ -1460,7 +1556,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7245eba0c6310acc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_7245eba0c6310acc"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10949)
 
@@ -1480,7 +1578,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b6ff0a4e7c60f98d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_b6ff0a4e7c60f98d"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10995)
 
@@ -1500,7 +1600,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6cacabb1ef3a6150).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_6cacabb1ef3a6150"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12210)
 
@@ -1520,7 +1622,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1029407d261dba81).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_1029407d261dba81"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12196)
 
@@ -1540,7 +1644,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_313c34db2456f6d7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_313c34db2456f6d7"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L12016)
 
@@ -1560,7 +1666,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_78797d337e9797a4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_78797d337e9797a4"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L12100)
 
@@ -1580,7 +1688,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_93f804da50dfeef5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: X.509](https://en.wikipedia.org/wiki/X.509) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_93f804da50dfeef5"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L22311)
 
@@ -1598,7 +1708,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_73f196956a5fb40e).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_73f196956a5fb40e"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17490)
 
@@ -1626,7 +1738,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_91ea9cf608d93a84).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_91ea9cf608d93a84"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L22317)
 
@@ -1644,7 +1758,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a6b3b118aa44d6e0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_a6b3b118aa44d6e0"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17475)
 
@@ -1678,7 +1794,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e9563e1b47771793).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_e9563e1b47771793"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L10521)
 
@@ -1714,7 +1832,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_71fd5396efe61912).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_71fd5396efe61912"></a>
+
+  [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 - [`crypto\base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L5781)
 
@@ -1730,7 +1850,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c6f8421c3e9b7cc4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_c6f8421c3e9b7cc4"></a>
+
+  [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
 - [`crypto\base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2404)
 
@@ -1746,7 +1868,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_877015e106ee25e7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_877015e106ee25e7"></a>
+
+  [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
 - [`crypto\bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2323)
 
@@ -1762,7 +1886,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_81e4990d27c77c73).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_81e4990d27c77c73"></a>
+
+  [Explore: How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en)
 
 - [`crypto\bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2305)
 
@@ -1780,7 +1906,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7ee23b0a0163d6d9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_7ee23b0a0163d6d9"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L2574)
 
@@ -1796,7 +1924,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_67d48b9107110418).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_67d48b9107110418"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5757)
 
@@ -1812,7 +1942,9 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c902136004ea86d1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_c902136004ea86d1"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 - [`crypto\ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L5735)
 
@@ -1828,6 +1960,8 @@ Conversions change the byte representation; the output buffer must hold the enco
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2d54bcb671634013).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_2d54bcb671634013"></a>
+
+  [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Cryptography](crypto.en.md)

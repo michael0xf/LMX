@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">A message crosses a channel</title>
+<desc id="description">The transmitter selects a waveform; the receiver recovers data from the distorted received signal.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">A message crosses a channel</tspan>
+</text>
+<rect x="44.5" y="180" width="175" height="150" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="132" y="262.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="132" dy="0">Data</tspan>
+</text>
+<text x="132" y="390" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="132" dy="0">1</tspan>
+</text>
+<line x1="231.5" y1="255" x2="246.5" y2="255" stroke="#24324a" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="262.5" y="180" width="175" height="150" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="350" y="262.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="350" dy="0">Modulation</tspan>
+</text>
+<text x="350" y="390" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="350" dy="0">2</tspan>
+</text>
+<line x1="449.5" y1="255" x2="464.5" y2="255" stroke="#24324a" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="480.5" y="180" width="175" height="150" rx="15" fill="#8bd47b" stroke="#24324a" stroke-width="5"/>
+<text x="568" y="262.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="568" dy="0">Channel</tspan>
+</text>
+<text x="568" y="390" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="568" dy="0">3</tspan>
+</text>
+<line x1="667.5" y1="255" x2="682.5" y2="255" stroke="#24324a" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="698.5" y="180" width="175" height="150" rx="15" fill="#ad94ef" stroke="#24324a" stroke-width="5"/>
+<text x="786" y="261.6" text-anchor="middle" font-size="20" fill="#24324a">
+<tspan x="786" dy="0">Demodulation</tspan>
+</text>
+<text x="786" y="390" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="786" dy="0">4</tspan>
+</text>
+</g>
+</svg>

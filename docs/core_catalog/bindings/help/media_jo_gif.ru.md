@@ -61,7 +61,7 @@ image\jo_gif\jo_gif_end(input_gif)
 
 Источник: [jo_gif.cpp:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-46) · [jo_gif.cpp:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-47)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходники автора: jo_gif](https://www.jonolick.com/code.html)
+[По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 
 <a id="method-capi_d0152a072505d0ae"></a>
@@ -92,7 +92,7 @@ image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalett
 
 Источник: [jo_gif.cpp:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-40) · [jo_gif.cpp:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-44)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходники автора: jo_gif](https://www.jonolick.com/code.html)
+[По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 
 <a id="method-capi_004a3b6330597532"></a>
@@ -126,7 +126,7 @@ image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat i
 
 Источник: [jo_gif.cpp:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-35) · [jo_gif.cpp:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-38)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходники автора: jo_gif](https://www.jonolick.com/code.html)
+[По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 <a id="scenario-more_systems_jo_gif_file"></a>
 **Записать кадр GIF с локальной палитрой**

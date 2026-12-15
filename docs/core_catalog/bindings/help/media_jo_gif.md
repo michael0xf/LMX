@@ -61,7 +61,7 @@ image\jo_gif\jo_gif_end(input_gif)
 
 Source: [jo_gif.cpp:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-46) · [jo_gif.cpp:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-47)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Author's source: jo_gif](https://www.jonolick.com/code.html)
+[Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
 
 <a id="method-capi_d0152a072505d0ae"></a>
@@ -92,7 +92,7 @@ image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalett
 
 Source: [jo_gif.cpp:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-40) · [jo_gif.cpp:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-44)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Author's source: jo_gif](https://www.jonolick.com/code.html)
+[Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
 
 <a id="method-capi_004a3b6330597532"></a>
@@ -126,7 +126,7 @@ image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat i
 
 Source: [jo_gif.cpp:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-35) · [jo_gif.cpp:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=en#line-38)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: GIF](https://en.wikipedia.org/wiki/GIF) · [Author's source: jo_gif](https://www.jonolick.com/code.html)
+[Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="scenario-more_systems_jo_gif_file"></a>
 **Write a GIF frame with its palette**

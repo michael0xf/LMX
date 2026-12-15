@@ -70,7 +70,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_21b85d747195a51c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:180 (isocline: ic_add_completion)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-180) · [LMX adapter: ui.lm2:11332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11332)
+  <a id="reading-method-capi_21b85d747195a51c"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L11381)
 
@@ -96,7 +98,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_786036d83e0e4089).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:189 (isocline: ic_add_completion_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-189) · [LMX adapter: ui.lm2:11368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11368)
+  <a id="reading-method-capi_786036d83e0e4089"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L11403)
 
@@ -122,7 +126,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_9e8bb2abb1549007).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:436 (isocline: ic_add_completion_prim)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-436) · [LMX adapter: ui.lm2:11386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11386)
+  <a id="reading-method-capi_9e8bb2abb1549007"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L11421)
 
@@ -152,7 +158,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_74fe044a4c08fee3).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:197 (isocline: ic_add_completions)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-197) · [LMX adapter: ui.lm2:11408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11408)
+  <a id="reading-method-capi_74fe044a4c08fee3"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11363)
 
@@ -177,7 +185,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_5905a580de9b7c96).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:213 (isocline: ic_complete_filename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-213) · [LMX adapter: ui.lm2:11347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11347)
+  <a id="reading-method-capi_5905a580de9b7c96"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11466)
 
@@ -206,7 +216,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_5c5092158630d737).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:251 (isocline: ic_complete_qword)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-251) · [LMX adapter: ui.lm2:11451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11451)
+  <a id="reading-method-capi_5c5092158630d737"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L11446)
 
@@ -229,7 +241,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_348e806bef8cd59e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:262 (isocline: ic_complete_qword_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-262) · [LMX adapter: ui.lm2:11426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11426)
+  <a id="reading-method-capi_348e806bef8cd59e"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11480)
 
@@ -254,7 +268,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_1d78493910db1d65).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:231 (isocline: ic_complete_word)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-231) · [LMX adapter: ui.lm2:11451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11451)
+  <a id="reading-method-capi_1d78493910db1d65"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L11756)
 
@@ -272,7 +288,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_629408f068cd8c4f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:418 (isocline: ic_completion_arg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-418) · [LMX adapter: ui.lm2:11749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11749)
+  <a id="reading-method-capi_629408f068cd8c4f"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_completion_input`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2ba5b3b835203e44)
 
@@ -282,7 +300,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2ba5b3b835203e44).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:415 (isocline: ic_completion_input)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-415) · [LMX description: text_hash_extra_isocline.lmx:65](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-65)
+  <a id="reading-method-capi_2ba5b3b835203e44"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L10964)
 
@@ -300,7 +320,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_500d39e44a73e125).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:141 (isocline: ic_history_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-141) · [LMX adapter: ui.lm2:10959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10959)
+  <a id="reading-method-capi_500d39e44a73e125"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L11678)
 
@@ -318,7 +340,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_abff5f08250e384c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:138 (isocline: ic_history_clear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-138) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+  <a id="reading-method-capi_abff5f08250e384c"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L11685)
 
@@ -336,7 +360,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_7421b425a9a54bdf).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:135 (isocline: ic_history_remove_last)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-135) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+  <a id="reading-method-capi_7421b425a9a54bdf"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L11249)
 
@@ -364,7 +390,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_6ec3857fc0d04bd9).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:506 (isocline: ic_match_any_token)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-506) · [LMX adapter: ui.lm2:11235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11235)
+  <a id="reading-method-capi_6ec3857fc0d04bd9"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L10998)
 
@@ -410,7 +438,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_209ce23533dedb8d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:64 (isocline: ic_readline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-64) · [LMX adapter: ui.lm2:10986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10986)
+  <a id="reading-method-capi_209ce23533dedb8d"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L11269)
 
@@ -428,7 +458,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_3452f8f3be11817e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:309 (isocline: ic_readline_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-309) · [LMX adapter: ui.lm2:11254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11254)
+  <a id="reading-method-capi_3452f8f3be11817e"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 ### Settings and callbacks
 
@@ -470,7 +502,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_a2e86ada4ec39d1c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:348 (isocline: ic_enable_history_duplicates)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-348) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+  <a id="reading-method-capi_a2e86ada4ec39d1c"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L11083)
 
@@ -488,7 +522,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_92c9323cfd89adde).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:375 (isocline: ic_set_hint_delay)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-375) · [LMX adapter: ui.lm2:11077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11077)
+  <a id="reading-method-capi_92c9323cfd89adde"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11106)
 
@@ -504,7 +540,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_614d49baf463b821).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:131 (isocline: ic_set_history)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-131) · [LMX adapter: ui.lm2:11100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11100)
+  <a id="reading-method-capi_614d49baf463b821"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 <a id="purpose-styles"></a>
 ## Colors and attributes
@@ -551,7 +589,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_24d07236d0cdd56d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:344 (isocline: ic_enable_color)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-344) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+  <a id="reading-method-capi_24d07236d0cdd56d"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12437)
 
@@ -569,7 +609,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_2cffd7d8c381b9e0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_2cffd7d8c381b9e0"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12539)
 
@@ -585,7 +627,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_6d26dc0bcdfb03b0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_6d26dc0bcdfb03b0"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12527)
 
@@ -601,7 +645,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_487c619a32b5f535).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_487c619a32b5f535"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 ### Completion and release
 
@@ -638,7 +684,9 @@ No arguments. Closes the style region opened by ic_style_open and restores the p
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_38e0ba10921e93bd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:117 (isocline: ic_style_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-117) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+  <a id="reading-method-capi_38e0ba10921e93bd"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 ### Operations on working state
 
@@ -667,7 +715,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_5f3f2441b053e3a5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:111 (isocline: ic_style_def)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-111) · [LMX adapter: ui.lm2:11056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11056)
+  <a id="reading-method-capi_5f3f2441b053e3a5"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L10973)
 
@@ -698,7 +748,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_b111cd99f579832a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:114 (isocline: ic_style_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-114) · [LMX adapter: ui.lm2:10968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10968)
+  <a id="reading-method-capi_b111cd99f579832a"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L11301)
 
@@ -716,7 +768,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_3006fe08e240fc02).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:562 (isocline: ic_term_color_ansi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-562) · [LMX adapter: ui.lm2:11293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11293)
+  <a id="reading-method-capi_3006fe08e240fc02"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11314)
 
@@ -734,7 +788,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e466eb5c034acf7b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:566 (isocline: ic_term_color_rgb)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-566) · [LMX adapter: ui.lm2:11306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11306)
+  <a id="reading-method-capi_e466eb5c034acf7b"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L11072)
 
@@ -752,7 +808,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_9f547aee30db0611).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:546 (isocline: ic_term_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-546) · [LMX adapter: ui.lm2:11067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11067)
+  <a id="reading-method-capi_9f547aee30db0611"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L12353)
 
@@ -770,7 +828,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_be609c042b02976e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_be609c042b02976e"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12367)
 
@@ -788,7 +848,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_83ea1f683507bbe2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_83ea1f683507bbe2"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12770)
 
@@ -806,7 +868,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_045d2378cdbcc563).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_045d2378cdbcc563"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12874)
 
@@ -824,7 +888,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_8c9ee29f273bbf0e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_8c9ee29f273bbf0e"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 ### State and parameter queries
 
@@ -865,7 +931,9 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_fbf6ed1ab4f53088).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:580 (isocline: ic_term_get_color_bits)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-580) · [LMX adapter: ui.lm2:11653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11653)
+  <a id="reading-method-capi_fbf6ed1ab4f53088"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L13051)
 
@@ -896,7 +964,9 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_227a9c57f3389ea0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_227a9c57f3389ea0"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12233)
 
@@ -912,7 +982,9 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_f01f95274566fd96).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_f01f95274566fd96"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L12786)
 
@@ -928,7 +1000,9 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_683b0a4f8e541da8).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_683b0a4f8e541da8"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12887)
 
@@ -944,7 +1018,9 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_3e04f86b8912a23e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_3e04f86b8912a23e"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12861)
 
@@ -960,7 +1036,9 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_bf437423a05bbe50).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_bf437423a05bbe50"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L12834)
 
@@ -976,7 +1054,9 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_fa8c8c1620e2089c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_fa8c8c1620e2089c"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 <a id="purpose-text"></a>
 ## Text and characters
@@ -1010,7 +1090,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_431c8368cb0a34c1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:480 (isocline: ic_char_is_digit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-480) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+  <a id="reading-method-capi_431c8368cb0a34c1"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L11125)
 
@@ -1035,7 +1117,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_4f68658d91d0157b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:489 (isocline: ic_char_is_filename_letter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-489) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+  <a id="reading-method-capi_4f68658d91d0157b"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L11132)
 
@@ -1053,7 +1137,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_383867abf4cdf41d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:483 (isocline: ic_char_is_hexdigit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-483) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+  <a id="reading-method-capi_383867abf4cdf41d"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L11139)
 
@@ -1071,7 +1157,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_10c607ac1a8c31d5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:486 (isocline: ic_char_is_idletter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-486) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+  <a id="reading-method-capi_10c607ac1a8c31d5"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L11146)
 
@@ -1089,7 +1177,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_b92b4ce8654985ba).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:477 (isocline: ic_char_is_letter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-477) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+  <a id="reading-method-capi_b92b4ce8654985ba"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L11153)
 
@@ -1107,7 +1197,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e821a131fb52d595).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:474 (isocline: ic_char_is_nonseparator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-474) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+  <a id="reading-method-capi_e821a131fb52d595"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L11160)
 
@@ -1125,7 +1217,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_179df7be17a1b099).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:466 (isocline: ic_char_is_nonwhite)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-466) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+  <a id="reading-method-capi_179df7be17a1b099"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L11168)
 
@@ -1150,7 +1244,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_d86adefe37be8572).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:471 (isocline: ic_char_is_separator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-471) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+  <a id="reading-method-capi_d86adefe37be8572"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L11175)
 
@@ -1182,7 +1278,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_d8ef1e0e6a226db6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:463 (isocline: ic_char_is_white)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-463) · [LMX adapter: ui.lm2:11110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11110)
+  <a id="reading-method-capi_d8ef1e0e6a226db6"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L11211)
 
@@ -1207,7 +1305,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_bfb5c7eccd0dffdb).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:493 (isocline: ic_is_token)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-493) · [LMX adapter: ui.lm2:11201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11201)
+  <a id="reading-method-capi_bfb5c7eccd0dffdb"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13018)
 
@@ -1223,7 +1323,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_a997d3a3397f5c92).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_a997d3a3397f5c92"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L12819)
 
@@ -1241,7 +1343,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_7fa46852b5b4ab83).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_7fa46852b5b4ab83"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L12802)
 
@@ -1257,7 +1361,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_b3d6ef158424b050).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_b3d6ef158424b050"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 <a id="example-capi_431c8368cb0a34c1"></a>
 #### LMX example · `ic_char_is_digit`
@@ -1316,7 +1422,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_d6fdec3a5dc59fb4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:499 (isocline: ic_match_token)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-499) · [LMX adapter: ui.lm2:11216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11216)
+  <a id="reading-method-capi_d6fdec3a5dc59fb4"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L11188)
 
@@ -1334,7 +1442,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_9281e5076b28b044).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:453 (isocline: ic_next_char)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-453) · [LMX adapter: ui.lm2:11179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11179)
+  <a id="reading-method-capi_9281e5076b28b044"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
   <a id="scenario-more_systems_isocline_utf8_positions"></a>
   **Move through UTF-8 characters**
@@ -1393,7 +1503,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_7bf81d9788fd6f6e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:449 (isocline: ic_prev_char)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-449) · [LMX adapter: ui.lm2:11179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11179)
+  <a id="reading-method-capi_7bf81d9788fd6f6e"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L12731)
 
@@ -1409,7 +1521,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_8ba2589fb922ce4e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_8ba2589fb922ce4e"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 ### Settings and callbacks
 
@@ -1464,7 +1578,9 @@ Vt selects the terminal; is_utf8 enables or disables UTF-8 parsing of incoming t
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_ca8bfde612dab884).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_ca8bfde612dab884"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 <a id="purpose-screen"></a>
 ## Screen and output
@@ -1496,7 +1612,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_9da3a00da448844b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:92 (isocline: ic_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-92) · [LMX adapter: ui.lm2:11030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
+  <a id="reading-method-capi_9da3a00da448844b"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_printf`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2e76b63a2d3af3e1)
 
@@ -1517,7 +1635,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2e76b63a2d3af3e1).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:100 (isocline: ic_printf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-100) · [LMX description: text_hash_extra_isocline.lmx:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-101)
+  <a id="reading-method-capi_2e76b63a2d3af3e1"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_println`](../../docs/core_catalog/bindings/ui.lm2#L11040)
 
@@ -1555,7 +1675,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_8622c71372dcb45a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:96 (isocline: ic_println)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-96) · [LMX adapter: ui.lm2:11030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
+  <a id="reading-method-capi_8622c71372dcb45a"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L11703)
 
@@ -1573,7 +1695,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_a173d8b3151bc214).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:529 (isocline: ic_term_flush)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-529) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+  <a id="reading-method-capi_a173d8b3151bc214"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L11281)
 
@@ -1591,7 +1715,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_642ef950c2bf7970).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:543 (isocline: ic_term_vwritef)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-543) · [LMX adapter: ui.lm2:11274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11274)
+  <a id="reading-method-capi_642ef950c2bf7970"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L11046)
 
@@ -1609,7 +1735,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_4b36eaa0e0460bc7).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:532 (isocline: ic_term_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-532) · [LMX adapter: ui.lm2:11030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
+  <a id="reading-method-capi_4b36eaa0e0460bc7"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_writef`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e01127a75d27b729)
 
@@ -1623,7 +1751,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e01127a75d27b729).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:540 (isocline: ic_term_writef)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-540) · [LMX description: text_hash_extra_isocline.lmx:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-134)
+  <a id="reading-method-capi_e01127a75d27b729"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L11052)
 
@@ -1641,7 +1771,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_1e4f6762a2e26e9d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:536 (isocline: ic_term_writeln)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-536) · [LMX adapter: ui.lm2:11030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11030)
+  <a id="reading-method-capi_1e4f6762a2e26e9d"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L11288)
 
@@ -1666,7 +1798,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_204c76298c197590).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:104 (isocline: ic_vprintf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-104) · [LMX adapter: ui.lm2:11274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11274)
+  <a id="reading-method-capi_204c76298c197590"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12305)
 
@@ -1682,7 +1816,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_019a709477c59251).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_019a709477c59251"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L12611)
 
@@ -1718,7 +1854,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_1c04d5e5b12cc7e6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_1c04d5e5b12cc7e6"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L12704)
 
@@ -1736,7 +1874,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_2f4df65fd6cac47e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_2f4df65fd6cac47e"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L12980)
 
@@ -1752,7 +1892,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_fd754292cb5c7dd3).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_fd754292cb5c7dd3"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 <a id="example-capi_1c04d5e5b12cc7e6"></a>
 #### LMX example · `vterm_input_write`
@@ -1800,7 +1942,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_bc77f92f848ea8a1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_bc77f92f848ea8a1"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13032)
 
@@ -1816,7 +1960,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_1e940cdd92a9508d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_1e940cdd92a9508d"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L13039)
 
@@ -1846,7 +1992,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_4189fea112c1b213).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_4189fea112c1b213"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L12758)
 
@@ -1864,7 +2012,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_785d273718067876).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_785d273718067876"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 ### Settings and callbacks
 
@@ -1902,7 +2052,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_fcb66b4b84a3f48b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_fcb66b4b84a3f48b"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 <a id="purpose-input"></a>
 ## Input and events
@@ -1943,7 +2095,9 @@ The input stream is parsed into keys, events and control sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_90536870260477b1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_90536870260477b1"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L12597)
 
@@ -1959,7 +2113,9 @@ The input stream is parsed into keys, events and control sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_f505fd0f1bb22226).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_f505fd0f1bb22226"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L12957)
 
@@ -1975,7 +2131,9 @@ The input stream is parsed into keys, events and control sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_7aa2b2b1cb10b997).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_7aa2b2b1cb10b997"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L12663)
 
@@ -1991,7 +2149,9 @@ The input stream is parsed into keys, events and control sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_efd529beb786bf8f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_efd529beb786bf8f"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L12648)
 
@@ -2007,7 +2167,9 @@ The input stream is parsed into keys, events and control sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_3e384bf9a2a1a9ce).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_3e384bf9a2a1a9ce"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 <a id="purpose-cursor"></a>
 ## Cursor and movement
@@ -2036,7 +2198,9 @@ The cursor defines the current position; movement operations respect line or scr
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_458aa5ed4a42d0b0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_458aa5ed4a42d0b0"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12325)
 
@@ -2052,7 +2216,9 @@ The cursor defines the current position; movement operations respect line or scr
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_fccd963344d5302c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_fccd963344d5302c"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L12899)
 
@@ -2081,7 +2247,9 @@ The cursor defines the current position; movement operations respect line or scr
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_34ca528ffcc31c4e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_34ca528ffcc31c4e"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 <a id="purpose-session"></a>
 ## Terminal session and sizes
@@ -2119,7 +2287,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_f93fe91368a8df4e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:595 (isocline: ic_async_stop)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-595) · [LMX adapter: ui.lm2:11663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11663)
+  <a id="reading-method-capi_f93fe91368a8df4e"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11511)
 
@@ -2137,7 +2307,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_9741ce80f92e34e8).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:284 (isocline: ic_highlight)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-284) · [LMX adapter: ui.lm2:11501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11501)
+  <a id="reading-method-capi_9741ce80f92e34e8"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L11496)
 
@@ -2155,7 +2327,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_d7f50b7bf1ecd77c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:294 (isocline: ic_highlight_formatted)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-294) · [LMX adapter: ui.lm2:11485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11485)
+  <a id="reading-method-capi_d7f50b7bf1ecd77c"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L11019)
 
@@ -2173,7 +2347,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_641e05dcd89c8be1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:459 (isocline: ic_istarts_with)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-459) · [LMX adapter: ui.lm2:11012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11012)
+  <a id="reading-method-capi_641e05dcd89c8be1"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L11026)
 
@@ -2200,7 +2376,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_687d1351069a49c0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:456 (isocline: ic_starts_with)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-456) · [LMX adapter: ui.lm2:11012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11012)
+  <a id="reading-method-capi_687d1351069a49c0"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L11745)
 
@@ -2232,7 +2410,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_5c9430ea973b3a65).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:424 (isocline: ic_stop_completing)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-424) · [LMX adapter: ui.lm2:11731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11731)
+  <a id="reading-method-capi_5c9430ea973b3a65"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L11008)
 
@@ -2250,7 +2430,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_cbe84f70431e3246).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:619 (isocline: ic_strdup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-619) · [LMX adapter: ui.lm2:11002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11002)
+  <a id="reading-method-capi_cbe84f70431e3246"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L11616)
 
@@ -2268,7 +2450,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_28cc46224cff211a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:549 (isocline: ic_term_bold)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-549) · [LMX adapter: ui.lm2:11611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
+  <a id="reading-method-capi_28cc46224cff211a"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L11697)
 
@@ -2286,7 +2470,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e446d263db9c2f4d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:525 (isocline: ic_term_done)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-525) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+  <a id="reading-method-capi_e446d263db9c2f4d"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L11622)
 
@@ -2304,7 +2490,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_29f3f8112c79c04e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:555 (isocline: ic_term_italic)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-555) · [LMX adapter: ui.lm2:11611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
+  <a id="reading-method-capi_29f3f8112c79c04e"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L11628)
 
@@ -2322,7 +2510,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e1e6569a5de43718).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:558 (isocline: ic_term_reverse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-558) · [LMX adapter: ui.lm2:11611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
+  <a id="reading-method-capi_e1e6569a5de43718"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L11634)
 
@@ -2340,7 +2530,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_726446a333202550).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:552 (isocline: ic_term_underline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-552) · [LMX adapter: ui.lm2:11611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11611)
+  <a id="reading-method-capi_726446a333202550"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L13063)
 
@@ -2358,7 +2550,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_f1bdb717b32b3dfe).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_f1bdb717b32b3dfe"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L12930)
 
@@ -2374,7 +2568,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_1a9f4034070d4c76).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_1a9f4034070d4c76"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L12939)
 
@@ -2390,7 +2586,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_d1da4cd62d5f5846).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_d1da4cd62d5f5846"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L12245)
 
@@ -2408,7 +2606,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_e5cf20a7d347d0f6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_e5cf20a7d347d0f6"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L12290)
 
@@ -2426,7 +2626,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_eaa1e66a9ccf2476).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_eaa1e66a9ccf2476"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13003)
 
@@ -2442,7 +2644,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_faf312a9966e23c4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_faf312a9966e23c4"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L13008)
 
@@ -2458,7 +2662,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_a14240399b2d9956).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_a14240399b2d9956"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12493)
 
@@ -2474,7 +2680,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_28bf56124e7472eb).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_28bf56124e7472eb"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 ### Settings and callbacks
 
@@ -2508,7 +2716,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_8b28f10be45f8b3b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:353 (isocline: ic_enable_auto_tab)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-353) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+  <a id="reading-method-capi_8b28f10be45f8b3b"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L11542)
 
@@ -2526,7 +2736,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_80c8c2b51174a179).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:340 (isocline: ic_enable_beep)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-340) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+  <a id="reading-method-capi_80c8c2b51174a179"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L11548)
 
@@ -2544,7 +2756,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e8b4777b3c3a90ca).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:396 (isocline: ic_enable_brace_insertion)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-396) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+  <a id="reading-method-capi_e8b4777b3c3a90ca"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L11554)
 
@@ -2562,7 +2776,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_15dd6f79bd8d6688).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:389 (isocline: ic_enable_brace_matching)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-389) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+  <a id="reading-method-capi_15dd6f79bd8d6688"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L11566)
 
@@ -2580,7 +2796,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_622cbac067f022e1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:357 (isocline: ic_enable_completion_preview)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-357) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+  <a id="reading-method-capi_622cbac067f022e1"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11573)
 
@@ -2598,7 +2816,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2a95c471382a3a05).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:380 (isocline: ic_enable_highlight)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-380) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+  <a id="reading-method-capi_2a95c471382a3a05"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L11580)
 
@@ -2632,7 +2852,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2322d43fc14d4e73).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:372 (isocline: ic_enable_hint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-372) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+  <a id="reading-method-capi_2322d43fc14d4e73"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L11594)
 
@@ -2652,7 +2874,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_dfc58e9acc2bffe6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:367 (isocline: ic_enable_inline_help)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-367) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+  <a id="reading-method-capi_dfc58e9acc2bffe6"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L11600)
 
@@ -2670,7 +2894,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_422d348f9b1d291d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:335 (isocline: ic_enable_multiline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-335) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+  <a id="reading-method-capi_422d348f9b1d291d"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L11607)
 
@@ -2688,7 +2914,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_98333dcc06c73619).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:362 (isocline: ic_enable_multiline_indent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-362) · [LMX adapter: ui.lm2:11528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11528)
+  <a id="reading-method-capi_98333dcc06c73619"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L11327)
 
@@ -2706,7 +2934,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_3393fa33dc42a126).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:172 (isocline: ic_set_default_completer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-172) · [LMX adapter: ui.lm2:11319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11319)
+  <a id="reading-method-capi_3393fa33dc42a126"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L11523)
 
@@ -2724,7 +2954,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_8d62eb5031ab95ec).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:281 (isocline: ic_set_default_highlighter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-281) · [LMX adapter: ui.lm2:11516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11516)
+  <a id="reading-method-capi_8d62eb5031ab95ec"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L10949)
 
@@ -2742,7 +2974,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_a50a297a2d4013fe).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:400 (isocline: ic_set_insertion_braces)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-400) · [LMX adapter: ui.lm2:10944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10944)
+  <a id="reading-method-capi_a50a297a2d4013fe"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L10955)
 
@@ -2760,7 +2994,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_80a212c5dc28c113).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:393 (isocline: ic_set_matching_braces)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-393) · [LMX adapter: ui.lm2:10944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10944)
+  <a id="reading-method-capi_80a212c5dc28c113"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10982)
 
@@ -2776,7 +3012,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_d8d999215646486a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:325 (isocline: ic_set_prompt_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-325) · [LMX adapter: ui.lm2:10977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-10977)
+  <a id="reading-method-capi_d8d999215646486a"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L11095)
 
@@ -2794,7 +3032,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_6c5fcf7acf42bfcd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:386 (isocline: ic_set_tty_esc_delay)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-386) · [LMX adapter: ui.lm2:11087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11087)
+  <a id="reading-method-capi_6c5fcf7acf42bfcd"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12718)
 
@@ -2830,7 +3070,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_73924eec648e5832).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_73924eec648e5832"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L12676)
 
@@ -2868,7 +3110,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_4452c67a1ff86acb).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_4452c67a1ff86acb"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L12403)
 
@@ -2886,7 +3130,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_05c683806eaffc60).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_05c683806eaffc60"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12424)
 
@@ -2902,7 +3148,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_ed1341e7a5f773e4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_ed1341e7a5f773e4"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12451)
 
@@ -2918,7 +3166,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_f0098d09cae5d12a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_f0098d09cae5d12a"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12391)
 
@@ -2934,7 +3184,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_aee53d16e0045d42).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_aee53d16e0045d42"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12465)
 
@@ -2950,7 +3202,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_886cfa9f8a24aec6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_886cfa9f8a24aec6"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12504)
 
@@ -2966,7 +3220,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_11e3f68f71657fea).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_11e3f68f71657fea"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12570)
 
@@ -2982,7 +3238,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_63fc385ca2cbf368).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_63fc385ca2cbf368"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12556)
 
@@ -2998,7 +3256,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_da1727c93f89e1a5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_da1727c93f89e1a5"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L12480)
 
@@ -3014,7 +3274,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_8c3ccc8ff2f4f1e0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_8c3ccc8ff2f4f1e0"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12584)
 
@@ -3030,7 +3292,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_ea995af0b7f35903).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_ea995af0b7f35903"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 ### Completion and release
 
@@ -3067,7 +3331,9 @@ P is isocline-allocated memory for ic_free. Vt is the terminal to release with v
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_687bed36b02f2175).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:613 (isocline: ic_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-613) · [LMX adapter: ui.lm2:11721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11721)
+  <a id="reading-method-capi_687bed36b02f2175"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L12947)
 
@@ -3099,7 +3365,9 @@ P is isocline-allocated memory for ic_free. Vt is the terminal to release with v
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_07121186a227ba91).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_07121186a227ba91"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 ### State and parameter queries
 
@@ -3130,7 +3398,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_5f0f01bf97f0d71a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:331 (isocline: ic_get_continuation_prompt_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-331) · [LMX adapter: ui.lm2:11638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11638)
+  <a id="reading-method-capi_5f0f01bf97f0d71a"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11650)
 
@@ -3148,7 +3418,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2b0d81eabe873216).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:328 (isocline: ic_get_prompt_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-328) · [LMX adapter: ui.lm2:11638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11638)
+  <a id="reading-method-capi_2b0d81eabe873216"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L11738)
 
@@ -3180,7 +3452,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_997c2493e3e5d4c7).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:421 (isocline: ic_has_completions)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-421) · [LMX adapter: ui.lm2:11731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11731)
+  <a id="reading-method-capi_997c2493e3e5d4c7"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12266)
 
@@ -3196,7 +3470,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_f67aa59dbb9b9df8).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_f67aa59dbb9b9df8"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L12256)
 
@@ -3212,7 +3488,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_30fadd04f31dc713).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_30fadd04f31dc713"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L12911)
 
@@ -3228,7 +3506,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_04ecb73768a778a9).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_04ecb73768a778a9"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12921)
 
@@ -3244,7 +3524,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_b56507befabaa18b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_b56507befabaa18b"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12967)
 
@@ -3260,7 +3542,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_c0e2b2ac90c6fc92).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_c0e2b2ac90c6fc92"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12972)
 
@@ -3276,7 +3560,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_cd6e95f0fd7d1944).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_cd6e95f0fd7d1944"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L12743)
 
@@ -3292,7 +3578,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_1efba1fdf20de5cb).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_1efba1fdf20de5cb"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L12634)
 
@@ -3308,7 +3596,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_b7a6ef968218c237).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_b7a6ef968218c237"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12990)
 
@@ -3324,7 +3614,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_c137b70e854df2ee).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_c137b70e854df2ee"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L12847)
 
@@ -3340,7 +3632,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_fb542d4f37658ab1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_fb542d4f37658ab1"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12995)
 
@@ -3356,7 +3650,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_c4a6ca7ba3adeca6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_c4a6ca7ba3adeca6"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 ### State preparation and reset
 
@@ -3381,7 +3677,9 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_657f2b3320c8eced).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:610 (isocline: ic_init_custom_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-610) · [LMX description: text_hash_extra_isocline.lmx:90](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Ftext_hash_extra_isocline.lmx&lang=en#line-90)
+  <a id="reading-method-capi_657f2b3320c8eced"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L11767)
 
@@ -3411,7 +3709,9 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_5e2f6139bac65a1b).
 
-  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:616 (isocline: ic_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-616) · [LMX adapter: ui.lm2:11761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11761)
+  <a id="reading-method-capi_5e2f6139bac65a1b"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L11710)
 
@@ -3429,7 +3729,9 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_3957c08faa95c2f2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:522 (isocline: ic_term_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-522) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+  <a id="reading-method-capi_3957c08faa95c2f2"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L11716)
 
@@ -3447,7 +3749,9 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_fd31b148a34a0d13).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) · [C source: isocline.h:569 (isocline: ic_term_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Finclude%2Fisocline.h&lang=en#line-569) · [LMX adapter: ui.lm2:11673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-11673)
+  <a id="reading-method-capi_fd31b148a34a0d13"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12277)
 
@@ -3485,7 +3789,9 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_89640449f9e1bbb3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_89640449f9e1bbb3"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
   <a id="scenario-more_systems_terminal_cursor"></a>
   **Apply carriage return to a terminal screen**
@@ -3541,7 +3847,9 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_492ac9a7dec72247).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_492ac9a7dec72247"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12413)
 
@@ -3557,7 +3865,9 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_5ce61d39f0b6a75b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_5ce61d39f0b6a75b"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 - [`ui\terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12514)
 
@@ -3573,6 +3883,8 @@ Ic_term_init/reset take no arguments and initialize/reset terminal presentation.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_libvterm.md#method-capi_19941ef2b7805c22).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+  <a id="reading-method-capi_19941ef2b7805c22"></a>
+
+  [Explore: How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

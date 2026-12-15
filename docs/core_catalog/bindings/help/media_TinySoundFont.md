@@ -65,7 +65,7 @@ audio\TinySoundFont\tml_free(input_f)
 
 Source: [tml.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-140) · [LMX adapter: audio.lm2:646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-646) · [tml.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-141) · [LMX adapter: audio.lm2:646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-646)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_4ad8a8d6d2152512"></a>
@@ -102,7 +102,7 @@ audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_u
 
 Source: [tml.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-127) · [LMX adapter: audio.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-184) · [tml.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-135) · [LMX adapter: audio.lm2:184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-184)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_7a84557756d9192b"></a>
@@ -134,7 +134,7 @@ audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
 
 Source: [tml.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-137) · [LMX adapter: audio.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-656) · [tml.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-138) · [LMX adapter: audio.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-656)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_ddc63b9a40b06947"></a>
@@ -166,7 +166,7 @@ audio\TinySoundFont\tml_load(input_stream)
 
 Source: [tml.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-153) · [LMX adapter: audio.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-613) · [tml.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-154) · [LMX adapter: audio.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-613)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_c493c7a42dd2b68f"></a>
@@ -210,7 +210,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [tml.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-120) · [LMX adapter: audio.lm2:98](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-98) · [tml.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-121) · [LMX adapter: audio.lm2:98](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-98)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_8f224458342e90f4"></a>
@@ -243,7 +243,7 @@ audio\TinySoundFont\tml_load_memory(input_buffer input_size)
 
 Source: [tml.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-124) · [LMX adapter: audio.lm2:119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-119) · [tml.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-125) · [LMX adapter: audio.lm2:119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-119)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 <a id="scenario-more_systems_midi_note_duration"></a>
 **Read a note’s duration from MIDI**
@@ -310,7 +310,7 @@ audio\TinySoundFont\tml_load_tsf_stream(input_stream)
 
 Source: [tml.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftml.h&lang=en#line-158) · [LMX adapter: audio.lm2:624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-624)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_f2e9ece13cafbdf3"></a>
@@ -342,7 +342,7 @@ audio\TinySoundFont\tsf_active_voice_count(input_f)
 
 Source: [tsf.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-186) · [LMX adapter: audio.lm2:668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-668) · [tsf.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-187) · [LMX adapter: audio.lm2:668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-668)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_85175a4c92ab2315"></a>
@@ -376,7 +376,7 @@ audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_numb
 
 Source: [tsf.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-113) · [LMX adapter: audio.lm2:170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-170) · [tsf.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-114) · [LMX adapter: audio.lm2:170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-170)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_ffac70403c7a305e"></a>
@@ -409,7 +409,7 @@ audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number inp
 
 Source: [tsf.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-181) · [LMX adapter: audio.lm2:491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-491)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_ca5d802ff3da1cf9"></a>
@@ -443,7 +443,7 @@ audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number inpu
 
 Source: [tsf.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-176) · [LMX adapter: audio.lm2:547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-547)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_b8797dd94873af92"></a>
@@ -474,7 +474,7 @@ audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
 
 Source: [tsf.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-241) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_0b936e162d73bae2"></a>
@@ -505,7 +505,7 @@ audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
 
 Source: [tsf.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-244) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_7177723fd49006ad"></a>
@@ -536,7 +536,7 @@ audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
 
 Source: [tsf.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-243) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_c05fcbbcaabccced"></a>
@@ -567,7 +567,7 @@ audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
 
 Source: [tsf.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-239) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_e497da609bd35e47"></a>
@@ -600,7 +600,7 @@ audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
 
 Source: [tsf.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-237) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264) · [tsf.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-238) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_054e2cf4591ee664"></a>
@@ -631,7 +631,7 @@ audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
 
 Source: [tsf.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-240) · [LMX adapter: audio.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-264)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_a22cdae3eeaf4418"></a>
@@ -662,7 +662,7 @@ audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
 
 Source: [tsf.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-245) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_4be8b14810c9ad54"></a>
@@ -693,7 +693,7 @@ audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
 
 Source: [tsf.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-242) · [LMX adapter: audio.lm2:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-235)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_c6546233be2c9254"></a>
@@ -726,7 +726,7 @@ audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_control
 
 Source: [tsf.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-235) · [LMX adapter: audio.lm2:517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-517)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_194ec59560ebb39f"></a>
@@ -758,7 +758,7 @@ audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
 
 Source: [tsf.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-229) · [LMX adapter: audio.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-403)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_3c0f79d2ff75cf11"></a>
@@ -789,7 +789,7 @@ audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
 
 Source: [tsf.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-230) · [LMX adapter: audio.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-294)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_b32accd926dcfba4"></a>
@@ -824,7 +824,7 @@ audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_ve
 
 Source: [tsf.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-223) · [LMX adapter: audio.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-457) · [tsf.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-228) · [LMX adapter: audio.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-457)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_4e5ebb1de501f411"></a>
@@ -856,7 +856,7 @@ audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
 
 Source: [tsf.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-214) · [LMX adapter: audio.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-379)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_a524fcfe5fcab86e"></a>
@@ -889,7 +889,7 @@ audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank
 
 Source: [tsf.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-215) · [LMX adapter: audio.lm2:504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-504)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_04728fc46dade23e"></a>
@@ -921,7 +921,7 @@ audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
 
 Source: [tsf.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-216) · [LMX adapter: audio.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-326)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_85d6991570e2b95d"></a>
@@ -953,7 +953,7 @@ audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch
 
 Source: [tsf.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-219) · [LMX adapter: audio.lm2:339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-339)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_146b47c5e1f98ed6"></a>
@@ -985,7 +985,7 @@ audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch
 
 Source: [tsf.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-218) · [LMX adapter: audio.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-415)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_3516db733864dbaa"></a>
@@ -1026,7 +1026,7 @@ Higher level channel based functions, set up channel parameters preset_number: p
 
 Source: [tsf.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-198) · [LMX adapter: audio.lm2:427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-427) · [tsf.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-212) · [LMX adapter: audio.lm2:427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-427)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_d6e4eae2c1006f2f"></a>
@@ -1059,7 +1059,7 @@ audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_pre
 
 Source: [tsf.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-213) · [LMX adapter: audio.lm2:531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-531)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_1bde72d49baceb0f"></a>
@@ -1091,7 +1091,7 @@ audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sus
 
 Source: [tsf.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-221) · [LMX adapter: audio.lm2:391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-391)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_881b6b9fbdd9bf25"></a>
@@ -1123,7 +1123,7 @@ audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
 
 Source: [tsf.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-220) · [LMX adapter: audio.lm2:352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-352)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_e0247e4e8de2c29a"></a>
@@ -1155,7 +1155,7 @@ audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
 
 Source: [tsf.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-217) · [LMX adapter: audio.lm2:365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-365)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_de912829bc4d2845"></a>
@@ -1186,7 +1186,7 @@ audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
 
 Source: [tsf.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-231) · [LMX adapter: audio.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-294)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Stereophonic sound](https://en.wikipedia.org/wiki/Stereophonic_sound) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_25392c31f14654c5"></a>
@@ -1218,7 +1218,7 @@ audio\TinySoundFont\tsf_close(input_f)
 
 Source: [tsf.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-98) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678) · [tsf.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-99) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_df9a966c4510b295"></a>
@@ -1250,7 +1250,7 @@ audio\TinySoundFont\tsf_copy(input_f)
 
 Source: [tsf.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-92) · [LMX adapter: audio.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-700) · [tsf.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-96) · [LMX adapter: audio.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-700)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_1c8aa7870cef8a56"></a>
@@ -1297,7 +1297,7 @@ Calling `run` yields a `TSFDEF_int` value that another method of the same input 
 
 Source: [tsf.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-107) · [LMX adapter: audio.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-602) · [tsf.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-108) · [LMX adapter: audio.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-602)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_486b056f147d2cf9"></a>
@@ -1331,7 +1331,7 @@ audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
 
 Source: [tsf.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-104) · [LMX adapter: audio.lm2:157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-157) · [tsf.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-105) · [LMX adapter: audio.lm2:157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-157)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_8a4eb5f102dd917f"></a>
@@ -1364,7 +1364,7 @@ audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
 
 Source: [tsf.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-110) · [LMX adapter: audio.lm2:144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-144) · [tsf.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-111) · [LMX adapter: audio.lm2:144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-144)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_2d1cec361388f64c"></a>
@@ -1396,7 +1396,7 @@ audio\TinySoundFont\tsf_load(input_stream)
 
 Source: [tsf.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-89) · [LMX adapter: audio.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-634) · [tsf.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-90) · [LMX adapter: audio.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-634)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_eff01f1da4cf7ae6"></a>
@@ -1428,7 +1428,7 @@ audio\TinySoundFont\tsf_load_filename(input_filename)
 
 Source: [tsf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-69) · [LMX adapter: audio.lm2:108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-108) · [tsf.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-70) · [LMX adapter: audio.lm2:108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-108)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_bc1551804c844b00"></a>
@@ -1461,7 +1461,7 @@ audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
 
 Source: [tsf.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-73) · [LMX adapter: audio.lm2:131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-131) · [tsf.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-74) · [LMX adapter: audio.lm2:131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-131)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_e7488aa46dd5910f"></a>
@@ -1495,7 +1495,7 @@ audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
 
 Source: [tsf.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-178) · [LMX adapter: audio.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-443) · [tsf.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-180) · [LMX adapter: audio.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-443)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_7b29f6374cd9f265"></a>
@@ -1527,7 +1527,7 @@ audio\TinySoundFont\tsf_note_off_all(input_f)
 
 Source: [tsf.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-183) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678) · [tsf.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-184) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_ed4d04c2447d0540"></a>
@@ -1562,7 +1562,7 @@ audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
 
 Source: [tsf.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-167) · [LMX adapter: audio.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-473) · [tsf.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-175) · [LMX adapter: audio.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-473)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_eb73428d6a125c45"></a>
@@ -1595,7 +1595,7 @@ audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CP
 
 Source: [tsf.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-196) · [LMX adapter: audio.lm2:563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-563)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_35a64b7fc0b0dff8"></a>
@@ -1630,7 +1630,7 @@ audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CP
 
 Source: [tsf.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-189) · [LMX adapter: audio.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-582) · [tsf.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-195) · [LMX adapter: audio.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-582)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_67ce18d22980401c"></a>
@@ -1662,7 +1662,7 @@ audio\TinySoundFont\tsf_reset(input_f)
 
 Source: [tsf.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-101) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678) · [tsf.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-102) · [LMX adapter: audio.lm2:678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-678)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_bcd2e06d1ba68838"></a>
@@ -1695,7 +1695,7 @@ audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
 
 Source: [tsf.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-160) · [LMX adapter: audio.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-311) · [tsf.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-165) · [LMX adapter: audio.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-311)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_7119b990a0e5d12c"></a>
@@ -1759,7 +1759,7 @@ global_gain_db: volume gain in decibels (>0 means higher, <0 means lower)
 
 Source: [tsf.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-127) · [LMX adapter: audio.lm2:204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-204) · [tsf.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-154) · [LMX adapter: audio.lm2:204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-204)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 
 <a id="method-capi_0427211921e9adb4"></a>
@@ -1792,4 +1792,4 @@ audio\TinySoundFont\tsf_set_volume(input_f input_global_gain)
 
 Source: [tsf.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-156) · [LMX adapter: audio.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-222) · [tsf.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-158) · [LMX adapter: audio.lm2:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-222)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: SoundFont](https://en.wikipedia.org/wiki/SoundFont) · [Wikipedia: MIDI](https://en.wikipedia.org/wiki/MIDI) · [Repository: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+[Explore: How MIDI messages and sound banks turn into audible music](../../../../html/read.html?doc=html/reading/music-synthesis.en.md&lang=en)

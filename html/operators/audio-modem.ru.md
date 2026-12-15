@@ -48,7 +48,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9a2d321a9ed965e3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_9a2d321a9ed965e3"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56583)
 
@@ -64,7 +66,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_fd889c1c40dec4e1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_fd889c1c40dec4e1"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56649)
 
@@ -80,7 +84,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_3c31c1e8402d1976).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_3c31c1e8402d1976"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56175)
 
@@ -96,7 +102,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_3c19bf963eba24b6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_3c19bf963eba24b6"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56572)
 
@@ -112,7 +120,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_dacde40c894fc75f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_dacde40c894fc75f"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L56163)
 
@@ -128,7 +138,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9eef1bfd920a1ec3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_9eef1bfd920a1ec3"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L56189)
 
@@ -144,7 +156,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_315b95c4a19a7db9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_315b95c4a19a7db9"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L56660)
 
@@ -160,7 +174,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c67cceae77bb1d7a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_c67cceae77bb1d7a"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56053)
 
@@ -176,7 +192,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_4e27ed8befbe9208).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модуляция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_4e27ed8befbe9208"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56061)
 
@@ -192,7 +210,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_d1ba5239c587908a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_d1ba5239c587908a"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56594)
 
@@ -208,7 +228,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_7048fe1bb98890e1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:3 (quiet: modulator_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-3) · [Адаптер LMX: audio.lm2:56588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56588)
+  <a id="reading-method-capi_7048fe1bb98890e1"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56680)
 
@@ -224,7 +246,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_1ff71332100634c9).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:14 (quiet: modulator_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-14) · [Адаптер LMX: audio.lm2:56675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56675)
+  <a id="reading-method-capi_1ff71332100634c9"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L56208)
 
@@ -242,7 +266,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_45da342ff200580f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:9 (quiet: modulator_emit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-9) · [Адаптер LMX: audio.lm2:56194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56194)
+  <a id="reading-method-capi_45da342ff200580f"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56221)
 
@@ -258,7 +284,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_18ca618c9d3453c1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:12 (quiet: modulator_flush)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-12) · [Адаптер LMX: audio.lm2:56213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56213)
+  <a id="reading-method-capi_18ca618c9d3453c1"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56671)
 
@@ -274,7 +302,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9c69919fed5f4ddd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:11 (quiet: modulator_flush_sample_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-11) · [Адаптер LMX: audio.lm2:56665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56665)
+  <a id="reading-method-capi_9c69919fed5f4ddd"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L56686)
 
@@ -290,7 +320,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_0785965b2c132645).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:13 (quiet: modulator_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-13) · [Адаптер LMX: audio.lm2:56675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56675)
+  <a id="reading-method-capi_0785965b2c132645"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56086)
 
@@ -306,7 +338,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c31771ff710cb99b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:4 (quiet: modulator_sample_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-4) · [Адаптер LMX: audio.lm2:56078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56078)
+  <a id="reading-method-capi_c31771ff710cb99b"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56074)
 
@@ -322,7 +356,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_22afed423bac5b92).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: modulator.h:5 (quiet: modulator_symbol_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fmodulator.h&lang=ru#line-5) · [Адаптер LMX: audio.lm2:56066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56066)
+  <a id="reading-method-capi_22afed423bac5b92"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56402)
 
@@ -342,7 +378,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_bf1513a5b19bd7f6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:842 (quiet: quiet_encoder_clamp_frame_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-842) · [Адаптер LMX: audio.lm2:56386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56386)
+  <a id="reading-method-capi_bf1513a5b19bd7f6"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56785)
 
@@ -360,7 +398,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_04c6aa9866c0aebf).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:905 (quiet: quiet_encoder_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-905) · [Адаптер LMX: audio.lm2:56778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56778)
+  <a id="reading-method-capi_04c6aa9866c0aebf"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56118)
 
@@ -380,7 +420,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_0cf4aaedea334428).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:720 (quiet: quiet_encoder_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-720) · [Адаптер LMX: audio.lm2:56107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56107)
+  <a id="reading-method-capi_0cf4aaedea334428"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56793)
 
@@ -398,7 +440,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_fd0caecb7e4273ca).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:915 (quiet: quiet_encoder_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-915) · [Адаптер LMX: audio.lm2:56778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56778)
+  <a id="reading-method-capi_fd0caecb7e4273ca"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L56369)
 
@@ -420,7 +464,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9cccdb2085f8c4f3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:893 (quiet: quiet_encoder_emit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-893) · [Адаптер LMX: audio.lm2:56343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56343)
+  <a id="reading-method-capi_9cccdb2085f8c4f3"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56629)
 
@@ -440,7 +486,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c3ffab0581b752ae).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:851 (quiet: quiet_encoder_get_frame_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-851) · [Адаптер LMX: audio.lm2:56622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56622)
+  <a id="reading-method-capi_c3ffab0581b752ae"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L56002)
 
@@ -460,7 +508,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_96c829dc57bc8c24).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:622 (quiet: quiet_encoder_profile_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-622) · [Адаптер LMX: audio.lm2:55991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55991)
+  <a id="reading-method-capi_96c829dc57bc8c24"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55905)
 
@@ -492,7 +542,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_7b5d017764978fc6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:638 (quiet: quiet_encoder_profile_filename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-638) · [Адаптер LMX: audio.lm2:55893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55893)
+  <a id="reading-method-capi_7b5d017764978fc6"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55933)
 
@@ -512,7 +564,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_024e421095b591bb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:652 (quiet: quiet_encoder_profile_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-652) · [Адаптер LMX: audio.lm2:55923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55923)
+  <a id="reading-method-capi_024e421095b591bb"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56382)
 
@@ -528,7 +582,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_0e21f3df7db26238).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_0e21f3df7db26238"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L56338)
 
@@ -548,7 +604,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_f89c64e4ade5c11f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:754 (quiet: quiet_encoder_send)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-754) · [Адаптер LMX: audio.lm2:56318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56318)
+  <a id="reading-method-capi_f89c64e4ade5c11f"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
   <a id="scenario-more_science_pcm_message_roundtrip"></a>
   **Передача сообщения через звуковые отсчёты**
@@ -625,7 +683,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_d0957d499448584d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:774 (quiet: quiet_encoder_set_blocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-774) · [Адаптер LMX: audio.lm2:56407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56407)
+  <a id="reading-method-capi_d0957d499448584d"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_encoder_set_emit_blocking`](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_92bd1a36c7925ba7)
 
@@ -637,7 +697,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_92bd1a36c7925ba7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:809 (quiet: quiet_encoder_set_emit_blocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-809) · [Описание LMX: acoustic_quiet.lmx:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=ru#line-101)
+  <a id="reading-method-capi_92bd1a36c7925ba7"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_encoder_set_emit_nonblocking`](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f012e4e3e11e5ee1)
 
@@ -649,7 +711,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_f012e4e3e11e5ee1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:820 (quiet: quiet_encoder_set_emit_nonblocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-820) · [Описание LMX: acoustic_quiet.lmx:102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=ru#line-102)
+  <a id="reading-method-capi_f012e4e3e11e5ee1"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56801)
 
@@ -667,7 +731,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_8810d6f56293753f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:786 (quiet: quiet_encoder_set_nonblocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-786) · [Адаптер LMX: audio.lm2:56778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56778)
+  <a id="reading-method-capi_8810d6f56293753f"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56512)
 
@@ -685,7 +751,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_bbfd7803707643d4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:31 (quiet: ring_set_writer_blocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-31) · [Адаптер LMX: audio.lm2:56491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56491)
+  <a id="reading-method-capi_bbfd7803707643d4"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56867)
 
@@ -703,7 +771,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9723e856999ee46c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:32 (quiet: ring_set_writer_nonblocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-32) · [Адаптер LMX: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  <a id="reading-method-capi_9723e856999ee46c"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_write`](../../docs/core_catalog/bindings/audio.lm2#L56436)
 
@@ -721,7 +791,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_ce916305adad7817).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:18 (quiet: ring_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-18) · [Адаптер LMX: audio.lm2:56425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56425)
+  <a id="reading-method-capi_ce916305adad7817"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L56444)
 
@@ -737,7 +809,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_4d3da08581ea7e5a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:25 (quiet: ring_write_partial)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-25) · [Адаптер LMX: audio.lm2:56425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56425)
+  <a id="reading-method-capi_4d3da08581ea7e5a"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L56823)
 
@@ -753,7 +827,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_399beb87027a9a63).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:26 (quiet: ring_write_partial_commit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-26) · [Адаптер LMX: audio.lm2:56817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56817)
+  <a id="reading-method-capi_399beb87027a9a63"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L56474)
 
@@ -771,7 +847,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_3389c9d9dc929d62).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:24 (quiet: ring_write_partial_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-24) · [Адаптер LMX: audio.lm2:56465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56465)
+  <a id="reading-method-capi_3389c9d9dc929d62"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L56876)
 
@@ -789,7 +867,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_ac1e1fa6bd4b09d2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:35 (quiet: ring_writer_lock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-35) · [Адаптер LMX: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  <a id="reading-method-capi_ac1e1fa6bd4b09d2"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56882)
 
@@ -805,7 +885,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_24c942741dff2696).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:36 (quiet: ring_writer_unlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-36) · [Адаптер LMX: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  <a id="reading-method-capi_24c942741dff2696"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 <a id="example-capi_c3ffab0581b752ae"></a>
 ### Пример на LMX · `quiet_encoder_get_frame_len`
@@ -856,7 +938,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_ad517e877569b058).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_ad517e877569b058"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56032)
 
@@ -872,7 +956,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_52fa8c626a83b4a8).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модуляция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_52fa8c626a83b4a8"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56040)
 
@@ -888,7 +974,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_b20186b8f100856a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_b20186b8f100856a"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L56552)
 
@@ -904,7 +992,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_8389ebb082ab214c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_8389ebb082ab214c"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L56617)
 
@@ -924,7 +1014,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_bdecd1db82e8fb92).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1083 (quiet: quiet_decoder_checksum_fails)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1083) · [Адаптер LMX: audio.lm2:56609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56609)
+  <a id="reading-method-capi_bdecd1db82e8fb92"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56726)
 
@@ -942,7 +1034,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_fe5577b0148ecc62).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1072 (quiet: quiet_decoder_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1072) · [Адаптер LMX: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717)
+  <a id="reading-method-capi_fe5577b0148ecc62"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L56241)
 
@@ -962,7 +1056,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c6f5cf553f50c19e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1025 (quiet: quiet_decoder_consume)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1025) · [Адаптер LMX: audio.lm2:56226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56226)
+  <a id="reading-method-capi_c6f5cf553f50c19e"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L56260)
 
@@ -982,7 +1078,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_db2a165a7edcd4a0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1106 (quiet: quiet_decoder_consume_stats)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1106) · [Адаптер LMX: audio.lm2:56246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56246)
+  <a id="reading-method-capi_db2a165a7edcd4a0"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56102)
 
@@ -1002,7 +1100,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_ba4d7f20467a9a84).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:937 (quiet: quiet_decoder_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-937) · [Адаптер LMX: audio.lm2:56091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56091)
+  <a id="reading-method-capi_ba4d7f20467a9a84"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56734)
 
@@ -1020,7 +1120,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_f1c752e91ae89f36).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1145 (quiet: quiet_decoder_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1145) · [Адаптер LMX: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717)
+  <a id="reading-method-capi_f1c752e91ae89f36"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56741)
 
@@ -1038,7 +1140,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c980e43f2e54ca8b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1131 (quiet: quiet_decoder_disable_stats)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1131) · [Адаптер LMX: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717)
+  <a id="reading-method-capi_c980e43f2e54ca8b"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56750)
 
@@ -1056,7 +1160,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_6fab40cb7b8d23ca).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1122 (quiet: quiet_decoder_enable_stats)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1122) · [Адаптер LMX: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717)
+  <a id="reading-method-capi_6fab40cb7b8d23ca"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L56759)
 
@@ -1074,7 +1180,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_cc7c34e4bb9b11a3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1058 (quiet: quiet_decoder_flush)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1058) · [Адаптер LMX: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717)
+  <a id="reading-method-capi_cc7c34e4bb9b11a3"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L56703)
 
@@ -1108,7 +1216,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_e38f27c7853fe360).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1045 (quiet: quiet_decoder_frame_in_progress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1045) · [Адаптер LMX: audio.lm2:56691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56691)
+  <a id="reading-method-capi_e38f27c7853fe360"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L55987)
 
@@ -1128,7 +1238,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_116906d8215329f8).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:578 (quiet: quiet_decoder_profile_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-578) · [Адаптер LMX: audio.lm2:55971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55971)
+  <a id="reading-method-capi_116906d8215329f8"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55889)
 
@@ -1148,7 +1260,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_fce922f326d371fb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:594 (quiet: quiet_decoder_profile_filename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-594) · [Адаптер LMX: audio.lm2:55877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55877)
+  <a id="reading-method-capi_fce922f326d371fb"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55919)
 
@@ -1168,7 +1282,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_cb9d5f4e8999fd09).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:608 (quiet: quiet_decoder_profile_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-608) · [Адаптер LMX: audio.lm2:55909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55909)
+  <a id="reading-method-capi_cb9d5f4e8999fd09"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L56286)
 
@@ -1188,7 +1304,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_25304eb5bd013e0e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:974 (quiet: quiet_decoder_recv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-974) · [Адаптер LMX: audio.lm2:56265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56265)
+  <a id="reading-method-capi_25304eb5bd013e0e"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L56713)
 
@@ -1204,7 +1322,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_209876bbc360b3d2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1108 (quiet: quiet_decoder_recv_stats)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1108) · [Адаптер LMX: audio.lm2:56707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56707)
+  <a id="reading-method-capi_209876bbc360b3d2"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56304)
 
@@ -1222,7 +1342,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_a069770c8eb9942b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:994 (quiet: quiet_decoder_set_blocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-994) · [Адаптер LMX: audio.lm2:56291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56291)
+  <a id="reading-method-capi_a069770c8eb9942b"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56767)
 
@@ -1240,7 +1362,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_cc0dd1c4e0d9d505).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1006 (quiet: quiet_decoder_set_nonblocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1006) · [Адаптер LMX: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717)
+  <a id="reading-method-capi_cc0dd1c4e0d9d505"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56313)
 
@@ -1256,7 +1380,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_0ba3cb5deca45c8a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1133 (quiet: quiet_decoder_set_stats_blocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1133) · [Адаптер LMX: audio.lm2:56291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56291)
+  <a id="reading-method-capi_0ba3cb5deca45c8a"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56773)
 
@@ -1272,7 +1398,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c7b5de3b0577df43).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:1135 (quiet: quiet_decoder_set_stats_nonblocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-1135) · [Адаптер LMX: audio.lm2:56717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56717)
+  <a id="reading-method-capi_c7b5de3b0577df43"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L56486)
 
@@ -1290,7 +1418,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_6a1831984dcd9879).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:22 (quiet: ring_advance_reader)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-22) · [Адаптер LMX: audio.lm2:56478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56478)
+  <a id="reading-method-capi_6a1831984dcd9879"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_read`](../../docs/core_catalog/bindings/audio.lm2#L56460)
 
@@ -1308,7 +1438,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_5ad96b39223401c1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:19 (quiet: ring_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-19) · [Адаптер LMX: audio.lm2:56449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56449)
+  <a id="reading-method-capi_5ad96b39223401c1"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L56847)
 
@@ -1326,7 +1458,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_8ba6a8b3130faf4f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:37 (quiet: ring_reader_lock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-37) · [Адаптер LMX: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  <a id="reading-method-capi_8ba6a8b3130faf4f"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56853)
 
@@ -1342,7 +1476,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_e2d472afd3dc9949).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:38 (quiet: ring_reader_unlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-38) · [Адаптер LMX: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  <a id="reading-method-capi_e2d472afd3dc9949"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56502)
 
@@ -1360,7 +1496,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c834c70651edaae6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:29 (quiet: ring_set_reader_blocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-29) · [Адаптер LMX: audio.lm2:56491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56491)
+  <a id="reading-method-capi_c834c70651edaae6"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56860)
 
@@ -1378,7 +1516,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_aed6be02968ea959).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:30 (quiet: ring_set_reader_nonblocking)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-30) · [Адаптер LMX: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  <a id="reading-method-capi_aed6be02968ea959"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 <a id="purpose-framing"></a>
 ## Кадры, синхронизация и ошибки
@@ -1404,7 +1544,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_f56657d99d0acccc).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:39 (quiet: quiet_get_last_error)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-39) · [Описание LMX: acoustic_quiet.lmx:104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_quiet.lmx&lang=ru#line-104)
+  <a id="reading-method-capi_f56657d99d0acccc"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L56561)
 
@@ -1433,7 +1575,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_d204261396b003a6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_d204261396b003a6"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 <a id="purpose-configuration"></a>
 ## Контексты и параметры модема
@@ -1458,7 +1602,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_f4085ccd11cfc023).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Репозиторий: quiet](https://github.com/quiet/quiet)
+  <a id="reading-method-capi_f4085ccd11cfc023"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L56019)
 
@@ -1479,7 +1625,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_46a44a880fe38e18).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:668 (quiet: quiet_profile_keys_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-668) · [Адаптер LMX: audio.lm2:56007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56007)
+  <a id="reading-method-capi_46a44a880fe38e18"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L55950)
 
@@ -1512,7 +1660,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_8a4f9dcad6189c63).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:684 (quiet: quiet_profile_keys_filename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-684) · [Адаптер LMX: audio.lm2:55938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55938)
+  <a id="reading-method-capi_8a4f9dcad6189c63"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L55966)
 
@@ -1533,7 +1683,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_69f4f83cb92fc607).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: quiet.h:699 (quiet: quiet_profile_keys_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru#line-699) · [Адаптер LMX: audio.lm2:55954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-55954)
+  <a id="reading-method-capi_69f4f83cb92fc607"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L56147)
 
@@ -1549,7 +1701,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_3fc302e92b57ec10).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:17 (quiet: ring_calculate_advance)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-17) · [Адаптер LMX: audio.lm2:56137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56137)
+  <a id="reading-method-capi_3fc302e92b57ec10"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L56132)
 
@@ -1565,7 +1719,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_d19f3a99be573f06).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:16 (quiet: ring_calculate_distance)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-16) · [Адаптер LMX: audio.lm2:56123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56123)
+  <a id="reading-method-capi_d19f3a99be573f06"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_close`](../../docs/core_catalog/bindings/audio.lm2#L56833)
 
@@ -1583,7 +1739,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_82672a658ef653fe).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:20 (quiet: ring_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-20) · [Адаптер LMX: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  <a id="reading-method-capi_82672a658ef653fe"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_create`](../../docs/core_catalog/bindings/audio.lm2#L56892)
 
@@ -1599,7 +1757,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_4b09f9d6e2f37df2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:14 (quiet: ring_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-14) · [Адаптер LMX: audio.lm2:56887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56887)
+  <a id="reading-method-capi_4b09f9d6e2f37df2"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56840)
 
@@ -1617,7 +1777,9 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_7b4316fe0baabaf9).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:15 (quiet: ring_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-15) · [Адаптер LMX: audio.lm2:56827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56827)
+  <a id="reading-method-capi_7b4316fe0baabaf9"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 - [`audio\modem\ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L56813)
 
@@ -1635,6 +1797,8 @@ FitsOneFrame:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_3cd48b2be2d8226b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Модем](https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%B4%D0%B5%D0%BC) · [Исходник C: ring.h:21 (quiet: ring_is_closed)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet%2Fring.h&lang=ru#line-21) · [Адаптер LMX: audio.lm2:56806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56806)
+  <a id="reading-method-capi_3cd48b2be2d8226b"></a>
+
+  [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md)

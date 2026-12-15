@@ -108,7 +108,7 @@ net\curl\curl_easy_cleanup(input_curl)
 
 Source: [easy.c:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-879) · [easy.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-44) · [LMX adapter: net.lm2:3099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3099) · [http-post.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-59)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_cleanup](https://curl.se/libcurl/c/curl_easy_cleanup.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_beaf9af516f52561"></a>
@@ -158,7 +158,7 @@ with all options set exactly as the input source handle.
 
 Source: [easy.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-997) · [easy.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-61) · [LMX adapter: net.lm2:3063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3063) · [easy.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-73) · [LMX adapter: net.lm2:3063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3063)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_duphandle](https://curl.se/libcurl/c/curl_easy_duphandle.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_d906f296f48c763b"></a>
@@ -206,7 +206,7 @@ Escapes for URL the given unescaped string of given length.
 
 Source: [escape.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-153) · [curl.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2719) · [LMX adapter: net.lm2:2560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2560) · [curl.h:2728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2728) · [LMX adapter: net.lm2:2560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2560)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_escape](https://curl.se/libcurl/c/curl_easy_escape.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_64e04b4d26bae66b"></a>
@@ -273,7 +273,7 @@ is completed.
 
 Source: [easy.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-46) · [LMX description: base_curl.lmx:193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-193) · [easy.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-59) · [LMX description: base_curl.lmx:193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-193) · [progressfunc.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fprogressfunc.c&lang=en#line-50)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_getinfo](https://curl.se/libcurl/c/curl_easy_getinfo.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_041bb469d3981de5"></a>
@@ -315,7 +315,7 @@ A successful query may still return `CURL_SOCKET_BAD`. In that case there is no 
 
 **C implementation** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_71867c21a4060fd2"></a>
@@ -357,7 +357,7 @@ When `readable` is 1, check `num_of_certs` for the certificate count. It can be 
 
 **C implementation** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_5bd8bd198bc578b7"></a>
@@ -401,7 +401,7 @@ An empty list leaves `hasCookies` at 0. Release a nonempty list once the test is
 
 **C implementation** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_7b203014f78d8912"></a>
@@ -443,7 +443,7 @@ When `canRead` is 1, `finalUrl` points to the full URL. Copy the string if you n
 
 **C implementation** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_cf6f10ba3fefb776"></a>
@@ -485,7 +485,7 @@ A zero status means the query succeeded. Only then do we compare the server resp
 
 **C implementation** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_46f10466f2814998"></a>
@@ -527,7 +527,7 @@ The check succeeds only if we obtained the length and it equals 4,096. Headers a
 
 **C implementation** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_1c543750085015d0"></a>
@@ -569,7 +569,7 @@ When `hasInfo` is 1, inspect the `internals` field. It can be null. Use the info
 
 **C implementation** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_24ad6ec9182dd704"></a>
@@ -611,7 +611,7 @@ A duration of 0.30 seconds exceeds the threshold. Exactly 0.25 seconds is within
 
 **C implementation** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_d0c2ec1b38c6544e"></a>
@@ -668,7 +668,7 @@ net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin inp
 
 Source: [headers.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-55) · [header.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=en#line-58) · [LMX adapter: net.lm2:2592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2592) · [headerapi.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fheaderapi.c&lang=en#line-65)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_header](https://curl.se/libcurl/c/curl_easy_header.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_bb3a1e7def17c747"></a>
@@ -718,7 +718,7 @@ net\curl\curl_easy_init()
 
 Source: [easy.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-364) · [easy.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-41) · [LMX adapter: net.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2997) · [http-post.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-43)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_init](https://curl.se/libcurl/c/curl_easy_init.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_2a234657cd441322"></a>
@@ -773,7 +773,7 @@ net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
 
 Source: [headers.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-217) · [header.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=en#line-65) · [LMX adapter: net.lm2:2734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2734) · [headerapi.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fheaderapi.c&lang=en#line-74)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_nextheader](https://curl.se/libcurl/c/curl_easy_nextheader.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_d83f346608fa9c1c"></a>
@@ -803,7 +803,7 @@ net\curl\curl_easy_option_by_id(input_id)
 
 Source: [options.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-62) · [LMX adapter: net.lm2:2099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2099)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_option_by_id](https://curl.se/libcurl/c/curl_easy_option_by_id.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_aaf3d553857445ad"></a>
@@ -833,7 +833,7 @@ net\curl\curl_easy_option_by_name(input_name)
 
 Source: [options.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-59) · [LMX adapter: net.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2140)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_option_by_name](https://curl.se/libcurl/c/curl_easy_option_by_name.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_3631c6d89d8fbb87"></a>
@@ -865,7 +865,7 @@ net\curl\curl_easy_option_next(input_prev)
 
 Source: [easygetopt.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-64) · [options.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=en#line-65) · [LMX adapter: net.lm2:3190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3190)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_option_next](https://curl.se/libcurl/c/curl_easy_option_next.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_ab559074f9c3151d"></a>
@@ -920,7 +920,7 @@ within a callback.
 
 Source: [easy.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1181) · [curl.h:3273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3273) · [LMX adapter: net.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2653) · [curl.h:3282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3282) · [LMX adapter: net.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2653)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_pause](https://curl.se/libcurl/c/curl_easy_pause.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_e6f36bbff10761af"></a>
@@ -972,7 +972,7 @@ net\curl\curl_easy_perform(input_curl)
 
 Source: [easy.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-845) · [easy.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-43) · [LMX adapter: net.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3073) · [http-post.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-52)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_perform](https://curl.se/libcurl/c/curl_easy_perform.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_92223f22e4fb4985"></a>
@@ -1017,7 +1017,7 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 
 Source: [easy.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-88) · [LMX adapter: net.lm2:2666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2666) · [easy.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-96) · [LMX adapter: net.lm2:2666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2666)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_recv](https://curl.se/libcurl/c/curl_easy_recv.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_3a658951007c2916"></a>
@@ -1063,7 +1063,7 @@ initialize a session handle to the default values.
 
 Source: [easy.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1138) · [easy.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-75) · [LMX adapter: net.lm2:3099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3099) · [easy.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-86) · [LMX adapter: net.lm2:3099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3099)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_reset](https://curl.se/libcurl/c/curl_easy_reset.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_b9ff88788ecc8aaf"></a>
@@ -1111,7 +1111,7 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 
 Source: [easy.c:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1367) · [easy.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-99) · [LMX adapter: net.lm2:2615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2615) · [easy.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-107) · [LMX adapter: net.lm2:2615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2615)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_send](https://curl.se/libcurl/c/curl_easy_send.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_0aa67a0801ca23dc"></a>
@@ -1161,7 +1161,7 @@ Replace `postit.example.com` with the address of your POST handler. Example lice
 
 Source: [easy.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-42) · [LMX description: base_curl.lmx:206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-206) · [http-post.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-47)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_setopt](https://curl.se/libcurl/c/curl_easy_setopt.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_2586e6260bf390c4"></a>
@@ -1202,7 +1202,7 @@ The callback can return `CURL_CHUNK_BGN_FUNC_SKIP` for an oversized file. The tr
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_62f13ac2eff6708f"></a>
@@ -1243,7 +1243,7 @@ Return `CURL_CHUNK_END_FUNC_OK` after handling the file successfully.
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_e42afc6b152f409e"></a>
@@ -1284,7 +1284,7 @@ The callback closes the socket and removes its entry. It returns 0 on success.
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_92b588d04ba30ab4"></a>
@@ -1325,7 +1325,7 @@ This library returns `CURLE_UNKNOWN_OPTION`. The application must convert the re
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_1faa1ea1b41eda07"></a>
@@ -1366,7 +1366,7 @@ Libcurl will use that URL for the next request. Keep the handle alive until the 
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_dddcfdf81bdd6edd"></a>
@@ -1407,7 +1407,7 @@ Filter by the `CURLINFO_HEADER_IN` message type. A separate argument supplies th
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_2c770dc064774799"></a>
@@ -1449,7 +1449,7 @@ When `attached = 1`, keep the buffer alive until detached or until the handle is
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_d1a8d3c433beab28"></a>
@@ -1490,7 +1490,7 @@ For `table.CSV` this callback returns `CURL_FNMATCHFUNC_MATCH`.
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_e183e38a563c16a1"></a>
@@ -1531,7 +1531,7 @@ The callback supplies one entry per call and returns `CURLSTS_DONE` when it reac
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_42f6fb76f9a66ed1"></a>
@@ -1572,7 +1572,7 @@ The library supplies one entry at a time. Copy the fields that must survive the 
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_cd8c5be376c57fe5"></a>
@@ -1613,7 +1613,7 @@ A zero status means the list was attached. Keep it alive while libcurl uses thes
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_ad73eb4bd142e7b3"></a>
@@ -1654,7 +1654,7 @@ Keep the list alive through the transfer. New forms can use `curl_easy_setopt_mi
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_cb22c5eb1211a1a3"></a>
@@ -1696,7 +1696,7 @@ One mebibyte is 1,048,576 bytes. The option supplies the length of 8,388,608 byt
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_b62388d25c4691ec"></a>
@@ -1737,7 +1737,7 @@ The callback receives the block with its channel header and returns the number o
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_eb3aaa15c7b77d2b"></a>
@@ -1778,7 +1778,7 @@ The `CURLIOCMD_RESTARTREAD` command requests a restart. A new client can use `cu
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_7c8e58db67765ab8"></a>
@@ -1819,7 +1819,7 @@ Status 0 confirms that the form is attached. Starting the transfer sends both pa
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_b9f3ab5aa48bb728"></a>
@@ -1860,7 +1860,7 @@ Return the new socket descriptor, or `CURL_SOCKET_BAD` if socket creation failed
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_df65aac35b6dd71d"></a>
@@ -1901,7 +1901,7 @@ The library retains the pointer. Keep these bytes unchanged until the transfer e
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_851ec29a8dbf6da2"></a>
@@ -1942,7 +1942,7 @@ The address is available when the callback runs. Returning `CURL_PREREQFUNC_OK` 
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_f8c099c40fe319ba"></a>
@@ -1983,7 +1983,7 @@ When the total size is unknown, display only the bytes received. For integer cou
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_a84a3d416eff9faa"></a>
@@ -2024,7 +2024,7 @@ The callback returns the number of bytes placed in the buffer. Zero signals the 
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_bb21757badaa54e4"></a>
@@ -2065,7 +2065,7 @@ The timestamp is taken when libcurl starts name resolution. A cache hit may avoi
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_f66d72a3126c2e4c"></a>
@@ -2106,7 +2106,7 @@ Return `CURL_SEEKFUNC_OK` after reaching the requested position.
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_02e8c04c6270368e"></a>
@@ -2147,7 +2147,7 @@ Other transfers using that handle can reuse the cached records. Detach every tra
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_fff172a9e68896d7"></a>
@@ -2188,7 +2188,7 @@ Libcurl supplies the socket descriptor. Return `CURL_SOCKOPT_OK` once setup is c
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_1655242d77493420"></a>
@@ -2229,7 +2229,7 @@ The callback compares the key type, length and bytes. It returns `CURLE_OK` to a
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_cba389d5d1d9133d"></a>
@@ -2270,7 +2270,7 @@ If the key differs, the callback can reject the connection with `CURLKHSTAT_REJE
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_20bddeea57719574"></a>
@@ -2311,7 +2311,7 @@ The callback receives the context before the TLS handshake. The TLS backend dete
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_a73dcead24380559"></a>
@@ -2352,7 +2352,7 @@ With verbose output enabled, the stream receives the messages. Keep it open unti
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_4abbf7a853f41760"></a>
@@ -2393,7 +2393,7 @@ The library accepts this option for compatibility. Even with `accepted = 1` eith
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_4917216838ac4ff3"></a>
@@ -2435,7 +2435,7 @@ The limit is expressed in milliseconds. A zero status means libcurl accepted the
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_fc270ae18b6eaf82"></a>
@@ -2476,7 +2476,7 @@ For a chunked HTTP upload, the callback builds the list of headers following the
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_979a7bf098201461"></a>
@@ -2518,7 +2518,7 @@ A setup failure skips the request. Otherwise `status` holds the transfer result.
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_39d6a2a49c67622e"></a>
@@ -2559,7 +2559,7 @@ Two 512-byte blocks bring the count to 1024. Keep the counter alive throughout t
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_f3bffa7b9a42dd97"></a>
@@ -2600,7 +2600,7 @@ Block sizes vary. After storing a 512-byte block successfully, the callback retu
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_7dc95a54224e822a"></a>
@@ -2641,7 +2641,7 @@ Receiving 512 of 2048 bytes gives 25% progress. Skip the division when the total
 
 **C implementation** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=en#line-2932)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_fbe67489847645ac"></a>
@@ -2686,7 +2686,7 @@ callback.
 
 Source: [curl.h:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3322) · [LMX adapter: net.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2703) · [curl.h:3332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3332) · [LMX adapter: net.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2703)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_ssls_export](https://curl.se/libcurl/c/curl_easy_ssls_export.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_b214fdcd95bfb5d9"></a>
@@ -2733,7 +2733,7 @@ to the SSL session cache of the easy handle (or the underlying share).
 
 Source: [curl.h:3293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3293) · [LMX adapter: net.lm2:2539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2539) · [curl.h:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3301) · [LMX adapter: net.lm2:2539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2539)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_ssls_import](https://curl.se/libcurl/c/curl_easy_ssls_import.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_2f7fae68b63fb233"></a>
@@ -2808,7 +2808,7 @@ for printing meaningful error messages.
 
 Source: [curl.h:3251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3251) · [LMX adapter: net.lm2:2088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2088) · [curl.h:3260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3260) · [LMX adapter: net.lm2:2088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2088) · [http-post.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-56)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_strerror](https://curl.se/libcurl/c/curl_easy_strerror.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_31b6df92ceabde26"></a>
@@ -2864,7 +2864,7 @@ If olen == NULL, no output length is stored.
 
 Source: [escape.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-305) · [curl.h:2736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2736) · [LMX adapter: net.lm2:2575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2575) · [curl.h:2747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2747) · [LMX adapter: net.lm2:2575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2575)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_unescape](https://curl.se/libcurl/c/curl_easy_unescape.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_e4c4e2223f807aab"></a>
@@ -2907,7 +2907,7 @@ Performs connection upkeep for the given session handle.
 
 Source: [easy.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1393) · [easy.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-110) · [LMX adapter: net.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3073) · [easy.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=en#line-117) · [LMX adapter: net.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3073)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_easy_upkeep](https://curl.se/libcurl/c/curl_easy_upkeep.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_da64c0f3926c796e"></a>
@@ -2947,7 +2947,7 @@ for ABI-compatibility with previous versions
 
 Source: [escape.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-35) · [curl.h:2732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2732) · [LMX adapter: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2208) · [curl.h:2733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2733) · [LMX adapter: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2208)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_escape](https://curl.se/libcurl/c/curl_escape.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_d7429ac70a754f82"></a>
@@ -2975,7 +2975,7 @@ CURL_EXTERN CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" ) c
 
 Source: [curl.h:2662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2662) · [LMX description: base_curl.lmx:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-216)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_formadd](https://curl.se/libcurl/c/curl_formadd.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_ca5c02049f0b8508"></a>
@@ -3001,7 +3001,7 @@ CURL_EXTERN void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" ) curl_form
 
 Source: [formdata.c:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fformdata.c&lang=en#line-667) · [curl.h:2698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2698) · [LMX description: base_curl.lmx:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-217)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_formfree](https://curl.se/libcurl/c/curl_formfree.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_5d96da4dee86cf7b"></a>
@@ -3029,7 +3029,7 @@ CURL_EXTERN int CURL_DEPRECATED ( 7.56 . 0 , "" ) curl_formget ( struct curl_htt
 
 Source: [formdata.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fformdata.c&lang=en#line-626) · [curl.h:2688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2688) · [LMX description: base_curl.lmx:218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-218)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_formget](https://curl.se/libcurl/c/curl_formget.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_570104005b07b024"></a>
@@ -3086,7 +3086,7 @@ the library's memory system
 
 Source: [escape.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-336) · [curl.h:2756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2756) · [LMX adapter: net.lm2:3053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3053) · [curl.h:2764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2764) · [LMX adapter: net.lm2:3053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3053)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_free](https://curl.se/libcurl/c/curl_free.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_025e62202beef778"></a>
@@ -3130,7 +3130,7 @@ and should be set to NULL.
 
 Source: [curl.h:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2890) · [LMX adapter: net.lm2:2228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2228) · [curl.h:2899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2899) · [LMX adapter: net.lm2:2228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2228)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_getdate](https://curl.se/libcurl/c/curl_getdate.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_c02ce1a818ab347d"></a>
@@ -3172,7 +3172,7 @@ complete. DEPRECATED - see lib/README.curlx
 
 Source: [curl.h:2700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2700) · [LMX adapter: net.lm2:2160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2160) · [curl.h:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2708) · [LMX adapter: net.lm2:2160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2160)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_getenv](https://curl.se/libcurl/c/curl_getenv.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_393d7668044fb391"></a>
@@ -3227,7 +3227,7 @@ curl_global_cleanup() globally cleanups curl.
 
 Source: [easy.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-286) · [curl.h:2799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2799) · [LMX adapter: net.lm2:3043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3043) · [curl.h:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2807) · [LMX adapter: net.lm2:3043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3043) · [http-post.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-61)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_global_cleanup](https://curl.se/libcurl/c/curl_global_cleanup.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_0f3b55fc07f96b64"></a>
@@ -3295,7 +3295,7 @@ different features of what to initialize.
 
 Source: [easy.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-229) · [curl.h:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2766) · [LMX adapter: net.lm2:2171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2171) · [curl.h:2777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2777) · [LMX adapter: net.lm2:2171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2171) · [http-post.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=en#line-38)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_global_init](https://curl.se/libcurl/c/curl_global_init.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_963668ef3b257294"></a>
@@ -3350,7 +3350,7 @@ user provided callback routines.
 
 Source: [easy.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-245) · [curl.h:2779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2779) · [LMX adapter: net.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2295) · [curl.h:2792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2792) · [LMX adapter: net.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2295)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_global_init_mem](https://curl.se/libcurl/c/curl_global_init_mem.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_a4f0df4269109bcd"></a>
@@ -3384,7 +3384,7 @@ net\curl\curl_global_sslset(input_id input_name input_avail)
 
 Source: [easy.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-347) · [curl.h:2867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2867) · [LMX adapter: net.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2280)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_global_sslset](https://curl.se/libcurl/c/curl_global_sslset.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How secure connections authenticate peers and carry data](../../../../html/read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
 
 <a id="method-capi_9b1e58ae188d4e29"></a>
@@ -3431,7 +3431,7 @@ curl_global_trace() globally initializes curl logging.
 
 Source: [easy.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-327) · [curl.h:2809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2809) · [LMX adapter: net.lm2:2130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2130) · [curl.h:2820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2820) · [LMX adapter: net.lm2:2130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2130)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_global_trace](https://curl.se/libcurl/c/curl_global_trace.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_c617cd188add3188"></a>
@@ -3460,7 +3460,7 @@ CURL_EXTERN char * curl_maprintf ( const char * format , ... ) CURL_TEMP_PRINTF 
 
 Source: [mprintf.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-74) · [LMX description: base_curl.lmx:234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-234)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_maprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_edabcf503cdc9b8e"></a>
@@ -3490,7 +3490,7 @@ CURL_EXTERN int curl_mfprintf ( FILE * fd , const char * format , ... ) CURL_TEM
 
 Source: [mprintf.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-58) · [LMX description: base_curl.lmx:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-235)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mfprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_9b1e48e1140819a7"></a>
@@ -3534,7 +3534,7 @@ Create a mime part and append it to a mime handle's part list.
 
 Source: [mime.c:1277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1277) · [curl.h:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2482) · [LMX adapter: net.lm2:3201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3201) · [curl.h:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2490) · [LMX adapter: net.lm2:3201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3201)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_addpart](https://curl.se/libcurl/c/curl_mime_addpart.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_6cc3058b3d13ee35"></a>
@@ -3579,7 +3579,7 @@ Set mime part content from memory data.
 
 Source: [mime.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1336) · [curl.h:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2530) · [LMX adapter: net.lm2:2891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2891) · [curl.h:2537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2537) · [LMX adapter: net.lm2:2891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2891)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_data](https://curl.se/libcurl/c/curl_mime_data.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_91ae41d0baab0760"></a>
@@ -3627,7 +3627,7 @@ Set mime part content from callback.
 
 Source: [mime.c:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1478) · [curl.h:2550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2550) · [LMX adapter: net.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2907) · [curl.h:2557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2557) · [LMX adapter: net.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2907)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_data_cb](https://curl.se/libcurl/c/curl_mime_data_cb.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_930fa55d6f440a7f"></a>
@@ -3671,7 +3671,7 @@ Set mime data transfer encoder.
 
 Source: [mime.c:1437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1437) · [curl.h:2520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2520) · [LMX adapter: net.lm2:2830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2830) · [curl.h:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2527) · [LMX adapter: net.lm2:2830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2830)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_encoder](https://curl.se/libcurl/c/curl_mime_encoder.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_09ee675dbb504652"></a>
@@ -3715,7 +3715,7 @@ Set mime part content from named local file.
 
 Source: [mime.c:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1363) · [curl.h:2540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2540) · [LMX adapter: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2843) · [curl.h:2547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2547) · [LMX adapter: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2843)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_filedata](https://curl.se/libcurl/c/curl_mime_filedata.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_702a710aae35a2f4"></a>
@@ -3775,7 +3775,7 @@ Set mime part remote filename.
 
 Source: [mime.c:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1319) · [curl.h:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2501) · [LMX adapter: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2843) · [curl.h:2508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2508) · [LMX adapter: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2843)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_filename](https://curl.se/libcurl/c/curl_mime_filename.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_b481787d032f339a"></a>
@@ -3816,7 +3816,7 @@ Non-recursively delete a mime handle and its parts.
 
 Source: [mime.c:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1093) · [curl.h:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2473) · [LMX adapter: net.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3211) · [curl.h:2480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2480) · [LMX adapter: net.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3211)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_free](https://curl.se/libcurl/c/curl_mime_free.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_830f31febd312f8f"></a>
@@ -3861,7 +3861,7 @@ Set mime part headers.
 
 Source: [mime.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1460) · [curl.h:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2573) · [LMX adapter: net.lm2:2944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2944) · [curl.h:2580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2580) · [LMX adapter: net.lm2:2944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2944)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_headers](https://curl.se/libcurl/c/curl_mime_headers.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_3632f1ce8af6a479"></a>
@@ -3905,7 +3905,7 @@ Mime not compiled in: define stubs for externally-referenced functions.
 
 Source: [mime.c:2233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2233) · [curl.h:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2463) · [LMX adapter: net.lm2:3114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3114) · [curl.h:2471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2471) · [LMX adapter: net.lm2:3114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3114)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_init](https://curl.se/libcurl/c/curl_mime_init.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_e64a5792f2125256"></a>
@@ -3949,7 +3949,7 @@ Set mime part name.
 
 Source: [mime.c:1302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1302) · [curl.h:2492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2492) · [LMX adapter: net.lm2:2877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2877) · [curl.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2499) · [LMX adapter: net.lm2:2877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2877)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_name](https://curl.se/libcurl/c/curl_mime_name.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_af47510b16345f1c"></a>
@@ -3991,7 +3991,7 @@ Set mime part data source from subparts.
 
 Source: [curl.h:2564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2564) · [LMX adapter: net.lm2:2930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2930) · [curl.h:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2571) · [LMX adapter: net.lm2:2930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2930)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_subparts](https://curl.se/libcurl/c/curl_mime_subparts.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_09eb18e37e6575a5"></a>
@@ -4035,7 +4035,7 @@ Set mime part type.
 
 Source: [mime.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1411) · [curl.h:2511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2511) · [LMX adapter: net.lm2:2864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2864) · [curl.h:2518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2518) · [LMX adapter: net.lm2:2864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2864)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mime_type](https://curl.se/libcurl/c/curl_mime_type.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_861cfc914dec0395"></a>
@@ -4064,7 +4064,7 @@ CURL_EXTERN int curl_mprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 
 
 Source: [mprintf.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-56) · [LMX description: base_curl.lmx:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-248)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_6e51b34b7b5738b3"></a>
@@ -4095,7 +4095,7 @@ CURL_EXTERN int curl_msnprintf ( char * buffer , size_t maxlength , const char *
 
 Source: [mprintf.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-62) · [LMX description: base_curl.lmx:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-249)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_msnprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_33c81082a283eab3"></a>
@@ -4125,7 +4125,7 @@ CURL_EXTERN int curl_msprintf ( char * buffer , const char * format , ... ) CURL
 
 Source: [mprintf.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-60) · [LMX description: base_curl.lmx:250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-250)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_msprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_6221abd410beecac"></a>
@@ -4185,7 +4185,7 @@ Desc:    add a standard curl handle to the multi stack
 
 Source: [multi.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-128) · [LMX adapter: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2364) · [multi.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-135) · [LMX adapter: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2364) · [multi-single.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-59)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_add_handle](https://curl.se/libcurl/c/curl_multi_add_handle.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_cb05bf14aa944f2f"></a>
@@ -4228,7 +4228,7 @@ given socket and a private pointer of the application. This is
 
 Source: [multi.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-441) · [LMX adapter: net.lm2:2348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2348) · [multi.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-450) · [LMX adapter: net.lm2:2348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2348)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_assign](https://curl.se/libcurl/c/curl_multi_assign.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_2b628589caaae459"></a>
@@ -4290,7 +4290,7 @@ called in the middle of a transfer.
 
 Source: [multi.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-219) · [LMX adapter: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3125) · [multi.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-229) · [LMX adapter: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3125) · [multi-single.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-78)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_cleanup](https://curl.se/libcurl/c/curl_multi_cleanup.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_6894d80b99b9bf51"></a>
@@ -4335,7 +4335,7 @@ them are ready.
 
 Source: [multi.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-148) · [LMX adapter: net.lm2:2386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2386) · [multi.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-157) · [LMX adapter: net.lm2:2386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2386)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_fdset](https://curl.se/libcurl/c/curl_multi_fdset.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_8a04cab82b5f6cf5"></a>
@@ -4389,7 +4389,7 @@ returns an array with the first entry as a NULL pointer.
 
 Source: [multi.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-453) · [LMX adapter: net.lm2:3143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3143) · [multi.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-463) · [LMX adapter: net.lm2:3143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3143)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_get_handles](https://curl.se/libcurl/c/curl_multi_get_handles.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_76cacf19caab702f"></a>
@@ -4430,7 +4430,7 @@ Desc:    Retrieves a numeric value for the `CURLMINFO_*` enums.
 
 Source: [multi.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-485) · [LMX adapter: net.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2316) · [multi.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-492) · [LMX adapter: net.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2316)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_get_offt](https://curl.se/libcurl/c/curl_multi_get_offt.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_4f4cb555673f7a53"></a>
@@ -4496,7 +4496,7 @@ figure out if a transfer has ended.
 
 Source: [multi.c:3087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3087) · [multi.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-231) · [LMX adapter: net.lm2:2407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2407) · [multi.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-259) · [LMX adapter: net.lm2:2407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2407)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_info_read](https://curl.se/libcurl/c/curl_multi_info_read.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_75f95689eb694736"></a>
@@ -4553,7 +4553,7 @@ Desc:    initialize multi-style curl usage
 
 Source: [multi.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-119) · [LMX adapter: net.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3007) · [multi.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-126) · [LMX adapter: net.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3007) · [multi-single.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-55)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_init](https://curl.se/libcurl/c/curl_multi_init.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_cbe9e8522921dcf7"></a>
@@ -4584,7 +4584,7 @@ net\curl\curl_multi_notify_disable(input_m input_notification)
 
 Source: [multi.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-551) · [LMX adapter: net.lm2:2503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2503)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_notify_disable](https://curl.se/libcurl/c/curl_multi_notify_disable.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_c0f53e28574d6bb9"></a>
@@ -4615,7 +4615,7 @@ net\curl\curl_multi_notify_enable(input_m input_notification)
 
 Source: [multi.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-554) · [LMX adapter: net.lm2:2503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2503)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_notify_enable](https://curl.se/libcurl/c/curl_multi_notify_enable.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_eaefb387b512de84"></a>
@@ -4684,7 +4684,7 @@ integer-pointer.
 
 Source: [multi.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-200) · [LMX adapter: net.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2421) · [multi.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-216) · [LMX adapter: net.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2421) · [multi-single.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-62)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_perform](https://curl.se/libcurl/c/curl_multi_perform.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_d0627e579b718477"></a>
@@ -4748,7 +4748,7 @@ additional fds passed to the function.
 
 Source: [multi.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-177) · [LMX adapter: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2470) · [multi.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-185) · [LMX adapter: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2470) · [multi-single.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-66)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_poll](https://curl.se/libcurl/c/curl_multi_poll.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_834406933edd29b2"></a>
@@ -4808,7 +4808,7 @@ Desc:    removes a curl handle from the multi stack again
 
 Source: [multi.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-138) · [LMX adapter: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2364) · [multi.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-145) · [LMX adapter: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2364) · [multi-single.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=en#line-76)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_remove_handle](https://curl.se/libcurl/c/curl_multi_remove_handle.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_e68ae901e3f85f95"></a>
@@ -4847,7 +4847,7 @@ Desc:    Sets options for the multi handle.
 
 Source: [multi.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-431) · [LMX description: base_curl.lmx:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-264) · [multi.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-438) · [LMX description: base_curl.lmx:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-264)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_setopt](https://curl.se/libcurl/c/curl_multi_setopt.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_190857a67dbf4492"></a>
@@ -4888,7 +4888,7 @@ The status is 0. The option remains for compatibility and no longer changes the 
 
 **C implementation** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_0df37b342782d84a"></a>
@@ -4930,7 +4930,7 @@ Once configured, new connections beyond the limit wait for capacity. Several req
 
 **C implementation** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_ff9b392e35f0d885"></a>
@@ -4971,7 +4971,7 @@ After registering the callback, enable `CURLMNOTIFY_INFO_READ` with `curl_multi_
 
 **C implementation** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_64fb6b4273df88e3"></a>
@@ -5012,7 +5012,7 @@ Libcurl accepts the list for compatibility and leaves request scheduling unchang
 
 **C implementation** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_c0d61211967ca896"></a>
@@ -5053,7 +5053,7 @@ For a file that is already cached, the callback can decline the offer with `CURL
 
 **C implementation** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_6d10a95f27f1aaf7"></a>
@@ -5094,7 +5094,7 @@ Each event delivers that same pointer to the callback. Keep the data available f
 
 **C implementation** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_ee648cfb5e74f23a"></a>
@@ -5135,7 +5135,7 @@ On `CURL_POLL_REMOVE` the callback stops watching that socket. Libcurl manages i
 
 **C implementation** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_43d9c9c1dd3b5942"></a>
@@ -5176,7 +5176,7 @@ A zero result confirms registration. When libcurl supplies an interval of −1, 
 
 **C implementation** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_dcd9e803d8780000"></a>
@@ -5204,7 +5204,7 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 
 Source: [multi.c:3461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3461) · [multi.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-317) · [LMX description: base_curl.lmx:266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-266)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_socket](https://curl.se/libcurl/c/curl_multi_socket.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_522636ed3c383508"></a>
@@ -5237,7 +5237,7 @@ net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running
 
 Source: [multi.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-319) · [LMX adapter: net.lm2:2332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2332)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_socket_action](https://curl.se/libcurl/c/curl_multi_socket_action.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_2f751f4889c267db"></a>
@@ -5262,7 +5262,7 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 
 Source: [multi.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-325) · [LMX description: base_curl.lmx:269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-269)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_socket_all](https://curl.se/libcurl/c/curl_multi_socket_all.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_27f1032fcae3c447"></a>
@@ -5303,7 +5303,7 @@ useful for printing meaningful error messages.
 
 Source: [multi.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-262) · [LMX adapter: net.lm2:2053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2053) · [multi.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-271) · [LMX adapter: net.lm2:2053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2053)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_strerror](https://curl.se/libcurl/c/curl_multi_strerror.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_5ce1f93c1fee37d8"></a>
@@ -5345,7 +5345,7 @@ called (to allow libcurl's timed events to take place).
 
 Source: [multi.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-334) · [LMX adapter: net.lm2:2436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2436) · [multi.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-343) · [LMX adapter: net.lm2:2436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2436)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_timeout](https://curl.se/libcurl/c/curl_multi_timeout.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_ba9e42482d3e61cd"></a>
@@ -5389,7 +5389,7 @@ additional fds passed to the function.
 
 Source: [multi.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-163) · [LMX adapter: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2470) · [multi.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-171) · [LMX adapter: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2470)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_wait](https://curl.se/libcurl/c/curl_multi_wait.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_b5834e5ab3ef66e6"></a>
@@ -5433,7 +5433,7 @@ ready. Passing zero size allows to get a number of fds.
 
 Source: [multi.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-522) · [LMX adapter: net.lm2:2451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2451) · [multi.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-531) · [LMX adapter: net.lm2:2451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2451)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_waitfds](https://curl.se/libcurl/c/curl_multi_waitfds.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_469c91b150b07d33"></a>
@@ -5472,7 +5472,7 @@ Desc:     wakes up a sleeping curl_multi_poll call.
 
 Source: [multi.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-191) · [LMX adapter: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3125) · [multi.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-198) · [LMX adapter: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3125)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_multi_wakeup](https://curl.se/libcurl/c/curl_multi_wakeup.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_b6cb9c4558a62f17"></a>
@@ -5503,7 +5503,7 @@ net\curl\curl_mvaprintf(input_format input_args)
 
 Source: [mprintf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-76) · [LMX adapter: net.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2253)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mvaprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_2c55277186ea4d38"></a>
@@ -5535,7 +5535,7 @@ net\curl\curl_mvfprintf(input_fd input_format input_args)
 
 Source: [mprintf.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-67) · [LMX adapter: net.lm2:2752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2752)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mvfprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_b47b652328fdee2b"></a>
@@ -5566,7 +5566,7 @@ net\curl\curl_mvprintf(input_format input_args)
 
 Source: [mprintf.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-65) · [LMX adapter: net.lm2:2242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2242)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mvprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_d2cc9e88a0d69e8e"></a>
@@ -5599,7 +5599,7 @@ net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
 
 Source: [mprintf.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-71) · [LMX adapter: net.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2795)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mvsnprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_57feed99c313c3b5"></a>
@@ -5631,7 +5631,7 @@ net\curl\curl_mvsprintf(input_buffer input_format input_args)
 
 Source: [mprintf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=en#line-69) · [LMX adapter: net.lm2:2781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2781)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_mvsprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_3f88402d7ade763e"></a>
@@ -5664,7 +5664,7 @@ net\curl\curl_pushheader_byname(input_h input_name)
 
 Source: [http2.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-693) · [multi.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-513) · [LMX adapter: net.lm2:2960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2960)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_pushheader_byname](https://curl.se/libcurl/c/curl_pushheader_byname.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_51bbd504ea7aa380"></a>
@@ -5707,7 +5707,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [multi.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=en#line-511) · [LMX adapter: net.lm2:2973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2973)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_pushheader_bynum](https://curl.se/libcurl/c/curl_pushheader_bynum.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_688125b227f6fc79"></a>
@@ -5737,7 +5737,7 @@ net\curl\curl_share_cleanup(input_sh)
 
 Source: [curl.h:3111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3111) · [LMX adapter: net.lm2:3155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3155)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_share_cleanup](https://curl.se/libcurl/c/curl_share_cleanup.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_d160282d49209f43"></a>
@@ -5765,7 +5765,7 @@ net\curl\curl_share_init()
 
 Source: [curl.h:3109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3109) · [LMX adapter: net.lm2:3017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3017)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_share_init](https://curl.se/libcurl/c/curl_share_init.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_81698f100422a8a8"></a>
@@ -5795,7 +5795,7 @@ CURL_EXTERN CURLSHcode curl_share_setopt ( CURLSH * sh , CURLSHoption option , .
 
 Source: [curl.h:3110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3110) · [LMX description: base_curl.lmx:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=en#line-294)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_share_setopt](https://curl.se/libcurl/c/curl_share_setopt.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_1696662a194137b0"></a>
@@ -5850,7 +5850,7 @@ for printing meaningful error messages.
 
 Source: [curl.h:3262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3262) · [LMX adapter: net.lm2:2065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2065) · [curl.h:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3271) · [LMX adapter: net.lm2:2065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2065)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_share_strerror](https://curl.se/libcurl/c/curl_share_strerror.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_77ed6ee7f7815598"></a>
@@ -5919,7 +5919,7 @@ appropriately from within the program.
 
 Source: [slist.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-78) · [curl.h:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2870) · [LMX adapter: net.lm2:2985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2985) · [curl.h:2878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2878) · [LMX adapter: net.lm2:2985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2985) · [httpcustomheader.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttpcustomheader.c&lang=en#line-45)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_slist_append](https://curl.se/libcurl/c/curl_slist_append.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_92dbb5fb8e17cde2"></a>
@@ -5977,7 +5977,7 @@ be nice and clean up resources
 
 Source: [slist.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-123) · [curl.h:2881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2881) · [LMX adapter: net.lm2:3221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3221) · [curl.h:2888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2888) · [LMX adapter: net.lm2:3221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3221) · [httpcustomheader.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttpcustomheader.c&lang=en#line-73)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_slist_free_all](https://curl.se/libcurl/c/curl_slist_free_all.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_24a6fc47304e058f"></a>
@@ -6017,7 +6017,7 @@ net\curl\curl_strequal(input_s1 input_s2)
 
 Source: [strequal.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-75) · [curl.h:2451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2451) · [LMX adapter: net.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2149) · [curl.h:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2453) · [LMX adapter: net.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2149)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_strequal](https://curl.se/libcurl/c/curl_strequal.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_fbbdc53a0aa06eeb"></a>
@@ -6051,7 +6051,7 @@ net\curl\curl_strnequal(input_s1 input_s2 input_n)
 
 Source: [strequal.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-86) · [curl.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2454) · [LMX adapter: net.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2194)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_strnequal](https://curl.se/libcurl/c/curl_strnequal.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_9c8f34182d0750e1"></a>
@@ -6091,7 +6091,7 @@ for ABI-compatibility with previous versions
 
 Source: [escape.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-41) · [curl.h:2752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2752) · [LMX adapter: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2208) · [curl.h:2753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2753) · [LMX adapter: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2208)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_unescape](https://curl.se/libcurl/c/curl_unescape.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_c6d8a63c6aafabe5"></a>
@@ -6141,7 +6141,7 @@ net\curl\curl_url()
 
 Source: [urlapi.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-110) · [LMX adapter: net.lm2:3025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3025) · [urlapi.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-114) · [LMX adapter: net.lm2:3025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3025) · [urlapi.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=en#line-46)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_url](https://curl.se/libcurl/c/curl_url.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 <a id="scenario-more_systems_curl_url_parts"></a>
 **Change a URL path with correct escaping**
@@ -6223,7 +6223,7 @@ net\curl\curl_url_cleanup(input_u)
 
 Source: [urlapi.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-116) · [LMX adapter: net.lm2:3166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3166) · [urlapi.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-121) · [LMX adapter: net.lm2:3166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3166) · [urlapi.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=en#line-73)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_url_cleanup](https://curl.se/libcurl/c/curl_url_cleanup.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_d77164632747734a"></a>
@@ -6255,7 +6255,7 @@ net\curl\curl_url_dup(input_in)
 
 Source: [urlapi.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-123) · [LMX adapter: net.lm2:3177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3177) · [urlapi.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-127) · [LMX adapter: net.lm2:3177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3177)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_url_dup](https://curl.se/libcurl/c/curl_url_dup.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_9361f87c1683fde4"></a>
@@ -6290,7 +6290,7 @@ net\curl\curl_url_get(input_u input_what input_part input_flags)
 
 Source: [urlapi.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-129) · [LMX adapter: net.lm2:2811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2811) · [urlapi.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-134) · [LMX adapter: net.lm2:2811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2811)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_url_get](https://curl.se/libcurl/c/curl_url_get.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_f5e5d0ca05df4fe6"></a>
@@ -6345,7 +6345,7 @@ net\curl\curl_url_set(input_u input_what input_part input_flags)
 
 Source: [urlapi.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-137) · [LMX adapter: net.lm2:2521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2521) · [urlapi.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-142) · [LMX adapter: net.lm2:2521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2521) · [urlapi.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=en#line-47)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_url_set](https://curl.se/libcurl/c/curl_url_set.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_f8fddac1b197a527"></a>
@@ -6397,7 +6397,7 @@ net\curl\curl_url_strerror(input_error)
 
 Source: [urlapi.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-145) · [LMX adapter: net.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2076) · [urlapi.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=en#line-150) · [LMX adapter: net.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2076) · [urlapi.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=en#line-51)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_url_strerror](https://curl.se/libcurl/c/curl_url_strerror.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_73b66e32017748d9"></a>
@@ -6442,7 +6442,7 @@ zeros in the data.
 
 Source: [version.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=en#line-130) · [curl.h:2710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2710) · [LMX adapter: net.lm2:3034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3034) · [curl.h:2717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-2717) · [LMX adapter: net.lm2:3034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3034)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_version](https://curl.se/libcurl/c/curl_version.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_8de366afb6fc7876"></a>
@@ -6496,7 +6496,7 @@ struct. See above.
 
 Source: [curl.h:3241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3241) · [LMX adapter: net.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2109) · [curl.h:3249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=en#line-3249) · [LMX adapter: net.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2109)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_version_info](https://curl.se/libcurl/c/curl_version_info.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_c968663621a573d8"></a>
@@ -6540,7 +6540,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [websockets.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-88) · [LMX adapter: net.lm2:3089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3089) · [websockets.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-92) · [LMX adapter: net.lm2:3089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3089)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_ws_meta](https://curl.se/libcurl/c/curl_ws_meta.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_7269e28ba48a2bf5"></a>
@@ -6586,7 +6586,7 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 
 Source: [websockets.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-47) · [LMX adapter: net.lm2:2683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2683) · [websockets.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-55) · [LMX adapter: net.lm2:2683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2683)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_ws_recv](https://curl.se/libcurl/c/curl_ws_recv.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_bf206ba5de51853b"></a>
@@ -6633,7 +6633,7 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 
 Source: [websockets.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-62) · [LMX adapter: net.lm2:2632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2632) · [websockets.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-70) · [LMX adapter: net.lm2:2632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2632)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_ws_send](https://curl.se/libcurl/c/curl_ws_send.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_9583a41df0c18242"></a>
@@ -6678,7 +6678,7 @@ payload has been added.
 
 Source: [websockets.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-75) · [LMX adapter: net.lm2:2719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2719) · [websockets.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=en#line-84) · [LMX adapter: net.lm2:2719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2719)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Documentation: curl_ws_start_frame](https://curl.se/libcurl/c/curl_ws_start_frame.html) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_0163eb10f6af60f4"></a>
@@ -6709,7 +6709,7 @@ net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
 
 Source: [stdcheaders.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-29) · [LMX adapter: net.lm2:2766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2766)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_91398fd9669fc0ef"></a>
@@ -6760,7 +6760,7 @@ net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
 
 Source: [stdcheaders.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-30) · [LMX adapter: net.lm2:2265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2265) · [sftpget.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fsftpget.c&lang=en#line-62)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_1899621977d001ce"></a>
@@ -6789,7 +6789,7 @@ net\curl\strcasecmp(input_arg1 input_arg2)
 
 Source: [stdcheaders.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-32) · [LMX adapter: net.lm2:2120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2120)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)
 
 
 <a id="method-capi_b62ca0d2b02e9f8c"></a>
@@ -6819,4 +6819,4 @@ net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)
 
 Source: [stdcheaders.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-33) · [LMX adapter: net.lm2:2182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2182)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: CURL](https://en.wikipedia.org/wiki/CURL) · [Repository: curl](https://github.com/curl/curl)
+[Explore: How clients and servers exchange HTTP requests and responses](../../../../html/read.html?doc=html/reading/http.en.md&lang=en)

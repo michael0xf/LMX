@@ -62,7 +62,7 @@ image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
 
 Source: [cute_spritebatch.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-266) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621) · [cute_spritebatch.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-268) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 
 <a id="method-capi_fecf3aa8bb805184"></a>
@@ -101,7 +101,7 @@ All textures created so far by `spritebatch_flush` will be considered as candida
 
 Source: [cute_spritebatch.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-270) · [LMX adapter: image.lm2:73598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73598) · [cute_spritebatch.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-277) · [LMX adapter: image.lm2:73598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73598)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 
 <a id="method-capi_2192b2a42c554c8c"></a>
@@ -136,7 +136,7 @@ image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w 
 
 Source: [cute_spritebatch.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-251) · [LMX adapter: image.lm2:73473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73473) · [cute_spritebatch.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-254) · [LMX adapter: image.lm2:73473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73473)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 
 <a id="method-capi_edf027e54d5ea7ce"></a>
@@ -168,7 +168,7 @@ image\sprite\cute_spritebatch\spritebatch_flush(input_sb)
 
 Source: [cute_spritebatch.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-259) · [LMX adapter: image.lm2:73598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73598) · [cute_spritebatch.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-264) · [LMX adapter: image.lm2:73598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73598)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 
 <a id="method-capi_a71dca423fcf2f97"></a>
@@ -200,7 +200,7 @@ image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata
 
 Source: [cute_spritebatch.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-279) · [LMX adapter: image.lm2:73534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73534)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 
 <a id="method-capi_65f09563ddaca1b9"></a>
@@ -231,7 +231,7 @@ image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
 
 Source: [cute_spritebatch.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-242) · [LMX adapter: image.lm2:73457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73457) · [cute_spritebatch.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-249) · [LMX adapter: image.lm2:73457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73457)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 
 <a id="method-capi_30fa220f414eded9"></a>
@@ -264,7 +264,7 @@ image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input
 
 Source: [cute_spritebatch.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-235) · [LMX adapter: image.lm2:73492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73492) · [cute_spritebatch.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-240) · [LMX adapter: image.lm2:73492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73492)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 
 <a id="method-capi_91dda54fc45d72ef"></a>
@@ -295,7 +295,7 @@ image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
 
 Source: [cute_spritebatch.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-232) · [LMX adapter: image.lm2:73573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73573) · [cute_spritebatch.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-233) · [LMX adapter: image.lm2:73573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73573)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 
 <a id="method-capi_d9a2f8c667816cf8"></a>
@@ -354,7 +354,7 @@ can become a lot simpler than flooding `spritebatch_push` with a lot of unique g
 
 Source: [cute_spritebatch.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-292) · [LMX adapter: image.lm2:73512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73512) · [cute_spritebatch.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-301) · [LMX adapter: image.lm2:73512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73512)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 
 <a id="method-capi_a4cd6d1af5ae1d8f"></a>
@@ -389,7 +389,7 @@ image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_bat
 
 Source: [cute_spritebatch.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-345) · [LMX adapter: image.lm2:73550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73550) · [cute_spritebatch.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-347) · [LMX adapter: image.lm2:73550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73550)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 
 <a id="method-capi_ae053d8d071335f5"></a>
@@ -419,7 +419,7 @@ image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
 
 Source: [cute_spritebatch.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-349) · [LMX adapter: image.lm2:73587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73587) · [cute_spritebatch.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-351) · [LMX adapter: image.lm2:73587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73587)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 <a id="scenario-more_systems_spritebatch_reuse"></a>
 **Batch three sprites sharing one texture**
@@ -488,7 +488,7 @@ image\sprite\cute_spritebatch\spritebatch_term(input_sb)
 
 Source: [cute_spritebatch.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-280) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)
 
 
 <a id="method-capi_14dc1957bc8d46f2"></a>
@@ -531,4 +531,4 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 Source: [cute_spritebatch.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-256) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621) · [cute_spritebatch.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-257) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+[Explore: How sprites form animated scenes and are drawn in batches](../../../../html/read.html?doc=html/reading/sprites.en.md&lang=en)

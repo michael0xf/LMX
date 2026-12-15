@@ -132,7 +132,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_16b5adbc4650f446).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_16b5adbc4650f446"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L26903)
 
@@ -150,7 +152,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a1674b50997c9926).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a1674b50997c9926"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="purpose-utilities"></a>
 ## Numeric conversions and comparisons
@@ -178,7 +182,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4369e74c7573a9c1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4369e74c7573a9c1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L8612)
 
@@ -196,7 +202,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7ea3957ebcddba47).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7ea3957ebcddba47"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L9726)
 
@@ -214,7 +222,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6b9c75118d6b4929).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6b9c75118d6b4929"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L9708)
 
@@ -232,7 +242,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_eb5cb30a5258e6fa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_eb5cb30a5258e6fa"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\deg`](../../docs/core_catalog/bindings/math.lm2#L9284)
 
@@ -250,7 +262,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa2c1a7627ff263c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_aa2c1a7627ff263c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\eq`](../../docs/core_catalog/bindings/math.lm2#L8831)
 
@@ -268,7 +282,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ea397df27d00e438).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ea397df27d00e438"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\imax`](../../docs/core_catalog/bindings/math.lm2#L9826)
 
@@ -288,7 +304,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3041c9f6ae823a45).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3041c9f6ae823a45"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\imin`](../../docs/core_catalog/bindings/math.lm2#L9834)
 
@@ -308,7 +326,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c08bf4a226025e09).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c08bf4a226025e09"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L23999)
 
@@ -326,7 +346,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1e365e07fc78c2c1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1e365e07fc78c2c1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L23990)
 
@@ -344,7 +366,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d35a809b957ef7b7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d35a809b957ef7b7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\max`](../../docs/core_catalog/bindings/math.lm2#L8813)
 
@@ -362,7 +386,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4655a1a723e649f8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4655a1a723e649f8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\min`](../../docs/core_catalog/bindings/math.lm2#L8820)
 
@@ -380,7 +406,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ba1f1e5c7bb04976).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ba1f1e5c7bb04976"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\percent`](../../docs/core_catalog/bindings/math.lm2#L9082)
 
@@ -405,7 +433,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_db998023a8d4af9b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_db998023a8d4af9b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L9090)
 
@@ -423,7 +453,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3c8f7775dde7b04).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b3c8f7775dde7b04"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
   <a id="scenario-cglm-bounded-progress"></a>
   **A progress scale with bounded endpoints**
@@ -471,7 +503,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_79a6696ba8eccf8f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_79a6696ba8eccf8f"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\linear\rad`](../../docs/core_catalog/bindings/math.lm2#L8992)
 
@@ -489,7 +523,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c92b1e964bf1b08f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c92b1e964bf1b08f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\sign`](../../docs/core_catalog/bindings/math.lm2#L9844)
 
@@ -514,7 +550,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e6a42943e1541c55).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e6a42943e1541c55"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\signf`](../../docs/core_catalog/bindings/math.lm2#L9714)
 
@@ -539,7 +577,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f804af333bd69550).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f804af333bd69550"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\step`](../../docs/core_catalog/bindings/math.lm2#L9016)
 
@@ -573,7 +613,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e36f5d7584ee4b2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6e36f5d7584ee4b2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L9800)
 
@@ -591,7 +633,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_271834d97495eeef).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_271834d97495eeef"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L32334)
 
@@ -609,7 +653,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_53fa2f5972d1b2e0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
+  <a id="reading-method-capi_53fa2f5972d1b2e0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L32345)
 
@@ -625,7 +671,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_a489ae06ca7ad3c9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
+  <a id="reading-method-capi_a489ae06ca7ad3c9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L32356)
 
@@ -641,7 +689,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_2025b4c3e6e2cbd4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
+  <a id="reading-method-capi_2025b4c3e6e2cbd4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L32367)
 
@@ -657,7 +707,9 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_c621a06c648f2082).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
+  <a id="reading-method-capi_c621a06c648f2082"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L32378)
 
@@ -673,6 +725,8 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.md#method-capi_e8fd47bd9eae80d1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Repository: libfixmatrix](https://github.com/PetteriAimonen/libfixmatrix)
+  <a id="reading-method-capi_e8fd47bd9eae80d1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

@@ -77,7 +77,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_e5b083b5177ef7f8).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Исходник C: SGP4.h:251 (sgp4: dpper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-251) · [Адаптер LMX: orbit.lm2:52](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-52)
+  <a id="reading-method-capi_e5b083b5177ef7f8"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`orbit\dscom`](../../docs/core_catalog/bindings/orbit.lm2#L115)
 
@@ -163,7 +165,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_9b9904d9db6a9cfc).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Исходник C: SGP4.h:260 (sgp4: dscom)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-260) · [Адаптер LMX: orbit.lm2:100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-100)
+  <a id="reading-method-capi_9b9904d9db6a9cfc"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`orbit\dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L129)
 
@@ -209,7 +213,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_fb4d76cc4ddbd5fc).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Исходник C: SGP4.h:263 (sgp4: dsinit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-263) · [Адаптер LMX: orbit.lm2:120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-120)
+  <a id="reading-method-capi_fb4d76cc4ddbd5fc"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`orbit\dspace`](../../docs/core_catalog/bindings/orbit.lm2#L154)
 
@@ -257,7 +263,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_3ed810363f5a1837).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Исходник C: SGP4.h:265 (sgp4: dspace)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-265) · [Адаптер LMX: orbit.lm2:146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-146)
+  <a id="reading-method-capi_3ed810363f5a1837"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L186)
 
@@ -301,7 +309,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_335838512bf0a658).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Исходник C: SGP4.h:273 (sgp4: getgravconst)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-273) · [Адаптер LMX: orbit.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-178)
+  <a id="reading-method-capi_335838512bf0a658"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`orbit\gstime`](../../docs/core_catalog/bindings/orbit.lm2#L34)
 
@@ -353,7 +363,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_321d925afa0ec545).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Исходник C: SGP4.h:275 (sgp4: gstime)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-275) · [Адаптер LMX: orbit.lm2:28](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-28)
+  <a id="reading-method-capi_321d925afa0ec545"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`orbit\initl`](../../docs/core_catalog/bindings/orbit.lm2#L142)
 
@@ -402,7 +414,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_c8c3fa1d86f6a2b3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Исходник C: SGP4.h:267 (sgp4: initl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-267) · [Адаптер LMX: orbit.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-134)
+  <a id="reading-method-capi_c8c3fa1d86f6a2b3"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`orbit\jday`](../../docs/core_catalog/bindings/orbit.lm2#L173)
 
@@ -454,7 +468,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_66143cc0ee8ca1e7).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Исходник C: SGP4.h:277 (sgp4: jday)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-277) · [Адаптер LMX: orbit.lm2:159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-159)
+  <a id="reading-method-capi_66143cc0ee8ca1e7"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`orbit\sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L202)
 
@@ -507,7 +523,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_8d2e944f9c998fbb).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Исходник C: SGP4.h:271 (sgp4: sgp4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-271) · [Адаптер LMX: orbit.lm2:191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-191)
+  <a id="reading-method-capi_8d2e944f9c998fbb"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L47)
 
@@ -620,7 +638,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_e57a6d2055f8f964).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Исходник C: SGP4.h:269 (sgp4: sgp4init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-269) · [Адаптер LMX: orbit.lm2:39](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-39)
+  <a id="reading-method-capi_e57a6d2055f8f964"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 <a id="example-capi_321d925afa0ec545"></a>
 ### Пример на LMX · `gstime`
@@ -667,7 +687,9 @@ SiderealAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_140d403250088d3c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Исходник C: TLE.h:34 (sgp4: getRV)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-34) · [Адаптер LMX: orbit.lm2:220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-220)
+  <a id="reading-method-capi_140d403250088d3c"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
   <a id="scenario-more_science_satellite_epoch_state"></a>
   **Положение спутника в эпоху TLE**
@@ -722,7 +744,9 @@ SiderealAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_11f80119cd8d76ac).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Исходник C: TLE.h:32 (sgp4: getRVForDate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-32) · [Адаптер LMX: orbit.lm2:234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-234)
+  <a id="reading-method-capi_11f80119cd8d76ac"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L215)
 
@@ -750,7 +774,9 @@ SiderealAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_0a7762e8915ff483).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Исходник C: TLE.h:30 (sgp4: parseEpoch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-30) · [Адаптер LMX: orbit.lm2:207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-207)
+  <a id="reading-method-capi_0a7762e8915ff483"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 - [`orbit\parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L256)
 
@@ -766,6 +792,8 @@ SiderealAngle:
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_d70ec05929b7d3cb).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Simplified perturbations models (англ.)](https://en.wikipedia.org/wiki/Simplified_perturbations_models) · [Википедия: Астродинамика](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%82%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0) · [Исходник C: TLE.h:28 (sgp4: parseLines)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-28) · [Адаптер LMX: orbit.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-248)
+  <a id="reading-method-capi_d70ec05929b7d3cb"></a>
+
+  [По теме: Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md)

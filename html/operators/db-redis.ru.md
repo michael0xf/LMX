@@ -70,7 +70,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0c4e7861afb94ae4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:120 (hiredis: redisAsyncConnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-120) · [Адаптер LMX: db.lm2:17235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17235)
+  <a id="reading-method-capi_0c4e7861afb94ae4"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17275)
 
@@ -86,7 +88,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_83edad76e9bec3a1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:121 (hiredis: redisAsyncConnectBind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-121) · [Адаптер LMX: db.lm2:17266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17266)
+  <a id="reading-method-capi_83edad76e9bec3a1"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17282)
 
@@ -102,7 +106,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_09de4a221fa36d19).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:122 (hiredis: redisAsyncConnectBindWithReuse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-122) · [Адаптер LMX: db.lm2:17266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17266)
+  <a id="reading-method-capi_09de4a221fa36d19"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16849)
 
@@ -118,7 +124,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1ecfffa584a16868).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:124 (hiredis: redisAsyncConnectUnix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-124) · [Адаптер LMX: db.lm2:16844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16844)
+  <a id="reading-method-capi_1ecfffa584a16868"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19255)
 
@@ -148,7 +156,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6ec48896532c5ceb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:119 (hiredis: redisAsyncConnectWithOptions)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-119) · [Адаптер LMX: db.lm2:19248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19248)
+  <a id="reading-method-capi_6ec48896532c5ceb"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L19350)
 
@@ -186,7 +196,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_58e2fd3c29629174).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:131 (hiredis: redisAsyncDisconnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-131) · [Адаптер LMX: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
+  <a id="reading-method-capi_58e2fd3c29629174"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L19369)
 
@@ -202,7 +214,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4c8f658626d0a607).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:137 (hiredis: redisAsyncHandleTimeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-137) · [Адаптер LMX: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
+  <a id="reading-method-capi_4c8f658626d0a607"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17852)
 
@@ -238,7 +252,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ef18b315062a682b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:125 (hiredis: redisAsyncSetConnectCallback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-125) · [Адаптер LMX: db.lm2:17845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17845)
+  <a id="reading-method-capi_ef18b315062a682b"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L17864)
 
@@ -254,7 +270,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_dd0ed4396cfc86f6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:126 (hiredis: redisAsyncSetConnectCallbackNC)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-126) · [Адаптер LMX: db.lm2:17857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17857)
+  <a id="reading-method-capi_dd0ed4396cfc86f6"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17876)
 
@@ -290,7 +308,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_06aaf1ab1be2401e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:127 (hiredis: redisAsyncSetDisconnectCallback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-127) · [Адаптер LMX: db.lm2:17869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17869)
+  <a id="reading-method-capi_06aaf1ab1be2401e"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17925)
 
@@ -306,7 +326,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2e09b5ef036246fd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:130 (hiredis: redisAsyncSetTimeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-130) · [Адаптер LMX: db.lm2:17917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17917)
+  <a id="reading-method-capi_2e09b5ef036246fd"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17230)
 
@@ -342,7 +364,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3b8a2746a2ea4b2f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:308 (hiredis: redisConnectUnixWithTimeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-308) · [Адаптер LMX: db.lm2:17222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17222)
+  <a id="reading-method-capi_3b8a2746a2ea4b2f"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17337)
 
@@ -378,7 +402,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_13bae3d6d987b06a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:301 (hiredis: redisConnectWithTimeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-301) · [Адаптер LMX: db.lm2:17327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17327)
+  <a id="reading-method-capi_13bae3d6d987b06a"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18203)
 
@@ -394,7 +420,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b9af3248c2275f09).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b9af3248c2275f09"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18034)
 
@@ -410,7 +438,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_08d3713f7c867bd6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_08d3713f7c867bd6"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17544)
 
@@ -426,7 +456,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_54cea881b9a358c0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_54cea881b9a358c0"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L17450)
 
@@ -442,7 +474,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b3e309904b2c4613).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b3e309904b2c4613"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17551)
 
@@ -458,7 +492,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_11c24d239d2f500f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_11c24d239d2f500f"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17558)
 
@@ -474,7 +510,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_078c112a5b96652b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_078c112a5b96652b"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19314)
 
@@ -490,7 +528,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_f74289522acbe4c3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_f74289522acbe4c3"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17583)
 
@@ -506,7 +546,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9ed609415ae2b81f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_9ed609415ae2b81f"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18330)
 
@@ -522,7 +564,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_02bca6d5c05d6513).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_02bca6d5c05d6513"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17565)
 
@@ -538,7 +582,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2525806e8b941f68).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_2525806e8b941f68"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L18415)
 
@@ -554,7 +600,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_51f37cf36ff3fa1f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_51f37cf36ff3fa1f"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17572)
 
@@ -570,7 +618,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a9e5f631d07221ae).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_a9e5f631d07221ae"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L17490)
 
@@ -586,7 +636,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5e9bf1dc624607b2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5e9bf1dc624607b2"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18210)
 
@@ -604,7 +656,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fab36c0cf739fdb4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:327 (hiredis: redisSetTcpUserTimeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-327) · [Адаптер LMX: db.lm2:18196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18196)
+  <a id="reading-method-capi_fab36c0cf739fdb4"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18042)
 
@@ -622,7 +676,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_88032263b64c4a77).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:324 (hiredis: redisSetTimeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-324) · [Адаптер LMX: db.lm2:18026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18026)
+  <a id="reading-method-capi_88032263b64c4a77"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 ### Создание и настройка соединения
 
@@ -646,7 +702,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5f8b85a8c33b2c87).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5f8b85a8c33b2c87"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17255)
 
@@ -664,7 +722,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0f369f836396b201).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:300 (hiredis: redisConnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-300) · [Адаптер LMX: db.lm2:17246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17246)
+  <a id="reading-method-capi_0f369f836396b201"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17295)
 
@@ -680,7 +740,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_8056b9b91dddc767).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:303 (hiredis: redisConnectBindNonBlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-303) · [Адаптер LMX: db.lm2:17286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17286)
+  <a id="reading-method-capi_8056b9b91dddc767"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17302)
 
@@ -696,7 +758,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_99d77ffa2485b14b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:305 (hiredis: redisConnectBindNonBlockWithReuse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-305) · [Адаптер LMX: db.lm2:17286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17286)
+  <a id="reading-method-capi_99d77ffa2485b14b"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L18877)
 
@@ -712,7 +776,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_94582831454d18d9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:310 (hiredis: redisConnectFd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-310) · [Адаптер LMX: db.lm2:18872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18872)
+  <a id="reading-method-capi_94582831454d18d9"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17261)
 
@@ -728,7 +794,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2df90ea392573b13).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:302 (hiredis: redisConnectNonBlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-302) · [Адаптер LMX: db.lm2:17246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17246)
+  <a id="reading-method-capi_2df90ea392573b13"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16858)
 
@@ -744,7 +812,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7eb0d7c9a7b51076).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:307 (hiredis: redisConnectUnix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-307) · [Адаптер LMX: db.lm2:16853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16853)
+  <a id="reading-method-capi_7eb0d7c9a7b51076"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L16863)
 
@@ -760,7 +830,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9e08f133778f5b47).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:309 (hiredis: redisConnectUnixNonBlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-309) · [Адаптер LMX: db.lm2:16853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16853)
+  <a id="reading-method-capi_9e08f133778f5b47"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19265)
 
@@ -796,7 +868,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_56cc03626d7bd5c0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:299 (hiredis: redisConnectWithOptions)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-299) · [Адаптер LMX: db.lm2:19259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19259)
+  <a id="reading-method-capi_56cc03626d7bd5c0"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18191)
 
@@ -814,7 +888,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_881242c51dc4465a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_881242c51dc4465a"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18156)
 
@@ -841,7 +917,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bbf6dab8cef20c5c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_bbf6dab8cef20c5c"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L19413)
 
@@ -880,7 +958,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_44152a5735857fa5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:321 (hiredis: redisReconnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-321) · [Адаптер LMX: db.lm2:19389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19389)
+  <a id="reading-method-capi_44152a5735857fa5"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 ### Транспорт и привязка к циклу событий
 
@@ -905,7 +985,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2d3ce92b3f6ff183).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_2d3ce92b3f6ff183"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L17941)
 
@@ -921,7 +1003,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_755dc136337c847d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_755dc136337c847d"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17973)
 
@@ -937,7 +1021,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c80eaa03ef3b2bda).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c80eaa03ef3b2bda"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17129)
 
@@ -972,7 +1058,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_128bca8e69906960).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_128bca8e69906960"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18251)
 
@@ -999,7 +1087,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_45a93c32c3d73347).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_45a93c32c3d73347"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L19500)
 
@@ -1017,7 +1107,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fbc98851836ec6dd).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_fbc98851836ec6dd"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18836)
 
@@ -1042,7 +1134,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5b6ff81e5e32a64c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5b6ff81e5e32a64c"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L18888)
 
@@ -1079,7 +1173,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_568167b3f322b8d6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_568167b3f322b8d6"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17091)
 
@@ -1095,7 +1191,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d8ac9ee770ed0bec).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_d8ac9ee770ed0bec"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17098)
 
@@ -1111,7 +1209,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0e6b308cc80313b5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_0e6b308cc80313b5"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 <a id="purpose-commands"></a>
 ## Команды и аргументы
@@ -1135,7 +1235,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_17e4234e0279bd7a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:347 (hiredis: redisAppendCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-347) · [Описание LMX: databases_hiredis.lmx:314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=ru#line-314)
+  <a id="reading-method-capi_17e4234e0279bd7a"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18076)
 
@@ -1151,7 +1253,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_61a4b4b1d14d8b7a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:348 (hiredis: redisAppendCommandArgv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-348) · [Адаптер LMX: db.lm2:18065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18065)
+  <a id="reading-method-capi_61a4b4b1d14d8b7a"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17989)
 
@@ -1169,7 +1273,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_22ad5640fbe781bb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:342 (hiredis: redisAppendFormattedCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-342) · [Адаптер LMX: db.lm2:17978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17978)
+  <a id="reading-method-capi_22ad5640fbe781bb"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b1ee0ce1c286c18)
 
@@ -1201,7 +1307,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0b1ee0ce1c286c18).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:144 (hiredis: redisAsyncCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-144) · [Описание LMX: databases_hiredis.lmx:317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=ru#line-317)
+  <a id="reading-method-capi_0b1ee0ce1c286c18"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L17840)
 
@@ -1217,7 +1325,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a431c12dac94a1fb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:145 (hiredis: redisAsyncCommandArgv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-145) · [Адаптер LMX: db.lm2:17825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17825)
+  <a id="reading-method-capi_a431c12dac94a1fb"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17800)
 
@@ -1233,7 +1343,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ebf5fb4dd47db3ec).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:146 (hiredis: redisAsyncFormattedCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-146) · [Адаптер LMX: db.lm2:17787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17787)
+  <a id="reading-method-capi_ebf5fb4dd47db3ec"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_180454d543fad9c2)
 
@@ -1265,7 +1377,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_180454d543fad9c2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:356 (hiredis: redisCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-356) · [Описание LMX: databases_hiredis.lmx:343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=ru#line-343)
+  <a id="reading-method-capi_180454d543fad9c2"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18091)
 
@@ -1301,7 +1415,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b917bba49abc7171).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:357 (hiredis: redisCommandArgv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-357) · [Адаптер LMX: db.lm2:18080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18080)
+  <a id="reading-method-capi_b917bba49abc7171"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisFormatCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3cb82f2fc80432)
 
@@ -1313,7 +1429,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2d3cb82f2fc80432).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:141 (hiredis: redisFormatCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-141) · [Описание LMX: databases_hiredis.lmx:367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=ru#line-367)
+  <a id="reading-method-capi_2d3cb82f2fc80432"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18285)
 
@@ -1331,7 +1449,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b605fa0d5546549d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:142 (hiredis: redisFormatCommandArgv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-142) · [Адаптер LMX: db.lm2:18271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18271)
+  <a id="reading-method-capi_b605fa0d5546549d"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18361)
 
@@ -1349,7 +1469,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4a84191e1a0e863d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:143 (hiredis: redisFormatSdsCommandArgv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-143) · [Адаптер LMX: db.lm2:18347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18347)
+  <a id="reading-method-capi_4a84191e1a0e863d"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L19243)
 
@@ -1365,7 +1487,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2f2e9b9f58f0ccdd).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:144 (hiredis: redisFreeCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-144) · [Адаптер LMX: db.lm2:19239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19239)
+  <a id="reading-method-capi_2f2e9b9f58f0ccdd"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L19543)
 
@@ -1394,7 +1518,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4b805eb7ae50ca2a).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:145 (hiredis: redisFreeSdsCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-145) · [Адаптер LMX: db.lm2:19539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19539)
+  <a id="reading-method-capi_4b805eb7ae50ca2a"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18004)
 
@@ -1412,7 +1538,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_dbfbe2817adb86ab).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:346 (hiredis: redisvAppendCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-346) · [Адаптер LMX: db.lm2:17994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17994)
+  <a id="reading-method-capi_dbfbe2817adb86ab"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L17820)
 
@@ -1430,7 +1558,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_22af62533c2900ae).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:143 (hiredis: redisvAsyncCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-143) · [Адаптер LMX: db.lm2:17805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17805)
+  <a id="reading-method-capi_22af62533c2900ae"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18021)
 
@@ -1448,7 +1578,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7574b3cb7b6069d2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:355 (hiredis: redisvCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-355) · [Адаптер LMX: db.lm2:18008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18008)
+  <a id="reading-method-capi_7574b3cb7b6069d2"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18266)
 
@@ -1466,7 +1598,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1a0bf8e8a4c09416).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:140 (hiredis: redisvFormatCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-140) · [Адаптер LMX: db.lm2:18256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18256)
+  <a id="reading-method-capi_1a0bf8e8a4c09416"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 <a id="example-capi_4a84191e1a0e863d"></a>
 ### Пример на LMX · `redisFormatSdsCommandArgv`
@@ -1517,7 +1651,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_40b401407505a808).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_40b401407505a808"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L18780)
 
@@ -1535,7 +1671,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1d9bc786dd3ccf3f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_1d9bc786dd3ccf3f"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L18809)
 
@@ -1551,7 +1689,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1f91e9b907ca0bc7).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_1f91e9b907ca0bc7"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L18795)
 
@@ -1569,7 +1709,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_51d67e7a15bf968f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_51d67e7a15bf968f"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L18702)
 
@@ -1585,7 +1727,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c414a583cbf0fbd3).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c414a583cbf0fbd3"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L18639)
 
@@ -1601,7 +1745,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_486ca6eb613bbb8b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_486ca6eb613bbb8b"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L18718)
 
@@ -1617,7 +1763,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_44a0be4da138442c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_44a0be4da138442c"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L18656)
 
@@ -1635,7 +1783,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_155d64650e0de4f0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_155d64650e0de4f0"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17189)
 
@@ -1668,7 +1818,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2ad69eaf16e0f6e6).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_2ad69eaf16e0f6e6"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L18827)
 
@@ -1686,7 +1838,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_47c6178c8c2bca40).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_47c6178c8c2bca40"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L18734)
 
@@ -1702,7 +1856,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d416b928c9cdea1d).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_d416b928c9cdea1d"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L18671)
 
@@ -1718,7 +1874,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_184dd47bcb413711).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_184dd47bcb413711"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L18750)
 
@@ -1734,7 +1892,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_014edf9043f2ce65).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_014edf9043f2ce65"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L18686)
 
@@ -1750,7 +1910,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_88b5858c0731f8fc).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_88b5858c0731f8fc"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 ### Потоковый разбор RESP
 
@@ -1773,7 +1935,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_24f2ad1183e3ec27).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:134 (hiredis: redisReaderCreate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-134) · [Адаптер LMX: db.lm2:18845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18845)
+  <a id="reading-method-capi_24f2ad1183e3ec27"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L19489)
 
@@ -1803,7 +1967,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b43120338b695dd9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b43120338b695dd9"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18224)
 
@@ -1819,7 +1985,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c5165d3c00919540).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c5165d3c00919540"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
   <a id="scenario-more_data_hiredis_resp"></a>
   **Разобрать ответ Redis по частям**
@@ -1869,7 +2037,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4d82c0eef00b0154).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_4d82c0eef00b0154"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18236)
 
@@ -1885,7 +2055,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_79e1f0601dcfe170).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_79e1f0601dcfe170"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 ### Ответы и передача входных байтов
 
@@ -1938,7 +2110,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_622ed1acc07f52ac).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:137 (hiredis: freeReplyObject)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-137) · [Адаптер LMX: db.lm2:19160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19160)
+  <a id="reading-method-capi_622ed1acc07f52ac"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L18938)
 
@@ -1954,7 +2128,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7662d148aeb4ac9f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_7662d148aeb4ac9f"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L18953)
 
@@ -1970,7 +2146,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ab61925b09a6219d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_ab61925b09a6219d"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17598)
 
@@ -1986,7 +2164,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7475fa512fa446ec).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_7475fa512fa446ec"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L19364)
 
@@ -2012,7 +2192,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3ec6cf1138b5bda5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:135 (hiredis: redisAsyncHandleRead)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-135) · [Адаптер LMX: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
+  <a id="reading-method-capi_3ec6cf1138b5bda5"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L19379)
 
@@ -2028,7 +2210,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e069a9fa84543ce1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:138 (hiredis: redisAsyncRead)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-138) · [Адаптер LMX: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
+  <a id="reading-method-capi_e069a9fa84543ce1"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L19396)
 
@@ -2064,7 +2248,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0105c75108213bcd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:330 (hiredis: redisBufferRead)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-330) · [Адаптер LMX: db.lm2:19389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19389)
+  <a id="reading-method-capi_0105c75108213bcd"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18171)
 
@@ -2082,7 +2268,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_f7ac7d2f306ce3e6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:337 (hiredis: redisGetReply)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-337) · [Адаптер LMX: db.lm2:18161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18161)
+  <a id="reading-method-capi_f7ac7d2f306ce3e6"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18178)
 
@@ -2100,7 +2288,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fa0c23fefdb1d5e7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:338 (hiredis: redisGetReplyFromReader)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-338) · [Адаптер LMX: db.lm2:18161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18161)
+  <a id="reading-method-capi_fa0c23fefdb1d5e7"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L18963)
 
@@ -2116,7 +2306,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6d2b8c8fc8f22c10).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_6d2b8c8fc8f22c10"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L18978)
 
@@ -2132,7 +2324,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_f15ba7c54ba3f3dd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_f15ba7c54ba3f3dd"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18897)
 
@@ -2148,7 +2342,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_dc3a8b21b9b1293c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_dc3a8b21b9b1293c"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L18988)
 
@@ -2164,7 +2360,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_02a4049c28ffb981).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_02a4049c28ffb981"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19003)
 
@@ -2180,7 +2378,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fc3a4bc04700f739).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_fc3a4bc04700f739"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17433)
 
@@ -2196,7 +2396,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_8556d3d5c1bc4691).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_8556d3d5c1bc4691"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19018)
 
@@ -2212,7 +2414,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5c09ff19cea7bfc0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5c09ff19cea7bfc0"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19033)
 
@@ -2228,7 +2432,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bfd091d35727bf0c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_bfd091d35727bf0c"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19043)
 
@@ -2244,7 +2450,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0fa11ede812434e4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_0fa11ede812434e4"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19058)
 
@@ -2260,7 +2468,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7422f34038b6941d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_7422f34038b6941d"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19173)
 
@@ -2276,7 +2486,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_39983d8dd78b434c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_39983d8dd78b434c"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19188)
 
@@ -2292,7 +2504,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fc13878078c43c12).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_fc13878078c43c12"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19068)
 
@@ -2308,7 +2522,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_11147d9c163b7a08).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_11147d9c163b7a08"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19083)
 
@@ -2324,7 +2540,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_19d5e8b55e0611ec).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_19d5e8b55e0611ec"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19093)
 
@@ -2340,7 +2558,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_93e33681b3af9750).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_93e33681b3af9750"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19108)
 
@@ -2356,7 +2576,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c0622d992e302e6d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c0622d992e302e6d"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19118)
 
@@ -2372,7 +2594,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1ad03d3962b1d439).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_1ad03d3962b1d439"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19133)
 
@@ -2388,7 +2612,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_058c456774b376fc).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_058c456774b376fc"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17415)
 
@@ -2404,7 +2630,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6a2392adc836261a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_6a2392adc836261a"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18105)
 
@@ -2420,7 +2648,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_596f8725306fd670).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_596f8725306fd670"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L18910)
 
@@ -2436,7 +2666,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_43dd209abb78b890).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_43dd209abb78b890"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L18925)
 
@@ -2452,7 +2684,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9a7aa526e2cc8594).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_9a7aa526e2cc8594"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L16926)
 
@@ -2468,7 +2702,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e21ced71d3f77542).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_e21ced71d3f77542"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L16941)
 
@@ -2484,7 +2720,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_41b5d1a93d1a3243).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_41b5d1a93d1a3243"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 <a id="purpose-async"></a>
 ## Асинхронные события и callback
@@ -2511,7 +2749,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7fd1700a46455e14).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_7fd1700a46455e14"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17606)
 
@@ -2527,7 +2767,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5638c67dfc8c135e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5638c67dfc8c135e"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L19358)
 
@@ -2545,7 +2787,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_90ab66d82a8938c0).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:132 (hiredis: redisAsyncFree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-132) · [Адаптер LMX: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
+  <a id="reading-method-capi_90ab66d82a8938c0"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L19374)
 
@@ -2561,7 +2805,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d0b3b4254736f724).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:136 (hiredis: redisAsyncHandleWrite)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-136) · [Адаптер LMX: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
+  <a id="reading-method-capi_d0b3b4254736f724"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L17782)
 
@@ -2577,7 +2823,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a64d0373cb5c13d2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:129 (hiredis: redisAsyncSetPushCallback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-129) · [Адаптер LMX: db.lm2:17775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17775)
+  <a id="reading-method-capi_a64d0373cb5c13d2"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L19384)
 
@@ -2593,7 +2841,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a69c5aa3d3c638dc).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: async.h:139 (hiredis: redisAsyncWrite)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=ru#line-139) · [Адаптер LMX: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19342)
+  <a id="reading-method-capi_a69c5aa3d3c638dc"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18902)
 
@@ -2609,7 +2859,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_930d0977ca12c002).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_930d0977ca12c002"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17439)
 
@@ -2625,7 +2877,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cd6cf4616ddb9db4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_cd6cf4616ddb9db4"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19023)
 
@@ -2641,7 +2895,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_af62d21f7f06c418).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_af62d21f7f06c418"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17888)
 
@@ -2657,7 +2913,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c6e4e6e5477893e9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c6e4e6e5477893e9"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19028)
 
@@ -2673,7 +2931,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c42ca7051f0207bf).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c42ca7051f0207bf"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19038)
 
@@ -2689,7 +2949,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_acc6f5d049aaac6a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_acc6f5d049aaac6a"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19459)
 
@@ -2705,7 +2967,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7ee98ea449cf96e8).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_7ee98ea449cf96e8"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L17390)
 
@@ -2721,7 +2985,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6831c51d87ce20ec).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_6831c51d87ce20ec"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L17503)
 
@@ -2737,7 +3003,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_f5c3504e33072eee).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_f5c3504e33072eee"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L19294)
 
@@ -2753,7 +3021,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a68bcc66ed08af3e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_a68bcc66ed08af3e"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19178)
 
@@ -2769,7 +3039,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_757142c2eface892).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_757142c2eface892"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17900)
 
@@ -2785,7 +3057,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0213ccb5fa33199a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_0213ccb5fa33199a"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19183)
 
@@ -2801,7 +3075,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a7ce0a505eccb1aa).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_a7ce0a505eccb1aa"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19193)
 
@@ -2817,7 +3093,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bf028fa7dbefae66).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_bf028fa7dbefae66"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19469)
 
@@ -2833,7 +3111,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3eee01950962774b).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_3eee01950962774b"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18316)
 
@@ -2849,7 +3129,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_47223b057b754518).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_47223b057b754518"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L18404)
 
@@ -2865,7 +3147,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_afd9b90c2c11f934).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_afd9b90c2c11f934"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L16995)
 
@@ -2881,7 +3165,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ba029d60e4b996f1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Асинхронный ввод-вывод](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D0%B8%D0%BD%D1%85%D1%80%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D0%B2%D0%BE%D0%B4-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_ba029d60e4b996f1"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`db\redis\redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17422)
 
@@ -2897,7 +3183,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1bceb9a0ad00e5ed).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_1bceb9a0ad00e5ed"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18915)
 
@@ -2913,7 +3201,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b8ee4f1a9f53c0f8).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b8ee4f1a9f53c0f8"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L19329)
 
@@ -2949,7 +3239,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_da040babca26d447).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_da040babca26d447"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L18920)
 
@@ -2965,7 +3257,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e473b63e32f63b44).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_e473b63e32f63b44"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18930)
 
@@ -2981,7 +3275,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b4470f35adac0394).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b4470f35adac0394"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L18818)
 
@@ -3008,7 +3304,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_747b5fe698787578).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_747b5fe698787578"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L17533)
 
@@ -3024,7 +3322,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2bfe5df84cc577d6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_2bfe5df84cc577d6"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L17745)
 
@@ -3058,7 +3358,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_84c7c7d74a5b2376).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_84c7c7d74a5b2376"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L19520)
 
@@ -3074,7 +3376,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_8e22746b40b4a3f1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_8e22746b40b4a3f1"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18142)
 
@@ -3092,7 +3396,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_689f3fd55904c3b9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:323 (hiredis: redisSetPushCallback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-323) · [Адаптер LMX: db.lm2:18134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18134)
+  <a id="reading-method-capi_689f3fd55904c3b9"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\win32_poll`](../../docs/core_catalog/bindings/db.lm2#L18392)
 
@@ -3108,7 +3414,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0ef10083ac492e03).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_0ef10083ac492e03"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 <a id="purpose-strings"></a>
 ## Строки и буферы
@@ -3139,7 +3447,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5ea7d1363dddcc81).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:270 (hiredis: sdsAllocPtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-270) · [Адаптер LMX: db.lm2:19558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19558)
+  <a id="reading-method-capi_5ea7d1363dddcc81"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L19576)
 
@@ -3169,7 +3479,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c372b436a49df255).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:269 (hiredis: sdsAllocSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-269) · [Адаптер LMX: db.lm2:19569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19569)
+  <a id="reading-method-capi_c372b436a49df255"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L18554)
 
@@ -3203,7 +3515,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d65909a53c2109f9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:267 (hiredis: sdsIncrLen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-267) · [Адаптер LMX: db.lm2:18546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18546)
+  <a id="reading-method-capi_d65909a53c2109f9"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L18584)
 
@@ -3230,7 +3544,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_625857ea8da979dd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:266 (hiredis: sdsMakeRoomFor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-266) · [Адаптер LMX: db.lm2:18576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18576)
+  <a id="reading-method-capi_625857ea8da979dd"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L19554)
 
@@ -3255,7 +3571,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0e8553d2517efa63).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:268 (hiredis: sdsRemoveFreeSpace)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-268) · [Адаптер LMX: db.lm2:19547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19547)
+  <a id="reading-method-capi_0e8553d2517efa63"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsTest`](../../docs/core_catalog/bindings/db.lm2#L17402)
 
@@ -3269,7 +3587,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3140008981a5ca51).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:281 (hiredis: sdsTest)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-281) · [Адаптер LMX: db.lm2:17395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17395)
+  <a id="reading-method-capi_3140008981a5ca51"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sds_free`](../../docs/core_catalog/bindings/db.lm2#L19156)
 
@@ -3285,7 +3605,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cff81671f128a4bf).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:278 (hiredis: sds_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-278) · [Адаптер LMX: db.lm2:19147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19147)
+  <a id="reading-method-capi_cff81671f128a4bf"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L19640)
 
@@ -3310,7 +3632,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1195bd3f70855df0).
 
-  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:276 (hiredis: sds_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-276) · [Адаптер LMX: db.lm2:19627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19627)
+  <a id="reading-method-capi_1195bd3f70855df0"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L17521)
 
@@ -3326,7 +3650,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d5f2eea9b536de88).
 
-  **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:277 (hiredis: sds_realloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-277) · [Адаптер LMX: db.lm2:17508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17508)
+  <a id="reading-method-capi_d5f2eea9b536de88"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L16907)
 
@@ -3344,7 +3670,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a07f1f7b78e3037c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:190 (hiredis: sdsalloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-190) · [Адаптер LMX: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16901)
+  <a id="reading-method-capi_a07f1f7b78e3037c"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsavail`](../../docs/core_catalog/bindings/db.lm2#L16912)
 
@@ -3360,7 +3688,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6f092252bab7e64b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:114 (hiredis: sdsavail)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-114) · [Адаптер LMX: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16901)
+  <a id="reading-method-capi_6f092252bab7e64b"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdscat`](../../docs/core_catalog/bindings/db.lm2#L18441)
 
@@ -3385,7 +3715,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c663a12f3c6c3465).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:235 (hiredis: sdscat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-235) · [Адаптер LMX: db.lm2:18433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18433)
+  <a id="reading-method-capi_c663a12f3c6c3465"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdscatfmt`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ea1817eabf280a90)
 
@@ -3397,7 +3729,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ea1817eabf280a90).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:248 (hiredis: sdscatfmt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-248) · [Описание LMX: databases_hiredis.lmx:518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=ru#line-518)
+  <a id="reading-method-capi_ea1817eabf280a90"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L18541)
 
@@ -3422,7 +3756,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_770021b9490020c8).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:234 (hiredis: sdscatlen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-234) · [Адаптер LMX: db.lm2:18530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18530)
+  <a id="reading-method-capi_770021b9490020c8"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdscatprintf`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22804c7b2d8d47ab)
 
@@ -3434,7 +3770,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_22804c7b2d8d47ab).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:242 (hiredis: sdscatprintf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-242) · [Описание LMX: databases_hiredis.lmx:520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=ru#line-520)
+  <a id="reading-method-capi_22804c7b2d8d47ab"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L18482)
 
@@ -3459,7 +3797,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_15a8ebc275173bed).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:259 (hiredis: sdscatrepr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-259) · [Адаптер LMX: db.lm2:18471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18471)
+  <a id="reading-method-capi_15a8ebc275173bed"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L18525)
 
@@ -3484,7 +3824,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1219456f18aa2970).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:236 (hiredis: sdscatsds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-236) · [Адаптер LMX: db.lm2:18517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18517)
+  <a id="reading-method-capi_1219456f18aa2970"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L18512)
 
@@ -3502,7 +3844,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_36effcd5d7e6769b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:240 (hiredis: sdscatvprintf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-240) · [Адаптер LMX: db.lm2:18502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18502)
+  <a id="reading-method-capi_36effcd5d7e6769b"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsclear`](../../docs/core_catalog/bindings/db.lm2#L19587)
 
@@ -3520,7 +3864,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_904e39db26b10c4f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:252 (hiredis: sdsclear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-252) · [Адаптер LMX: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19580)
+  <a id="reading-method-capi_904e39db26b10c4f"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdscmp`](../../docs/core_catalog/bindings/db.lm2#L16887)
 
@@ -3544,7 +3890,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_eb5f7451e448fa2e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:253 (hiredis: sdscmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-253) · [Адаптер LMX: db.lm2:16877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16877)
+  <a id="reading-method-capi_eb5f7451e448fa2e"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdscpy`](../../docs/core_catalog/bindings/db.lm2#L18449)
 
@@ -3562,7 +3910,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b4ce178c3dd22948).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:238 (hiredis: sdscpy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-238) · [Адаптер LMX: db.lm2:18433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18433)
+  <a id="reading-method-capi_b4ce178c3dd22948"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L18497)
 
@@ -3580,7 +3930,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_208fff52ff97d2c0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:237 (hiredis: sdscpylen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-237) · [Адаптер LMX: db.lm2:18486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18486)
+  <a id="reading-method-capi_208fff52ff97d2c0"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsdup`](../../docs/core_catalog/bindings/db.lm2#L16897)
 
@@ -3598,7 +3950,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2573fd0ba47db05c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:231 (hiredis: sdsdup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-231) · [Адаптер LMX: db.lm2:16891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16891)
+  <a id="reading-method-capi_2573fd0ba47db05c"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsempty`](../../docs/core_catalog/bindings/db.lm2#L18859)
 
@@ -3616,7 +3970,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_71b9a254666d4ec2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:230 (hiredis: sdsempty)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-230) · [Адаптер LMX: db.lm2:18853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18853)
+  <a id="reading-method-capi_71b9a254666d4ec2"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsfree`](../../docs/core_catalog/bindings/db.lm2#L19593)
 
@@ -3634,7 +3990,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_571e7a3d75625160).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:232 (hiredis: sdsfree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-232) · [Адаптер LMX: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19580)
+  <a id="reading-method-capi_571e7a3d75625160"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18342)
 
@@ -3652,7 +4010,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6070977ddb5dcee7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:255 (hiredis: sdsfreesplitres)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-255) · [Адаптер LMX: db.lm2:18335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18335)
+  <a id="reading-method-capi_6070977ddb5dcee7"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L16978)
 
@@ -3677,7 +4037,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7bc95fdc5e030697).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:258 (hiredis: sdsfromlonglong)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-258) · [Адаптер LMX: db.lm2:16972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16972)
+  <a id="reading-method-capi_7bc95fdc5e030697"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L18607)
 
@@ -3702,7 +4064,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e28f98ce51d45b5a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:233 (hiredis: sdsgrowzero)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-233) · [Адаптер LMX: db.lm2:18598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18598)
+  <a id="reading-method-capi_e28f98ce51d45b5a"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L18594)
 
@@ -3718,7 +4082,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ac4646f1a3f022cb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:164 (hiredis: sdsinclen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-164) · [Адаптер LMX: db.lm2:18588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18588)
+  <a id="reading-method-capi_ac4646f1a3f022cb"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18300)
 
@@ -3736,7 +4102,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_62cc635fee6ac47e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:262 (hiredis: sdsjoin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-262) · [Адаптер LMX: db.lm2:18290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18290)
+  <a id="reading-method-capi_62cc635fee6ac47e"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L18378)
 
@@ -3754,7 +4122,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1aeb3ac667375cb6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:263 (hiredis: sdsjoinsds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-263) · [Адаптер LMX: db.lm2:18366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18366)
+  <a id="reading-method-capi_1aeb3ac667375cb6"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdslen`](../../docs/core_catalog/bindings/db.lm2#L16917)
 
@@ -3770,7 +4140,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7c33f7f035161c35).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:97 (hiredis: sdslen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-97) · [Адаптер LMX: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16901)
+  <a id="reading-method-capi_7c33f7f035161c35"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L18466)
 
@@ -3798,7 +4170,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cb6a6d6763f47f98).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:261 (hiredis: sdsmapchars)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-261) · [Адаптер LMX: db.lm2:18454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18454)
+  <a id="reading-method-capi_cb6a6d6763f47f98"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsnew`](../../docs/core_catalog/bindings/db.lm2#L16840)
 
@@ -3816,7 +4190,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_de12b44eb4bf15d6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:229 (hiredis: sdsnew)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-229) · [Адаптер LMX: db.lm2:16834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-16834)
+  <a id="reading-method-capi_de12b44eb4bf15d6"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L17377)
 
@@ -3845,7 +4221,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_de7fa1cce642e54b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:228 (hiredis: sdsnewlen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-228) · [Адаптер LMX: db.lm2:17368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17368)
+  <a id="reading-method-capi_de7fa1cce642e54b"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsrange`](../../docs/core_catalog/bindings/db.lm2#L18571)
 
@@ -3881,7 +4259,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_89268329fd5df91a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:250 (hiredis: sdsrange)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-250) · [Адаптер LMX: db.lm2:18559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18559)
+  <a id="reading-method-capi_89268329fd5df91a"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L18617)
 
@@ -3897,7 +4277,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b8a0ebd788edd852).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:207 (hiredis: sdssetalloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-207) · [Адаптер LMX: db.lm2:18611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18611)
+  <a id="reading-method-capi_b8a0ebd788edd852"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L18623)
 
@@ -3913,7 +4295,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1ef63e9b3ad0032a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:140 (hiredis: sdssetlen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-140) · [Адаптер LMX: db.lm2:18611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18611)
+  <a id="reading-method-capi_1ef63e9b3ad0032a"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17350)
 
@@ -3946,7 +4330,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9ecdf24d0dd115d4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:260 (hiredis: sdssplitargs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-260) · [Адаптер LMX: db.lm2:17342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17342)
+  <a id="reading-method-capi_9ecdf24d0dd115d4"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17322)
 
@@ -3975,7 +4361,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0b17891cf6ecd908).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:254 (hiredis: sdssplitlen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-254) · [Адаптер LMX: db.lm2:17307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-17307)
+  <a id="reading-method-capi_0b17891cf6ecd908"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdstolower`](../../docs/core_catalog/bindings/db.lm2#L19599)
 
@@ -3993,7 +4381,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_dcd2fb8040cfc31d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:256 (hiredis: sdstolower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-256) · [Адаптер LMX: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19580)
+  <a id="reading-method-capi_dcd2fb8040cfc31d"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L19605)
 
@@ -4011,7 +4401,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6c891d56da70276e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:257 (hiredis: sdstoupper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-257) · [Адаптер LMX: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19580)
+  <a id="reading-method-capi_6c891d56da70276e"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdstrim`](../../docs/core_catalog/bindings/db.lm2#L18429)
 
@@ -4042,7 +4434,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0b44087a60a6b5ad).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:249 (hiredis: sdstrim)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-249) · [Адаптер LMX: db.lm2:18420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18420)
+  <a id="reading-method-capi_0b44087a60a6b5ad"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L19612)
 
@@ -4072,7 +4466,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_945373c122e9a167).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: sds.h:251 (hiredis: sdsupdatelen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=ru#line-251) · [Адаптер LMX: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19580)
+  <a id="reading-method-capi_945373c122e9a167"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 ### Аллокаторы и освобождение
 
@@ -4095,7 +4491,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_488d49dfcff1691e).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_488d49dfcff1691e"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L19623)
 
@@ -4113,7 +4511,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bdfd54abc10f2e40).
 
-  **По теме:** [DevDocs: calloc (связанная операция C)](https://devdocs.io/c/memory/calloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_bdfd54abc10f2e40"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\hi_free`](../../docs/core_catalog/bindings/db.lm2#L19151)
 
@@ -4131,7 +4531,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d7b9f5be111eda8f).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_d7b9f5be111eda8f"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L19632)
 
@@ -4149,7 +4551,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_db3d2228f8aae427).
 
-  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_db3d2228f8aae427"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L17515)
 
@@ -4167,7 +4571,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5ee611f80c09ef31).
 
-  **По теме:** [DevDocs: realloc (связанная операция C)](https://devdocs.io/c/memory/realloc) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5ee611f80c09ef31"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L16872)
 
@@ -4185,7 +4591,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_561f2934b320712c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_561f2934b320712c"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L18867)
 
@@ -4203,7 +4611,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5f2e7f93f9abcdca).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5f2e7f93f9abcdca"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19305)
 
@@ -4236,7 +4646,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1deb0c51eaec7ca4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_1deb0c51eaec7ca4"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisFree`](../../docs/core_catalog/bindings/db.lm2#L19444)
 
@@ -4272,7 +4684,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_14aab942ef923835).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:328 (hiredis: redisFree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-328) · [Адаптер LMX: db.lm2:19440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19440)
+  <a id="reading-method-capi_14aab942ef923835"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L19436)
 
@@ -4288,7 +4702,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a5f503659de112ca).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:329 (hiredis: redisFreeKeepFd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-329) · [Адаптер LMX: db.lm2:19431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19431)
+  <a id="reading-method-capi_a5f503659de112ca"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L19509)
 
@@ -4304,7 +4720,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5720252c7608f449).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5720252c7608f449"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 ### Буферы соединения
 
@@ -4349,7 +4767,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a52bcefafbc2c14e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:331 (hiredis: redisBufferWrite)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-331) · [Адаптер LMX: db.lm2:18121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18121)
+  <a id="reading-method-capi_a52bcefafbc2c14e"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 <a id="purpose-resources"></a>
 ## Служебные операции
@@ -4389,7 +4809,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_02111ffbc879e844).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_02111ffbc879e844"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_create`](../../docs/core_catalog/bindings/db.lm2#L16378)
 
@@ -4407,7 +4829,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d0e1566f5fa06fc1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_d0e1566f5fa06fc1"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16470)
 
@@ -4425,7 +4849,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_eaa565f194e81e59).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_eaa565f194e81e59"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16510)
 
@@ -4443,7 +4869,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_58d75b1a88e7f02f).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_58d75b1a88e7f02f"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L16617)
 
@@ -4461,7 +4889,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0a3d190135de4c7e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_0a3d190135de4c7e"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L16624)
 
@@ -4479,7 +4909,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_adb2913a005881ce).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_adb2913a005881ce"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16495)
 
@@ -4499,7 +4931,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_6c9ccb4c518c0e89).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_6c9ccb4c518c0e89"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16453)
 
@@ -4538,7 +4972,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0ea96f1bf90f2e84).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_0ea96f1bf90f2e84"></a>
+
+  [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 - [`db\redis\redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16361)
 
@@ -4556,7 +4992,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_a13472fb8435ba91).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_a13472fb8435ba91"></a>
+
+  [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 - [`db\redis\redis_getp`](../../docs/core_catalog/bindings/db.lm2#L16588)
 
@@ -4574,7 +5012,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_f21095fc223f0872).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_f21095fc223f0872"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16527)
 
@@ -4594,7 +5034,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b24fb25c54aac5c7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_b24fb25c54aac5c7"></a>
+
+  [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 - [`db\redis\redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16336)
 
@@ -4612,7 +5054,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_4505ddcc0ec4daa8).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_4505ddcc0ec4daa8"></a>
+
+  [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 - [`db\redis\redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16345)
 
@@ -4630,7 +5074,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_960531d96badc468).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Хеш-таблица](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_960531d96badc468"></a>
+
+  [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
 - [`db\redis\redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16479)
 
@@ -4648,7 +5094,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_ef8ec22de442f1ba).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_ef8ec22de442f1ba"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_info`](../../docs/core_catalog/bindings/db.lm2#L16431)
 
@@ -4666,7 +5114,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_38172d803dec10d1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_38172d803dec10d1"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L16604)
 
@@ -4684,7 +5134,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b6263fa623c9a745).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_b6263fa623c9a745"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_ping`](../../docs/core_catalog/bindings/db.lm2#L16647)
 
@@ -4702,7 +5154,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_11ab2d4c063bdbd4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_11ab2d4c063bdbd4"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16401)
 
@@ -4727,7 +5181,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_412f78c8ad3acb3e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_412f78c8ad3acb3e"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_set`](../../docs/core_catalog/bindings/db.lm2#L16546)
 
@@ -4745,7 +5201,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_80c8ecce28d0e018).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_80c8ecce28d0e018"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16567)
 
@@ -4763,7 +5221,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0a2ec092cfb05510).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_0a2ec092cfb05510"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16416)
 
@@ -4781,7 +5241,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_583fa44a8e49f382).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_583fa44a8e49f382"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\redis\redis_version`](../../docs/core_catalog/bindings/db.lm2#L16439)
 
@@ -4799,7 +5261,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_1dba297c8f4325cd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_1dba297c8f4325cd"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 ### Чтение чисел из диапазона
 
@@ -4821,7 +5285,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c20f64d947d812e6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c20f64d947d812e6"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17176)
 
@@ -4837,7 +5303,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9f6bb8556ee14c00).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_9f6bb8556ee14c00"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17202)
 
@@ -4868,7 +5336,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_84adb41ef766db8e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_84adb41ef766db8e"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17217)
 
@@ -4884,7 +5354,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_f85d584416170f96).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_f85d584416170f96"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 ### Интеграция с циклами событий
 
@@ -4907,7 +5379,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a729ce022c8e7f65).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_a729ce022c8e7f65"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L17618)
 
@@ -4923,7 +5397,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_52bd84af92e0f68e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_52bd84af92e0f68e"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L18948)
 
@@ -4939,7 +5415,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_061c000d7963d72d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_061c000d7963d72d"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18958)
 
@@ -4955,7 +5433,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_bae0f1fffd9ea52f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_bae0f1fffd9ea52f"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18968)
 
@@ -4971,7 +5451,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5344a5e34dddbe7a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5344a5e34dddbe7a"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L19324)
 
@@ -4987,7 +5469,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_803804b828958406).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_803804b828958406"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L18973)
 
@@ -5003,7 +5487,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ad04ea2705820db9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_ad04ea2705820db9"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18983)
 
@@ -5019,7 +5505,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2a420727fbda1435).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_2a420727fbda1435"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18993)
 
@@ -5035,7 +5523,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0f5f29223203528c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_0f5f29223203528c"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L19204)
 
@@ -5062,7 +5552,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d697c81ed25abb1d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_d697c81ed25abb1d"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L18998)
 
@@ -5078,7 +5570,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9d87d56092f09fcd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_9d87d56092f09fcd"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19008)
 
@@ -5094,7 +5588,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fa768db5a9553699).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_fa768db5a9553699"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19013)
 
@@ -5110,7 +5606,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d7e12583337ca943).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_d7e12583337ca943"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19048)
 
@@ -5126,7 +5624,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6964d195f2d3ff73).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_6964d195f2d3ff73"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L17770)
 
@@ -5142,7 +5642,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_512c7fb10db7b3e9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_512c7fb10db7b3e9"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19053)
 
@@ -5158,7 +5660,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_182d170259738625).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_182d170259738625"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19063)
 
@@ -5174,7 +5678,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a83fa4edba7662e2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_a83fa4edba7662e2"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19073)
 
@@ -5190,7 +5696,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9ee686d3535eca00).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_9ee686d3535eca00"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L17912)
 
@@ -5206,7 +5714,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_0903a6bfd11a53df).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_0903a6bfd11a53df"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19078)
 
@@ -5222,7 +5732,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_876b7bc4111d9397).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_876b7bc4111d9397"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19088)
 
@@ -5238,7 +5750,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fc56578a3e0ac071).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_fc56578a3e0ac071"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 ### Контекст, параметры и вспомогательные операции
 
@@ -5260,7 +5774,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cafc2c3b84540eff).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_cafc2c3b84540eff"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L17634)
 
@@ -5276,7 +5792,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_45d67b73f59a1b65).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_45d67b73f59a1b65"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\dictAdd`](../../docs/core_catalog/bindings/db.lm2#L17697)
 
@@ -5294,7 +5812,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6c985de3d60a1217).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_6c985de3d60a1217"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\dictCreate`](../../docs/core_catalog/bindings/db.lm2#L17659)
 
@@ -5312,7 +5832,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b88b58751d0c0b8d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b88b58751d0c0b8d"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\dictDelete`](../../docs/core_catalog/bindings/db.lm2#L17672)
 
@@ -5330,7 +5852,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_84f36d21d82a24e4).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_84f36d21d82a24e4"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\dictExpand`](../../docs/core_catalog/bindings/db.lm2#L17719)
 
@@ -5348,7 +5872,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_eab6179b517c14eb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_eab6179b517c14eb"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\dictFind`](../../docs/core_catalog/bindings/db.lm2#L17683)
 
@@ -5364,7 +5890,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_44143ce98ef4e967).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_44143ce98ef4e967"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L17363)
 
@@ -5402,7 +5930,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b61fc4bffd70b419).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b61fc4bffd70b419"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L17645)
 
@@ -5418,7 +5948,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_8674c7657b82480d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_8674c7657b82480d"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\dictNext`](../../docs/core_catalog/bindings/db.lm2#L19285)
 
@@ -5434,7 +5966,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1222f651ba47fe69).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_1222f651ba47fe69"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\dictRelease`](../../docs/core_catalog/bindings/db.lm2#L19275)
 
@@ -5452,7 +5986,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_eec8535436eb8863).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_eec8535436eb8863"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\dictReplace`](../../docs/core_catalog/bindings/db.lm2#L17706)
 
@@ -5470,7 +6006,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e0afef6809a7fa0e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_e0afef6809a7fa0e"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L19534)
 
@@ -5486,7 +6024,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e0726c60d4af8a88).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_e0726c60d4af8a88"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L19401)
 
@@ -5502,7 +6042,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_559ad4b4f88b4b10).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_559ad4b4f88b4b10"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L19407)
 
@@ -5520,7 +6062,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_955be16b68d646f4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:325 (hiredis: redisEnableKeepAlive)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-325) · [Адаптер LMX: db.lm2:19389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-19389)
+  <a id="reading-method-capi_955be16b68d646f4"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18054)
 
@@ -5536,7 +6080,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_7f76854790dd2ded).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Исходник C: hiredis.h:326 (hiredis: redisEnableKeepAliveWithInterval)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=ru#line-326) · [Адаптер LMX: db.lm2:18047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-18047)
+  <a id="reading-method-capi_7f76854790dd2ded"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18060)
 
@@ -5552,7 +6098,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_1a890f2e8ae171a5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_1a890f2e8ae171a5"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19098)
 
@@ -5568,7 +6116,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2695bb2b37d2fcd6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_2695bb2b37d2fcd6"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L17731)
 
@@ -5584,7 +6134,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_16f3d21c09ed15a4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_16f3d21c09ed15a4"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19103)
 
@@ -5600,7 +6152,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_2a6f21834bd8d1de).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_2a6f21834bd8d1de"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19113)
 
@@ -5616,7 +6170,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_cf81fd622f32f667).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_cf81fd622f32f667"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19123)
 
@@ -5632,7 +6188,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_9eb677e93dfe3e5e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_9eb677e93dfe3e5e"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L17758)
 
@@ -5648,7 +6206,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e0f05508d838d2e2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_e0f05508d838d2e2"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19128)
 
@@ -5664,7 +6224,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_57cf7dc4da8adab9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_57cf7dc4da8adab9"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L18842)
 
@@ -5682,7 +6244,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_512bbb171abeae85).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_512bbb171abeae85"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19138)
 
@@ -5698,7 +6262,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_e1f7947ecaa73fd3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_e1f7947ecaa73fd3"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19143)
 
@@ -5714,7 +6280,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_b45cf12e162eb917).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b45cf12e162eb917"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L19449)
 
@@ -5730,7 +6298,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c8c1f4162486ba59).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c8c1f4162486ba59"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L19427)
 
@@ -5746,7 +6316,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_34fec9fb989d494c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_34fec9fb989d494c"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L19418)
 
@@ -5762,7 +6334,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_45f0944409996f9b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_45f0944409996f9b"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L16931)
 
@@ -5778,7 +6352,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_4add2314b4811bfb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_4add2314b4811bfb"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L19215)
 
@@ -5794,7 +6370,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d79dc39de175364d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_d79dc39de175364d"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L16936)
 
@@ -5810,7 +6388,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_34b877c2c0ab18a9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_34b877c2c0ab18a9"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L16946)
 
@@ -5826,7 +6406,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c447784ef3bbdf40).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c447784ef3bbdf40"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L17466)
 
@@ -5842,7 +6424,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_d6ba2717bf01f030).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_d6ba2717bf01f030"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L19224)
 
@@ -5858,7 +6442,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_058192825da3ede6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_058192825da3ede6"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L19338)
 
@@ -5874,7 +6460,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_ff9f3f142ed2ba79).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_ff9f3f142ed2ba79"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L17479)
 
@@ -5890,7 +6478,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_93d55d746da9d125).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_93d55d746da9d125"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\win32_close`](../../docs/core_catalog/bindings/db.lm2#L16829)
 
@@ -5906,7 +6496,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_a7762eb72fa5f09e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_a7762eb72fa5f09e"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L16967)
 
@@ -5922,7 +6514,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6a67ff95e916f58c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_6a67ff95e916f58c"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17146)
 
@@ -5940,7 +6534,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_5101ecdadc8fa69f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5101ecdadc8fa69f"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17059)
 
@@ -5956,7 +6552,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3b181a98bef1d52c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_3b181a98bef1d52c"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17112)
 
@@ -5972,7 +6570,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_c7627eb20901d8dc).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c7627eb20901d8dc"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17077)
 
@@ -5988,7 +6588,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_fec60fdb93692e5e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_fec60fdb93692e5e"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17025)
 
@@ -6004,7 +6606,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_6cafc390fc89a60a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_6cafc390fc89a60a"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\win32_send`](../../docs/core_catalog/bindings/db.lm2#L17012)
 
@@ -6020,7 +6624,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_3494eb43032b7283).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_3494eb43032b7283"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17042)
 
@@ -6036,7 +6642,9 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_397aa8afc2818807).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_397aa8afc2818807"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 - [`db\redis\win32_socket`](../../docs/core_catalog/bindings/db.lm2#L16958)
 
@@ -6052,6 +6660,8 @@ RESP-парсер принимает порции байтов и собирае
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_hiredis.ru.md#method-capi_65f8b3864284898b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Redis](https://ru.wikipedia.org/wiki/Redis) · [Репозиторий: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_65f8b3864284898b"></a>
+
+  [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md)

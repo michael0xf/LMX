@@ -44,7 +44,9 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_803c25066ae04fc5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:165 (fixkalman: kalman_filter_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-165) · [LMX adapter: math.lm2:1574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1574)
+  <a id="reading-method-capi_803c25066ae04fc5"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1629)
 
@@ -75,7 +77,9 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_406ef932083b3559).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:399 (fixkalman: kalman_filter_initialize_uc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-399) · [LMX adapter: math.lm2:1621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1621)
+  <a id="reading-method-capi_406ef932083b3559"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1555)
 
@@ -93,7 +97,9 @@ A Kalman filter alternates state prediction with measurement correction. Set dim
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_56542ba728e14748).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:351 (fixkalman: kalman_observation_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-351) · [LMX adapter: math.lm2:1546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1546)
+  <a id="reading-method-capi_56542ba728e14748"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 <a id="purpose-processing"></a>
 ## Signal processing
@@ -130,7 +136,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_9b3683e32df50868).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:409 (fixkalman: kalman_predict_x_uc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-409) · [LMX adapter: math.lm2:1529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1529)
+  <a id="reading-method-capi_9b3683e32df50868"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1524)
 
@@ -169,7 +177,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_1f78aa14d54ea612).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:175 (fixkalman: kalman_predict_x)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-175) · [LMX adapter: math.lm2:1512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1512)
+  <a id="reading-method-capi_1f78aa14d54ea612"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1802)
 
@@ -195,7 +205,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_c4ea6901ad8e7cbc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:468 (fixkalman: kalman_predict_uc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-468) · [LMX adapter: math.lm2:1796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1796)
+  <a id="reading-method-capi_c4ea6901ad8e7cbc"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1686)
 
@@ -221,7 +233,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_8e2230a35053dee4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:526 (fixkalman: kalman_predict_tuned_uc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-526) · [LMX adapter: math.lm2:1676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1676)
+  <a id="reading-method-capi_8e2230a35053dee4"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1644)
 
@@ -247,7 +261,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_3a8b7361528ed6cb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:242 (fixkalman: kalman_predict_tuned)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-242) · [LMX adapter: math.lm2:1634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1634)
+  <a id="reading-method-capi_3a8b7361528ed6cb"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1535)
 
@@ -273,7 +289,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_6f6c1cb8184367ef).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:430 (fixkalman: kalman_predict_P_uc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-430) · [LMX adapter: math.lm2:1529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1529)
+  <a id="reading-method-capi_6f6c1cb8184367ef"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1616)
 
@@ -299,7 +317,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_cdb11c268f1cc102).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:453 (fixkalman: kalman_predict_P_tuned_uc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-453) · [LMX adapter: math.lm2:1607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1607)
+  <a id="reading-method-capi_cdb11c268f1cc102"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1569)
 
@@ -325,7 +345,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_d6ec0fc5b0c5f488).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:197 (fixkalman: kalman_predict_P_tuned)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-197) · [LMX adapter: math.lm2:1560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1560)
+  <a id="reading-method-capi_d6ec0fc5b0c5f488"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1518)
 
@@ -351,7 +373,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_ec6b25e2fc8d4eb2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:185 (fixkalman: kalman_predict_P)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-185) · [LMX adapter: math.lm2:1512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1512)
+  <a id="reading-method-capi_ec6b25e2fc8d4eb2"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1741)
 
@@ -377,7 +401,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_22b5f42230814278).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:212 (fixkalman: kalman_predict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-212) · [LMX adapter: math.lm2:1735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1735)
+  <a id="reading-method-capi_22b5f42230814278"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1603)
 
@@ -405,7 +431,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_faeecec4531fbf91).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:420 (fixkalman: kalman_cpredict_x_uc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-420) · [LMX adapter: math.lm2:1588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1588)
+  <a id="reading-method-capi_faeecec4531fbf91"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1672)
 
@@ -431,7 +459,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_e595a5d704518d8c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:496 (fixkalman: kalman_cpredict_uc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-496) · [LMX adapter: math.lm2:1663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1663)
+  <a id="reading-method-capi_e595a5d704518d8c"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1596)
 
@@ -459,7 +489,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_01542b26020b10d1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:441 (fixkalman: kalman_cpredict_P_uc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-441) · [LMX adapter: math.lm2:1588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1588)
+  <a id="reading-method-capi_01542b26020b10d1"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1700)
 
@@ -477,7 +509,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_76a11ec9c25b371d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:550 (fixkalman: kalman_correct_uc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-550) · [LMX adapter: math.lm2:1691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1691)
+  <a id="reading-method-capi_76a11ec9c25b371d"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1658)
 
@@ -495,7 +529,9 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_8740c90190cacdde).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:268 (fixkalman: kalman_correct)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-268) · [LMX adapter: math.lm2:1649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1649)
+  <a id="reading-method-capi_8740c90190cacdde"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
   <a id="scenario-more_science_scalar_measurement_update"></a>
   **A scalar Kalman measurement update**
@@ -556,7 +592,9 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_be261444cb0a1ffa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:595 (fixkalman: kalman_get_system_process_noise_uc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-595) · [LMX adapter: math.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1824)
+  <a id="reading-method-capi_be261444cb0a1ffa"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1712)
 
@@ -576,7 +614,9 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_eb3263a178f10571).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:382 (fixkalman: kalman_get_observation_process_noise)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-382) · [LMX adapter: math.lm2:1705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1705)
+  <a id="reading-method-capi_eb3263a178f10571"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1752)
 
@@ -596,7 +636,9 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5cac032959d295bc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:333 (fixkalman: kalman_get_input_covariance)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-333) · [LMX adapter: math.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+  <a id="reading-method-capi_5cac032959d295bc"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1759)
 
@@ -616,7 +658,9 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_0be482e1702e9ed3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:322 (fixkalman: kalman_get_input_transition)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-322) · [LMX adapter: math.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+  <a id="reading-method-capi_0be482e1702e9ed3"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1766)
 
@@ -648,7 +692,9 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_dc9d63e9766d5445).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:311 (fixkalman: kalman_get_input_vector)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-311) · [LMX adapter: math.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+  <a id="reading-method-capi_dc9d63e9766d5445"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1730)
 
@@ -668,7 +714,9 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5db71cdc219d6f46).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:371 (fixkalman: kalman_get_observation_transformation)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-371) · [LMX adapter: math.lm2:1723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1723)
+  <a id="reading-method-capi_5db71cdc219d6f46"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1719)
 
@@ -688,7 +736,9 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_50c7ac983bcc3772).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:360 (fixkalman: kalman_get_observation_vector)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-360) · [LMX adapter: math.lm2:1705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1705)
+  <a id="reading-method-capi_50c7ac983bcc3772"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1773)
 
@@ -708,7 +758,9 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_91cfaad17e702608).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:289 (fixkalman: kalman_get_state_transition)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-289) · [LMX adapter: math.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+  <a id="reading-method-capi_91cfaad17e702608"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1813)
 
@@ -728,7 +780,9 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_9bd284fa14da9058).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:573 (fixkalman: kalman_get_state_transition_uc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-573) · [LMX adapter: math.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1806)
+  <a id="reading-method-capi_9bd284fa14da9058"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1780)
 
@@ -748,7 +802,9 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_a9346de9013bf90a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:278 (fixkalman: kalman_get_state_vector)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-278) · [LMX adapter: math.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1745)
+  <a id="reading-method-capi_a9346de9013bf90a"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1820)
 
@@ -768,7 +824,9 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_5a3c64675543ae11).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:562 (fixkalman: kalman_get_state_vector_uc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-562) · [LMX adapter: math.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1806)
+  <a id="reading-method-capi_5a3c64675543ae11"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1791)
 
@@ -788,7 +846,9 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_d2e869bc22b8ffa1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:300 (fixkalman: kalman_get_system_covariance)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-300) · [LMX adapter: math.lm2:1784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1784)
+  <a id="reading-method-capi_d2e869bc22b8ffa1"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`math\filter\kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1831)
 
@@ -808,7 +868,9 @@ Accessors return matrices stored inside the filter. Their lifetime follows the f
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fixkalman.md#method-capi_479e4bfcdc8e514b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Kalman filter](https://en.wikipedia.org/wiki/Kalman_filter) · [C source: fixkalman.h:584 (fixkalman: kalman_get_system_covariance_uc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-584) · [LMX adapter: math.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1824)
+  <a id="reading-method-capi_479e4bfcdc8e514b"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 <a id="example-capi_a9346de9013bf90a"></a>
 ### LMX example · `kalman_get_state_vector`

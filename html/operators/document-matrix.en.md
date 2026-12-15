@@ -56,7 +56,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_62bdea1956fd1b3b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_62bdea1956fd1b3b"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69159)
 
@@ -81,7 +83,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_23f1404b2baccebe).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_23f1404b2baccebe"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L68601)
 
@@ -136,7 +140,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_0bc89ff60791ba18).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_0bc89ff60791ba18"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L68654)
 
@@ -156,7 +162,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_c3526c350f5e7f2a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_c3526c350f5e7f2a"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L68634)
 
@@ -176,7 +184,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73592af256724ed5).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_73592af256724ed5"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L68924)
 
@@ -196,7 +206,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_237f5b0c5033445d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_237f5b0c5033445d"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L68819)
 
@@ -223,7 +235,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7208cb418400d258).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_7208cb418400d258"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L69306)
 
@@ -249,7 +263,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_d28005bff9ff7151).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_d28005bff9ff7151"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L68832)
 
@@ -277,7 +293,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_791506cf277c7a8a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_791506cf277c7a8a"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L68784)
 
@@ -310,7 +328,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_239ec5a73ac5ce57).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_239ec5a73ac5ce57"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L68860)
 
@@ -341,7 +361,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_cd8ffccbfb291340).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_cd8ffccbfb291340"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69245)
 
@@ -361,7 +383,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_04da0cb78b52aa8b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_04da0cb78b52aa8b"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69223)
 
@@ -388,7 +412,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_9c415487db8ccc25).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_9c415487db8ccc25"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69212)
 
@@ -423,7 +449,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_566426dd470ad09a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_566426dd470ad09a"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L68895)
 
@@ -450,7 +478,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7a91f8e86d57b5b4).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_7a91f8e86d57b5b4"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L68910)
 
@@ -477,7 +507,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_1d71c3566bddee65).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_1d71c3566bddee65"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L68768)
 
@@ -504,7 +536,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f2d2e7cebbf0bc28).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_f2d2e7cebbf0bc28"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69234)
 
@@ -532,7 +566,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_3f3a7e3d35995321).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_3f3a7e3d35995321"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L68802)
 
@@ -566,7 +602,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_33d85b3493421b06).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_33d85b3493421b06"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L68877)
 
@@ -598,7 +636,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_177def12c9bebcc3).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_177def12c9bebcc3"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L68844)
 
@@ -623,7 +663,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_e2d36f969794f612).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_e2d36f969794f612"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L68937)
 
@@ -651,7 +693,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_bf36a80a4343004e).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_bf36a80a4343004e"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69041)
 
@@ -679,7 +723,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_31f6e2ce10ae92fc).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_31f6e2ce10ae92fc"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L68985)
 
@@ -706,7 +752,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f90828da1c2361cb).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_f90828da1c2361cb"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69061)
 
@@ -734,7 +782,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_9873043966bb4106).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_9873043966bb4106"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L68945)
 
@@ -764,7 +814,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_b00ed6a7aa741087).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_b00ed6a7aa741087"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69288)
 
@@ -792,7 +844,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_220bffe162dc5319).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_220bffe162dc5319"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L69295)
 
@@ -822,7 +876,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a07a016d3b1b45d7).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_a07a016d3b1b45d7"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L68961)
 
@@ -854,7 +910,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_ffb737e24610a0ad).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_ffb737e24610a0ad"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L68971)
 
@@ -884,7 +942,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_66feeedd1079788b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_66feeedd1079788b"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69123)
 
@@ -912,7 +972,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_0af762344c187dc4).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_0af762344c187dc4"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69140)
 
@@ -941,7 +1003,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_2316a516b93fd30b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_2316a516b93fd30b"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69107)
 
@@ -969,7 +1033,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_910c71733fbca6f6).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_910c71733fbca6f6"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69002)
 
@@ -997,7 +1063,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a687c0f2eaeb2bc7).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_a687c0f2eaeb2bc7"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
   <a id="scenario-more_data_matio_matrix"></a>
   **Save a matrix in a MAT file**
@@ -1063,7 +1131,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f8f3ed7c2c0ac8c4).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_f8f3ed7c2c0ac8c4"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L68752)
 
@@ -1094,7 +1164,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_dc8135c294f75046).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_dc8135c294f75046"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L68732)
 
@@ -1125,7 +1197,9 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_8fe1b55b76e3e58b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_8fe1b55b76e3e58b"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 <a id="purpose-files"></a>
 ## Files and options
@@ -1173,7 +1247,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_4b7870784a51d670).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_4b7870784a51d670"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L68702)
 
@@ -1207,7 +1283,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_1bb3065c6ee5943c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_1bb3065c6ee5943c"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L68685)
 
@@ -1243,7 +1321,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_8495062b4e612b53).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_8495062b4e612b53"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L68718)
 
@@ -1279,7 +1359,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_08e99f1257bce819).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_08e99f1257bce819"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69270)
 
@@ -1306,7 +1388,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_970060d7a2afaa63).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_970060d7a2afaa63"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L68572)
 
@@ -1341,7 +1425,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_892d5a89fbe4c2b6).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_892d5a89fbe4c2b6"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_Critical`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_764572380f522dcf)
 
@@ -1353,7 +1439,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_764572380f522dcf).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_764572380f522dcf"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_DebugMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_92577a2fdaafba24)
 
@@ -1365,7 +1453,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_92577a2fdaafba24).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_92577a2fdaafba24"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_Error`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_726c9349a840d28c)
 
@@ -1377,7 +1467,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_726c9349a840d28c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_726c9349a840d28c"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69075)
 
@@ -1404,7 +1496,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7aace6b0c4141e69).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_7aace6b0c4141e69"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69171)
 
@@ -1431,7 +1525,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_628668d4fc2e7f43).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_628668d4fc2e7f43"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69193)
 
@@ -1458,7 +1554,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_c40510c58bb2f1c4).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_c40510c58bb2f1c4"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69200)
 
@@ -1485,7 +1583,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_5e27162d17a3dbe7).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_5e27162d17a3dbe7"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69258)
 
@@ -1512,7 +1612,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_6e2028f0726b0831).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_6e2028f0726b0831"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69182)
 
@@ -1539,7 +1641,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_dac68f6e93d5db8a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_dac68f6e93d5db8a"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L68497)
 
@@ -1572,7 +1676,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_14a09d69a1866858).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_14a09d69a1866858"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69150)
 
@@ -1590,7 +1696,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_145845907154d34d).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_145845907154d34d"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L68486)
 
@@ -1610,7 +1718,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_d8c13f6aae912530).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_d8c13f6aae912530"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L68556)
 
@@ -1630,7 +1740,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_ccef6c225b427574).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_ccef6c225b427574"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_Message`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_34106572540ce0cb)
 
@@ -1642,7 +1754,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_34106572540ce0cb).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_34106572540ce0cb"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L68616)
 
@@ -1670,7 +1784,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a87a9710926dc74f).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_a87a9710926dc74f"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69277)
 
@@ -1697,7 +1813,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_e4a0fd5db1f648b0).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_e4a0fd5db1f648b0"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L68531)
 
@@ -1723,7 +1841,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_455163f1ae540e99).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_455163f1ae540e99"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L68542)
 
@@ -1751,7 +1871,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a48212b0db5c35bb).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_a48212b0db5c35bb"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L68509)
 
@@ -1786,7 +1908,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_3ded817195ca9354).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_3ded817195ca9354"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L68521)
 
@@ -1813,7 +1937,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_27196d4aa267f7d1).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_27196d4aa267f7d1"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_VerbMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_48e5e6df4d812756)
 
@@ -1825,7 +1951,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_48e5e6df4d812756).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_48e5e6df4d812756"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 - [`document\matrix\Mat_Warning`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73704d8df1bc3a3e)
 
@@ -1837,7 +1965,9 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73704d8df1bc3a3e).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_73704d8df1bc3a3e"></a>
+
+  [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 <a id="example-capi_4b7870784a51d670"></a>
 ### LMX example · `Mat_CalcSingleSubscript`

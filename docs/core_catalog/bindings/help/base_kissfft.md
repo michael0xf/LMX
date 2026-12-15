@@ -60,7 +60,7 @@ math\transform\kissfft\kfc_cleanup()
 
 Source: [kfc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=en#line-47) · [LMX adapter: math.lm2:39205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39205) · [kfc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=en#line-48) · [LMX adapter: math.lm2:39205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39205)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 
 <a id="method-capi_efbe456a765fdfa1"></a>
@@ -92,7 +92,7 @@ math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
 
 Source: [kfc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=en#line-42) · [LMX adapter: math.lm2:39076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39076) · [kfc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=en#line-43) · [LMX adapter: math.lm2:39076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39076)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 
 <a id="method-capi_4d486dcd91cde067"></a>
@@ -124,7 +124,7 @@ math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
 
 Source: [kfc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=en#line-44) · [LMX adapter: math.lm2:39076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39076) · [kfc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=en#line-45) · [LMX adapter: math.lm2:39076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39076)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 
 <a id="method-capi_fe71bec71a4ba0fb"></a>
@@ -168,7 +168,7 @@ f[k].r and f[k].i
 
 Source: [kiss_fft.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-119) · [LMX adapter: math.lm2:39098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39098) · [kiss_fft.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-129) · [LMX adapter: math.lm2:39098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39098)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 <a id="scenario-kissfft-linear-convolution"></a>
 **A difference filter through the spectrum**
@@ -284,7 +284,7 @@ It can be freed with free(), rather than a kiss_fft-specific function.
 
 Source: [kiss_fft.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-330) · [kiss_fft.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-94) · [LMX adapter: math.lm2:39044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39044) · [kiss_fft.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-117) · [LMX adapter: math.lm2:39044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39044)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 
 <a id="method-capi_6b5e51bf4cb6ae9f"></a>
@@ -312,7 +312,7 @@ math\transform\kissfft\kiss_fft_cleanup()
 
 Source: [kiss_fft.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-140) · [LMX adapter: math.lm2:39205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39205) · [kiss_fft.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-144) · [LMX adapter: math.lm2:39205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39205)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 
 <a id="method-capi_4488a19c73e22051"></a>
@@ -352,7 +352,7 @@ math\transform\kissfft\kiss_fft_next_fast_size(input_n)
 
 Source: [kiss_fft.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-147) · [LMX adapter: math.lm2:38998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38998) · [kiss_fft.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-150) · [LMX adapter: math.lm2:38998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38998)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 
 <a id="method-capi_55a4d7c587d73fca"></a>
@@ -385,7 +385,7 @@ math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_
 
 Source: [kiss_fft.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-131) · [LMX adapter: math.lm2:39113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39113) · [kiss_fft.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=en#line-134) · [LMX adapter: math.lm2:39113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39113)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 <a id="scenario-kissfft-interleaved-channels"></a>
 **Spectra of two interleaved channels**
@@ -521,7 +521,7 @@ sum( [ sum(ap) sum(bp) sum(cp) sum(dp) ] )
 
 Source: [kiss_fftnd.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=en#line-94) · [kiss_fftnd.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=en#line-21) · [LMX adapter: math.lm2:39130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39130)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 
 <a id="method-capi_e00b29335be3d451"></a>
@@ -555,7 +555,7 @@ math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft
 
 Source: [kiss_fftnd.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=en#line-20) · [LMX adapter: math.lm2:39009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39009)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 
 <a id="method-capi_4ca8e1bfccf3006f"></a>
@@ -594,7 +594,7 @@ If you don't care to allocate space, use mem = lenmem = NULL
 
 Source: [kiss_fftndr.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=en#line-24) · [LMX adapter: math.lm2:39161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39161) · [kiss_fftndr.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=en#line-31) · [LMX adapter: math.lm2:39161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39161)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 
 <a id="method-capi_853c2de1df470a8e"></a>
@@ -628,7 +628,7 @@ math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_ff
 
 Source: [kiss_fftndr.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=en#line-23) · [LMX adapter: math.lm2:39026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39026)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 
 <a id="method-capi_4214401cc8fa50ce"></a>
@@ -660,7 +660,7 @@ math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
 
 Source: [kiss_fftndr.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=en#line-35) · [LMX adapter: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39145) · [kiss_fftndr.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=en#line-40) · [LMX adapter: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39145)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 
 <a id="method-capi_a3e765d3dfc10e81"></a>
@@ -699,7 +699,7 @@ If you don't care to allocate space, use mem = lenmem = NULL
 
 Source: [kiss_fftr.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=en#line-30) · [LMX adapter: math.lm2:39191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39191) · [kiss_fftr.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=en#line-37) · [LMX adapter: math.lm2:39191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39191)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 <a id="scenario-kissfft-real-tone"></a>
 **The frequency of a short real signal**
@@ -777,7 +777,7 @@ math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem in
 
 Source: [kiss_fftr.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=en#line-29) · [LMX adapter: math.lm2:39060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39060)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)
 
 
 <a id="method-capi_f184bbf783bbdf1e"></a>
@@ -809,4 +809,4 @@ math\transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
 
 Source: [kiss_fftr.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=en#line-38) · [LMX adapter: math.lm2:39176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39176) · [kiss_fftr.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=en#line-43) · [LMX adapter: math.lm2:39176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39176)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+[Explore: How frequency and scale reveal the structure of a signal](../../../../html/read.html?doc=html/reading/fourier.en.md&lang=en)

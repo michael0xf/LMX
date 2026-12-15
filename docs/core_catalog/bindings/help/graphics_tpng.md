@@ -65,7 +65,7 @@ image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
 
 Source: [tpng.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=en#line-43) · [LMX adapter: image.lm2:79782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79782) · [tpng.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=en#line-45) · [LMX adapter: image.lm2:79782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79782) · [tpng.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=en#line-45) · [LMX adapter: image.lm2:79782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79782)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: tpng.h:45 (tpng: tpng_get_rgba)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=en#line-45) · [LMX adapter: image.lm2:79782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79782)
+[Explore: How pixels, colour and file formats form a digital image](../../../../html/read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="scenario-more_systems_tpng_rgba"></a>
 **Read PNG opacity**

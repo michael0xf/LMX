@@ -91,7 +91,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [olive.c:743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-743) · [olive.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-427) · [olive.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-427)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:427 (olive: olivec_barycentric)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-427)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_b8fc14b5872f4673"></a>
@@ -154,7 +154,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 Source: [olive.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-527) · [olive.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-418) · [triangle3d.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Ftriangle3d.c&lang=en#line-108) · [olive.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-418)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:418 (olive: olivec_blend_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-418)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_4d08bfbc3e4edc02"></a>
@@ -207,7 +207,7 @@ image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
 
 Source: [olive.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-415) · [dots3d.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Fdots3d.c&lang=en#line-27) · [olive.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-415)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:415 (olive: olivec_canvas)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-415)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 <a id="scenario-more_systems_olive_clipped_rect"></a>
 **Clip a rectangle to the image boundary**
@@ -293,7 +293,7 @@ image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
 
 Source: [olive.c:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-422) · [dots3d.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Fdots3d.c&lang=en#line-59) · [olive.c:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-422)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:422 (olive: olivec_circle)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-422)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_5066820c9d23df8b"></a>
@@ -326,7 +326,7 @@ image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_co
 
 Source: [olive.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-423) · [olive.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-423)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:423 (olive: olivec_ellipse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-423)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_df883c9ef71b0a37"></a>
@@ -375,7 +375,7 @@ image\olive\olivec_fill(input_oc input_color)
 
 Source: [olive.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-419) · [dots3d.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Fdots3d.c&lang=en#line-29) · [olive.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-419)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:419 (olive: olivec_fill)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-419)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_e48062f17698344a"></a>
@@ -422,7 +422,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 Source: [olive.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-421) · [olive.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-421)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:421 (olive: olivec_frame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-421)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_72a92ba9e6bc5650"></a>
@@ -454,7 +454,7 @@ image\olive\olivec_in_bounds(input_oc input_x input_y)
 
 Source: [olive.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-417) · [olive.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-417)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:417 (olive: olivec_in_bounds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-417)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_f122704adca9e1c9"></a>
@@ -496,7 +496,7 @@ TODO: AA for line
 
 Source: [olive.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-643) · [olive.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-424) · [olive.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-425) · [olive.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-425)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:425 (olive: olivec_line)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-425)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_40b10d4f82dc2b17"></a>
@@ -550,7 +550,7 @@ OLIVEC_PIXEL(oc, x, y) = 0x69696969;
 
 Source: [olive.c:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-449) · [olive.c:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-461) · [olive.c:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-461)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:461 (olive: olivec_normalize_rect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-461)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_c48b262c45308fc4"></a>
@@ -591,7 +591,7 @@ image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1
 
 Source: [olive.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-426) · [olive.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-426)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:426 (olive: olivec_normalize_triangle)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-426)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_4722bec7f1f36495"></a>
@@ -639,7 +639,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 Source: [olive.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-955) · [olive.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-437) · [olive.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-437)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:437 (olive: olivec_pixel_bilinear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-437)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_259a65bacebe7e97"></a>
@@ -672,7 +672,7 @@ image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
 
 Source: [olive.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-420) · [olive.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-420)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:420 (olive: olivec_rect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-420)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_53acd31effbfe88a"></a>
@@ -718,7 +718,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 Source: [olive.c:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-434) · [olive.c:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-434)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:434 (olive: olivec_sprite_blend)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-434)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_1a8016188a31f69b"></a>
@@ -751,7 +751,7 @@ image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sp
 
 Source: [olive.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-435) · [olive.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-435)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:435 (olive: olivec_sprite_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-435)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_d78e2fb7afe62b67"></a>
@@ -784,7 +784,7 @@ image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h
 
 Source: [olive.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-436) · [olive.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-436)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:436 (olive: olivec_sprite_copy_bilinear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-436)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_7b79d42358deb4c8"></a>
@@ -838,7 +838,7 @@ image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
 
 Source: [olive.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-416) · [vc.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Fvc.c&lang=en#line-528) · [olive.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-416)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:416 (olive: olivec_subcanvas)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-416)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_91dd8ebf683f2dd3"></a>
@@ -888,7 +888,7 @@ image\olive\olivec_text(input_oc input_text input_x input_y input_font input_siz
 
 Source: [olive.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-433) · [dots3d.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Fdots3d.c&lang=en#line-65) · [olive.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-433)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:433 (olive: olivec_text)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-433)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_ef98a55772782ac9"></a>
@@ -925,7 +925,7 @@ image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x
 
 Source: [olive.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-875) · [olive.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-428) · [olive.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-428)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:428 (olive: olivec_triangle)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-428)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_67b1a70f34528390"></a>
@@ -982,7 +982,7 @@ image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input
 
 Source: [olive.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-429) · [triangle.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Ftriangle.c&lang=en#line-49) · [olive.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-429)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:429 (olive: olivec_triangle3c)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-429)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_a3daab9f275e26b5"></a>
@@ -1026,7 +1026,7 @@ image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 inpu
 
 Source: [olive.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-431) · [olive.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-431)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:431 (olive: olivec_triangle3uv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-431)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_1cf1fd9093b0bd61"></a>
@@ -1070,7 +1070,7 @@ image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 inpu
 
 Source: [olive.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-432) · [olive.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-432)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:432 (olive: olivec_triangle3uv_bilinear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-432)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
 
 <a id="method-capi_e6b34a0c406fae41"></a>
@@ -1127,4 +1127,4 @@ image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input
 
 Source: [olive.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-430) · [triangle3d.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Ftriangle3d.c&lang=en#line-73) · [olive.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-430)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Rasterisation](https://en.wikipedia.org/wiki/Rasterisation) · [C source: olive.c:430 (olive: olivec_triangle3z)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-430)
+[Explore: How vector shapes turn into pixels on a screen](../../../../html/read.html?doc=html/reading/raster-vector.en.md&lang=en)

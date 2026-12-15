@@ -41,7 +41,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_167970078aaf6999).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:113 (lwip: altcp_abort)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-113) · [LMX adapter: net.lm2:23618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23618)
+  <a id="reading-method-capi_167970078aaf6999"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_accept`](../../docs/core_catalog/bindings/net.lm2#L19991)
 
@@ -57,7 +59,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4f020501eaabe05d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:97 (lwip: altcp_accept)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-97) · [LMX adapter: net.lm2:19985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19985)
+  <a id="reading-method-capi_4f020501eaabe05d"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_bind`](../../docs/core_catalog/bindings/net.lm2#L20131)
 
@@ -73,7 +77,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fdadd654df4e5d43).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:104 (lwip: altcp_bind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-104) · [LMX adapter: net.lm2:20122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20122)
+  <a id="reading-method-capi_fdadd654df4e5d43"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_close`](../../docs/core_catalog/bindings/net.lm2#L23572)
 
@@ -89,7 +95,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2dcb09b6ef6eac08).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:114 (lwip: altcp_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-114) · [LMX adapter: net.lm2:23567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23567)
+  <a id="reading-method-capi_2dcb09b6ef6eac08"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_connect`](../../docs/core_catalog/bindings/net.lm2#L20147)
 
@@ -105,7 +113,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_51a31c8238bd0213).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:105 (lwip: altcp_connect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-105) · [LMX adapter: net.lm2:20136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20136)
+  <a id="reading-method-capi_51a31c8238bd0213"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L20221)
 
@@ -123,7 +133,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1680056830f5a33b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:108 (lwip: altcp_listen_with_backlog_and_err)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-108) · [LMX adapter: net.lm2:20211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20211)
+  <a id="reading-method-capi_1680056830f5a33b"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_new`](../../docs/core_catalog/bindings/net.lm2#L23339)
 
@@ -139,7 +151,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b5bb4ba2351bcba2).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:92 (lwip: altcp_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-92) · [LMX adapter: net.lm2:23334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23334)
+  <a id="reading-method-capi_b5bb4ba2351bcba2"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_new_ip6`](../../docs/core_catalog/bindings/net.lm2#L23344)
 
@@ -155,7 +169,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ced041dcf99e7942).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:93 (lwip: altcp_new_ip6)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-93) · [LMX adapter: net.lm2:23334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23334)
+  <a id="reading-method-capi_ced041dcf99e7942"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_abort`](../../docs/core_catalog/bindings/net.lm2#L24108)
 
@@ -171,7 +187,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_921dcc2562d70518).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_921dcc2562d70518"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_accept`](../../docs/core_catalog/bindings/net.lm2#L22304)
 
@@ -187,7 +205,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5d2be99586b60472).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_5d2be99586b60472"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_backlog_accepted`](../../docs/core_catalog/bindings/net.lm2#L24113)
 
@@ -203,7 +223,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_83a063b15dbf558e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_83a063b15dbf558e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_bind`](../../docs/core_catalog/bindings/net.lm2#L22262)
 
@@ -223,7 +245,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_dddf693fb50c4884).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_dddf693fb50c4884"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_close`](../../docs/core_catalog/bindings/net.lm2#L24094)
 
@@ -242,7 +266,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_79c1d9205fc4c646).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_79c1d9205fc4c646"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_connect`](../../docs/core_catalog/bindings/net.lm2#L22281)
 
@@ -262,7 +288,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_79d6cadf5474cbf2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_79d6cadf5474cbf2"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L22374)
 
@@ -289,7 +317,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b3c5bd93c93594f9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_b3c5bd93c93594f9"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L22426)
 
@@ -316,7 +346,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e7c9200156bce560).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_e7c9200156bce560"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_new`](../../docs/core_catalog/bindings/net.lm2#L23060)
 
@@ -348,7 +380,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ed342546807edecb).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_ed342546807edecb"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 ### Connection options
 
@@ -377,7 +411,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0f97c9adcfdb664f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:96 (lwip: altcp_arg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-96) · [LMX adapter: net.lm2:20111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20111)
+  <a id="reading-method-capi_0f97c9adcfdb664f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_dbg_get_tcp_state`](../../docs/core_catalog/bindings/net.lm2#L23563)
 
@@ -393,7 +429,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_04a861666ad9b0a6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:139 (lwip: altcp_dbg_get_tcp_state)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-139) · [LMX adapter: net.lm2:23558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23558)
+  <a id="reading-method-capi_04a861666ad9b0a6"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_err`](../../docs/core_catalog/bindings/net.lm2#L20002)
 
@@ -409,7 +447,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f16ba25514e1c52c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:101 (lwip: altcp_err)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-101) · [LMX adapter: net.lm2:19996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19996)
+  <a id="reading-method-capi_f16ba25514e1c52c"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_get_ip`](../../docs/core_catalog/bindings/net.lm2#L20066)
 
@@ -425,7 +465,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7c2db486cf08a3d6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:130 (lwip: altcp_get_ip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-130) · [LMX adapter: net.lm2:20059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20059)
+  <a id="reading-method-capi_7c2db486cf08a3d6"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_get_port`](../../docs/core_catalog/bindings/net.lm2#L20077)
 
@@ -441,7 +483,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8942f3793bee5799).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:131 (lwip: altcp_get_port)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-131) · [LMX adapter: net.lm2:20070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20070)
+  <a id="reading-method-capi_8942f3793bee5799"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_keepalive_disable`](../../docs/core_catalog/bindings/net.lm2#L23627)
 
@@ -457,7 +501,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1ba2dc85393650ee).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:134 (lwip: altcp_keepalive_disable)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-134) · [LMX adapter: net.lm2:23618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23618)
+  <a id="reading-method-capi_1ba2dc85393650ee"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_keepalive_enable`](../../docs/core_catalog/bindings/net.lm2#L20195)
 
@@ -473,7 +519,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_79dea38efad403ff).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:135 (lwip: altcp_keepalive_enable)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-135) · [LMX adapter: net.lm2:20187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20187)
+  <a id="reading-method-capi_79dea38efad403ff"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_mss`](../../docs/core_catalog/bindings/net.lm2#L23604)
 
@@ -489,7 +537,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5a1247b9785f4a26).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:120 (lwip: altcp_mss)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-120) · [LMX adapter: net.lm2:23599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23599)
+  <a id="reading-method-capi_5a1247b9785f4a26"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_nagle_disable`](../../docs/core_catalog/bindings/net.lm2#L23632)
 
@@ -505,7 +555,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5d8102c8048c13c5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:123 (lwip: altcp_nagle_disable)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-123) · [LMX adapter: net.lm2:23618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23618)
+  <a id="reading-method-capi_5d8102c8048c13c5"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_nagle_disabled`](../../docs/core_catalog/bindings/net.lm2#L23586)
 
@@ -521,7 +573,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_46f0d3c5cfa264c9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:125 (lwip: altcp_nagle_disabled)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-125) · [LMX adapter: net.lm2:23581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23581)
+  <a id="reading-method-capi_46f0d3c5cfa264c9"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_nagle_enable`](../../docs/core_catalog/bindings/net.lm2#L23637)
 
@@ -537,7 +591,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c2bc8e6992499cee).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:124 (lwip: altcp_nagle_enable)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-124) · [LMX adapter: net.lm2:23618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23618)
+  <a id="reading-method-capi_c2bc8e6992499cee"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_poll`](../../docs/core_catalog/bindings/net.lm2#L20015)
 
@@ -553,7 +609,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_63952b9367d7a40f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:100 (lwip: altcp_poll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-100) · [LMX adapter: net.lm2:20007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20007)
+  <a id="reading-method-capi_63952b9367d7a40f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_sent`](../../docs/core_catalog/bindings/net.lm2#L20037)
 
@@ -569,7 +627,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_dadb840479cc1027).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:99 (lwip: altcp_sent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-99) · [LMX adapter: net.lm2:20031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20031)
+  <a id="reading-method-capi_dadb840479cc1027"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L20206)
 
@@ -585,7 +645,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9bfef7abf43a54bc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:127 (lwip: altcp_setprio)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-127) · [LMX adapter: net.lm2:20200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20200)
+  <a id="reading-method-capi_9bfef7abf43a54bc"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L20090)
 
@@ -601,7 +663,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_cfb052e9019c2c0a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:115 (lwip: altcp_shutdown)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-115) · [LMX adapter: net.lm2:20082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20082)
+  <a id="reading-method-capi_cfb052e9019c2c0a"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_sndbuf`](../../docs/core_catalog/bindings/net.lm2#L23609)
 
@@ -617,7 +681,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1f656585165371d2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:121 (lwip: altcp_sndbuf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-121) · [LMX adapter: net.lm2:23599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23599)
+  <a id="reading-method-capi_1f656585165371d2"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_sndqueuelen`](../../docs/core_catalog/bindings/net.lm2#L23614)
 
@@ -648,7 +714,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_bad06242905a6e43).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:122 (lwip: altcp_sndqueuelen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-122) · [LMX adapter: net.lm2:23599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23599)
+  <a id="reading-method-capi_bad06242905a6e43"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_tcp_alloc`](../../docs/core_catalog/bindings/net.lm2#L19646)
 
@@ -673,7 +741,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a0d65f43bbf912e9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_a0d65f43bbf912e9"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_tcp_wrap`](../../docs/core_catalog/bindings/net.lm2#L24127)
 
@@ -689,7 +759,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e51a3601d56b689a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_e51a3601d56b689a"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\lwip_tcp_event`](../../docs/core_catalog/bindings/net.lm2#L19614)
 
@@ -703,7 +775,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9706fc665dbc48fd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_9706fc665dbc48fd"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_arg`](../../docs/core_catalog/bindings/net.lm2#L22246)
 
@@ -719,7 +793,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2fe60f7cb5be5ca6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_2fe60f7cb5be5ca6"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_backlog_delayed`](../../docs/core_catalog/bindings/net.lm2#L24118)
 
@@ -735,7 +811,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f73c96ea6e68a8de).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f73c96ea6e68a8de"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_debug_state_str`](../../docs/core_catalog/bindings/net.lm2#L18758)
 
@@ -753,7 +831,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ee8c62a023e6f0af).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_ee8c62a023e6f0af"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_err`](../../docs/core_catalog/bindings/net.lm2#L22315)
 
@@ -769,7 +849,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_53e0eeedae030c18).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_53e0eeedae030c18"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_ext_arg_alloc_id`](../../docs/core_catalog/bindings/net.lm2#L23112)
 
@@ -787,7 +869,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e0a3063fa1672ab5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_e0a3063fa1672ab5"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_ext_arg_get`](../../docs/core_catalog/bindings/net.lm2#L19908)
 
@@ -805,7 +889,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f04e05a435d854d5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f04e05a435d854d5"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_ext_arg_set`](../../docs/core_catalog/bindings/net.lm2#L22411)
 
@@ -821,7 +907,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2cfddc7b0fb2aec2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_2cfddc7b0fb2aec2"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_poll`](../../docs/core_catalog/bindings/net.lm2#L22328)
 
@@ -837,7 +925,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e175607d83e8ae11).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_e175607d83e8ae11"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_sent`](../../docs/core_catalog/bindings/net.lm2#L22350)
 
@@ -853,7 +943,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a7bb5ac05d45f76e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_a7bb5ac05d45f76e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L22384)
 
@@ -869,7 +961,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_459e094c3f7a434c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_459e094c3f7a434c"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L22219)
 
@@ -888,7 +982,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3642fe0ea01851e8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_3642fe0ea01851e8"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 ### Sending and receiving data
 
@@ -913,7 +1009,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b346c0c084de2565).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:118 (lwip: altcp_output)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-118) · [LMX adapter: net.lm2:23567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23567)
+  <a id="reading-method-capi_b346c0c084de2565"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_recv`](../../docs/core_catalog/bindings/net.lm2#L20026)
 
@@ -929,7 +1027,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e316a7508634b75e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:98 (lwip: altcp_recv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-98) · [LMX adapter: net.lm2:20020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20020)
+  <a id="reading-method-capi_e316a7508634b75e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_recved`](../../docs/core_catalog/bindings/net.lm2#L20182)
 
@@ -945,7 +1045,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b3f201bac1556e16).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:103 (lwip: altcp_recved)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-103) · [LMX adapter: net.lm2:20176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20176)
+  <a id="reading-method-capi_b3f201bac1556e16"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\altcp_write`](../../docs/core_catalog/bindings/net.lm2#L20054)
 
@@ -961,7 +1063,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f11f601de3e57b6c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:117 (lwip: altcp_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-117) · [LMX adapter: net.lm2:20042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20042)
+  <a id="reading-method-capi_f11f601de3e57b6c"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netconn_tcp_recvd`](../../docs/core_catalog/bindings/net.lm2#L20545)
 
@@ -975,7 +1079,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_41efdedaa1c19776).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_41efdedaa1c19776"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_output`](../../docs/core_catalog/bindings/net.lm2#L24100)
 
@@ -1006,7 +1112,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d34d9d4475a2cdf1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_d34d9d4475a2cdf1"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_recv`](../../docs/core_catalog/bindings/net.lm2#L22339)
 
@@ -1022,7 +1130,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_121d8810588f7bc0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_121d8810588f7bc0"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_recved`](../../docs/core_catalog/bindings/net.lm2#L22361)
 
@@ -1038,7 +1148,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f6e28d3724b87d40).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f6e28d3724b87d40"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_write`](../../docs/core_catalog/bindings/net.lm2#L22205)
 
@@ -1056,7 +1168,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_200d2735f0353561).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_200d2735f0353561"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 ### Queues and event servicing
 
@@ -1083,7 +1197,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4c9c6a82ccf13d45).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_4c9c6a82ccf13d45"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcpip_callback`](../../docs/core_catalog/bindings/net.lm2#L22827)
 
@@ -1097,7 +1213,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_97c687909e454ebe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_97c687909e454ebe"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcpip_callback_wait`](../../docs/core_catalog/bindings/net.lm2#L22833)
 
@@ -1111,7 +1229,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7eeb8d0175e69dcc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_7eeb8d0175e69dcc"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcpip_callbackmsg_delete`](../../docs/core_catalog/bindings/net.lm2#L24153)
 
@@ -1125,7 +1245,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b5450246626f5604).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_b5450246626f5604"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcpip_callbackmsg_new`](../../docs/core_catalog/bindings/net.lm2#L22850)
 
@@ -1139,7 +1261,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4ebf2366a2ed6f51).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_4ebf2366a2ed6f51"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcpip_callbackmsg_trycallback`](../../docs/core_catalog/bindings/net.lm2#L24138)
 
@@ -1165,7 +1289,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b1664999002c8d07).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_b1664999002c8d07"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcpip_callbackmsg_trycallback_fromisr`](../../docs/core_catalog/bindings/net.lm2#L24144)
 
@@ -1179,7 +1305,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c4b46606192038a3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_c4b46606192038a3"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcpip_init`](../../docs/core_catalog/bindings/net.lm2#L22861)
 
@@ -1193,7 +1321,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f68dc1be4a66a60b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f68dc1be4a66a60b"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcpip_inpkt`](../../docs/core_catalog/bindings/net.lm2#L21706)
 
@@ -1207,7 +1337,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_19b3ed0674de7be7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_19b3ed0674de7be7"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcpip_input`](../../docs/core_catalog/bindings/net.lm2#L21641)
 
@@ -1221,7 +1353,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_bda3b1df7294631d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_bda3b1df7294631d"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcpip_thread_poll_one`](../../docs/core_catalog/bindings/net.lm2#L23025)
 
@@ -1235,7 +1369,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9859ac853f6c40cc).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_9859ac853f6c40cc"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcpip_timeout`](../../docs/core_catalog/bindings/net.lm2#L22889)
 
@@ -1249,7 +1385,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6f0ece683c4ee7c7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_6f0ece683c4ee7c7"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcpip_try_callback`](../../docs/core_catalog/bindings/net.lm2#L22839)
 
@@ -1263,7 +1401,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d9f2bd5d0cbf65b7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_d9f2bd5d0cbf65b7"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcpip_untimeout`](../../docs/core_catalog/bindings/net.lm2#L22803)
 
@@ -1277,6 +1417,8 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f6bca1d424d8f75a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f6bca1d424d8f75a"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Network operations](net.en.md)

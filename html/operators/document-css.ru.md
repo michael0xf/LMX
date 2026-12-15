@@ -47,7 +47,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_dc9481c01608de7d).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:205 (libcss: css_select_ctx_append_sheet)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:25241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25241)
+  <a id="reading-method-capi_dc9481c01608de7d"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_select_ctx_count_sheets`](../../docs/core_catalog/bindings/document.lm2#L25306)
 
@@ -67,7 +69,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e44b4587256a2cb8).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:214 (libcss: css_select_ctx_count_sheets)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-214) · [Адаптер LMX: document.lm2:25297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25297)
+  <a id="reading-method-capi_e44b4587256a2cb8"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_select_ctx_get_sheet`](../../docs/core_catalog/bindings/document.lm2#L25322)
 
@@ -87,7 +91,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_68e8cb54a596970c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:215 (libcss: css_select_ctx_get_sheet)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-215) · [Адаптер LMX: document.lm2:25311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25311)
+  <a id="reading-method-capi_68e8cb54a596970c"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_select_ctx_insert_sheet`](../../docs/core_catalog/bindings/document.lm2#L25274)
 
@@ -107,7 +113,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_af5f0b8f85d20410).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:208 (libcss: css_select_ctx_insert_sheet)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-208) · [Адаптер LMX: document.lm2:25259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25259)
+  <a id="reading-method-capi_af5f0b8f85d20410"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_select_ctx_remove_sheet`](../../docs/core_catalog/bindings/document.lm2#L25236)
 
@@ -127,7 +135,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_273e3251e86975fa).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:211 (libcss: css_select_ctx_remove_sheet)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:25227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25227)
+  <a id="reading-method-capi_273e3251e86975fa"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_stylesheet_append_data`](../../docs/core_catalog/bindings/document.lm2#L25384)
 
@@ -147,7 +157,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_c524fac499dafeeb).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:142 (libcss: css_stylesheet_append_data)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-142) · [Адаптер LMX: document.lm2:25373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25373)
+  <a id="reading-method-capi_c524fac499dafeeb"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
   <a id="scenario-more_data_css_stylesheet"></a>
   **Загрузить таблицу стилей и включить её в каскад**
@@ -213,7 +225,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8d68065ab8641ff8).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:138 (libcss: css_stylesheet_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-138) · [Адаптер LMX: document.lm2:25163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25163)
+  <a id="reading-method-capi_8d68065ab8641ff8"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_stylesheet_data_done`](../../docs/core_catalog/bindings/document.lm2#L25839)
 
@@ -233,7 +247,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2b5b28013e80c753).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:144 (libcss: css_stylesheet_data_done)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-144) · [Адаптер LMX: document.lm2:25832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25832)
+  <a id="reading-method-capi_2b5b28013e80c753"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_stylesheet_destroy`](../../docs/core_catalog/bindings/document.lm2#L25846)
 
@@ -253,7 +269,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ea5c46202801267a).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:140 (libcss: css_stylesheet_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-140) · [Адаптер LMX: document.lm2:25832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25832)
+  <a id="reading-method-capi_ea5c46202801267a"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_stylesheet_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L25439)
 
@@ -273,7 +291,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5dd3193ae10b4656).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:158 (libcss: css_stylesheet_get_disabled)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-158) · [Адаптер LMX: document.lm2:25430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25430)
+  <a id="reading-method-capi_5dd3193ae10b4656"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_stylesheet_get_language_level`](../../docs/core_catalog/bindings/document.lm2#L25412)
 
@@ -293,7 +313,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_9715894bede9ee21).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:151 (libcss: css_stylesheet_get_language_level)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:25403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25403)
+  <a id="reading-method-capi_9715894bede9ee21"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_stylesheet_get_title`](../../docs/core_catalog/bindings/document.lm2#L25355)
 
@@ -313,7 +335,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_48c7077751189a02).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:154 (libcss: css_stylesheet_get_title)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-154) · [Адаптер LMX: document.lm2:25346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25346)
+  <a id="reading-method-capi_48c7077751189a02"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_stylesheet_get_url`](../../docs/core_catalog/bindings/document.lm2#L25368)
 
@@ -333,7 +357,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_dcd5aaa34bbe30e6).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:153 (libcss: css_stylesheet_get_url)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-153) · [Адаптер LMX: document.lm2:25359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25359)
+  <a id="reading-method-capi_dcd5aaa34bbe30e6"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_stylesheet_next_pending_import`](../../docs/core_catalog/bindings/document.lm2#L25473)
 
@@ -359,7 +385,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bfa6e43f326a21d8).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:146 (libcss: css_stylesheet_next_pending_import)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-146) · [Адаптер LMX: document.lm2:25457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25457)
+  <a id="reading-method-capi_bfa6e43f326a21d8"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_stylesheet_quirks_allowed`](../../docs/core_catalog/bindings/document.lm2#L25426)
 
@@ -379,7 +407,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e9f2366b60474298).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:155 (libcss: css_stylesheet_quirks_allowed)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-155) · [Адаптер LMX: document.lm2:25417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25417)
+  <a id="reading-method-capi_e9f2366b60474298"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_stylesheet_register_import`](../../docs/core_catalog/bindings/document.lm2#L25828)
 
@@ -401,7 +431,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2b5c74fa3e4286fb).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:148 (libcss: css_stylesheet_register_import)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-148) · [Адаптер LMX: document.lm2:25819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25819)
+  <a id="reading-method-capi_2b5c74fa3e4286fb"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_stylesheet_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L25398)
 
@@ -421,7 +453,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_9c46cefc8d04c715).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:159 (libcss: css_stylesheet_set_disabled)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-159) · [Адаптер LMX: document.lm2:25389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25389)
+  <a id="reading-method-capi_9c46cefc8d04c715"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_stylesheet_size`](../../docs/core_catalog/bindings/document.lm2#L25487)
 
@@ -460,7 +494,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_722bc72dad943bde).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:161 (libcss: css_stylesheet_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-161) · [Адаптер LMX: document.lm2:25478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25478)
+  <a id="reading-method-capi_722bc72dad943bde"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_stylesheet_used_quirks`](../../docs/core_catalog/bindings/document.lm2#L25452)
 
@@ -480,7 +516,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8643f22bc690e4db).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: stylesheet.h:156 (libcss: css_stylesheet_used_quirks)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:25443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25443)
+  <a id="reading-method-capi_8643f22bc690e4db"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 <a id="purpose-selection"></a>
 ## Выбор и каскад стилей
@@ -509,7 +547,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_c9b9ba8bac8023fa).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:496 (libcss: css_computed_align_content)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-496) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_c9b9ba8bac8023fa"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_align_items`](../../docs/core_catalog/bindings/document.lm2#L25502)
 
@@ -525,7 +565,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a8fde3542ff7b2c5).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:499 (libcss: css_computed_align_items)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-499) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_a8fde3542ff7b2c5"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_align_self`](../../docs/core_catalog/bindings/document.lm2#L25507)
 
@@ -541,7 +583,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_c6be7d348fd6cbec).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:502 (libcss: css_computed_align_self)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-502) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_c6be7d348fd6cbec"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_background_position`](../../docs/core_catalog/bindings/document.lm2#L24945)
 
@@ -557,7 +601,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_0c042d9d479727f9).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:380 (libcss: css_computed_background_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-380) · [Адаптер LMX: document.lm2:24930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24930)
+  <a id="reading-method-capi_0c042d9d479727f9"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_border_bottom_color`](../../docs/core_catalog/bindings/document.lm2#L24552)
 
@@ -573,7 +619,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b268fa4c85a36298).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:219 (libcss: css_computed_border_bottom_color)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-219) · [Адаптер LMX: document.lm2:24539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+  <a id="reading-method-capi_b268fa4c85a36298"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_border_bottom_style`](../../docs/core_catalog/bindings/document.lm2#L25522)
 
@@ -589,7 +637,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ff7c95481ed2e994).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:449 (libcss: css_computed_border_bottom_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-449) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_ff7c95481ed2e994"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_border_bottom_width`](../../docs/core_catalog/bindings/document.lm2#L24666)
 
@@ -605,7 +655,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3d86e28379dbba51).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:171 (libcss: css_computed_border_bottom_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-171) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_3d86e28379dbba51"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_border_collapse`](../../docs/core_catalog/bindings/document.lm2#L25527)
 
@@ -621,7 +673,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f1ab169b2c491612).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:265 (libcss: css_computed_border_collapse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-265) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_f1ab169b2c491612"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_border_left_color`](../../docs/core_catalog/bindings/document.lm2#L24558)
 
@@ -637,7 +691,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bd9814eeea6c655a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:223 (libcss: css_computed_border_left_color)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-223) · [Адаптер LMX: document.lm2:24539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+  <a id="reading-method-capi_bd9814eeea6c655a"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_border_left_style`](../../docs/core_catalog/bindings/document.lm2#L25532)
 
@@ -653,7 +709,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_7c4b48a30bf906b8).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:452 (libcss: css_computed_border_left_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-452) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_7c4b48a30bf906b8"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_border_left_width`](../../docs/core_catalog/bindings/document.lm2#L24674)
 
@@ -669,7 +727,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_7686248e1008f84b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:175 (libcss: css_computed_border_left_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-175) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_7686248e1008f84b"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_border_right_color`](../../docs/core_catalog/bindings/document.lm2#L24564)
 
@@ -685,7 +745,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3de720b500d46295).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:215 (libcss: css_computed_border_right_color)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-215) · [Адаптер LMX: document.lm2:24539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+  <a id="reading-method-capi_3de720b500d46295"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_border_right_style`](../../docs/core_catalog/bindings/document.lm2#L25537)
 
@@ -701,7 +763,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e5a624529e0d35da).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:446 (libcss: css_computed_border_right_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-446) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_e5a624529e0d35da"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_border_right_width`](../../docs/core_catalog/bindings/document.lm2#L24682)
 
@@ -717,7 +781,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_87179eb7351cd6b1).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:167 (libcss: css_computed_border_right_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-167) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_87179eb7351cd6b1"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_border_spacing`](../../docs/core_catalog/bindings/document.lm2#L24956)
 
@@ -733,7 +799,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8614575738748f5b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:126 (libcss: css_computed_border_spacing)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-126) · [Адаптер LMX: document.lm2:24930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24930)
+  <a id="reading-method-capi_8614575738748f5b"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_border_top_color`](../../docs/core_catalog/bindings/document.lm2#L24570)
 
@@ -749,7 +817,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_907c27bafcd5e22a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:211 (libcss: css_computed_border_top_color)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:24539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+  <a id="reading-method-capi_907c27bafcd5e22a"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_border_top_style`](../../docs/core_catalog/bindings/document.lm2#L25542)
 
@@ -765,7 +835,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_fb978c63ada390a3).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:443 (libcss: css_computed_border_top_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-443) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_fb978c63ada390a3"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_border_top_width`](../../docs/core_catalog/bindings/document.lm2#L24690)
 
@@ -781,7 +853,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d9c0a2fd9a8f56e2).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:163 (libcss: css_computed_border_top_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-163) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_d9c0a2fd9a8f56e2"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_bottom`](../../docs/core_catalog/bindings/document.lm2#L24697)
 
@@ -797,7 +871,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_4b8122c60dbd7531).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:203 (libcss: css_computed_bottom)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_4b8122c60dbd7531"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_box_sizing`](../../docs/core_catalog/bindings/document.lm2#L25547)
 
@@ -813,7 +889,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3ba6ba5a12f344b9).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:227 (libcss: css_computed_box_sizing)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-227) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_3ba6ba5a12f344b9"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_clear`](../../docs/core_catalog/bindings/document.lm2#L25572)
 
@@ -829,7 +907,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bcdcad5b71b006f5).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:330 (libcss: css_computed_clear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-330) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_bcdcad5b71b006f5"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_column_count`](../../docs/core_catalog/bindings/document.lm2#L24968)
 
@@ -845,7 +925,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_555951df40efa7cf).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:394 (libcss: css_computed_column_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-394) · [Адаптер LMX: document.lm2:24961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24961)
+  <a id="reading-method-capi_555951df40efa7cf"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_column_fill`](../../docs/core_catalog/bindings/document.lm2#L25577)
 
@@ -861,7 +943,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_7925b92ceb40ab97).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:398 (libcss: css_computed_column_fill)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-398) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_7925b92ceb40ab97"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_column_gap`](../../docs/core_catalog/bindings/document.lm2#L24705)
 
@@ -877,7 +961,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_39044cf8c064c97d).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:401 (libcss: css_computed_column_gap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-401) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_39044cf8c064c97d"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_column_rule_color`](../../docs/core_catalog/bindings/document.lm2#L24582)
 
@@ -893,7 +979,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_37b6a1339cb0672d).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:405 (libcss: css_computed_column_rule_color)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-405) · [Адаптер LMX: document.lm2:24539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+  <a id="reading-method-capi_37b6a1339cb0672d"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_column_rule_style`](../../docs/core_catalog/bindings/document.lm2#L25582)
 
@@ -909,7 +997,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_cf069582bf9726bf).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:409 (libcss: css_computed_column_rule_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-409) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_cf069582bf9726bf"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_column_rule_width`](../../docs/core_catalog/bindings/document.lm2#L24713)
 
@@ -925,7 +1015,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_51bbe120cad17832).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:412 (libcss: css_computed_column_rule_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-412) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_51bbe120cad17832"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_column_span`](../../docs/core_catalog/bindings/document.lm2#L25587)
 
@@ -941,7 +1033,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_929e9fa2233bf63e).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:416 (libcss: css_computed_column_span)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-416) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_929e9fa2233bf63e"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_column_width`](../../docs/core_catalog/bindings/document.lm2#L24721)
 
@@ -957,7 +1051,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bd4f832aa4197d4c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:419 (libcss: css_computed_column_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-419) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_bd4f832aa4197d4c"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_display`](../../docs/core_catalog/bindings/document.lm2#L24478)
 
@@ -973,7 +1069,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f2e12e301a92e3fd).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:427 (libcss: css_computed_display)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-427) · [Адаптер LMX: document.lm2:24471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24471)
+  <a id="reading-method-capi_f2e12e301a92e3fd"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_display_static`](../../docs/core_catalog/bindings/document.lm2#L25597)
 
@@ -989,7 +1087,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2d28df76be62e36d).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:430 (libcss: css_computed_display_static)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-430) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_2d28df76be62e36d"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_flex_basis`](../../docs/core_catalog/bindings/document.lm2#L24729)
 
@@ -1005,7 +1105,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_0a51c432d9732be4).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:505 (libcss: css_computed_flex_basis)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-505) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_0a51c432d9732be4"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_flex_direction`](../../docs/core_catalog/bindings/document.lm2#L25607)
 
@@ -1021,7 +1123,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ec9c11a060b2f9f7).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:510 (libcss: css_computed_flex_direction)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-510) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_ec9c11a060b2f9f7"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_flex_grow`](../../docs/core_catalog/bindings/document.lm2#L24623)
 
@@ -1037,7 +1141,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_6b451636e7a028d7).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:513 (libcss: css_computed_flex_grow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-513) · [Адаптер LMX: document.lm2:24616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24616)
+  <a id="reading-method-capi_6b451636e7a028d7"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_flex_shrink`](../../docs/core_catalog/bindings/document.lm2#L24629)
 
@@ -1053,7 +1159,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d88d157253acfde2).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:517 (libcss: css_computed_flex_shrink)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-517) · [Адаптер LMX: document.lm2:24616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24616)
+  <a id="reading-method-capi_d88d157253acfde2"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_flex_wrap`](../../docs/core_catalog/bindings/document.lm2#L25612)
 
@@ -1069,7 +1177,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_180e044cf9db5661).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:521 (libcss: css_computed_flex_wrap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-521) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_180e044cf9db5661"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_float`](../../docs/core_catalog/bindings/document.lm2#L25617)
 
@@ -1085,7 +1195,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2f2045241c1ad7c0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:310 (libcss: css_computed_float)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-310) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_2f2045241c1ad7c0"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_height`](../../docs/core_catalog/bindings/document.lm2#L24744)
 
@@ -1101,7 +1213,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2d601333ca5cdb21).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:230 (libcss: css_computed_height)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-230) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_2d601333ca5cdb21"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_justify_content`](../../docs/core_catalog/bindings/document.lm2#L25637)
 
@@ -1117,7 +1231,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b34dc0eb3875bba6).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:524 (libcss: css_computed_justify_content)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-524) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_b34dc0eb3875bba6"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_left`](../../docs/core_catalog/bindings/document.lm2#L24751)
 
@@ -1133,7 +1249,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_0e15381201183947).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:207 (libcss: css_computed_left)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-207) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_0e15381201183947"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_line_height`](../../docs/core_catalog/bindings/document.lm2#L24769)
 
@@ -1149,7 +1267,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d4c1d50bbda43084).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:234 (libcss: css_computed_line_height)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-234) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_d4c1d50bbda43084"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_list_style_position`](../../docs/core_catalog/bindings/document.lm2#L25642)
 
@@ -1165,7 +1285,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3feeb693ea11d685).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:473 (libcss: css_computed_list_style_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-473) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_3feeb693ea11d685"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_margin_bottom`](../../docs/core_catalog/bindings/document.lm2#L24777)
 
@@ -1181,7 +1303,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d850f76876251c6f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:254 (libcss: css_computed_margin_bottom)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-254) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_d850f76876251c6f"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_margin_left`](../../docs/core_catalog/bindings/document.lm2#L24785)
 
@@ -1197,7 +1321,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_11bf1fa480f71350).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:258 (libcss: css_computed_margin_left)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-258) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_11bf1fa480f71350"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_margin_right`](../../docs/core_catalog/bindings/document.lm2#L24793)
 
@@ -1213,7 +1339,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_427ee470c36d7a2b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:250 (libcss: css_computed_margin_right)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-250) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_427ee470c36d7a2b"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_margin_top`](../../docs/core_catalog/bindings/document.lm2#L24801)
 
@@ -1229,7 +1357,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d80a55932e4195f6).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:246 (libcss: css_computed_margin_top)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-246) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_d80a55932e4195f6"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_max_height`](../../docs/core_catalog/bindings/document.lm2#L24809)
 
@@ -1245,7 +1375,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_251e5b2d31c3aa2d).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:274 (libcss: css_computed_max_height)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-274) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_251e5b2d31c3aa2d"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_max_width`](../../docs/core_catalog/bindings/document.lm2#L24817)
 
@@ -1261,7 +1393,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_21467ef9da445572).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:278 (libcss: css_computed_max_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-278) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_21467ef9da445572"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_min_height`](../../docs/core_catalog/bindings/document.lm2#L24825)
 
@@ -1277,7 +1411,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_86b67ba2c7176de2).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:319 (libcss: css_computed_min_height)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-319) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_86b67ba2c7176de2"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_min_width`](../../docs/core_catalog/bindings/document.lm2#L24833)
 
@@ -1293,7 +1429,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_56d680a3572bfb45).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:323 (libcss: css_computed_min_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-323) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_56d680a3572bfb45"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_order`](../../docs/core_catalog/bindings/document.lm2#L24979)
 
@@ -1309,7 +1447,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2149a281cbf7803f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:527 (libcss: css_computed_order)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-527) · [Адаптер LMX: document.lm2:24972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24972)
+  <a id="reading-method-capi_2149a281cbf7803f"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_outline_width`](../../docs/core_catalog/bindings/document.lm2#L24841)
 
@@ -1325,7 +1465,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_51fa364151477df3).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:122 (libcss: css_computed_outline_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-122) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_51fa364151477df3"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_overflow_x`](../../docs/core_catalog/bindings/document.lm2#L25657)
 
@@ -1341,7 +1483,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_14a1395eb7095fc1).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:349 (libcss: css_computed_overflow_x)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-349) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_14a1395eb7095fc1"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_overflow_y`](../../docs/core_catalog/bindings/document.lm2#L25662)
 
@@ -1357,7 +1501,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_4d00ac3da1001fdf).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:352 (libcss: css_computed_overflow_y)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-352) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_4d00ac3da1001fdf"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_padding_bottom`](../../docs/core_catalog/bindings/document.lm2#L24849)
 
@@ -1373,7 +1519,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ea28883186608fb6).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:341 (libcss: css_computed_padding_bottom)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-341) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_ea28883186608fb6"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_padding_left`](../../docs/core_catalog/bindings/document.lm2#L24857)
 
@@ -1389,7 +1537,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_157eff0bf3c8a666).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:345 (libcss: css_computed_padding_left)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-345) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_157eff0bf3c8a666"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_padding_right`](../../docs/core_catalog/bindings/document.lm2#L24865)
 
@@ -1405,7 +1555,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a47d359787ba5b78).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:337 (libcss: css_computed_padding_right)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-337) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_a47d359787ba5b78"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_padding_top`](../../docs/core_catalog/bindings/document.lm2#L24873)
 
@@ -1421,7 +1573,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5b0c98a5cfe15718).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:333 (libcss: css_computed_padding_top)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-333) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_5b0c98a5cfe15718"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_position`](../../docs/core_catalog/bindings/document.lm2#L25682)
 
@@ -1437,7 +1591,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3608aea2c7af298e).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:355 (libcss: css_computed_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-355) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_3608aea2c7af298e"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_right`](../../docs/core_catalog/bindings/document.lm2#L24880)
 
@@ -1453,7 +1609,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_0d0092a1c6adbca3).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:199 (libcss: css_computed_right)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-199) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_0d0092a1c6adbca3"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_text_align`](../../docs/core_catalog/bindings/document.lm2#L25692)
 
@@ -1469,7 +1627,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_89fa87ae5ebce5b1).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:476 (libcss: css_computed_text_align)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-476) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_89fa87ae5ebce5b1"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_top`](../../docs/core_catalog/bindings/document.lm2#L24902)
 
@@ -1485,7 +1645,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_853c7b6b9ea19a1f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:195 (libcss: css_computed_top)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_853c7b6b9ea19a1f"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_vertical_align`](../../docs/core_catalog/bindings/document.lm2#L24910)
 
@@ -1501,7 +1663,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_cc009cefda557394).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:155 (libcss: css_computed_vertical_align)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-155) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_cc009cefda557394"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_width`](../../docs/core_catalog/bindings/document.lm2#L24917)
 
@@ -1517,7 +1681,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_596a5dc5062839e0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:304 (libcss: css_computed_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-304) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_596a5dc5062839e0"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_width_px`](../../docs/core_catalog/bindings/document.lm2#L24534)
 
@@ -1558,7 +1724,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e0caeb8b00940f70).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:298 (libcss: css_computed_width_px)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-298) · [Адаптер LMX: document.lm2:24521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24521)
+  <a id="reading-method-capi_e0caeb8b00940f70"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 ### Фон, границы и видимость
 
@@ -1581,7 +1749,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ff8701bf1d5f9499).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:262 (libcss: css_computed_background_attachment)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_ff8701bf1d5f9499"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_background_color`](../../docs/core_catalog/bindings/document.lm2#L24546)
 
@@ -1597,7 +1767,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5f8197c9547d4fe0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:238 (libcss: css_computed_background_color)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-238) · [Адаптер LMX: document.lm2:24539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+  <a id="reading-method-capi_5f8197c9547d4fe0"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_background_image`](../../docs/core_catalog/bindings/document.lm2#L25057)
 
@@ -1613,7 +1785,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_1d46a1f8f2615577).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:179 (libcss: css_computed_background_image)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-179) · [Адаптер LMX: document.lm2:25050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25050)
+  <a id="reading-method-capi_1d46a1f8f2615577"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_background_repeat`](../../docs/core_catalog/bindings/document.lm2#L25517)
 
@@ -1629,7 +1803,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_6f14260b77dd80e3).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:327 (libcss: css_computed_background_repeat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-327) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_6f14260b77dd80e3"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_color`](../../docs/core_catalog/bindings/document.lm2#L24576)
 
@@ -1645,7 +1821,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_077db7f2875e6d82).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:183 (libcss: css_computed_color)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-183) · [Адаптер LMX: document.lm2:24539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+  <a id="reading-method-capi_077db7f2875e6d82"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_fill_opacity`](../../docs/core_catalog/bindings/document.lm2#L24612)
 
@@ -1661,7 +1839,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_706627dc2811a6e4).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:362 (libcss: css_computed_fill_opacity)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-362) · [Адаптер LMX: document.lm2:24605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24605)
+  <a id="reading-method-capi_706627dc2811a6e4"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_opacity`](../../docs/core_catalog/bindings/document.lm2#L24640)
 
@@ -1677,7 +1857,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_73b45efb3af53c48).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:358 (libcss: css_computed_opacity)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-358) · [Адаптер LMX: document.lm2:24633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24633)
+  <a id="reading-method-capi_73b45efb3af53c48"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_outline_color`](../../docs/core_catalog/bindings/document.lm2#L24588)
 
@@ -1693,7 +1875,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_03bd466568cbad08).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:119 (libcss: css_computed_outline_color)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-119) · [Адаптер LMX: document.lm2:24539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24539)
+  <a id="reading-method-capi_03bd466568cbad08"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_outline_style`](../../docs/core_catalog/bindings/document.lm2#L25652)
 
@@ -1709,7 +1893,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f4337afff33c482a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:461 (libcss: css_computed_outline_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-461) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_f4337afff33c482a"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_stroke_opacity`](../../docs/core_catalog/bindings/document.lm2#L24651)
 
@@ -1725,7 +1911,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_132ec53bd8cd6762).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:366 (libcss: css_computed_stroke_opacity)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-366) · [Адаптер LMX: document.lm2:24644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24644)
+  <a id="reading-method-capi_132ec53bd8cd6762"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_visibility`](../../docs/core_catalog/bindings/document.lm2#L25712)
 
@@ -1753,7 +1941,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_98aec801991de0e3).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:470 (libcss: css_computed_visibility)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-470) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_98aec801991de0e3"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_z_index`](../../docs/core_catalog/bindings/document.lm2#L25012)
 
@@ -1769,7 +1959,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_baf343d3301bd45c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:242 (libcss: css_computed_z_index)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-242) · [Адаптер LMX: document.lm2:25005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25005)
+  <a id="reading-method-capi_baf343d3301bd45c"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 ### Шрифт и текст
 
@@ -1794,7 +1986,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8fbe70a866e2a503).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:439 (libcss: css_computed_font_family)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-439) · [Адаптер LMX: document.lm2:25068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25068)
+  <a id="reading-method-capi_8fbe70a866e2a503"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_font_size`](../../docs/core_catalog/bindings/document.lm2#L24737)
 
@@ -1810,7 +2004,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e0ecc82770deb999).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:159 (libcss: css_computed_font_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-159) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_e0ecc82770deb999"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_font_style`](../../docs/core_catalog/bindings/document.lm2#L25622)
 
@@ -1826,7 +2022,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d5f03bac5f2ed943).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:316 (libcss: css_computed_font_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-316) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_d5f03bac5f2ed943"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_font_variant`](../../docs/core_catalog/bindings/document.lm2#L25627)
 
@@ -1842,7 +2040,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_ed42d0741c6d2334).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:433 (libcss: css_computed_font_variant)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-433) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_ed42d0741c6d2334"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25632)
 
@@ -1858,7 +2058,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_cfd99f8008d17782).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:455 (libcss: css_computed_font_weight)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-455) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_cfd99f8008d17782"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_letter_spacing`](../../docs/core_catalog/bindings/document.lm2#L24761)
 
@@ -1876,7 +2078,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_978188605ba42988).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:115 (libcss: css_computed_letter_spacing)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-115) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_978188605ba42988"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_text_decoration`](../../docs/core_catalog/bindings/document.lm2#L25697)
 
@@ -1892,7 +2096,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8b6397b6cfb44710).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:436 (libcss: css_computed_text_decoration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-436) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_8b6397b6cfb44710"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_text_indent`](../../docs/core_catalog/bindings/document.lm2#L24895)
 
@@ -1908,7 +2114,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_16ed1c995a3faf6f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:373 (libcss: css_computed_text_indent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-373) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_16ed1c995a3faf6f"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_text_transform`](../../docs/core_catalog/bindings/document.lm2#L25702)
 
@@ -1924,7 +2132,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5b10913bf6b5f5a0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:370 (libcss: css_computed_text_transform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-370) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_5b10913bf6b5f5a0"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_white_space`](../../docs/core_catalog/bindings/document.lm2#L25717)
 
@@ -1940,7 +2150,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_bc15e74a25dbe04c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:377 (libcss: css_computed_white_space)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-377) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_bc15e74a25dbe04c"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_word_spacing`](../../docs/core_catalog/bindings/document.lm2#L24925)
 
@@ -1956,7 +2168,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_45aac5a3de0e3522).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:131 (libcss: css_computed_word_spacing)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_45aac5a3de0e3522"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_writing_mode`](../../docs/core_catalog/bindings/document.lm2#L25722)
 
@@ -1972,7 +2186,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2075d58ced58983f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:313 (libcss: css_computed_writing_mode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_2075d58ced58983f"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_select_font_faces`](../../docs/core_catalog/bindings/document.lm2#L25222)
 
@@ -1992,7 +2208,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_4d55caf1b0213847).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:228 (libcss: css_select_font_faces)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-228) · [Адаптер LMX: document.lm2:25207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25207)
+  <a id="reading-method-capi_4d55caf1b0213847"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_select_font_faces_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L25802)
 
@@ -2024,7 +2242,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a40eaf1db7860b35).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:233 (libcss: css_select_font_faces_results_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-233) · [Адаптер LMX: document.lm2:25795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25795)
+  <a id="reading-method-capi_a40eaf1db7860b35"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 ### Выбор, композиция и другие свойства
 
@@ -2049,7 +2269,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_939a37f458ac393b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:385 (libcss: css_computed_break_after)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-385) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_939a37f458ac393b"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_break_before`](../../docs/core_catalog/bindings/document.lm2#L25557)
 
@@ -2065,7 +2287,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e3a8cdddc8394cea).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:388 (libcss: css_computed_break_before)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-388) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_e3a8cdddc8394cea"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_break_inside`](../../docs/core_catalog/bindings/document.lm2#L25562)
 
@@ -2081,7 +2305,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b7198fe807ac25b6).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:391 (libcss: css_computed_break_inside)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-391) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_b7198fe807ac25b6"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_caption_side`](../../docs/core_catalog/bindings/document.lm2#L25567)
 
@@ -2097,7 +2323,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2626f68cec4561a0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:268 (libcss: css_computed_caption_side)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-268) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_2626f68cec4561a0"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_clip`](../../docs/core_catalog/bindings/document.lm2#L24600)
 
@@ -2113,7 +2341,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_45910c35c48ad55a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:147 (libcss: css_computed_clip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:24593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24593)
+  <a id="reading-method-capi_45910c35c48ad55a"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_content`](../../docs/core_catalog/bindings/document.lm2#L25025)
 
@@ -2129,7 +2359,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a11fe91bde69df2b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:151 (libcss: css_computed_content)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:25017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25017)
+  <a id="reading-method-capi_a11fe91bde69df2b"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_counter_increment`](../../docs/core_catalog/bindings/document.lm2#L25038)
 
@@ -2145,7 +2377,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3949bd2169abdc6a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:135 (libcss: css_computed_counter_increment)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-135) · [Адаптер LMX: document.lm2:25030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25030)
+  <a id="reading-method-capi_3949bd2169abdc6a"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_counter_reset`](../../docs/core_catalog/bindings/document.lm2#L25045)
 
@@ -2161,7 +2395,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e473c445e6b32615).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:139 (libcss: css_computed_counter_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-139) · [Адаптер LMX: document.lm2:25030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25030)
+  <a id="reading-method-capi_e473c445e6b32615"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_cursor`](../../docs/core_catalog/bindings/document.lm2#L25098)
 
@@ -2177,7 +2413,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_1555b9cfa5e0d0bc).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:143 (libcss: css_computed_cursor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:25091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25091)
+  <a id="reading-method-capi_1555b9cfa5e0d0bc"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_direction`](../../docs/core_catalog/bindings/document.lm2#L25592)
 
@@ -2193,7 +2431,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f0c2dc39f3745dc3).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:271 (libcss: css_computed_direction)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-271) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_f0c2dc39f3745dc3"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_empty_cells`](../../docs/core_catalog/bindings/document.lm2#L25602)
 
@@ -2209,7 +2449,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b4efa8165fab9328).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:307 (libcss: css_computed_empty_cells)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-307) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_b4efa8165fab9328"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_format_list_style`](../../docs/core_catalog/bindings/document.lm2#L24466)
 
@@ -2236,7 +2478,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e25444f6455746ef).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:104 (libcss: css_computed_format_list_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:24450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24450)
+  <a id="reading-method-capi_e25444f6455746ef"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_list_style_image`](../../docs/core_catalog/bindings/document.lm2#L25063)
 
@@ -2252,7 +2496,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_7b19aecef074f4ec).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:187 (libcss: css_computed_list_style_image)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-187) · [Адаптер LMX: document.lm2:25050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25050)
+  <a id="reading-method-capi_7b19aecef074f4ec"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_list_style_type`](../../docs/core_catalog/bindings/document.lm2#L25647)
 
@@ -2268,7 +2514,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_5acda1e1e09c6338).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:458 (libcss: css_computed_list_style_type)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-458) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_5acda1e1e09c6338"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_orphans`](../../docs/core_catalog/bindings/document.lm2#L24990)
 
@@ -2284,7 +2532,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d524ffb05f9a8af6).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:488 (libcss: css_computed_orphans)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-488) · [Адаптер LMX: document.lm2:24983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24983)
+  <a id="reading-method-capi_d524ffb05f9a8af6"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_page_break_after`](../../docs/core_catalog/bindings/document.lm2#L25667)
 
@@ -2300,7 +2550,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e373f21ebf9cd16c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:479 (libcss: css_computed_page_break_after)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-479) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_e373f21ebf9cd16c"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_page_break_before`](../../docs/core_catalog/bindings/document.lm2#L25672)
 
@@ -2316,7 +2568,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_daecb92acb9cc04b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:482 (libcss: css_computed_page_break_before)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-482) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_daecb92acb9cc04b"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_page_break_inside`](../../docs/core_catalog/bindings/document.lm2#L25677)
 
@@ -2332,7 +2586,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_85d1ac9ba3169d73).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:485 (libcss: css_computed_page_break_inside)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-485) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_85d1ac9ba3169d73"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_quotes`](../../docs/core_catalog/bindings/document.lm2#L25087)
 
@@ -2348,7 +2604,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_168e069844c55cc9).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:191 (libcss: css_computed_quotes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-191) · [Адаптер LMX: document.lm2:25079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25079)
+  <a id="reading-method-capi_168e069844c55cc9"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_row_gap`](../../docs/core_catalog/bindings/document.lm2#L24887)
 
@@ -2364,7 +2622,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_77daa26727cc4206).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:423 (libcss: css_computed_row_gap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-423) · [Адаптер LMX: document.lm2:24656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24656)
+  <a id="reading-method-capi_77daa26727cc4206"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_style_compose`](../../docs/core_catalog/bindings/document.lm2#L24445)
 
@@ -2391,7 +2651,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3ea89517dc21e917).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:82 (libcss: css_computed_style_compose)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-82) · [Адаптер LMX: document.lm2:24432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24432)
+  <a id="reading-method-capi_3ea89517dc21e917"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_style_destroy`](../../docs/core_catalog/bindings/document.lm2#L25778)
 
@@ -2411,7 +2673,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e1188fc0ff751cdc).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:80 (libcss: css_computed_style_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-80) · [Адаптер LMX: document.lm2:25771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25771)
+  <a id="reading-method-capi_e1188fc0ff751cdc"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_table_layout`](../../docs/core_catalog/bindings/document.lm2#L25687)
 
@@ -2427,7 +2691,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_441e9ecffe40cfe9).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:464 (libcss: css_computed_table_layout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-464) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_441e9ecffe40cfe9"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_unicode_bidi`](../../docs/core_catalog/bindings/document.lm2#L25707)
 
@@ -2443,7 +2709,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_cccaefa3af2bbf9c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:467 (libcss: css_computed_unicode_bidi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-467) · [Адаптер LMX: document.lm2:25492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25492)
+  <a id="reading-method-capi_cccaefa3af2bbf9c"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_computed_widows`](../../docs/core_catalog/bindings/document.lm2#L25001)
 
@@ -2459,7 +2727,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_637bcd8095608069).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: computed.h:492 (libcss: css_computed_widows)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=ru#line-492) · [Адаптер LMX: document.lm2:24994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24994)
+  <a id="reading-method-capi_637bcd8095608069"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_libcss_node_data_handler`](../../docs/core_catalog/bindings/document.lm2#L25341)
 
@@ -2495,7 +2765,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_1a90a59527bc0641).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:198 (libcss: css_libcss_node_data_handler)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:25327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25327)
+  <a id="reading-method-capi_1a90a59527bc0641"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_select_ctx_create`](../../docs/core_catalog/bindings/document.lm2#L25858)
 
@@ -2527,7 +2799,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_515eca50da17d0ac).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:202 (libcss: css_select_ctx_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-202) · [Адаптер LMX: document.lm2:25851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25851)
+  <a id="reading-method-capi_515eca50da17d0ac"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_select_ctx_destroy`](../../docs/core_catalog/bindings/document.lm2#L25790)
 
@@ -2547,7 +2821,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_162b0915aa5af4bf).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:203 (libcss: css_select_ctx_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:25783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25783)
+  <a id="reading-method-capi_162b0915aa5af4bf"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_select_default_style`](../../docs/core_catalog/bindings/document.lm2#L25292)
 
@@ -2567,7 +2843,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_df18c02f84a02de1).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:218 (libcss: css_select_default_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-218) · [Адаптер LMX: document.lm2:25279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25279)
+  <a id="reading-method-capi_df18c02f84a02de1"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_select_results_destroy`](../../docs/core_catalog/bindings/document.lm2#L25814)
 
@@ -2587,7 +2865,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_8d24c22db59b6570).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:226 (libcss: css_select_results_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-226) · [Адаптер LMX: document.lm2:25807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25807)
+  <a id="reading-method-capi_8d24c22db59b6570"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_select_style`](../../docs/core_catalog/bindings/document.lm2#L25202)
 
@@ -2612,7 +2892,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_0675c075dbb701ff).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Исходник C: select.h:221 (libcss: css_select_style)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=ru#line-221) · [Адаптер LMX: document.lm2:25177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-25177)
+  <a id="reading-method-capi_0675c075dbb701ff"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 <a id="purpose-properties"></a>
 ## Свойства и значения
@@ -2656,7 +2938,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_fd7a9b136d1567cb).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_fd7a9b136d1567cb"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_font_face_font_style`](../../docs/core_catalog/bindings/document.lm2#L25735)
 
@@ -2676,7 +2960,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_724490157bf9407c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_724490157bf9407c"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_font_face_font_weight`](../../docs/core_catalog/bindings/document.lm2#L25743)
 
@@ -2696,7 +2982,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_da5eb3a56742f09f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_da5eb3a56742f09f"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_font_face_get_font_family`](../../docs/core_catalog/bindings/document.lm2#L25112)
 
@@ -2716,7 +3004,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_1371fe5a009f8cf8).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_1371fe5a009f8cf8"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_font_face_get_src`](../../docs/core_catalog/bindings/document.lm2#L25158)
 
@@ -2736,7 +3026,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_fc871ceb124df683).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_fc871ceb124df683"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_font_face_src_format`](../../docs/core_catalog/bindings/document.lm2#L25755)
 
@@ -2756,7 +3048,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_3972ad1227ba508b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_3972ad1227ba508b"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_font_face_src_get_location`](../../docs/core_catalog/bindings/document.lm2#L25142)
 
@@ -2783,7 +3077,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a9810ee4e1dd79d5).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_a9810ee4e1dd79d5"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_font_face_src_location_type`](../../docs/core_catalog/bindings/document.lm2#L25766)
 
@@ -2803,7 +3099,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_b31beab700c08902).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_b31beab700c08902"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_unit_css2device_px`](../../docs/core_catalog/bindings/document.lm2#L24343)
 
@@ -2823,7 +3121,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d0b443b616874540).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_d0b443b616874540"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_unit_device2css_px`](../../docs/core_catalog/bindings/document.lm2#L24355)
 
@@ -2843,7 +3143,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_c3a1d57d79f9b47b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_c3a1d57d79f9b47b"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_unit_font_size_len2pt`](../../docs/core_catalog/bindings/document.lm2#L24496)
 
@@ -2870,7 +3172,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_f95ceeafdd355ee3).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_f95ceeafdd355ee3"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_unit_len2css_px`](../../docs/core_catalog/bindings/document.lm2#L24506)
 
@@ -2897,7 +3201,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e74ac8ef874528e5).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_e74ac8ef874528e5"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_unit_len2device_px`](../../docs/core_catalog/bindings/document.lm2#L24516)
 
@@ -2924,7 +3230,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_56f39ee9b76e6ffc).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_56f39ee9b76e6ffc"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 <a id="purpose-resources"></a>
 ## Контексты и ресурсы
@@ -2949,7 +3257,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_315cb96c839b6e83).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_315cb96c839b6e83"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_divide_fixed`](../../docs/core_catalog/bindings/document.lm2#L24371)
 
@@ -2965,7 +3275,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_baa366239306685c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_baa366239306685c"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L24415)
 
@@ -2992,7 +3304,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_2565fef9f27072d1).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_2565fef9f27072d1"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_float_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24393)
 
@@ -3008,7 +3322,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_eb8f485296e358af).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_eb8f485296e358af"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_int_to_fixed`](../../docs/core_catalog/bindings/document.lm2#L24403)
 
@@ -3024,7 +3340,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_d727ee68b3b0352c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_d727ee68b3b0352c"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_multiply_fixed`](../../docs/core_catalog/bindings/document.lm2#L24377)
 
@@ -3040,7 +3358,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_e27868817aafe0c4).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_e27868817aafe0c4"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_round_fixed`](../../docs/core_catalog/bindings/document.lm2#L24427)
 
@@ -3082,7 +3402,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_a6202453d30e45bb).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_a6202453d30e45bb"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 - [`document\css\css_subtract_fixed`](../../docs/core_catalog/bindings/document.lm2#L24383)
 
@@ -3098,7 +3420,9 @@ Font face описывает семейство шрифта и доступны
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libcss.ru.md#method-capi_85192469cad7a517).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: CSS](https://ru.wikipedia.org/wiki/CSS) · [Репозиторий: libcss](https://github.com/netsurf-browser/libcss)
+  <a id="reading-method-capi_85192469cad7a517"></a>
+
+  [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 <a id="example-capi_d727ee68b3b0352c"></a>
 ### Пример на LMX · `css_int_to_fixed`

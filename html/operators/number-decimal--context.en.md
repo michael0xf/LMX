@@ -41,7 +41,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_8f521121c6d065f1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_8f521121c6d065f1"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L4214)
 
@@ -59,7 +61,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e168a2c7676bcdcf).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_e168a2c7676bcdcf"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L4200)
 
@@ -75,7 +79,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b25d302a4f4d2d32).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_b25d302a4f4d2d32"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L4263)
 
@@ -91,7 +97,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_59fc33ed9502cdf6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_59fc33ed9502cdf6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L4242)
 
@@ -107,7 +115,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_064ff5fc33edb5ac).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_064ff5fc33edb5ac"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L6352)
 
@@ -123,7 +133,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_29b390a260c00729).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_29b390a260c00729"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L4249)
 
@@ -151,7 +163,9 @@ Prepare the context before calculating: choose precision, exponent limits, round
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_fe75137035c1e9cb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_fe75137035c1e9cb"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="example-capi_29b390a260c00729"></a>
 #### LMX example · `decContextTestSavedStatus`
@@ -193,7 +207,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_62b186fcc3abcae4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_62b186fcc3abcae4"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4378)
 
@@ -209,7 +225,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_29bc7fb87f8142ad).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_29bc7fb87f8142ad"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4384)
 
@@ -225,7 +243,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7bf8ed02a46de527).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_7bf8ed02a46de527"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L6014)
 
@@ -241,7 +261,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7d69e9d849e87b9c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_7d69e9d849e87b9c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L6090)
 
@@ -257,7 +279,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_20fbfc867f74baea).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_20fbfc867f74baea"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L5941)
 
@@ -285,7 +309,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4f60a11ef1901a7d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_4f60a11ef1901a7d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="family-precision"></a>
 ### Configurable precision
@@ -312,7 +338,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_567ad1de010d57de).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_567ad1de010d57de"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L4798)
 
@@ -328,7 +356,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_5a86896751c0e88c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_5a86896751c0e88c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L4804)
 
@@ -344,7 +374,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3b45f7cde7459643).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_3b45f7cde7459643"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L5946)
 
@@ -360,7 +392,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3ce24317240c3f25).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_3ce24317240c3f25"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\alloc`](../../docs/core_catalog/bindings/number.lm2#L10497)
 
@@ -378,7 +412,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5b44749eaae8e04f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_5b44749eaae8e04f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\basiccontext`](../../docs/core_catalog/bindings/number.lm2#L10994)
 
@@ -394,7 +430,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_1fa56f95eb64471d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_1fa56f95eb64471d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\calloc`](../../docs/core_catalog/bindings/number.lm2#L10504)
 
@@ -412,7 +450,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c6b7d5595383d43f).
 
-  **Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c6b7d5595383d43f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L11150)
 
@@ -430,7 +470,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_bedc06eac1fdc8ca).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_bedc06eac1fdc8ca"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\clear_flags`](../../docs/core_catalog/bindings/number.lm2#L11038)
 
@@ -448,7 +490,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3ab4989bee4c367e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_3ab4989bee4c367e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\copy`](../../docs/core_catalog/bindings/number.lm2#L9669)
 
@@ -464,7 +508,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b98bc7f7cfa2925c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_b98bc7f7cfa2925c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\copy_abs`](../../docs/core_catalog/bindings/number.lm2#L9678)
 
@@ -480,7 +526,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c9321b91f625da4d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c9321b91f625da4d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\copy_flags`](../../docs/core_catalog/bindings/number.lm2#L7956)
 
@@ -498,7 +546,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3e9e565af4d31c34).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_3e9e565af4d31c34"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\copy_negate`](../../docs/core_catalog/bindings/number.lm2#L9687)
 
@@ -514,7 +564,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_547d9548bddad85a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_547d9548bddad85a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L11000)
 
@@ -530,7 +582,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_65243e90af971d6b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_65243e90af971d6b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\del`](../../docs/core_catalog/bindings/number.lm2#L11028)
 
@@ -548,7 +602,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_61aef8140fda7f80).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_61aef8140fda7f80"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L10974)
 
@@ -564,7 +620,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_89dbb5502f148d02).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_89dbb5502f148d02"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\etiny`](../../docs/core_catalog/bindings/number.lm2#L10656)
 
@@ -582,7 +640,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_4d622cdac52ff6a9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_4d622cdac52ff6a9"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\etop`](../../docs/core_catalog/bindings/number.lm2#L10663)
 
@@ -600,7 +660,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9af891476ec58b63).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_9af891476ec58b63"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\init`](../../docs/core_catalog/bindings/number.lm2#L7376)
 
@@ -616,7 +678,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a6f52e7342ecca20).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_a6f52e7342ecca20"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\lsd`](../../docs/core_catalog/bindings/number.lm2#L10570)
 
@@ -641,7 +705,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_acb9bf6efca24a86).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_acb9bf6efca24a86"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\msd`](../../docs/core_catalog/bindings/number.lm2#L10577)
 
@@ -666,7 +732,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_751febe7d1019078).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_751febe7d1019078"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\msword`](../../docs/core_catalog/bindings/number.lm2#L10944)
 
@@ -684,7 +752,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e04b279200f89c9e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e04b279200f89c9e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\new`](../../docs/core_catalog/bindings/number.lm2#L10985)
 
@@ -702,7 +772,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a5ecc508be7676bd).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_a5ecc508be7676bd"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qcopy`](../../docs/core_catalog/bindings/number.lm2#L9851)
 
@@ -720,7 +792,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9b320d3db0ab648d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_9b320d3db0ab648d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9861)
 
@@ -738,7 +812,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c5a62eca2e305b12).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c5a62eca2e305b12"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L7943)
 
@@ -756,7 +832,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_8659fee3d7ef72f3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_8659fee3d7ef72f3"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9871)
 
@@ -774,7 +852,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_75203af1e97af0bd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_75203af1e97af0bd"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L9610)
 
@@ -792,7 +872,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_149f4d77a49a1627).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_149f4d77a49a1627"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qncopy`](../../docs/core_catalog/bindings/number.lm2#L10720)
 
@@ -810,7 +892,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_19c3ecc32242fd28).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_19c3ecc32242fd28"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qnew`](../../docs/core_catalog/bindings/number.lm2#L10622)
 
@@ -828,7 +912,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b31e30c78061e850).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_b31e30c78061e850"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qnew_size`](../../docs/core_catalog/bindings/number.lm2#L10558)
 
@@ -858,7 +944,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_745e861197f94930).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_745e861197f94930"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qresize`](../../docs/core_catalog/bindings/number.lm2#L7815)
 
@@ -900,7 +988,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_920e4c6e112d2fa5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_920e4c6e112d2fa5"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L7825)
 
@@ -918,7 +1008,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3a751992f1d4af59).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_3a751992f1d4af59"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\radix`](../../docs/core_catalog/bindings/number.lm2#L10613)
 
@@ -936,7 +1028,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_f065b1982630f0cd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_f065b1982630f0cd"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\realloc`](../../docs/core_catalog/bindings/number.lm2#L6889)
 
@@ -954,7 +1048,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7432ef6918014c08).
 
-  **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_7432ef6918014c08"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\resize`](../../docs/core_catalog/bindings/number.lm2#L7789)
 
@@ -970,7 +1066,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_01ef105f22ef7c50).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_01ef105f22ef7c50"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\resize_zero`](../../docs/core_catalog/bindings/number.lm2#L7798)
 
@@ -986,7 +1084,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_887ddb8c87d29948).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_887ddb8c87d29948"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L10516)
 
@@ -1004,7 +1104,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ff500135bebfbb6d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_ff500135bebfbb6d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L7284)
 
@@ -1022,7 +1124,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ec944a3a3d0217e0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_ec944a3a3d0217e0"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L10933)
 
@@ -1040,7 +1144,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d473c0bb2cc674ce).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_d473c0bb2cc674ce"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L11017)
 
@@ -1056,7 +1162,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3f01da1f9709f10c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_3f01da1f9709f10c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\version`](../../docs/core_catalog/bindings/number.lm2#L10604)
 
@@ -1072,7 +1180,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e8ef50354fd09630).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e8ef50354fd09630"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\word_digits`](../../docs/core_catalog/bindings/number.lm2#L10595)
 
@@ -1090,7 +1200,9 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d105d3542d797f06).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_d105d3542d797f06"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="example-capi_f065b1982630f0cd"></a>
 #### LMX example · `mpd_radix`
@@ -1132,7 +1244,9 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_311a1f9e2d2060e7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_311a1f9e2d2060e7"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L5329)
 
@@ -1148,7 +1262,9 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_43990465891fc55e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_43990465891fc55e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L5335)
 
@@ -1164,7 +1280,9 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c4d90fb21ebffe82).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_c4d90fb21ebffe82"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L6138)
 
@@ -1180,7 +1298,9 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_1614b84cbfc18272).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_1614b84cbfc18272"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L6214)
 
@@ -1196,7 +1316,9 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_588137a24a5c4945).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_588137a24a5c4945"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L5951)
 
@@ -1224,7 +1346,9 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_711a0c6df7239916).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_711a0c6df7239916"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="family-decimal32"></a>
 ### decimal32 format
@@ -1247,7 +1371,9 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_795af580c465a8b8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_795af580c465a8b8"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L5956)
 
@@ -1275,6 +1401,8 @@ The radix is 10. Moving left twice multiplies the place value by 10 twice, givin
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d3220ab9fa421e28).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_d3220ab9fa421e28"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Decimal arithmetic](number-decimal.en.md)

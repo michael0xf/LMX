@@ -64,7 +64,7 @@ geo\collision\cute_c2\c2AABBtoAABB(input_A input_B)
 
 Source: [cute_c2.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-289) · [LMX adapter: geo.lm2:166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-166)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_f7c8f917aa244f58"></a>
@@ -94,7 +94,7 @@ geo\collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
 
 Source: [cute_c2.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-314) · [LMX adapter: geo.lm2:422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-422)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_caac0f126563c0df"></a>
@@ -125,7 +125,7 @@ geo\collision\cute_c2\c2AABBtoCapsule(input_A input_B)
 
 Source: [cute_c2.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-290) · [LMX adapter: geo.lm2:435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-435)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_2164ef3867deaa90"></a>
@@ -155,7 +155,7 @@ geo\collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
 
 Source: [cute_c2.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-315) · [LMX adapter: geo.lm2:448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-448)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_e19f2804269d45a0"></a>
@@ -187,7 +187,7 @@ geo\collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
 
 Source: [cute_c2.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-293) · [LMX adapter: geo.lm2:462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-462)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_05fcbf54452de098"></a>
@@ -220,7 +220,7 @@ geo\collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
 
 Source: [cute_c2.h:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1931) · [LMX adapter: geo.lm2:479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-479) · [cute_c2.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-318) · [LMX adapter: geo.lm2:479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-479)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_b9a7de0b6dac141a"></a>
@@ -250,7 +250,7 @@ geo\collision\cute_c2\c2Absv(input_a)
 
 Source: [cute_c2.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-474) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_ca799efe0a30c69f"></a>
@@ -281,7 +281,7 @@ geo\collision\cute_c2\c2Add(input_a input_b)
 
 Source: [cute_c2.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-462) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_1b7869f7eba89ded"></a>
@@ -310,7 +310,7 @@ geo\collision\cute_c2\c2BBVerts(input_out input_bb)
 
 Source: [cute_c2.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-521) · [LMX adapter: geo.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1059)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_be2125befcecddff"></a>
@@ -340,7 +340,7 @@ geo\collision\cute_c2\c2CCW90(input_a)
 
 Source: [cute_c2.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-469) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_52b77997513b0e97"></a>
@@ -371,7 +371,7 @@ geo\collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
 
 Source: [cute_c2.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-291) · [LMX adapter: geo.lm2:178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-178)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_576e713c2fcbef54"></a>
@@ -401,7 +401,7 @@ geo\collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
 
 Source: [cute_c2.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-316) · [LMX adapter: geo.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-498)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_1b96a912e50f5a2c"></a>
@@ -433,7 +433,7 @@ geo\collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
 
 Source: [cute_c2.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-294) · [LMX adapter: geo.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-511)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_e243a2dbb850e17d"></a>
@@ -464,7 +464,7 @@ geo\collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
 
 Source: [cute_c2.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-319) · [LMX adapter: geo.lm2:528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-528)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_055bc5d59d206cf4"></a>
@@ -498,7 +498,7 @@ geo\collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
 
 Source: [cute_c2.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-429) · [LMX adapter: geo.lm2:696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-696)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_1894ad112fcaaf21"></a>
@@ -529,7 +529,7 @@ geo\collision\cute_c2\c2CircletoAABB(input_A input_B)
 
 Source: [cute_c2.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-287) · [LMX adapter: geo.lm2:546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-546)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_be428887cfa981cd"></a>
@@ -559,7 +559,7 @@ geo\collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
 
 Source: [cute_c2.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-312) · [LMX adapter: geo.lm2:559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-559)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_c819d89ca70b8a41"></a>
@@ -605,7 +605,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 Source: [cute_c2.h:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1401) · [LMX adapter: geo.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-573) · [cute_c2.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-288) · [LMX adapter: geo.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-573)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_9906dc148100cb9c"></a>
@@ -635,7 +635,7 @@ geo\collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
 
 Source: [cute_c2.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-313) · [LMX adapter: geo.lm2:587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-587)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_c7c06695b6a0cf60"></a>
@@ -668,7 +668,7 @@ geo\collision\cute_c2\c2CircletoCircle(input_A input_B)
 
 Source: [cute_c2.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-284) · [LMX adapter: geo.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-190) · [cute_c2.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-286) · [LMX adapter: geo.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-190)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 <a id="scenario-more_systems_circle_contact"></a>
 **Find the penetration depth of two circles**
@@ -734,7 +734,7 @@ geo\collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
 
 Source: [cute_c2.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-306) · [LMX adapter: geo.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-601) · [cute_c2.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-311) · [LMX adapter: geo.lm2:601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-601)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_7919335e68a0564b"></a>
@@ -766,7 +766,7 @@ geo\collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
 
 Source: [cute_c2.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-292) · [LMX adapter: geo.lm2:617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-617)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_4448a7849196aca6"></a>
@@ -797,7 +797,7 @@ geo\collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
 
 Source: [cute_c2.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-317) · [LMX adapter: geo.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-634)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_bbeb0aef16e7b22b"></a>
@@ -829,7 +829,7 @@ geo\collision\cute_c2\c2Clampv(input_a input_lo input_hi)
 
 Source: [cute_c2.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-473) · [LMX adapter: geo.lm2:298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-298)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_4d9fc477aaf8834d"></a>
@@ -863,7 +863,7 @@ geo\collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx in
 
 Source: [cute_c2.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-428) · [LMX adapter: geo.lm2:968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-968)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_2a2e753ef9aa55f9"></a>
@@ -900,7 +900,7 @@ geo\collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx i
 
 Source: [cute_c2.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-423) · [LMX adapter: geo.lm2:992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-992) · [cute_c2.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-427) · [LMX adapter: geo.lm2:992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-992)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_7ac7997858a16472"></a>
@@ -931,7 +931,7 @@ geo\collision\cute_c2\c2Det2(input_a input_b)
 
 Source: [cute_c2.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-470) · [LMX adapter: geo.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-362)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_12ddcb4e56d43fc9"></a>
@@ -962,7 +962,7 @@ geo\collision\cute_c2\c2Dist(input_h input_p)
 
 Source: [cute_c2.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-515) · [LMX adapter: geo.lm2:744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-744)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_c81faf46273d02a5"></a>
@@ -993,7 +993,7 @@ geo\collision\cute_c2\c2Div(input_a input_b)
 
 Source: [cute_c2.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-467) · [LMX adapter: geo.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-833)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_88ea02d6ebf2df28"></a>
@@ -1035,7 +1035,7 @@ The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 Source: [cute_c2.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-464) · [LMX adapter: geo.lm2:362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-362)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_7ceb1872dc84d7b0"></a>
@@ -1097,7 +1097,7 @@ cute c2 function, and simply render the geometry larger on-screen by scaling it 
 
 Source: [cute_c2.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-342) · [LMX adapter: geo.lm2:933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-933) · [cute_c2.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-358) · [LMX adapter: geo.lm2:933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-933)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_b2f7e81014b74b83"></a>
@@ -1127,7 +1127,7 @@ geo\collision\cute_c2\c2Hmax(input_a)
 
 Source: [cute_c2.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-476) · [LMX adapter: geo.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_c6cde31c783ab631"></a>
@@ -1157,7 +1157,7 @@ geo\collision\cute_c2\c2Hmin(input_a)
 
 Source: [cute_c2.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-475) · [LMX adapter: geo.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_3e522ed6e3d77237"></a>
@@ -1190,7 +1190,7 @@ geo\collision\cute_c2\c2Hull(input_verts input_count)
 
 Source: [cute_c2.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-415) · [LMX adapter: geo.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1045) · [cute_c2.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-417) · [LMX adapter: geo.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1045)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_eadfeede3e68a243"></a>
@@ -1238,7 +1238,7 @@ appropriately small skin factor, for example 1.0e-6f.
 
 Source: [cute_c2.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-401) · [LMX adapter: geo.lm2:1031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1031) · [cute_c2.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-413) · [LMX adapter: geo.lm2:1031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1031)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_b021649bf645ab0c"></a>
@@ -1271,7 +1271,7 @@ geo\collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
 
 Source: [cute_c2.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-519) · [LMX adapter: geo.lm2:819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-819)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_5ba1c9535dcd7c18"></a>
@@ -1301,7 +1301,7 @@ geo\collision\cute_c2\c2Len(input_a)
 
 Source: [cute_c2.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-477) · [LMX adapter: geo.lm2:309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_49359d19b3e9c8d1"></a>
@@ -1333,7 +1333,7 @@ geo\collision\cute_c2\c2Lerp(input_a input_b input_t)
 
 Source: [cute_c2.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-481) · [LMX adapter: geo.lm2:806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-806)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_0905d734027bce8c"></a>
@@ -1363,7 +1363,7 @@ geo\collision\cute_c2\c2MakePoly(input_p)
 
 Source: [cute_c2.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-420) · [LMX adapter: geo.lm2:1145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1145) · [cute_c2.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-421) · [LMX adapter: geo.lm2:1145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1145)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_870fb96f32e3cd08"></a>
@@ -1394,7 +1394,7 @@ geo\collision\cute_c2\c2Maxv(input_a input_b)
 
 Source: [cute_c2.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-472) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_cdc81af6b117d57a"></a>
@@ -1425,7 +1425,7 @@ geo\collision\cute_c2\c2Minv(input_a input_b)
 
 Source: [cute_c2.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-471) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_b0e6e39224bd9ad0"></a>
@@ -1456,7 +1456,7 @@ geo\collision\cute_c2\c2Mulmm(input_a input_b)
 
 Source: [cute_c2.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-502) · [LMX adapter: geo.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-214)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_17a42b77ed2e75aa"></a>
@@ -1487,7 +1487,7 @@ geo\collision\cute_c2\c2MulmmT(input_a input_b)
 
 Source: [cute_c2.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-503) · [LMX adapter: geo.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-214)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_306c0ae98c8c896a"></a>
@@ -1518,7 +1518,7 @@ geo\collision\cute_c2\c2Mulmv(input_a input_b)
 
 Source: [cute_c2.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-500) · [LMX adapter: geo.lm2:756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-756)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_cc3917f65799ab84"></a>
@@ -1549,7 +1549,7 @@ geo\collision\cute_c2\c2MulmvT(input_a input_b)
 
 Source: [cute_c2.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-501) · [LMX adapter: geo.lm2:756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-756)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_3bea752901c588eb"></a>
@@ -1580,7 +1580,7 @@ geo\collision\cute_c2\c2Mulrr(input_a input_b)
 
 Source: [cute_c2.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-497) · [LMX adapter: geo.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-231)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_641d7d6099c28a85"></a>
@@ -1611,7 +1611,7 @@ geo\collision\cute_c2\c2MulrrT(input_a input_b)
 
 Source: [cute_c2.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-498) · [LMX adapter: geo.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-231)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_316a29dcf84e3ee7"></a>
@@ -1642,7 +1642,7 @@ geo\collision\cute_c2\c2Mulrv(input_a input_b)
 
 Source: [cute_c2.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-495) · [LMX adapter: geo.lm2:774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-774)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_3eaeb4232e4f10c3"></a>
@@ -1673,7 +1673,7 @@ geo\collision\cute_c2\c2MulrvT(input_a input_b)
 
 Source: [cute_c2.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-496) · [LMX adapter: geo.lm2:774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-774)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_131a5aea0bf81ac8"></a>
@@ -1704,7 +1704,7 @@ geo\collision\cute_c2\c2Mulvs(input_a input_b)
 
 Source: [cute_c2.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-465) · [LMX adapter: geo.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-833)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_0ea98f9859ae4f14"></a>
@@ -1735,7 +1735,7 @@ geo\collision\cute_c2\c2Mulvv(input_a input_b)
 
 Source: [cute_c2.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-466) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_f865084132de49d5"></a>
@@ -1766,7 +1766,7 @@ geo\collision\cute_c2\c2Mulxh(input_a input_b)
 
 Source: [cute_c2.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-517) · [LMX adapter: geo.lm2:862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-862)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_26270bc9116224df"></a>
@@ -1797,7 +1797,7 @@ geo\collision\cute_c2\c2MulxhT(input_a input_b)
 
 Source: [cute_c2.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-518) · [LMX adapter: geo.lm2:862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-862)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_be6ea5534d175035"></a>
@@ -1828,7 +1828,7 @@ geo\collision\cute_c2\c2Mulxv(input_a input_b)
 
 Source: [cute_c2.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-507) · [LMX adapter: geo.lm2:882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-882)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_cd7217af35070468"></a>
@@ -1859,7 +1859,7 @@ geo\collision\cute_c2\c2MulxvT(input_a input_b)
 
 Source: [cute_c2.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-508) · [LMX adapter: geo.lm2:882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-882)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_f3fdfcd919f841f5"></a>
@@ -1890,7 +1890,7 @@ geo\collision\cute_c2\c2Mulxx(input_a input_b)
 
 Source: [cute_c2.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-509) · [LMX adapter: geo.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-379)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_5b04858576c94dd6"></a>
@@ -1921,7 +1921,7 @@ geo\collision\cute_c2\c2MulxxT(input_a input_b)
 
 Source: [cute_c2.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-510) · [LMX adapter: geo.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-379)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_d3e4b43f5bf1ba24"></a>
@@ -1951,7 +1951,7 @@ geo\collision\cute_c2\c2Neg(input_a)
 
 Source: [cute_c2.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-480) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_1179e64d6de84967"></a>
@@ -1981,7 +1981,7 @@ geo\collision\cute_c2\c2Norm(input_a)
 
 Source: [cute_c2.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-478) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_3cca7066ae2f56b0"></a>
@@ -2011,7 +2011,7 @@ geo\collision\cute_c2\c2Norms(input_verts input_norms input_count)
 
 Source: [cute_c2.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-418) · [LMX adapter: geo.lm2:1070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1070)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_1d00b18f9f17d0a9"></a>
@@ -2043,7 +2043,7 @@ geo\collision\cute_c2\c2Origin(input_h)
 
 Source: [cute_c2.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-513) · [LMX adapter: geo.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-203) · [cute_c2.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-514) · [LMX adapter: geo.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-203)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_a050842712e1f701"></a>
@@ -2075,7 +2075,7 @@ geo\collision\cute_c2\c2Parallel(input_a input_b input_kTol)
 
 Source: [cute_c2.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-482) · [LMX adapter: geo.lm2:794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-794)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_a3a0c33938ca43e7"></a>
@@ -2108,7 +2108,7 @@ geo\collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
 
 Source: [cute_c2.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-295) · [LMX adapter: geo.lm2:1082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1082)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_a31968e15b3df06d"></a>
@@ -2142,7 +2142,7 @@ geo\collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx inp
 
 Source: [cute_c2.h:2187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2187) · [LMX adapter: geo.lm2:1102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1102) · [cute_c2.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-320) · [LMX adapter: geo.lm2:1102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1102)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_6ae29fa33ad71b6d"></a>
@@ -2189,7 +2189,7 @@ Calling `run` yields a `c2v` value that another method of the same input type ca
 
 Source: [cute_c2.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-516) · [LMX adapter: geo.lm2:733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-733)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_47d8caef8e09a0e3"></a>
@@ -2221,7 +2221,7 @@ geo\collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
 
 Source: [cute_c2.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-302) · [LMX adapter: geo.lm2:652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-652)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_22e87aaee1258a76"></a>
@@ -2253,7 +2253,7 @@ geo\collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
 
 Source: [cute_c2.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-303) · [LMX adapter: geo.lm2:666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-666)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_6e06e5206151a291"></a>
@@ -2287,7 +2287,7 @@ geo\collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
 
 Source: [cute_c2.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-297) · [LMX adapter: geo.lm2:680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-680) · [cute_c2.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-301) · [LMX adapter: geo.lm2:680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-680)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_734348796b887bfd"></a>
@@ -2320,7 +2320,7 @@ geo\collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
 
 Source: [cute_c2.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-304) · [LMX adapter: geo.lm2:715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-715)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_c8d948d0d4b2b826"></a>
@@ -2352,7 +2352,7 @@ geo\collision\cute_c2\c2Rot(input_radians)
 
 Source: [cute_c2.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-490) · [LMX adapter: geo.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-398) · [cute_c2.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-491) · [LMX adapter: geo.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-398)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_63e02f002374c80d"></a>
@@ -2380,7 +2380,7 @@ geo\collision\cute_c2\c2RotIdentity()
 
 Source: [cute_c2.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-492) · [LMX adapter: geo.lm2:1126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1126)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_d7e47d1318d6199b"></a>
@@ -2410,7 +2410,7 @@ geo\collision\cute_c2\c2RotX(input_r)
 
 Source: [cute_c2.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-493) · [LMX adapter: geo.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-249)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_ffd0c710f631085c"></a>
@@ -2440,7 +2440,7 @@ geo\collision\cute_c2\c2RotY(input_r)
 
 Source: [cute_c2.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-494) · [LMX adapter: geo.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-249)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_521b2a5c55901219"></a>
@@ -2470,7 +2470,7 @@ geo\collision\cute_c2\c2SafeNorm(input_a)
 
 Source: [cute_c2.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-479) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_208a01a5937e2dae"></a>
@@ -2500,7 +2500,7 @@ geo\collision\cute_c2\c2SinCos(input_radians input_s input_c)
 
 Source: [cute_c2.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-447) · [LMX adapter: geo.lm2:1019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1019)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_ca6aa26a754ed7ef"></a>
@@ -2530,7 +2530,7 @@ geo\collision\cute_c2\c2Skew(input_a)
 
 Source: [cute_c2.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-468) · [LMX adapter: geo.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_2b4562bc06015fea"></a>
@@ -2561,7 +2561,7 @@ geo\collision\cute_c2\c2Sub(input_a input_b)
 
 Source: [cute_c2.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-463) · [LMX adapter: geo.lm2:328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_4702357cd5335eb2"></a>
@@ -2638,7 +2638,7 @@ See the function `c2Inflate` for some more details.
 
 Source: [cute_c2.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-370) · [LMX adapter: geo.lm2:902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-902) · [cute_c2.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-399) · [LMX adapter: geo.lm2:902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-902)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_a57e3a1f847aca53"></a>
@@ -2669,7 +2669,7 @@ geo\collision\cute_c2\c2Transform(input_p input_radians)
 
 Source: [cute_c2.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-511) · [LMX adapter: geo.lm2:850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-850)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_c53f564f8928f7a7"></a>
@@ -2714,7 +2714,7 @@ vector ops
 
 Source: [cute_c2.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-450) · [LMX adapter: geo.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-408) · [cute_c2.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-461) · [LMX adapter: geo.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-408)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)
 
 
 <a id="method-capi_114e3c20083ecd0c"></a>
@@ -2744,4 +2744,4 @@ geo\collision\cute_c2\c2xIdentity()
 
 Source: [cute_c2.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-505) · [LMX adapter: geo.lm2:1134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1134) · [cute_c2.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-506) · [LMX adapter: geo.lm2:1134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1134)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+[Explore: How programs detect shape intersections and triangulate contours](../../../../html/read.html?doc=html/reading/collisions.en.md&lang=en)

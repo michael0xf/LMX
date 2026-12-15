@@ -42,7 +42,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_1202d70e8bc15d9d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_1202d70e8bc15d9d"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_log_callback_init`](../../docs/core_catalog/bindings/audio.lm2#L40623)
 
@@ -58,7 +60,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_29e435314e525369).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_29e435314e525369"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_log_init`](../../docs/core_catalog/bindings/audio.lm2#L41360)
 
@@ -74,7 +78,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_cb0fd17b8a25015d).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_cb0fd17b8a25015d"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_log_level_to_string`](../../docs/core_catalog/bindings/audio.lm2#L39786)
 
@@ -92,7 +98,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_534e4b1a671bfdf6).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_534e4b1a671bfdf6"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_log_post`](../../docs/core_catalog/bindings/audio.lm2#L45961)
 
@@ -108,7 +116,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_29ceaf41290f4a3b).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_29ceaf41290f4a3b"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_log_postf`](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_eacdc321e51c8240)
 
@@ -120,7 +130,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_eacdc321e51c8240).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_eacdc321e51c8240"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_log_postv`](../../docs/core_catalog/bindings/audio.lm2#L45979)
 
@@ -136,7 +148,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_d045471fd0de1aff).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_d045471fd0de1aff"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_log_register_callback`](../../docs/core_catalog/bindings/audio.lm2#L45937)
 
@@ -152,7 +166,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_a49467cf5262c894).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_a49467cf5262c894"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_log_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51351)
 
@@ -168,7 +184,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_059a1951f0e7474b).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_059a1951f0e7474b"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_log_unregister_callback`](../../docs/core_catalog/bindings/audio.lm2#L45945)
 
@@ -184,7 +202,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_cc8804d1257f5dcf).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_cc8804d1257f5dcf"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_result_description`](../../docs/core_catalog/bindings/audio.lm2#L39675)
 
@@ -202,7 +222,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_e63ce2442e317b7c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_e63ce2442e317b7c"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_version`](../../docs/core_catalog/bindings/audio.lm2#L51821)
 
@@ -220,7 +242,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_32c2a09d19d3fb40).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_32c2a09d19d3fb40"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_version_string`](../../docs/core_catalog/bindings/audio.lm2#L49632)
 
@@ -252,7 +276,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_a73a7c7974198302).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_a73a7c7974198302"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 <a id="family-audio-lifetime"></a>
 ### Initialization and shutdown
@@ -294,7 +320,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_4f9d26ab9acf7975).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_4f9d26ab9acf7975"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\cs_shutdown`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_fb6989d73ee1817e)
 
@@ -306,7 +334,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_fb6989d73ee1817e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_fb6989d73ee1817e"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 <a id="family-audio-sync"></a>
 ### Synchronization
@@ -333,7 +363,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_a66f3012e1470771).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_a66f3012e1470771"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\cs_on_sound_finished_callback`](../../docs/core_catalog/bindings/audio.lm2#L1098)
 
@@ -351,7 +383,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_4a6010a2557833bc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: cute_sound](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_4a6010a2557833bc"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_event_init`](../../docs/core_catalog/bindings/audio.lm2#L51261)
 
@@ -404,7 +438,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_e02146d541f2a062).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_e02146d541f2a062"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L51267)
 
@@ -442,7 +478,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_084e5f1ad934ac5d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_084e5f1ad934ac5d"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51282)
 
@@ -460,7 +498,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_2bd872b9154e58bf).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_2bd872b9154e58bf"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L51273)
 
@@ -498,7 +538,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_5bd7ab5bcf113319).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_5bd7ab5bcf113319"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_fence_acquire`](../../docs/core_catalog/bindings/audio.lm2#L51293)
 
@@ -516,7 +558,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_c71aeac282dc5568).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_c71aeac282dc5568"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_fence_init`](../../docs/core_catalog/bindings/audio.lm2#L51299)
 
@@ -532,7 +576,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_54dc1a37031197e9).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_54dc1a37031197e9"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_fence_release`](../../docs/core_catalog/bindings/audio.lm2#L51305)
 
@@ -550,7 +596,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_dc267795dd9778df).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_dc267795dd9778df"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_fence_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51319)
 
@@ -566,7 +614,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_7f780aec3eb55803).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_7f780aec3eb55803"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_fence_wait`](../../docs/core_catalog/bindings/audio.lm2#L51311)
 
@@ -584,7 +634,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_fbb452a0ff6c143f).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_fbb452a0ff6c143f"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_mutex_init`](../../docs/core_catalog/bindings/audio.lm2#L51395)
 
@@ -609,7 +661,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_1d96999e958a7627).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_1d96999e958a7627"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_mutex_lock`](../../docs/core_catalog/bindings/audio.lm2#L51404)
 
@@ -627,7 +681,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_e67c79f59ad202e8).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_e67c79f59ad202e8"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_mutex_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51410)
 
@@ -645,7 +701,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_fcd7f6b68947f481).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_fcd7f6b68947f481"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_mutex_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51416)
 
@@ -663,7 +721,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9ad45a5f62e3a7ea).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_9ad45a5f62e3a7ea"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_semaphore_init`](../../docs/core_catalog/bindings/audio.lm2#L40005)
 
@@ -679,7 +739,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_f6cdcf3483b014a7).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_f6cdcf3483b014a7"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_semaphore_release`](../../docs/core_catalog/bindings/audio.lm2#L51698)
 
@@ -695,7 +757,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_28c18f8c0f6230e6).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_28c18f8c0f6230e6"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_semaphore_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51711)
 
@@ -711,7 +775,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_332334c482f0ace6).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_332334c482f0ace6"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_semaphore_wait`](../../docs/core_catalog/bindings/audio.lm2#L51703)
 
@@ -727,7 +793,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_5959b84a5c7d8cf6).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_5959b84a5c7d8cf6"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_spinlock_lock`](../../docs/core_catalog/bindings/audio.lm2#L51842)
 
@@ -745,7 +813,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_b9839fbef21f26f6).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_b9839fbef21f26f6"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_spinlock_lock_noyield`](../../docs/core_catalog/bindings/audio.lm2#L51848)
 
@@ -763,7 +833,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_787a7cc7332d57e5).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_787a7cc7332d57e5"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_spinlock_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51854)
 
@@ -781,7 +853,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_956cf8c8630f013d).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_956cf8c8630f013d"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 <a id="family-audio-memory"></a>
 ### Memory
@@ -808,7 +882,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ea5c7820c9d13182).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_ea5c7820c9d13182"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_aligned_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49601)
 
@@ -826,7 +902,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_1ae82074359cf879).
 
-  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_1ae82074359cf879"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_calloc`](../../docs/core_catalog/bindings/audio.lm2#L49578)
 
@@ -844,7 +922,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_60af6d641839866c).
 
-  **Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_60af6d641839866c"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_free`](../../docs/core_catalog/bindings/audio.lm2#L41329)
 
@@ -862,7 +942,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_e657138045e46d06).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_e657138045e46d06"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_malloc`](../../docs/core_catalog/bindings/audio.lm2#L49586)
 
@@ -900,7 +982,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_de71c0397be9a43b).
 
-  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_de71c0397be9a43b"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_realloc`](../../docs/core_catalog/bindings/audio.lm2#L41346)
 
@@ -918,7 +1002,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_fc1f2008d46c06d8).
 
-  **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_fc1f2008d46c06d8"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_slot_allocator_alloc`](../../docs/core_catalog/bindings/audio.lm2#L48051)
 
@@ -934,7 +1020,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_4b0d89e4763a7600).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_4b0d89e4763a7600"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_slot_allocator_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39718)
 
@@ -950,7 +1038,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_4fafbf210b397b1d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_4fafbf210b397b1d"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_slot_allocator_free`](../../docs/core_catalog/bindings/audio.lm2#L48025)
 
@@ -966,7 +1056,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_2a3c030931dcce47).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_2a3c030931dcce47"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_slot_allocator_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43421)
 
@@ -1001,7 +1093,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_001e15fcf997029e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_001e15fcf997029e"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_slot_allocator_init`](../../docs/core_catalog/bindings/audio.lm2#L43407)
 
@@ -1017,7 +1111,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_6a9705985d68de81).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_6a9705985d68de81"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_slot_allocator_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43390)
 
@@ -1033,7 +1129,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_2a9da250129408c3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_2a9da250129408c3"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 - [`audio\ma_slot_allocator_uninit`](../../docs/core_catalog/bindings/audio.lm2#L48038)
 
@@ -1049,7 +1147,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_6fb6735dc8be165d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_6fb6735dc8be165d"></a>
+
+  [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 <a id="family-audio-jobs"></a>
 ### Job queues and notifications
@@ -1075,7 +1175,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_4d7a0979b719f39b).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_4d7a0979b719f39b"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_async_notification_event_signal`](../../docs/core_catalog/bindings/audio.lm2#L50896)
 
@@ -1091,7 +1193,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ee2e3e24788bf908).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_ee2e3e24788bf908"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_async_notification_event_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50902)
 
@@ -1107,7 +1211,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_12136ca005fa4501).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_12136ca005fa4501"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_async_notification_event_wait`](../../docs/core_catalog/bindings/audio.lm2#L50908)
 
@@ -1123,7 +1229,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_46f2261a90b4394c).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_46f2261a90b4394c"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_async_notification_poll_init`](../../docs/core_catalog/bindings/audio.lm2#L50919)
 
@@ -1139,7 +1247,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_87dd068dd4d4590c).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_87dd068dd4d4590c"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_async_notification_poll_is_signalled`](../../docs/core_catalog/bindings/audio.lm2#L49751)
 
@@ -1155,7 +1265,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_92e0c578e752caa2).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_92e0c578e752caa2"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_async_notification_signal`](../../docs/core_catalog/bindings/audio.lm2#L50879)
 
@@ -1171,7 +1283,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9a157874b61b28c9).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_9a157874b61b28c9"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_job_init`](../../docs/core_catalog/bindings/audio.lm2#L39685)
 
@@ -1187,7 +1301,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_047bcfa9d31522bb).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_047bcfa9d31522bb"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_job_process`](../../docs/core_catalog/bindings/audio.lm2#L51330)
 
@@ -1203,7 +1319,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_36a1abe696accfaa).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_36a1abe696accfaa"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_job_queue_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39776)
 
@@ -1219,7 +1337,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_fc342072f3435619).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_fc342072f3435619"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_job_queue_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42581)
 
@@ -1254,7 +1374,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_4387484e06f4eae6).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_4387484e06f4eae6"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_job_queue_init`](../../docs/core_catalog/bindings/audio.lm2#L42568)
 
@@ -1270,7 +1392,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_0b03adb5fd73d7d3).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_0b03adb5fd73d7d3"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_job_queue_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42552)
 
@@ -1286,7 +1410,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_6f01babc91697c13).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_6f01babc91697c13"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_job_queue_next`](../../docs/core_catalog/bindings/audio.lm2#L45861)
 
@@ -1304,7 +1430,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_a7b9b0d0ed299aab).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_a7b9b0d0ed299aab"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_job_queue_post`](../../docs/core_catalog/bindings/audio.lm2#L45846)
 
@@ -1320,7 +1448,9 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_0d7e92d74529d683).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_0d7e92d74529d683"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`audio\ma_job_queue_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45832)
 
@@ -1336,6 +1466,8 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_2322bbc2ecf1bb42).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_2322bbc2ecf1bb42"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Audio](audio.en.md)

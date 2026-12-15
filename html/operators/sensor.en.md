@@ -56,7 +56,9 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6550226b781facf6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CloseSensor](https://wiki.libsdl.org/SDL3/SDL_CloseSensor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6550226b781facf6"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`sensor\GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L963)
 
@@ -100,7 +102,9 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_35fbd87682928b01).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorData](https://wiki.libsdl.org/SDL3/SDL_GetSensorData) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_35fbd87682928b01"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`sensor\GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L940)
 
@@ -130,7 +134,9 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_950165937fc50292).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorFromID](https://wiki.libsdl.org/SDL3/SDL_GetSensorFromID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_950165937fc50292"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`sensor\GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L995)
 
@@ -160,7 +166,9 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a17c09194c9795fe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorID](https://wiki.libsdl.org/SDL3/SDL_GetSensorID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a17c09194c9795fe"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`sensor\GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L1017)
 
@@ -190,7 +198,9 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4a8f8ae1dc5b9b3f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorName](https://wiki.libsdl.org/SDL3/SDL_GetSensorName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4a8f8ae1dc5b9b3f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`sensor\GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L918)
 
@@ -221,7 +231,9 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8966b99c8352ffa6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorNameForID](https://wiki.libsdl.org/SDL3/SDL_GetSensorNameForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8966b99c8352ffa6"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`sensor\GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L1028)
 
@@ -250,7 +262,9 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7b5a7a1707768e01).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorNonPortableType](https://wiki.libsdl.org/SDL3/SDL_GetSensorNonPortableType) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7b5a7a1707768e01"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`sensor\GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L929)
 
@@ -280,7 +294,9 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79f4dfc052322398).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorNonPortableTypeForID](https://wiki.libsdl.org/SDL3/SDL_GetSensorNonPortableTypeForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_79f4dfc052322398"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`sensor\GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L984)
 
@@ -308,7 +324,9 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f36eeb82a091742d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorProperties](https://wiki.libsdl.org/SDL3/SDL_GetSensorProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f36eeb82a091742d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`sensor\GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L1006)
 
@@ -338,7 +356,9 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cc37b95b3eb3c10d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorType](https://wiki.libsdl.org/SDL3/SDL_GetSensorType) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_cc37b95b3eb3c10d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`sensor\GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L907)
 
@@ -368,7 +388,9 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00f401ece934abd5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensorTypeForID](https://wiki.libsdl.org/SDL3/SDL_GetSensorTypeForID) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_00f401ece934abd5"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`sensor\GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1050)
 
@@ -397,7 +419,9 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b052d524ffee5cf5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSensors](https://wiki.libsdl.org/SDL3/SDL_GetSensors) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b052d524ffee5cf5"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`sensor\OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L947)
 
@@ -431,7 +455,9 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1136487c5b20fe1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OpenSensor](https://wiki.libsdl.org/SDL3/SDL_OpenSensor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e1136487c5b20fe1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`sensor\UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L972)
 
@@ -462,7 +488,9 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dffc005f58b07d64).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UpdateSensors](https://wiki.libsdl.org/SDL3/SDL_UpdateSensors) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_dffc005f58b07d64"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 <a id="purpose-fusion"></a>
 ## Sensor fusion and orientation estimation
@@ -495,7 +523,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_42ea576fdd179681).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:127 (fusion: FusionAhrsGetEarthAcceleration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-127) · [LMX adapter: sensor.lm2:195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-195)
+  <a id="reading-method-capi_42ea576fdd179681"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L169)
 
@@ -530,7 +560,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_8e43735e0344f0a3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:131 (fusion: FusionAhrsGetFlags)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-131) · [LMX adapter: sensor.lm2:162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-162)
+  <a id="reading-method-capi_8e43735e0344f0a3"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L209)
 
@@ -550,7 +582,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be1318cb7cc1a833).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:123 (fusion: FusionAhrsGetGravity)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-123) · [LMX adapter: sensor.lm2:195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-195)
+  <a id="reading-method-capi_be1318cb7cc1a833"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L180)
 
@@ -570,7 +604,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_31623832b395a578).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:129 (fusion: FusionAhrsGetInternalStates)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-129) · [LMX adapter: sensor.lm2:173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-173)
+  <a id="reading-method-capi_31623832b395a578"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L216)
 
@@ -590,7 +626,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_3271a64aea65db7a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:125 (fusion: FusionAhrsGetLinearAcceleration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-125) · [LMX adapter: sensor.lm2:195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-195)
+  <a id="reading-method-capi_3271a64aea65db7a"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L191)
 
@@ -610,7 +648,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_5e37f6e3b0ff843b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:119 (fusion: FusionAhrsGetQuaternion)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-119) · [LMX adapter: sensor.lm2:184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-184)
+  <a id="reading-method-capi_5e37f6e3b0ff843b"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L134)
 
@@ -628,7 +668,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_c67c71481b79fcca).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:103 (fusion: FusionAhrsInitialise)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-103) · [LMX adapter: sensor.lm2:129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-129)
+  <a id="reading-method-capi_c67c71481b79fcca"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L140)
 
@@ -646,7 +688,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_7ff3f79cec07aebb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:109 (fusion: FusionAhrsRestart)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-109) · [LMX adapter: sensor.lm2:129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-129)
+  <a id="reading-method-capi_7ff3f79cec07aebb"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L571)
 
@@ -664,7 +708,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_f5c7bea81bbc53e6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:133 (fusion: FusionAhrsSetHeading)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-133) · [LMX adapter: sensor.lm2:564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-564)
+  <a id="reading-method-capi_f5c7bea81bbc53e6"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L517)
 
@@ -682,7 +728,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_9fa27daae68e38bf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:121 (fusion: FusionAhrsSetQuaternion)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-121) · [LMX adapter: sensor.lm2:510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-510)
+  <a id="reading-method-capi_9fa27daae68e38bf"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L583)
 
@@ -700,7 +748,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_e44944b8c962200d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:107 (fusion: FusionAhrsSetSamplePeriod)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-107) · [LMX adapter: sensor.lm2:575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-575)
+  <a id="reading-method-capi_e44944b8c962200d"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L505)
 
@@ -718,7 +768,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_59fca9fc6c8a3e2f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:105 (fusion: FusionAhrsSetSettings)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-105) · [LMX adapter: sensor.lm2:498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-498)
+  <a id="reading-method-capi_59fca9fc6c8a3e2f"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L147)
 
@@ -736,7 +788,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_78a42c12935d4572).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:111 (fusion: FusionAhrsSkipStartup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-111) · [LMX adapter: sensor.lm2:129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-129)
+  <a id="reading-method-capi_78a42c12935d4572"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L544)
 
@@ -754,7 +808,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_1cd9124b3ec908f2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:113 (fusion: FusionAhrsUpdate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-113) · [LMX adapter: sensor.lm2:535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-535)
+  <a id="reading-method-capi_1cd9124b3ec908f2"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L559)
 
@@ -772,7 +828,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_8c2330c4add6a873).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:117 (fusion: FusionAhrsUpdateExternalHeading)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-117) · [LMX adapter: sensor.lm2:549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-549)
+  <a id="reading-method-capi_8c2330c4add6a873"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L530)
 
@@ -790,7 +848,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_54055d5cdb39db85).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionAhrs.h:115 (fusion: FusionAhrsUpdateNoMagnetometer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.h&lang=en#line-115) · [LMX adapter: sensor.lm2:522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-522)
+  <a id="reading-method-capi_54055d5cdb39db85"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L228)
 
@@ -810,7 +870,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be0112f7c0cc6633).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionBias.h:53 (fusion: FusionBiasGetOffset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=en#line-53) · [LMX adapter: sensor.lm2:221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-221)
+  <a id="reading-method-capi_be0112f7c0cc6633"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L157)
 
@@ -828,7 +890,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_34fbc5f6932b6c23).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionBias.h:47 (fusion: FusionBiasInitialise)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=en#line-47) · [LMX adapter: sensor.lm2:152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-152)
+  <a id="reading-method-capi_34fbc5f6932b6c23"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L622)
 
@@ -846,7 +910,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_9162f777b693ce80).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionBias.h:55 (fusion: FusionBiasSetOffset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=en#line-55) · [LMX adapter: sensor.lm2:615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-615)
+  <a id="reading-method-capi_9162f777b693ce80"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L610)
 
@@ -864,7 +930,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_dbfb7945985828c5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionBias.h:49 (fusion: FusionBiasSetSettings)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=en#line-49) · [LMX adapter: sensor.lm2:603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-603)
+  <a id="reading-method-capi_dbfb7945985828c5"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L598)
 
@@ -884,7 +952,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_59c9f5d3e31cdfd0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionBias.h:51 (fusion: FusionBiasUpdate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.h&lang=en#line-51) · [LMX adapter: sensor.lm2:588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-588)
+  <a id="reading-method-capi_59c9f5d3e31cdfd0"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L740)
 
@@ -904,7 +974,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_6a728d8d6d52e9bc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion](https://github.com/xioTechnologies/Fusion)
+  <a id="reading-method-capi_6a728d8d6d52e9bc"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L711)
 
@@ -924,7 +996,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_aa61c5d1e387690f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion](https://github.com/xioTechnologies/Fusion)
+  <a id="reading-method-capi_aa61c5d1e387690f"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L694)
 
@@ -944,7 +1018,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_4771c47c4edbc4f7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion](https://github.com/xioTechnologies/Fusion)
+  <a id="reading-method-capi_4771c47c4edbc4f7"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 <a id="purpose-math"></a>
 ## Vectors, matrices and quaternions
@@ -973,7 +1049,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_b18000eeb1985988).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:145 (fusion: FusionArcSin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-145) · [LMX adapter: sensor.lm2:474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-474)
+  <a id="reading-method-capi_b18000eeb1985988"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L459)
 
@@ -1001,7 +1079,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_dfee8ba25a523c7d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:123 (fusion: FusionDegreesToRadians)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-123) · [LMX adapter: sensor.lm2:452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-452)
+  <a id="reading-method-capi_dfee8ba25a523c7d"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L493)
 
@@ -1021,7 +1101,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_ec8de1bb8135359f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:166 (fusion: FusionFastInverseSqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-166) · [LMX adapter: sensor.lm2:485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-485)
+  <a id="reading-method-capi_ec8de1bb8135359f"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L636)
 
@@ -1041,7 +1123,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_759132bf635fd23f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:512 (fusion: FusionMatrixMultiply)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-512) · [LMX adapter: sensor.lm2:627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-627)
+  <a id="reading-method-capi_759132bf635fd23f"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L650)
 
@@ -1061,7 +1145,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_4d7830d7412f265f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:489 (fusion: FusionMatrixScale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-489) · [LMX adapter: sensor.lm2:641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-641)
+  <a id="reading-method-capi_4d7830d7412f265f"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L253)
 
@@ -1081,7 +1167,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_b4c472f1e46a1b36).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:347 (fusion: FusionQuaternionAdd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-347) · [LMX adapter: sensor.lm2:245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-245)
+  <a id="reading-method-capi_b4c472f1e46a1b36"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L261)
 
@@ -1101,7 +1189,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_72c8501d62a919ac).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:392 (fusion: FusionQuaternionHadamard)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-392) · [LMX adapter: sensor.lm2:245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-245)
+  <a id="reading-method-capi_72c8501d62a919ac"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L313)
 
@@ -1121,7 +1211,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_201b67b38aa81548).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:463 (fusion: FusionQuaternionNorm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-463) · [LMX adapter: sensor.lm2:306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-306)
+  <a id="reading-method-capi_201b67b38aa81548"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L320)
 
@@ -1141,7 +1233,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_75befd6da64c69ed).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:454 (fusion: FusionQuaternionNormSquared)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-454) · [LMX adapter: sensor.lm2:306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-306)
+  <a id="reading-method-capi_75befd6da64c69ed"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L302)
 
@@ -1161,7 +1255,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_57cacfb8e74f78b1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:472 (fusion: FusionQuaternionNormalise)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-472) · [LMX adapter: sensor.lm2:295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-295)
+  <a id="reading-method-capi_57cacfb8e74f78b1"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L269)
 
@@ -1181,7 +1277,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_6ae9c3e734513099).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:410 (fusion: FusionQuaternionProduct)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-410) · [LMX adapter: sensor.lm2:245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-245)
+  <a id="reading-method-capi_6ae9c3e734513099"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L678)
 
@@ -1201,7 +1299,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_9555842eeb11ffbf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:365 (fusion: FusionQuaternionScale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-365) · [LMX adapter: sensor.lm2:669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-669)
+  <a id="reading-method-capi_9555842eeb11ffbf"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L327)
 
@@ -1221,7 +1321,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_2cf6f6c42310e9ac).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:382 (fusion: FusionQuaternionSum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-382) · [LMX adapter: sensor.lm2:306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-306)
+  <a id="reading-method-capi_2cf6f6c42310e9ac"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L280)
 
@@ -1249,7 +1351,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_03c4e193bdcaf6ff).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:571 (fusion: FusionQuaternionToEuler)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-571) · [LMX adapter: sensor.lm2:273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-273)
+  <a id="reading-method-capi_03c4e193bdcaf6ff"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
   <a id="scenario-more_science_quaternion_heading"></a>
   **Heading from an orientation quaternion**
@@ -1307,7 +1411,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_e0e0ed3c0b0faf65).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:539 (fusion: FusionQuaternionToMatrix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-539) · [LMX adapter: sensor.lm2:284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-284)
+  <a id="reading-method-capi_e0e0ed3c0b0faf65"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L664)
 
@@ -1327,7 +1433,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be35048c3fefb59e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:433 (fusion: FusionQuaternionVectorProduct)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-433) · [LMX adapter: sensor.lm2:655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-655)
+  <a id="reading-method-capi_be35048c3fefb59e"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L470)
 
@@ -1347,7 +1455,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_35c7a1c25d1d4f6d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:132 (fusion: FusionRadiansToDegrees)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-132) · [LMX adapter: sensor.lm2:463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-463)
+  <a id="reading-method-capi_35c7a1c25d1d4f6d"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L352)
 
@@ -1367,7 +1477,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_c7ea014fad2437f9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:209 (fusion: FusionVectorAdd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-209) · [LMX adapter: sensor.lm2:344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-344)
+  <a id="reading-method-capi_c7ea014fad2437f9"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L360)
 
@@ -1387,7 +1499,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_7889087a92396a4d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:286 (fusion: FusionVectorCross)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-286) · [LMX adapter: sensor.lm2:344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-344)
+  <a id="reading-method-capi_7889087a92396a4d"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L388)
 
@@ -1407,7 +1521,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_b6b28cbf2b9567e5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:303 (fusion: FusionVectorDot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-303) · [LMX adapter: sensor.lm2:380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-380)
+  <a id="reading-method-capi_b6b28cbf2b9567e5"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L400)
 
@@ -1427,7 +1543,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_44f740c921eef6bc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:197 (fusion: FusionVectorEqual)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-197) · [LMX adapter: sensor.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-392)
+  <a id="reading-method-capi_44f740c921eef6bc"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L368)
 
@@ -1447,7 +1565,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_20d9d586701c5734).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:269 (fusion: FusionVectorHadamard)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-269) · [LMX adapter: sensor.lm2:344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-344)
+  <a id="reading-method-capi_20d9d586701c5734"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L447)
 
@@ -1481,7 +1601,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_dae2363464d74ddf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:187 (fusion: FusionVectorIsZero)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-187) · [LMX adapter: sensor.lm2:440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-440)
+  <a id="reading-method-capi_dae2363464d74ddf"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L422)
 
@@ -1501,7 +1623,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_a9bea39014c06d51).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:321 (fusion: FusionVectorNorm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-321) · [LMX adapter: sensor.lm2:415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-415)
+  <a id="reading-method-capi_a9bea39014c06d51"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L429)
 
@@ -1521,7 +1645,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_a94df8d27e4f179c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:312 (fusion: FusionVectorNormSquared)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-312) · [LMX adapter: sensor.lm2:415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-415)
+  <a id="reading-method-capi_a94df8d27e4f179c"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L411)
 
@@ -1541,7 +1667,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_0b84d7006acb1d6e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:330 (fusion: FusionVectorNormalise)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-330) · [LMX adapter: sensor.lm2:404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-404)
+  <a id="reading-method-capi_0b84d7006acb1d6e"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L754)
 
@@ -1561,7 +1689,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_be8af8241c0f719e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:243 (fusion: FusionVectorScale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-243) · [LMX adapter: sensor.lm2:745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-745)
+  <a id="reading-method-capi_be8af8241c0f719e"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L376)
 
@@ -1581,7 +1711,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_76a3850b6af6b646).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:226 (fusion: FusionVectorSubtract)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-226) · [LMX adapter: sensor.lm2:344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-344)
+  <a id="reading-method-capi_76a3850b6af6b646"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L436)
 
@@ -1601,7 +1733,9 @@ AHRS state persists between measurements. After an update, obtain the orientatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_c46b4c0d52f40eed).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [C source: FusionMath.h:259 (fusion: FusionVectorSum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-259) · [LMX adapter: sensor.lm2:415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-415)
+  <a id="reading-method-capi_c46b4c0d52f40eed"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 <a id="example-capi_dfee8ba25a523c7d"></a>
 ### LMX example · `FusionDegreesToRadians`
@@ -1663,7 +1797,9 @@ The conversion gives π radians for 180 degrees. A quarter turn is about 1.571 r
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_05764c99e17b0f39).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion](https://github.com/xioTechnologies/Fusion)
+  <a id="reading-method-capi_05764c99e17b0f39"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L725)
 
@@ -1683,7 +1819,9 @@ The conversion gives π radians for 180 degrees. A quarter turn is about 1.571 r
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_2f13d24f58d1e3fa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion](https://github.com/xioTechnologies/Fusion)
+  <a id="reading-method-capi_2f13d24f58d1e3fa"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 - [`sensor\FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L339)
 
@@ -1703,6 +1841,8 @@ The conversion gives π radians for 180 degrees. A quarter turn is about 1.571 r
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_fusion.md#method-capi_6b842cf432c65c1e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sensor fusion](https://en.wikipedia.org/wiki/Sensor_fusion) · [Wikipedia: Sensor](https://en.wikipedia.org/wiki/Sensor) · [Repository: fusion](https://github.com/xioTechnologies/Fusion)
+  <a id="reading-method-capi_6b842cf432c65c1e"></a>
+
+  [Explore: How noisy measurements combine into a better state estimate](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

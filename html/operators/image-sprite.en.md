@@ -71,7 +71,9 @@ An atlas packs several images into one texture. Register a premade atlas when av
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_d9a2f8c667816cf8).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_d9a2f8c667816cf8"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
 <a id="purpose-sprites"></a>
 ## Sprites and animation
@@ -101,7 +103,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.md#method-capi_eb71cc28916198ee).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_aseprite](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_eb71cc28916198ee"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
 - [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L73411)
 
@@ -117,7 +121,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.md#method-capi_b2567857a78fadec).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_aseprite](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_b2567857a78fadec"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
 - [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L73425)
 
@@ -133,7 +139,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.md#method-capi_99b452c5565428c3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_aseprite](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_99b452c5565428c3"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
   <a id="scenario-more_systems_aseprite_pixel"></a>
   **Read an Aseprite layer and pixel**
@@ -179,7 +187,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_4ed153e8708e1d06).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_4ed153e8708e1d06"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
 - [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L73607)
 
@@ -204,7 +214,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_fecf3aa8bb805184).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_fecf3aa8bb805184"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
 - [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L73488)
 
@@ -222,7 +234,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_2192b2a42c554c8c).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_2192b2a42c554c8c"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
 - [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L73617)
 
@@ -240,7 +254,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_edf027e54d5ea7ce).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_edf027e54d5ea7ce"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
 - [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L73545)
 
@@ -256,7 +272,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_a71dca423fcf2f97).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_a71dca423fcf2f97"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
 - [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L73468)
 
@@ -274,7 +292,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_65f09563ddaca1b9).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_65f09563ddaca1b9"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
 - [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L73507)
 
@@ -292,7 +312,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_30fa220f414eded9).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_30fa220f414eded9"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
 - [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L73582)
 
@@ -310,7 +332,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_91dda54fc45d72ef).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_91dda54fc45d72ef"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
 - [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L73568)
 
@@ -328,7 +352,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_a4cd6d1af5ae1d8f).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_a4cd6d1af5ae1d8f"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
 - [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L73593)
 
@@ -346,7 +372,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_ae053d8d071335f5).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_ae053d8d071335f5"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
   <a id="scenario-more_systems_spritebatch_reuse"></a>
   **Batch three sprites sharing one texture**
@@ -403,7 +431,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_5465e17ef7c86d30).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_5465e17ef7c86d30"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
 - [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L73641)
 
@@ -434,7 +464,9 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.md#method-capi_14dc1957bc8d46f2).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Sprite (computer graphics)](https://en.wikipedia.org/wiki/Sprite_%28computer_graphics%29) · [Repository: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_14dc1957bc8d46f2"></a>
+
+  [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
 <a id="example-capi_b2567857a78fadec"></a>
 ### LMX example · `cute_aseprite_load_from_file`

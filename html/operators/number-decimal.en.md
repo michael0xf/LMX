@@ -57,7 +57,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_357b00c9585bd4e7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_357b00c9585bd4e7"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleOr`](../../docs/core_catalog/bindings/number.lm2#L4540)
 
@@ -85,7 +87,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_be3fc3537f6277f1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_be3fc3537f6277f1"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleRotate`](../../docs/core_catalog/bindings/number.lm2#L4574)
 
@@ -101,7 +105,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_09d907b2cee53d4b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_09d907b2cee53d4b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleShift`](../../docs/core_catalog/bindings/number.lm2#L4591)
 
@@ -117,7 +123,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_cf71b2fc203e3324).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_cf71b2fc203e3324"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleXor`](../../docs/core_catalog/bindings/number.lm2#L4607)
 
@@ -133,7 +141,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_999abc65b468d894).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_999abc65b468d894"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="family-precision"></a>
 ### Configurable precision
@@ -161,7 +171,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2e6cb7f0575570e1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_2e6cb7f0575570e1"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberOr`](../../docs/core_catalog/bindings/number.lm2#L4980)
 
@@ -177,7 +189,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2bfb4210f117dca8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_2bfb4210f117dca8"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberRotate`](../../docs/core_catalog/bindings/number.lm2#L5043)
 
@@ -193,7 +207,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_cc5de99d11fa0720).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_cc5de99d11fa0720"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberShift`](../../docs/core_catalog/bindings/number.lm2#L5064)
 
@@ -209,7 +225,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_739abe9e8a50b74a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_739abe9e8a50b74a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberXor`](../../docs/core_catalog/bindings/number.lm2#L5080)
 
@@ -225,7 +243,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_acf919a920a6d31c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_acf919a920a6d31c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\and`](../../docs/core_catalog/bindings/number.lm2#L9423)
 
@@ -241,7 +261,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_76fc50d7bdb2d43c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_76fc50d7bdb2d43c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\or`](../../docs/core_catalog/bindings/number.lm2#L9507)
 
@@ -257,7 +279,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_1bc23dd33b6e319e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_1bc23dd33b6e319e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qand`](../../docs/core_catalog/bindings/number.lm2#L9019)
 
@@ -275,7 +299,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_4f79ca6e450aac40).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_4f79ca6e450aac40"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qinvert`](../../docs/core_catalog/bindings/number.lm2#L8675)
 
@@ -293,7 +319,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e3ebf7c4fd9cc377).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e3ebf7c4fd9cc377"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qor`](../../docs/core_catalog/bindings/number.lm2#L9116)
 
@@ -311,7 +339,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_488391b1388b7c4c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_488391b1388b7c4c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qrotate`](../../docs/core_catalog/bindings/number.lm2#L9143)
 
@@ -329,7 +359,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c9a9330bfe182707).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c9a9330bfe182707"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qshift`](../../docs/core_catalog/bindings/number.lm2#L9173)
 
@@ -347,7 +379,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c8c308eeae705e29).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c8c308eeae705e29"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qshiftl`](../../docs/core_catalog/bindings/number.lm2#L8452)
 
@@ -365,7 +399,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_658f87de6557b09a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_658f87de6557b09a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qshiftn`](../../docs/core_catalog/bindings/number.lm2#L8317)
 
@@ -383,7 +419,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_8eeb727359cdd77d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_8eeb727359cdd77d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qshiftr`](../../docs/core_catalog/bindings/number.lm2#L8473)
 
@@ -401,7 +439,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_4f304f75db6656d5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_4f304f75db6656d5"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qshiftr_inplace`](../../docs/core_catalog/bindings/number.lm2#L7715)
 
@@ -435,7 +475,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_749f22bbac3b28ab).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_749f22bbac3b28ab"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qxor`](../../docs/core_catalog/bindings/number.lm2#L9203)
 
@@ -453,7 +495,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_cf938dd69d1ba55e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_cf938dd69d1ba55e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\rotate`](../../docs/core_catalog/bindings/number.lm2#L9530)
 
@@ -469,7 +513,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c5c5029b23f8741e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c5c5029b23f8741e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\shift`](../../docs/core_catalog/bindings/number.lm2#L9552)
 
@@ -485,7 +531,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ebbd3b7c86b18cb7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_ebbd3b7c86b18cb7"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\shiftl`](../../docs/core_catalog/bindings/number.lm2#L8420)
 
@@ -501,7 +549,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_73d0eed52429178c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_73d0eed52429178c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\shiftn`](../../docs/core_catalog/bindings/number.lm2#L8431)
 
@@ -517,7 +567,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_955eea628b7a2a13).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_955eea628b7a2a13"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\shiftr`](../../docs/core_catalog/bindings/number.lm2#L8403)
 
@@ -533,7 +585,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_8af0624450a22123).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_8af0624450a22123"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\xor`](../../docs/core_catalog/bindings/number.lm2#L9576)
 
@@ -549,7 +603,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_89c6527768ba62f2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_89c6527768ba62f2"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="family-decimal128"></a>
 ### decimal128 format
@@ -573,7 +629,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_fa5d03c11c12a315).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_fa5d03c11c12a315"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadOr`](../../docs/core_catalog/bindings/number.lm2#L5491)
 
@@ -601,7 +659,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6c0bc4e5740f232e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_6c0bc4e5740f232e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadRotate`](../../docs/core_catalog/bindings/number.lm2#L5525)
 
@@ -617,7 +677,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_37b0235df8bc1f0f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_37b0235df8bc1f0f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadShift`](../../docs/core_catalog/bindings/number.lm2#L5542)
 
@@ -633,7 +695,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_ae02991fab6799dc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_ae02991fab6799dc"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadXor`](../../docs/core_catalog/bindings/number.lm2#L5558)
 
@@ -649,7 +713,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_461056df52e78387).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_461056df52e78387"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="purpose-rounding"></a>
 ## Rounding and precision
@@ -691,7 +757,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2eca16938b6c5ecc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_2eca16938b6c5ecc"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleNextMinus`](../../docs/core_catalog/bindings/number.lm2#L4650)
 
@@ -707,7 +775,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6824f6a902c4f1c3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_6824f6a902c4f1c3"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleNextPlus`](../../docs/core_catalog/bindings/number.lm2#L4657)
 
@@ -723,7 +793,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_1e0dd0d195ca26cc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_1e0dd0d195ca26cc"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleNextToward`](../../docs/core_catalog/bindings/number.lm2#L4532)
 
@@ -739,7 +811,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d9fbfde0fb537516).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_d9fbfde0fb537516"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleQuantize`](../../docs/core_catalog/bindings/number.lm2#L4548)
 
@@ -755,7 +829,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_22f2977754e1214a).
 
-  **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_22f2977754e1214a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleScaleB`](../../docs/core_catalog/bindings/number.lm2#L4583)
 
@@ -771,7 +847,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_df6405f224787ee0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_df6405f224787ee0"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal64Canonical`](../../docs/core_catalog/bindings/number.lm2#L5915)
 
@@ -787,7 +865,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_f744584c0028e24c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_f744584c0028e24c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="family-precision-2"></a>
 ### Configurable precision
@@ -815,7 +895,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_082948a9eee0edb2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_082948a9eee0edb2"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberNextPlus`](../../docs/core_catalog/bindings/number.lm2#L5154)
 
@@ -831,7 +913,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c1ee9b1ddce4b60e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_c1ee9b1ddce4b60e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberNextToward`](../../docs/core_catalog/bindings/number.lm2#L4972)
 
@@ -847,7 +931,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_1ba5712361e6082b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_1ba5712361e6082b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberNormalize`](../../docs/core_catalog/bindings/number.lm2#L5164)
 
@@ -865,7 +951,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_54acd2e1c82beea8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_54acd2e1c82beea8"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberQuantize`](../../docs/core_catalog/bindings/number.lm2#L5002)
 
@@ -881,7 +969,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2cbc4fecf54d0ce8).
 
-  **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_2cbc4fecf54d0ce8"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberRescale`](../../docs/core_catalog/bindings/number.lm2#L5033)
 
@@ -897,7 +987,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_676b03d3dc53c651).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_676b03d3dc53c651"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberScaleB`](../../docs/core_catalog/bindings/number.lm2#L5054)
 
@@ -913,7 +1005,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3243e96508d10282).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_3243e96508d10282"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberTrim`](../../docs/core_catalog/bindings/number.lm2#L6315)
 
@@ -941,7 +1035,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b489eb12714725c3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_b489eb12714725c3"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\canonical`](../../docs/core_catalog/bindings/number.lm2#L9651)
 
@@ -957,7 +1053,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_0f5a5ffbe62022d2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_0f5a5ffbe62022d2"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\ceil`](../../docs/core_catalog/bindings/number.lm2#L9660)
 
@@ -973,7 +1071,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_1f59d9a8652c9d20).
 
-  **Further reading:** [DevDocs: ceil (related C operation)](https://devdocs.io/c/numeric/math/ceil) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_1f59d9a8652c9d20"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\finalize`](../../docs/core_catalog/bindings/number.lm2#L10130)
 
@@ -989,7 +1089,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_661fc13c131a8684).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_661fc13c131a8684"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\floor`](../../docs/core_catalog/bindings/number.lm2#L9705)
 
@@ -1005,7 +1107,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ed38237e0b8e590b).
 
-  **Further reading:** [DevDocs: floor (related C operation)](https://devdocs.io/c/numeric/math/floor) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_ed38237e0b8e590b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\next_minus`](../../docs/core_catalog/bindings/number.lm2#L9769)
 
@@ -1021,7 +1125,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_6ac4f06f9d02a7f7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_6ac4f06f9d02a7f7"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\next_plus`](../../docs/core_catalog/bindings/number.lm2#L9778)
 
@@ -1037,7 +1143,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_0d6b603ec2cf368e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_0d6b603ec2cf368e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\next_toward`](../../docs/core_catalog/bindings/number.lm2#L9495)
 
@@ -1053,7 +1161,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d674b8be1dd7f132).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_d674b8be1dd7f132"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qceil`](../../docs/core_catalog/bindings/number.lm2#L8639)
 
@@ -1069,7 +1179,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e5c59dd6791dd0ee).
 
-  **Further reading:** [DevDocs: ceil (related C operation)](https://devdocs.io/c/numeric/math/ceil) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e5c59dd6791dd0ee"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qfinalize`](../../docs/core_catalog/bindings/number.lm2#L7917)
 
@@ -1087,7 +1199,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_b2f41b533db33542).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_b2f41b533db33542"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qfloor`](../../docs/core_catalog/bindings/number.lm2#L8662)
 
@@ -1103,7 +1217,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_093dd491fc821701).
 
-  **Further reading:** [DevDocs: floor (related C operation)](https://devdocs.io/c/numeric/math/floor) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_093dd491fc821701"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qnext_minus`](../../docs/core_catalog/bindings/number.lm2#L8746)
 
@@ -1121,7 +1237,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5b9fecbb7b8cfaf0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_5b9fecbb7b8cfaf0"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qnext_plus`](../../docs/core_catalog/bindings/number.lm2#L8758)
 
@@ -1139,7 +1257,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_96d85cd8365ae635).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_96d85cd8365ae635"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qnext_toward`](../../docs/core_catalog/bindings/number.lm2#L9101)
 
@@ -1157,7 +1277,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e26da8851357f325).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e26da8851357f325"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qquantize`](../../docs/core_catalog/bindings/number.lm2#L9129)
 
@@ -1173,7 +1295,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_67cacf9280bf8050).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_67cacf9280bf8050"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
   <a id="scenario-more_science_round_money_to_cents"></a>
   **Rounding a monetary amount to cents**
@@ -1232,7 +1356,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e485cf6bd2ae63ed).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e485cf6bd2ae63ed"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qrescale`](../../docs/core_catalog/bindings/number.lm2#L8280)
 
@@ -1258,7 +1384,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c04bca4415f09a4d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c04bca4415f09a4d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qrescale_fmt`](../../docs/core_catalog/bindings/number.lm2#L8295)
 
@@ -1284,7 +1412,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c39d576f5003d26d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c39d576f5003d26d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qscaleb`](../../docs/core_catalog/bindings/number.lm2#L9158)
 
@@ -1302,7 +1432,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_2db6aa67476e26f4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_2db6aa67476e26f4"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qtrunc`](../../docs/core_catalog/bindings/number.lm2#L8827)
 
@@ -1318,7 +1450,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e49e59c223fd51e0).
 
-  **Further reading:** [DevDocs: trunc (related C operation)](https://devdocs.io/c/numeric/math/trunc) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e49e59c223fd51e0"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\quantize`](../../docs/core_catalog/bindings/number.lm2#L9519)
 
@@ -1334,7 +1468,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_416c8d6d5b87b32e).
 
-  **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_416c8d6d5b87b32e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\rescale`](../../docs/core_catalog/bindings/number.lm2#L8385)
 
@@ -1350,7 +1486,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e46e832305fff667).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e46e832305fff667"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\scaleb`](../../docs/core_catalog/bindings/number.lm2#L9541)
 
@@ -1366,7 +1504,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5d7cba2ff2aa429f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_5d7cba2ff2aa429f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\trunc`](../../docs/core_catalog/bindings/number.lm2#L9834)
 
@@ -1382,7 +1522,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_3dd4a717653dfa48).
 
-  **Further reading:** [DevDocs: trunc (related C operation)](https://devdocs.io/c/numeric/math/trunc) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_3dd4a717653dfa48"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="family-decimal128-2"></a>
 ### decimal128 format
@@ -1420,7 +1562,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_15e59e89f85bcd92).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_15e59e89f85bcd92"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadNextMinus`](../../docs/core_catalog/bindings/number.lm2#L5601)
 
@@ -1436,7 +1580,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_a7f79c395216d5bf).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_a7f79c395216d5bf"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadNextPlus`](../../docs/core_catalog/bindings/number.lm2#L5608)
 
@@ -1452,7 +1598,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4187075ba1cd819e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_4187075ba1cd819e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadNextToward`](../../docs/core_catalog/bindings/number.lm2#L5483)
 
@@ -1468,7 +1616,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6b2ff677e0805733).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_6b2ff677e0805733"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadQuantize`](../../docs/core_catalog/bindings/number.lm2#L5499)
 
@@ -1484,7 +1634,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_a844711870e55c8d).
 
-  **Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_a844711870e55c8d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadScaleB`](../../docs/core_catalog/bindings/number.lm2#L5534)
 
@@ -1500,7 +1652,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_acf6f8a4e3440f72).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_acf6f8a4e3440f72"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal128Canonical`](../../docs/core_catalog/bindings/number.lm2#L5825)
 
@@ -1516,7 +1670,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_9b334bb507d58e49).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_9b334bb507d58e49"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="family-decimal32"></a>
 ### decimal32 format
@@ -1549,7 +1705,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_541414a139afa667).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_541414a139afa667"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="purpose-transcendental"></a>
 ## Powers, roots and special functions
@@ -1577,7 +1735,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_73e65a55969413d8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_73e65a55969413d8"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberExp`](../../docs/core_catalog/bindings/number.lm2#L5102)
 
@@ -1593,7 +1753,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_05d2a931888bce6a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_05d2a931888bce6a"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\decNumberLn`](../../docs/core_catalog/bindings/number.lm2#L5116)
 
@@ -1609,7 +1771,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_60bfa78e4ccbcbfe).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_60bfa78e4ccbcbfe"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\decNumberLog10`](../../docs/core_catalog/bindings/number.lm2#L5123)
 
@@ -1625,7 +1789,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_97204599a58ce902).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_97204599a58ce902"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\decNumberLogB`](../../docs/core_catalog/bindings/number.lm2#L5131)
 
@@ -1641,7 +1807,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_35f30280f8353aee).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_35f30280f8353aee"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberPower`](../../docs/core_catalog/bindings/number.lm2#L4988)
 
@@ -1657,7 +1825,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_22b499bf6aa46b1b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_22b499bf6aa46b1b"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\decNumberSquareRoot`](../../docs/core_catalog/bindings/number.lm2#L5187)
 
@@ -1673,7 +1843,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_82e239f1c8b7471b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_82e239f1c8b7471b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadLogB`](../../docs/core_catalog/bindings/number.lm2#L5587)
 
@@ -1689,7 +1861,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_3fcdfeb0e19a5415).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_3fcdfeb0e19a5415"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\adjexp`](../../docs/core_catalog/bindings/number.lm2#L10926)
 
@@ -1707,7 +1881,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5115331037ec5e03).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_5115331037ec5e03"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\exp`](../../docs/core_catalog/bindings/number.lm2#L9696)
 
@@ -1723,7 +1899,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_911d210cfafc27e6).
 
-  **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_911d210cfafc27e6"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\exp_digits`](../../docs/core_catalog/bindings/number.lm2#L10537)
 
@@ -1759,7 +1937,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_fae44d789ee3a2fa).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_fae44d789ee3a2fa"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\ieee_context`](../../docs/core_catalog/bindings/number.lm2#L7297)
 
@@ -1775,7 +1955,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c4ca99e5dfe1c8ed).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c4ca99e5dfe1c8ed"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\invroot`](../../docs/core_catalog/bindings/number.lm2#L9724)
 
@@ -1791,7 +1973,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e22525231df81cfb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e22525231df81cfb"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\ln`](../../docs/core_catalog/bindings/number.lm2#L9733)
 
@@ -1807,7 +1991,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9852f93ef4ffacc6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_9852f93ef4ffacc6"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\log10`](../../docs/core_catalog/bindings/number.lm2#L9742)
 
@@ -1823,7 +2009,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_0592de724d7cafab).
 
-  **Further reading:** [DevDocs: log10 (related C operation)](https://devdocs.io/c/numeric/math/log10) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_0592de724d7cafab"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\logb`](../../docs/core_catalog/bindings/number.lm2#L9751)
 
@@ -1839,7 +2027,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_6056ebc35b53b4b3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_6056ebc35b53b4b3"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\pow`](../../docs/core_catalog/bindings/number.lm2#L9591)
 
@@ -1855,7 +2045,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_0ef0772c3b4bcb54).
 
-  **Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_0ef0772c3b4bcb54"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\qexp`](../../docs/core_catalog/bindings/number.lm2#L8651)
 
@@ -1873,7 +2065,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_aef3fb57ade467d9).
 
-  **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_aef3fb57ade467d9"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\qinvroot`](../../docs/core_catalog/bindings/number.lm2#L8686)
 
@@ -1889,7 +2083,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9bd682fa5402afbe).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_9bd682fa5402afbe"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qln`](../../docs/core_catalog/bindings/number.lm2#L8698)
 
@@ -1907,7 +2103,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_fabd6609c690af90).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_fabd6609c690af90"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\qln10`](../../docs/core_catalog/bindings/number.lm2#L7841)
 
@@ -1933,7 +2131,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_37a30720fef15926).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_37a30720fef15926"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qlog10`](../../docs/core_catalog/bindings/number.lm2#L8710)
 
@@ -1951,7 +2151,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_8a17312f63bd317b).
 
-  **Further reading:** [DevDocs: log10 (related C operation)](https://devdocs.io/c/numeric/math/log10) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_8a17312f63bd317b"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\qlogb`](../../docs/core_catalog/bindings/number.lm2#L8722)
 
@@ -1969,7 +2171,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a5f5f85a75b8edd7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_a5f5f85a75b8edd7"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qpow`](../../docs/core_catalog/bindings/number.lm2#L9222)
 
@@ -1987,7 +2191,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_79193ceb05a901f3).
 
-  **Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_79193ceb05a901f3"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\qsqrt`](../../docs/core_catalog/bindings/number.lm2#L8816)
 
@@ -2003,7 +2209,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_f86e399e7488426c).
 
-  **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_f86e399e7488426c"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\sqrt`](../../docs/core_catalog/bindings/number.lm2#L9825)
 
@@ -2019,7 +2227,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d37617e3865b5ae4).
 
-  **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_d37617e3865b5ae4"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 <a id="purpose-number-theory"></a>
 ## Divisibility, primes and combinatorics
@@ -2047,7 +2257,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_5a934efc247633d3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_5a934efc247633d3"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberReduce`](../../docs/core_catalog/bindings/number.lm2#L5180)
 
@@ -2075,7 +2287,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_15cb34d884e11f88).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_15cb34d884e11f88"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadReduce`](../../docs/core_catalog/bindings/number.lm2#L5622)
 
@@ -2091,7 +2305,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_78bfe599f8e24bd5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_78bfe599f8e24bd5"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\powmod`](../../docs/core_catalog/bindings/number.lm2#L9298)
 
@@ -2107,7 +2323,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_cec3100ecd97d96f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_cec3100ecd97d96f"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\qpowmod`](../../docs/core_catalog/bindings/number.lm2#L9264)
 
@@ -2125,7 +2343,9 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_af078543fe38acf7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_af078543fe38acf7"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\decimal\reduce`](../../docs/core_catalog/bindings/number.lm2#L9796)
 
@@ -2141,6 +2361,8 @@ A decimal value stores a coefficient and a power of ten. Its context specifies p
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9c6e3b286c77684b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_9c6e3b286c77684b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

@@ -79,7 +79,7 @@ math\cephes\acos(input_x)
 
 Source: [lmx_cephes.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-12) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: acos (related C operation)](https://devdocs.io/c/numeric/math/acos) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_35a9f3429093c77c"></a>
@@ -109,7 +109,7 @@ math\cephes\acosh(input_x)
 
 Source: [lmx_cephes.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-13) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_4471672649e43562"></a>
@@ -143,7 +143,7 @@ math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
 
 Source: [lmx_cephes.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-14) · [LMX adapter: math.lm2:661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-661) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_23f162730a07fe23"></a>
@@ -173,7 +173,7 @@ math\cephes\asin(input_x)
 
 Source: [lmx_cephes.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-15) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: asin (related C operation)](https://devdocs.io/c/numeric/math/asin) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_4145cc15c4127cb7"></a>
@@ -203,7 +203,7 @@ math\cephes\asinh(input_xx)
 
 Source: [lmx_cephes.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-16) · [LMX adapter: math.lm2:489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-489) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_a40fe436376db8ab"></a>
@@ -233,7 +233,7 @@ math\cephes\atan(input_x)
 
 Source: [lmx_cephes.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-17) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: atan (related C operation)](https://devdocs.io/c/numeric/math/atan) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_24adec162d878b0d"></a>
@@ -264,7 +264,7 @@ math\cephes\atan2(input_y input_x)
 
 Source: [lmx_cephes.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-18) · [LMX adapter: math.lm2:532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-532) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: atan2 (related C operation)](https://devdocs.io/c/numeric/math/atan2) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_978f960de1e59f21"></a>
@@ -294,7 +294,7 @@ math\cephes\atanh(input_x)
 
 Source: [lmx_cephes.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-19) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_944098d887a1b712"></a>
@@ -326,7 +326,7 @@ math\cephes\bdtr(input_k input_n input_p)
 
 Source: [lmx_cephes.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-20) · [LMX adapter: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 <a id="scenario-cephes-binomial-inspection"></a>
 **The probability of accepting a batch**
@@ -383,7 +383,7 @@ math\cephes\bdtrc(input_k input_n input_p)
 
 Source: [lmx_cephes.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-21) · [LMX adapter: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_b89a6ce7ab3a785c"></a>
@@ -415,7 +415,7 @@ math\cephes\bdtri(input_k input_n input_y)
 
 Source: [lmx_cephes.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-22) · [LMX adapter: math.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-861) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_3d4cb6851988156f"></a>
@@ -461,7 +461,7 @@ Integrating one from 0 to 1 gives 1.
 
 Source: [lmx_cephes.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-23) · [LMX adapter: math.lm2:72](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-72) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_97ca91320d4524d0"></a>
@@ -493,7 +493,7 @@ math\cephes\btdtr(input_a input_b input_x)
 
 Source: [lmx_cephes.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-24) · [LMX adapter: math.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_c97bb84f7b8a882e"></a>
@@ -534,7 +534,7 @@ The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 Source: [lmx_cephes.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-25) · [LMX adapter: math.lm2:955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-955) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_4b1dc55e36f737b4"></a>
@@ -563,7 +563,7 @@ math\cephes\cacos(input_z input_w)
 
 Source: [lmx_cephes.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-26) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_039f19eaace562ba"></a>
@@ -592,7 +592,7 @@ math\cephes\cacosh(input_z input_w)
 
 Source: [lmx_cephes.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-27) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_1891ff982e551417"></a>
@@ -622,7 +622,7 @@ math\cephes\cadd(input_a input_b input_c)
 
 Source: [lmx_cephes.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-28) · [LMX adapter: math.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-145)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_a4023a9b571e4acf"></a>
@@ -651,7 +651,7 @@ math\cephes\casin(input_z input_w)
 
 Source: [lmx_cephes.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-29) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_8db993ade65f90c8"></a>
@@ -680,7 +680,7 @@ math\cephes\casinh(input_z input_w)
 
 Source: [lmx_cephes.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-30) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_780145de0f7f77a2"></a>
@@ -709,7 +709,7 @@ math\cephes\catan(input_z input_w)
 
 Source: [lmx_cephes.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-31) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_9d6ff6c332ef7299"></a>
@@ -738,7 +738,7 @@ math\cephes\catanh(input_z input_w)
 
 Source: [lmx_cephes.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-32) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_86d2aa733a3ead84"></a>
@@ -783,7 +783,7 @@ Each edge measures 5 cm.
 
 Source: [lmx_cephes.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-33) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: cbrt (related C operation)](https://devdocs.io/c/numeric/math/cbrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_9f23fa66d705619d"></a>
@@ -812,7 +812,7 @@ math\cephes\ccos(input_z input_w)
 
 Source: [lmx_cephes.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-34) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_f4edcf6aa4e1abbb"></a>
@@ -841,7 +841,7 @@ math\cephes\ccosh(input_z input_w)
 
 Source: [lmx_cephes.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-35) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_21d837b2e725e75e"></a>
@@ -870,7 +870,7 @@ math\cephes\ccot(input_z input_w)
 
 Source: [lmx_cephes.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-36) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_849cbfc54ee1a1ad"></a>
@@ -900,7 +900,7 @@ math\cephes\cdiv(input_a input_b input_c)
 
 Source: [lmx_cephes.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-37) · [LMX adapter: math.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-145)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_33f193c05b17ea37"></a>
@@ -930,7 +930,7 @@ math\cephes\ceil(input_x)
 
 Source: [lmx_cephes.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-38) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: ceil (related C operation)](https://devdocs.io/c/numeric/math/ceil) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 
 <a id="method-capi_64ce623adcbb719c"></a>
@@ -959,7 +959,7 @@ math\cephes\cexp(input_z input_w)
 
 Source: [lmx_cephes.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-39) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_66074631b0733a60"></a>
@@ -991,7 +991,7 @@ math\cephes\chbevl(input_x input_array input_n)
 
 Source: [lmx_cephes.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-40) · [LMX adapter: math.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-627) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_4b624741c193ecc4"></a>
@@ -1022,7 +1022,7 @@ math\cephes\chdtr(input_df input_x)
 
 Source: [lmx_cephes.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-41) · [LMX adapter: math.lm2:153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-153) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_7bd4717bd33137aa"></a>
@@ -1053,7 +1053,7 @@ math\cephes\chdtrc(input_df input_x)
 
 Source: [lmx_cephes.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-42) · [LMX adapter: math.lm2:153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-153) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_604d86165337f9ca"></a>
@@ -1084,7 +1084,7 @@ math\cephes\chdtri(input_df input_y)
 
 Source: [lmx_cephes.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-43) · [LMX adapter: math.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-169) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_1bd2a7b9cb6cd14d"></a>
@@ -1113,7 +1113,7 @@ math\cephes\clog(input_z input_w)
 
 Source: [lmx_cephes.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-44) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_b0d7f99d1ecf9620"></a>
@@ -1142,7 +1142,7 @@ math\cephes\cmov(input_a input_b)
 
 Source: [lmx_cephes.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-45) · [LMX adapter: math.lm2:886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-886) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_4a7215282768c204"></a>
@@ -1172,7 +1172,7 @@ math\cephes\cmul(input_a input_b input_c)
 
 Source: [lmx_cephes.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-46) · [LMX adapter: math.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-145)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_38193f032414c977"></a>
@@ -1200,7 +1200,7 @@ math\cephes\cneg(input_a)
 
 Source: [lmx_cephes.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-47) · [LMX adapter: math.lm2:906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-906) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_103ea02e017b27e8"></a>
@@ -1230,7 +1230,7 @@ math\cephes\cos(input_x)
 
 Source: [lmx_cephes.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-48) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: cos (related C operation)](https://devdocs.io/c/numeric/math/cos) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_3b1a44b875dcf302"></a>
@@ -1275,7 +1275,7 @@ The projection is 4 m.
 
 Source: [lmx_cephes.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-49) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_762e6f1f1531a4a1"></a>
@@ -1305,7 +1305,7 @@ math\cephes\cosh(input_x)
 
 Source: [lmx_cephes.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-50) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_800edf20ab65f556"></a>
@@ -1335,7 +1335,7 @@ math\cephes\cosm1(input_x)
 
 Source: [lmx_cephes.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-51) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_20613088699937fa"></a>
@@ -1365,7 +1365,7 @@ math\cephes\cot(input_x)
 
 Source: [lmx_cephes.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-52) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_ac1e6f999e920703"></a>
@@ -1395,7 +1395,7 @@ math\cephes\cotdg(input_x)
 
 Source: [lmx_cephes.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-53) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_2cdb10261f5d1854"></a>
@@ -1425,7 +1425,7 @@ math\cephes\cpow(input_a input_z input_w)
 
 Source: [lmx_cephes.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-54) · [LMX adapter: math.lm2:945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-945) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_27e9f2e9c2935760"></a>
@@ -1454,7 +1454,7 @@ math\cephes\csin(input_z input_w)
 
 Source: [lmx_cephes.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-55) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_87b33880182eb270"></a>
@@ -1483,7 +1483,7 @@ math\cephes\csinh(input_z input_w)
 
 Source: [lmx_cephes.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-56) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_fa5883bd46bf232c"></a>
@@ -1512,7 +1512,7 @@ math\cephes\csqrt(input_z input_w)
 
 Source: [lmx_cephes.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-57) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_476aee6ffab92ca6"></a>
@@ -1542,7 +1542,7 @@ math\cephes\csub(input_a input_b input_c)
 
 Source: [lmx_cephes.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-58) · [LMX adapter: math.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-121)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_a0e696bf7526bb41"></a>
@@ -1571,7 +1571,7 @@ math\cephes\ctan(input_z input_w)
 
 Source: [lmx_cephes.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-59) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_d851703cf6a9eb23"></a>
@@ -1600,7 +1600,7 @@ math\cephes\ctanh(input_z input_w)
 
 Source: [lmx_cephes.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-60) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_abc34594e0e81356"></a>
@@ -1630,7 +1630,7 @@ math\cephes\drand(input_a)
 
 Source: [lmx_cephes.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-61) · [LMX adapter: math.lm2:896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-896) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_24f08cafb8396540"></a>
@@ -1668,7 +1668,7 @@ math\cephes\erf(input_x)
 
 Source: [lmx_cephes.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-62) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_2244a9b566f386bc"></a>
@@ -1698,7 +1698,7 @@ math\cephes\erfc(input_a)
 
 Source: [lmx_cephes.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-63) · [LMX adapter: math.lm2:26](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_3a27dd670e4aa6a9"></a>
@@ -1728,7 +1728,7 @@ math\cephes\exp(input_x)
 
 Source: [lmx_cephes.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-64) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_97202826a3bde671"></a>
@@ -1773,7 +1773,7 @@ A kilometre contains 1,000 metres.
 
 Source: [lmx_cephes.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-65) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_c88e9af4ff5e26f6"></a>
@@ -1818,7 +1818,7 @@ Eight binary digits give 256 distinct codes.
 
 Source: [lmx_cephes.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-66) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_967acf6696dc27a8"></a>
@@ -1848,7 +1848,7 @@ math\cephes\expm1(input_x)
 
 Source: [lmx_cephes.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-67) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_0bbde0c5eb7d50c6"></a>
@@ -1879,7 +1879,7 @@ math\cephes\expx2(input_x input_sign)
 
 Source: [lmx_cephes.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-68) · [LMX adapter: math.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-615) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_2603c5b1ed9f2fc2"></a>
@@ -1909,7 +1909,7 @@ math\cephes\fabs(input_x)
 
 Source: [lmx_cephes.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-69) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: fabs (related C operation)](https://devdocs.io/c/numeric/math/fabs) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_c453e31f54c0feda"></a>
@@ -1941,7 +1941,7 @@ math\cephes\fdtr(input_ia input_ib input_x)
 
 Source: [lmx_cephes.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-70) · [LMX adapter: math.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-790) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_996fbef5919c8956"></a>
@@ -1973,7 +1973,7 @@ math\cephes\fdtrc(input_ia input_ib input_x)
 
 Source: [lmx_cephes.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-71) · [LMX adapter: math.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-790) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_dcae7805832092b5"></a>
@@ -2005,7 +2005,7 @@ math\cephes\fdtri(input_ia input_ib input_y)
 
 Source: [lmx_cephes.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-72) · [LMX adapter: math.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-809) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_4865d2fab3cdfd57"></a>
@@ -2035,7 +2035,7 @@ math\cephes\floor(input_x)
 
 Source: [lmx_cephes.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-73) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: floor (related C operation)](https://devdocs.io/c/numeric/math/floor) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 
 <a id="method-capi_0fe0ddce9b8a55e6"></a>
@@ -2066,7 +2066,7 @@ math\cephes\frexp(input_x input_pw2)
 
 Source: [lmx_cephes.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-74) · [LMX adapter: math.lm2:676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-676) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_6bf54a6c5d8fab87"></a>
@@ -2111,7 +2111,7 @@ There are 120 arrangements.
 
 Source: [lmx_cephes.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-75) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 <a id="scenario-cephes-gamma-factorial"></a>
 **Counting permutations with the gamma function**
@@ -2168,7 +2168,7 @@ math\cephes\gdtr(input_a input_b input_x)
 
 Source: [lmx_cephes.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-76) · [LMX adapter: math.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_566a23eb87d7595d"></a>
@@ -2200,7 +2200,7 @@ math\cephes\gdtrc(input_a input_b input_x)
 
 Source: [lmx_cephes.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-77) · [LMX adapter: math.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_c15fae9fbbe95bd2"></a>
@@ -2234,7 +2234,7 @@ math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
 
 Source: [lmx_cephes.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-78) · [LMX adapter: math.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-573) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_50287f84c7eb321c"></a>
@@ -2267,7 +2267,7 @@ math\cephes\hyp2f1(input_a input_b input_c input_x)
 
 Source: [lmx_cephes.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-79) · [LMX adapter: math.lm2:88](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-88) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_2ab82dd99bb7d232"></a>
@@ -2299,7 +2299,7 @@ math\cephes\hyperg(input_a input_b input_x)
 
 Source: [lmx_cephes.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-80) · [LMX adapter: math.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_20a89ab2d387434d"></a>
@@ -2345,7 +2345,7 @@ The diagonal measures 13 cm.
 
 Source: [lmx_cephes.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-81) · [LMX adapter: math.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-498) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_7b69cf027ab912fc"></a>
@@ -2375,7 +2375,7 @@ math\cephes\i0(input_x)
 
 Source: [lmx_cephes.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-82) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_59ef14d2fa826279"></a>
@@ -2405,7 +2405,7 @@ math\cephes\i0e(input_x)
 
 Source: [lmx_cephes.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-83) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_b394033154b56874"></a>
@@ -2435,7 +2435,7 @@ math\cephes\i1(input_x)
 
 Source: [lmx_cephes.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-84) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_f40f329e00ddff66"></a>
@@ -2465,7 +2465,7 @@ math\cephes\i1e(input_x)
 
 Source: [lmx_cephes.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-85) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_ed9f71827176b4eb"></a>
@@ -2496,7 +2496,7 @@ math\cephes\igam(input_a input_x)
 
 Source: [lmx_cephes.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-86) · [LMX adapter: math.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-137) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_ff5664c65ac90418"></a>
@@ -2527,7 +2527,7 @@ math\cephes\igamc(input_a input_x)
 
 Source: [lmx_cephes.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-87) · [LMX adapter: math.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-137) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_30214e8682b4a6d1"></a>
@@ -2558,7 +2558,7 @@ math\cephes\igami(input_a input_y0)
 
 Source: [lmx_cephes.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-88) · [LMX adapter: math.lm2:40](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_be93f7badc87f7dd"></a>
@@ -2590,7 +2590,7 @@ math\cephes\incbet(input_aa input_bb input_xx)
 
 Source: [lmx_cephes.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-89) · [LMX adapter: math.lm2:50](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-50) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_58112c544d8114ce"></a>
@@ -2622,7 +2622,7 @@ math\cephes\incbi(input_aa input_bb input_yy0)
 
 Source: [lmx_cephes.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-90) · [LMX adapter: math.lm2:61](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-61) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_df723c3806466f09"></a>
@@ -2667,7 +2667,7 @@ A nonzero result says the reading is finite.
 
 Source: [lmx_cephes.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-91) · [LMX adapter: math.lm2:470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-470) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_fb1d2f31c3d08586"></a>
@@ -2697,7 +2697,7 @@ math\cephes\isnan(input_x)
 
 Source: [lmx_cephes.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-92) · [LMX adapter: math.lm2:470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-470) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_4c2d3f6dc47dd96f"></a>
@@ -2728,7 +2728,7 @@ math\cephes\iv(input_v input_x)
 
 Source: [lmx_cephes.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-93) · [LMX adapter: math.lm2:209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-209) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_616cc384f435c862"></a>
@@ -2758,7 +2758,7 @@ math\cephes\j0(input_x)
 
 Source: [lmx_cephes.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-94) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 <a id="scenario-cephes-bessel-radial-node"></a>
 **The first node of a radial profile**
@@ -2813,7 +2813,7 @@ math\cephes\j1(input_x)
 
 Source: [lmx_cephes.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-95) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_017328047092df67"></a>
@@ -2844,7 +2844,7 @@ math\cephes\jn(input_n input_x)
 
 Source: [lmx_cephes.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-96) · [LMX adapter: math.lm2:772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-772) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_fbe34eb57b8fec77"></a>
@@ -2875,7 +2875,7 @@ math\cephes\jv(input_n input_x)
 
 Source: [lmx_cephes.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-97) · [LMX adapter: math.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-190) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_8a8f219dc59e0f23"></a>
@@ -2905,7 +2905,7 @@ math\cephes\k0(input_x)
 
 Source: [lmx_cephes.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-98) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_7783b2f99901ada6"></a>
@@ -2935,7 +2935,7 @@ math\cephes\k0e(input_x)
 
 Source: [lmx_cephes.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-99) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_082329147ff27dab"></a>
@@ -2965,7 +2965,7 @@ math\cephes\k1(input_x)
 
 Source: [lmx_cephes.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-100) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_fe3606bfbf803200"></a>
@@ -2995,7 +2995,7 @@ math\cephes\k1e(input_x)
 
 Source: [lmx_cephes.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-101) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_1f8627eb51453e62"></a>
@@ -3026,7 +3026,7 @@ math\cephes\kn(input_nn input_x)
 
 Source: [lmx_cephes.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-102) · [LMX adapter: math.lm2:750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-750) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_8d0c572c6f8a0a5f"></a>
@@ -3056,7 +3056,7 @@ math\cephes\kolmogi(input_p)
 
 Source: [lmx_cephes.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-103) · [LMX adapter: math.lm2:200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-200) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_352d21b2df962a7b"></a>
@@ -3086,7 +3086,7 @@ math\cephes\kolmogorov(input_y)
 
 Source: [lmx_cephes.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-104) · [LMX adapter: math.lm2:514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-514) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_c9fb036b4deff8fa"></a>
@@ -3117,7 +3117,7 @@ math\cephes\lbeta(input_a input_b)
 
 Source: [lmx_cephes.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-105) · [LMX adapter: math.lm2:72](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-72) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_5a478906bb005183"></a>
@@ -3164,7 +3164,7 @@ The result is 12.
 
 Source: [lmx_cephes.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-106) · [LMX adapter: math.lm2:603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-603) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_80a79e8e9c782b07"></a>
@@ -3194,7 +3194,7 @@ math\cephes\lgam(input_x)
 
 Source: [lmx_cephes.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-107) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_b3a357fa97b30a34"></a>
@@ -3224,7 +3224,7 @@ math\cephes\log(input_x)
 
 Source: [lmx_cephes.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-108) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: log (related C operation)](https://devdocs.io/c/numeric/math/log) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_edf5bff2e4c2e8d0"></a>
@@ -3269,7 +3269,7 @@ The scales are four orders of magnitude apart.
 
 Source: [lmx_cephes.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-109) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: log10 (related C operation)](https://devdocs.io/c/numeric/math/log10) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_ac06760dd65e0edb"></a>
@@ -3299,7 +3299,7 @@ math\cephes\log1p(input_x)
 
 Source: [lmx_cephes.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-110) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 <a id="scenario-cephes-small-relative-change"></a>
 **A small relative change without cancellation**
@@ -3370,7 +3370,7 @@ Five bits suffice because 2⁵ = 32.
 
 Source: [lmx_cephes.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-111) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: log2 (related C operation)](https://devdocs.io/c/numeric/math/log2) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_2a187df77e099022"></a>
@@ -3412,7 +3412,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 Source: [lmx_cephes.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-112) · [LMX adapter: math.lm2:874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-874) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_ea507ad91d925964"></a>
@@ -3444,7 +3444,7 @@ math\cephes\nbdtr(input_k input_n input_p)
 
 Source: [lmx_cephes.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-113) · [LMX adapter: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_7807d590b7e6205e"></a>
@@ -3476,7 +3476,7 @@ math\cephes\nbdtrc(input_k input_n input_p)
 
 Source: [lmx_cephes.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-114) · [LMX adapter: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_b073c73baa3ee385"></a>
@@ -3508,7 +3508,7 @@ math\cephes\nbdtri(input_k input_n input_p)
 
 Source: [lmx_cephes.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-115) · [LMX adapter: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_b6c2d7ef91645c69"></a>
@@ -3553,7 +3553,7 @@ By symmetry the probability is 0.5.
 
 Source: [lmx_cephes.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-116) · [LMX adapter: math.lm2:26](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 <a id="scenario-cephes-normal-tolerance"></a>
 **Measurements within tolerance**
@@ -3622,7 +3622,7 @@ Half the distribution lies below zero. The median is 0.
 
 Source: [lmx_cephes.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-117) · [LMX adapter: math.lm2:523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-523) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 <a id="scenario-cephes-normal-quantile"></a>
 **A cutoff for the highest five percent**
@@ -3681,7 +3681,7 @@ math\cephes\onef2(input_a input_b input_c input_x input_err)
 
 Source: [lmx_cephes.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-118) · [LMX adapter: math.lm2:543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-543) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_a055bd6490b30c33"></a>
@@ -3726,7 +3726,7 @@ The result is 16 + 8 + 3 = 27.
 
 Source: [lmx_cephes.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-119) · [LMX adapter: math.lm2:640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-640) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_16fdb4ea79d2f459"></a>
@@ -3757,7 +3757,7 @@ math\cephes\pdtr(input_k input_m)
 
 Source: [lmx_cephes.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-120) · [LMX adapter: math.lm2:689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-689) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_091c70c14424b659"></a>
@@ -3788,7 +3788,7 @@ math\cephes\pdtrc(input_k input_m)
 
 Source: [lmx_cephes.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-121) · [LMX adapter: math.lm2:689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-689) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 <a id="scenario-cephes-poisson-capacity"></a>
 **The probability of exceeding capacity**
@@ -3844,7 +3844,7 @@ math\cephes\pdtri(input_k input_y)
 
 Source: [lmx_cephes.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-122) · [LMX adapter: math.lm2:728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-728) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_36c7d9582c3b9667"></a>
@@ -3876,7 +3876,7 @@ math\cephes\polevl(input_x input_coef input_N)
 
 Source: [lmx_cephes.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-123) · [LMX adapter: math.lm2:640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-640) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 <a id="scenario-cephes-calibration-polynomial"></a>
 **A sensor calibration polynomial**
@@ -3930,7 +3930,7 @@ math\cephes\pow(input_x input_y)
 
 Source: [lmx_cephes.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-124) · [LMX adapter: math.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-498) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_3e15da4c096424a9"></a>
@@ -3977,7 +3977,7 @@ It contains 512 cells.
 
 Source: [lmx_cephes.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-125) · [LMX adapter: math.lm2:592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-592) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_9c1524978f2145f9"></a>
@@ -4007,7 +4007,7 @@ math\cephes\psi(input_x)
 
 Source: [lmx_cephes.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-126) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_b34f901217b6203d"></a>
@@ -4057,7 +4057,7 @@ A quarter turn is π/2, about 1.5708 radians.
 
 Source: [lmx_cephes.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-127) · [LMX adapter: math.lm2:179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-179) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_3290dcc3350c1ec6"></a>
@@ -4087,7 +4087,7 @@ math\cephes\round(input_x)
 
 Source: [lmx_cephes.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-128) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How binary, decimal and fixed-point numbers limit precision](../../../../html/read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 
 <a id="method-capi_48b8519ef3f82eda"></a>
@@ -4117,7 +4117,7 @@ math\cephes\signbit(input_x)
 
 Source: [lmx_cephes.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-129) · [LMX adapter: math.lm2:470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-470) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_094c01a96c8b3ba0"></a>
@@ -4147,7 +4147,7 @@ math\cephes\sin(input_x)
 
 Source: [lmx_cephes.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-130) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_e5fb67267e74e3fb"></a>
@@ -4192,7 +4192,7 @@ The sine is 0.5, so the height is 3 m.
 
 Source: [lmx_cephes.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-131) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_e158425d03ad201f"></a>
@@ -4222,7 +4222,7 @@ math\cephes\sinh(input_x)
 
 Source: [lmx_cephes.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-132) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_a81ee6f87fe5c0a3"></a>
@@ -4253,7 +4253,7 @@ math\cephes\smirnov(input_n input_e)
 
 Source: [lmx_cephes.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-133) · [LMX adapter: math.lm2:739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-739) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_63f7fc0bed4fb38b"></a>
@@ -4284,7 +4284,7 @@ math\cephes\smirnovi(input_n input_p)
 
 Source: [lmx_cephes.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-134) · [LMX adapter: math.lm2:761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-761) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_ea061486af6a4996"></a>
@@ -4329,7 +4329,7 @@ Each side measures 12 m.
 
 Source: [lmx_cephes.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-135) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_bf6f05ddc57f5e64"></a>
@@ -4360,7 +4360,7 @@ math\cephes\stdtr(input_k input_t)
 
 Source: [lmx_cephes.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-136) · [LMX adapter: math.lm2:717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-717) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_e26c6f443f5d18d0"></a>
@@ -4391,7 +4391,7 @@ math\cephes\stdtri(input_k input_p)
 
 Source: [lmx_cephes.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-137) · [LMX adapter: math.lm2:706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-706) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_e6aa6da07e327a33"></a>
@@ -4433,7 +4433,7 @@ The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 Source: [lmx_cephes.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-138) · [LMX adapter: math.lm2:209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-209) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_3ae68267f3453f3f"></a>
@@ -4463,7 +4463,7 @@ math\cephes\tan(input_x)
 
 Source: [lmx_cephes.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-139) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: tan (related C operation)](https://devdocs.io/c/numeric/math/tan) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_7997c922227d0171"></a>
@@ -4508,7 +4508,7 @@ The tangent of 45° is 1, so the rise is 3 m.
 
 Source: [lmx_cephes.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-140) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_3f7b99dcac384602"></a>
@@ -4538,7 +4538,7 @@ math\cephes\tanh(input_x)
 
 Source: [lmx_cephes.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-141) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_b682b2a0c3c3a97c"></a>
@@ -4572,7 +4572,7 @@ math\cephes\threef0(input_a input_b input_c input_x input_err)
 
 Source: [lmx_cephes.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-142) · [LMX adapter: math.lm2:543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-543) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_85e7ada6e657044e"></a>
@@ -4602,7 +4602,7 @@ math\cephes\y0(input_x)
 
 Source: [lmx_cephes.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-143) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_978dd0d6fe5fa5f7"></a>
@@ -4632,7 +4632,7 @@ math\cephes\y1(input_x)
 
 Source: [lmx_cephes.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-144) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_a8eb03180ce9191b"></a>
@@ -4663,7 +4663,7 @@ math\cephes\yn(input_n input_x)
 
 Source: [lmx_cephes.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-145) · [LMX adapter: math.lm2:772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-772) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 
 <a id="method-capi_8c7bbe4f67ddc74f"></a>
@@ -4694,4 +4694,4 @@ math\cephes\yv(input_v input_x)
 
 Source: [lmx_cephes.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=en#line-146) · [LMX adapter: math.lm2:209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-209) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+[Explore: Why numerical work needs special functions and where they appear](../../../../html/read.html?doc=html/reading/special-functions.en.md&lang=en)

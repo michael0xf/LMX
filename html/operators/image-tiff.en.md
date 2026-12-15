@@ -56,7 +56,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ba6873cef6396084).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_ba6873cef6396084"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadRGBAImageOriented`](../../docs/core_catalog/bindings/image.lm2#L78329)
 
@@ -74,7 +76,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_863e3bba3696bc69).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_863e3bba3696bc69"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadRGBAStrip`](../../docs/core_catalog/bindings/image.lm2#L78228)
 
@@ -105,7 +109,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_4c9231f42126911b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_4c9231f42126911b"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L78244)
 
@@ -121,7 +127,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_cd8b457c903fdcb0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_cd8b457c903fdcb0"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadRGBATile`](../../docs/core_catalog/bindings/image.lm2#L78276)
 
@@ -139,7 +147,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ff4e3f3b2ecfd4ce).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_ff4e3f3b2ecfd4ce"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L78310)
 
@@ -155,7 +165,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8e58091c671188f5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_8e58091c671188f5"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-read-tiles"></a>
 ### Reading tiles
@@ -197,7 +209,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_79772dcd77b41f63).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_79772dcd77b41f63"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L78128)
 
@@ -215,7 +229,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_319fbd1a381ed05a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_319fbd1a381ed05a"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadRawTile`](../../docs/core_catalog/bindings/image.lm2#L78137)
 
@@ -233,7 +249,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f27dedd1d73e13c9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_f27dedd1d73e13c9"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadTile`](../../docs/core_catalog/bindings/image.lm2#L77802)
 
@@ -251,7 +269,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_84e6ffeda825c37a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_84e6ffeda825c37a"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-read-strips"></a>
 ### Reading strips
@@ -280,7 +300,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_4ca06bd01fc79f91).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_4ca06bd01fc79f91"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadRawStrip`](../../docs/core_catalog/bindings/image.lm2#L78087)
 
@@ -316,7 +338,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0a2a4603f90c33ba).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_0a2a4603f90c33ba"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-read-lines"></a>
 ### Scanlines and input buffers
@@ -346,7 +370,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_cdc2701fa9b2720b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_cdc2701fa9b2720b"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L78911)
 
@@ -377,7 +403,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3d3392e9d73b2725).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_3d3392e9d73b2725"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFRasterScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L78957)
 
@@ -395,7 +423,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_11dfc8b0ba97efd3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_11dfc8b0ba97efd3"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L77751)
 
@@ -413,7 +443,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4ffc73dad62de61).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_b4ffc73dad62de61"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadFromUserBuffer`](../../docs/core_catalog/bindings/image.lm2#L78188)
 
@@ -431,7 +463,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0aa823f358536136).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_0aa823f358536136"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L77775)
 
@@ -447,7 +481,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_532880442c2a0dc9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_532880442c2a0dc9"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
   <a id="scenario-more_data_tiff_scanline"></a>
   **Read a TIFF scanline**
@@ -507,7 +543,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_4cde705b661748e6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_4cde705b661748e6"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadDirectory`](../../docs/core_catalog/bindings/image.lm2#L78902)
 
@@ -536,7 +574,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e9f0444ab9f7c29e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_e9f0444ab9f7c29e"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L77898)
 
@@ -554,7 +594,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ec3b982d4dd93cb4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_ec3b982d4dd93cb4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReadGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L77905)
 
@@ -572,7 +614,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f3a1383a41b42dc3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_f3a1383a41b42dc3"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-read-chromaticity"></a>
 ### Chromaticity decoding
@@ -611,7 +655,9 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_1487229d27c7dc59).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_1487229d27c7dc59"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="purpose-write"></a>
 ## Image writing
@@ -654,7 +700,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_617db38a761fd4a2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_617db38a761fd4a2"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFWriteRawTile`](../../docs/core_catalog/bindings/image.lm2#L78165)
 
@@ -699,7 +747,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_9c328cc646a8e45b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_9c328cc646a8e45b"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFWriteTile`](../../docs/core_catalog/bindings/image.lm2#L77813)
 
@@ -717,7 +767,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_19ec7bf35183aa91).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_19ec7bf35183aa91"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-write-strips"></a>
 ### Writing strips
@@ -753,7 +805,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_6b16e2d9fe14ac5b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_6b16e2d9fe14ac5b"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFWriteRawStrip`](../../docs/core_catalog/bindings/image.lm2#L78112)
 
@@ -796,7 +850,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_dcf0dd20aa8c5a8c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_dcf0dd20aa8c5a8c"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-write-lines"></a>
 ### Scanlines and output buffers
@@ -840,7 +896,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_d7db1f3e93a3fddb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_d7db1f3e93a3fddb"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFWriteBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L77759)
 
@@ -858,7 +916,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_96404151f108f5b0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_96404151f108f5b0"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L77783)
 
@@ -874,7 +934,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_9ebf776d5177c96c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_9ebf776d5177c96c"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-write-directory"></a>
 ### Writing an image directory
@@ -902,7 +964,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5f569faf90aca047).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_5f569faf90aca047"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77851)
 
@@ -918,7 +982,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_4d69ea5273519ed3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_4d69ea5273519ed3"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFWriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L78795)
 
@@ -949,7 +1015,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_a919531025ef3d06).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_a919531025ef3d06"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-write-finish"></a>
 ### Write checks and flushing
@@ -989,7 +1057,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f6195af5dbe83e48).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_f6195af5dbe83e48"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFlushData`](../../docs/core_catalog/bindings/image.lm2#L78895)
 
@@ -1018,7 +1088,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_559f8fa69fd607f2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_559f8fa69fd607f2"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetWriteOffset`](../../docs/core_catalog/bindings/image.lm2#L77917)
 
@@ -1036,7 +1108,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_faa83f12d3a96423).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_faa83f12d3a96423"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFWriteCheck`](../../docs/core_catalog/bindings/image.lm2#L77707)
 
@@ -1054,7 +1128,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8a2ec1a9c73af85f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_8a2ec1a9c73af85f"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-write-chromaticity"></a>
 ### Chromaticity encoding
@@ -1093,7 +1169,9 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_1d060f56690b4b9b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_1d060f56690b4b9b"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="purpose-directories"></a>
 ## Directories, tags and metadata
@@ -1133,7 +1211,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_dca1c65fad6c17d4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_dca1c65fad6c17d4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L79038)
 
@@ -1149,7 +1229,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5b670b232d17c9f4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_5b670b232d17c9f4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L79056)
 
@@ -1165,7 +1247,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_23a61b4e5c0db6ca).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_23a61b4e5c0db6ca"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L79047)
 
@@ -1181,7 +1265,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_913e1579e5066dd2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_913e1579e5066dd2"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L79061)
 
@@ -1197,7 +1283,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8489bb758c25b9d5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_8489bb758c25b9d5"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFieldSetGetCountSize`](../../docs/core_catalog/bindings/image.lm2#L79073)
 
@@ -1215,7 +1303,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5230f1cf4da420d7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_5230f1cf4da420d7"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFieldSetGetSize`](../../docs/core_catalog/bindings/image.lm2#L79081)
 
@@ -1233,7 +1323,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e14f409ed493cebb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_e14f409ed493cebb"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L79095)
 
@@ -1249,7 +1341,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_a32cf226c4f86d2c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_a32cf226c4f86d2c"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L77660)
 
@@ -1265,7 +1359,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2fc87dccb6479729).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_2fc87dccb6479729"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L77956)
 
@@ -1281,7 +1377,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_1945b6f1842bfd18).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_1945b6f1842bfd18"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L78061)
 
@@ -1297,7 +1395,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_bf185ab1a2612a30).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_bf185ab1a2612a30"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2b008a5394fb44b1)
 
@@ -1309,7 +1409,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2b008a5394fb44b1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_2b008a5394fb44b1"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetFieldDefaulted`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4fcd502ccb905ce)
 
@@ -1321,7 +1423,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4fcd502ccb905ce).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_b4fcd502ccb905ce"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetTagListCount`](../../docs/core_catalog/bindings/image.lm2#L78733)
 
@@ -1362,7 +1466,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_1b9d32b0a518e2f2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_1b9d32b0a518e2f2"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L77691)
 
@@ -1378,7 +1484,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_6e8a6abc74f90ea2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_6e8a6abc74f90ea2"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L77625)
 
@@ -1394,7 +1502,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ecc289faeb7dc23e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_ecc289faeb7dc23e"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFOpenOptionsSetWarnAboutUnknownTags`](../../docs/core_catalog/bindings/image.lm2#L77508)
 
@@ -1412,7 +1522,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_a6bef27d58dc8fcf).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_a6bef27d58dc8fcf"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ab3690704a5f8f8a)
 
@@ -1424,7 +1536,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ab3690704a5f8f8a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_ab3690704a5f8f8a"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L77230)
 
@@ -1440,7 +1554,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0e36a2e402132539).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_0e36a2e402132539"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFUnsetField`](../../docs/core_catalog/bindings/image.lm2#L77945)
 
@@ -1458,7 +1574,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_80116722000e87e3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_80116722000e87e3"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFVGetField`](../../docs/core_catalog/bindings/image.lm2#L78393)
 
@@ -1476,7 +1594,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_6e9f2e354f94add4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_6e9f2e354f94add4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFVGetFieldDefaulted`](../../docs/core_catalog/bindings/image.lm2#L78401)
 
@@ -1503,7 +1623,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c10f304ef092d5dd).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_c10f304ef092d5dd"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFVSetField`](../../docs/core_catalog/bindings/image.lm2#L78378)
 
@@ -1521,7 +1643,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e0de4c18a277a747).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_e0de4c18a277a747"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L79066)
 
@@ -1537,7 +1661,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0c2100868675643c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_0c2100868675643c"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L79086)
 
@@ -1553,7 +1679,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_08a1474bca012659).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_08a1474bca012659"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-directories-directories"></a>
 ### Directory navigation and layout
@@ -1585,7 +1713,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5ee4b887845d9bf6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_5ee4b887845d9bf6"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L77825)
 
@@ -1601,7 +1731,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_6bf1c0aec1268038).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_6bf1c0aec1268038"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFCreateDirectory`](../../docs/core_catalog/bindings/image.lm2#L78687)
 
@@ -1627,7 +1759,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_23b071c619d9eab0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_23b071c619d9eab0"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L78692)
 
@@ -1643,7 +1777,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5a11271476b2fbd4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_5a11271476b2fbd4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFCreateGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L78698)
 
@@ -1661,7 +1797,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_38b3ee78405a08cc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_38b3ee78405a08cc"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFCurrentDirOffset`](../../docs/core_catalog/bindings/image.lm2#L78870)
 
@@ -1679,7 +1817,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_20a04f8ee4e0230f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_20a04f8ee4e0230f"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFCurrentDirectory`](../../docs/core_catalog/bindings/image.lm2#L78816)
 
@@ -1697,7 +1837,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_868688993e9bc2fe).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_868688993e9bc2fe"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFreeDirectory`](../../docs/core_catalog/bindings/image.lm2#L78879)
 
@@ -1715,7 +1857,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8689ece2a64e6379).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_8689ece2a64e6379"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetStrileOffset`](../../docs/core_catalog/bindings/image.lm2#L78024)
 
@@ -1745,7 +1889,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_7875a8ce1a075a56).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_7875a8ce1a075a56"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetStrileOffsetWithErr`](../../docs/core_catalog/bindings/image.lm2#L78211)
 
@@ -1763,7 +1909,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4d8378c3f655c3c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_b4d8378c3f655c3c"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFLastDirectory`](../../docs/core_catalog/bindings/image.lm2#L78775)
 
@@ -1781,7 +1929,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_86ece1600e0f5b9e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_86ece1600e0f5b9e"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFPrintDirectory`](../../docs/core_catalog/bindings/image.lm2#L77721)
 
@@ -1799,7 +1949,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f9e78e8d853eec90).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_f9e78e8d853eec90"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetDirectory`](../../docs/core_catalog/bindings/image.lm2#L77864)
 
@@ -1817,7 +1969,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ab883e94cc4792b6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_ab883e94cc4792b6"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetSubDirectory`](../../docs/core_catalog/bindings/image.lm2#L78415)
 
@@ -1835,7 +1989,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f7611985755f4d20).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_f7611985755f4d20"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L77872)
 
@@ -1862,7 +2018,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8eda840c1ac7f599).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_8eda840c1ac7f599"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-directories-striles"></a>
 ### Strip and tile tables
@@ -1911,7 +2069,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3f451298305ee3fb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_3f451298305ee3fb"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFForceStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L78721)
 
@@ -1946,7 +2106,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b15fa1d0e83e876a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_b15fa1d0e83e876a"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetStrileByteCount`](../../docs/core_catalog/bindings/image.lm2#L78017)
 
@@ -1976,7 +2138,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_415a7315472816f7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_415a7315472816f7"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetStrileByteCountWithErr`](../../docs/core_catalog/bindings/image.lm2#L78203)
 
@@ -1994,7 +2158,9 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4f686f54d79ca21).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_b4f686f54d79ca21"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="purpose-tiles"></a>
 ## Tiles, strips and sizes
@@ -2027,7 +2193,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_d7d9a70488e0fc69).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_d7d9a70488e0fc69"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFComputeStrip`](../../docs/core_catalog/bindings/image.lm2#L78259)
 
@@ -2045,7 +2213,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_843d1824801f5d1f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_843d1824801f5d1f"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFComputeTile`](../../docs/core_catalog/bindings/image.lm2#L78362)
 
@@ -2063,7 +2233,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e7ff8f0f575ff3c8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_e7ff8f0f575ff3c8"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFCurrentRow`](../../docs/core_catalog/bindings/image.lm2#L78842)
 
@@ -2081,7 +2253,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_7887e78c9af88c88).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_7887e78c9af88c88"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFCurrentStrip`](../../docs/core_catalog/bindings/image.lm2#L78848)
 
@@ -2099,7 +2273,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_30d158839436359e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_30d158839436359e"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFCurrentTile`](../../docs/core_catalog/bindings/image.lm2#L78941)
 
@@ -2117,7 +2293,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_271b4d4a42e5ff5b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_271b4d4a42e5ff5b"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFDefaultStripSize`](../../docs/core_catalog/bindings/image.lm2#L78005)
 
@@ -2135,7 +2313,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_7f9680242e78a362).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_7f9680242e78a362"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFDefaultTileSize`](../../docs/core_catalog/bindings/image.lm2#L77839)
 
@@ -2153,7 +2333,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b1cf2f88c39b7d4e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_b1cf2f88c39b7d4e"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetSizeProc`](../../docs/core_catalog/bindings/image.lm2#L78649)
 
@@ -2171,7 +2353,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_792bd1bd025a65c6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_792bd1bd025a65c6"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFNumberOfDirectories`](../../docs/core_catalog/bindings/image.lm2#L78822)
 
@@ -2189,7 +2373,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c3255f8fc70ac1b8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_c3255f8fc70ac1b8"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFNumberOfStrips`](../../docs/core_catalog/bindings/image.lm2#L78854)
 
@@ -2207,7 +2393,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_d4b9df1ecb67ba36).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_d4b9df1ecb67ba36"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFNumberOfTiles`](../../docs/core_catalog/bindings/image.lm2#L78860)
 
@@ -2225,7 +2413,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_fe0f060a176adfa4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_fe0f060a176adfa4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L78035)
 
@@ -2241,7 +2431,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3eac30a68537a58c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_3eac30a68537a58c"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFRawStripSize64`](../../docs/core_catalog/bindings/image.lm2#L78047)
 
@@ -2259,7 +2451,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_953253e1220d3ca5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_953253e1220d3ca5"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L78916)
 
@@ -2275,7 +2469,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_041f379714864404).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_041f379714864404"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L78966)
 
@@ -2293,7 +2489,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_1a6ec3c9113a2c9e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_1a6ec3c9113a2c9e"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L78788)
 
@@ -2309,7 +2507,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0a27f26c3b2c3576).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_0a27f26c3b2c3576"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L78921)
 
@@ -2325,7 +2525,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_41e4d8a19c0c0dc0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_41e4d8a19c0c0dc0"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFStripSize64`](../../docs/core_catalog/bindings/image.lm2#L78972)
 
@@ -2353,7 +2555,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_aae128034e23d557).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_aae128034e23d557"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L78926)
 
@@ -2369,7 +2573,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8b7337419c298b30).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_8b7337419c298b30"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFTileRowSize64`](../../docs/core_catalog/bindings/image.lm2#L78978)
 
@@ -2387,7 +2593,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8196b5263367e9b0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_8196b5263367e9b0"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L78931)
 
@@ -2403,7 +2611,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f3d03e38144f0933).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_f3d03e38144f0933"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFTileSize64`](../../docs/core_catalog/bindings/image.lm2#L78984)
 
@@ -2433,7 +2643,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_1f5dab2d7c1602eb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_1f5dab2d7c1602eb"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L77967)
 
@@ -2449,7 +2661,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_58e8ca0381008125).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_58e8ca0381008125"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFVStripSize64`](../../docs/core_catalog/bindings/image.lm2#L77985)
 
@@ -2467,7 +2681,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ca5bede6ba017b51).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_ca5bede6ba017b51"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L77973)
 
@@ -2483,7 +2699,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c80a3d2af5e14b65).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_c80a3d2af5e14b65"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFVTileSize64`](../../docs/core_catalog/bindings/image.lm2#L77992)
 
@@ -2501,7 +2719,9 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c8578504c8149dad).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_c8578504c8149dad"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="purpose-colors"></a>
 ## Colors and conversions
@@ -2540,7 +2760,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2a83eef3b8fde6e7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_2a83eef3b8fde6e7"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFCIELabToXYZ`](../../docs/core_catalog/bindings/image.lm2#L77471)
 
@@ -2558,7 +2780,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_600338a7ca3e5721).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_600338a7ca3e5721"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L77552)
 
@@ -2574,7 +2798,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_42836e305fd73d7b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_42836e305fd73d7b"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L79028)
 
@@ -2590,7 +2816,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2372a73a4af01b09).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_2372a73a4af01b09"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L77567)
 
@@ -2606,7 +2834,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_327d51e00922fa33).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_327d51e00922fa33"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L77611)
 
@@ -2622,7 +2852,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c3b86d9dcf1f64f7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_c3b86d9dcf1f64f7"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L78523)
 
@@ -2638,7 +2870,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_141fc35b342c54e2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_141fc35b342c54e2"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L78439)
 
@@ -2654,7 +2888,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c75172a049f460f0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_c75172a049f460f0"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L78479)
 
@@ -2670,7 +2906,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_484c1f4b618834e4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_484c1f4b618834e4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L78501)
 
@@ -2686,7 +2924,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e4ee8b9e92d256d7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_e4ee8b9e92d256d7"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L78512)
 
@@ -2702,7 +2942,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_516882ab55283a80).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_516882ab55283a80"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L78490)
 
@@ -2718,7 +2960,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_9d52ebecbf3326b4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_9d52ebecbf3326b4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L78533)
 
@@ -2734,7 +2978,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_227d656ebd7432f7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_227d656ebd7432f7"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L79104)
 
@@ -2750,7 +2996,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_cf72dd17e4edf009).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_cf72dd17e4edf009"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L79113)
 
@@ -2766,7 +3014,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e2b5499b719023a9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_e2b5499b719023a9"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L79132)
 
@@ -2782,7 +3032,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0b8054fd0565a9de).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_0b8054fd0565a9de"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L79141)
 
@@ -2798,7 +3050,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_4173a3c9b4de31e9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_4173a3c9b4de31e9"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSwabShort`](../../docs/core_catalog/bindings/image.lm2#L79123)
 
@@ -2823,7 +3077,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_734fa8948d2118f0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_734fa8948d2118f0"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFXYZToRGB`](../../docs/core_catalog/bindings/image.lm2#L77437)
 
@@ -2841,7 +3097,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b89f3b03741355b3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_b89f3b03741355b3"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFYCbCrToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L77581)
 
@@ -2876,7 +3134,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_64f7e6315e64ab2c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_64f7e6315e64ab2c"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L77599)
 
@@ -2892,7 +3152,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_03f7623eee27e85d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_03f7623eee27e85d"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L78468)
 
@@ -2908,7 +3170,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_34f84cf4f4f0c972).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_34f84cf4f4f0c972"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L77385)
 
@@ -2924,7 +3188,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_eeec952f04222238).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_eeec952f04222238"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\LogL10toY`](../../docs/core_catalog/bindings/image.lm2#L77261)
 
@@ -2948,7 +3214,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_a5bc24f63861b7ce).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_a5bc24f63861b7ce"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L77391)
 
@@ -2964,7 +3232,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_6a8196a96eae671d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_6a8196a96eae671d"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L77266)
 
@@ -2993,7 +3263,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_4fca2cdd7ed0edba).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_4fca2cdd7ed0edba"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L78451)
 
@@ -3009,7 +3281,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5db8d9a7cc3299ac).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_5db8d9a7cc3299ac"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L78558)
 
@@ -3025,7 +3299,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_106d81dd4e0dadd6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_106d81dd4e0dadd6"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L78457)
 
@@ -3041,7 +3317,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f4445094569745d7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_f4445094569745d7"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L78564)
 
@@ -3057,7 +3335,9 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5694797d6f607801).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_5694797d6f607801"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="example-capi_a5bc24f63861b7ce"></a>
 ### LMX example · `LogL10toY`
@@ -3117,7 +3397,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_dbb674a8e648e521).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_dbb674a8e648e521"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L77305)
 
@@ -3133,7 +3415,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_af73a2540ee87539).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_af73a2540ee87539"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77333)
 
@@ -3149,7 +3433,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3ef190a6aebffb71).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_3ef190a6aebffb71"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFClientdata`](../../docs/core_catalog/bindings/image.lm2#L78832)
 
@@ -3167,7 +3453,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4cedcf31d41fe72).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_b4cedcf31d41fe72"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFClose`](../../docs/core_catalog/bindings/image.lm2#L79001)
 
@@ -3194,7 +3482,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_29dfd2be8f6a5fce).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_29dfd2be8f6a5fce"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L77404)
 
@@ -3210,7 +3500,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b679ebb18f145e9c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_b679ebb18f145e9c"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77419)
 
@@ -3226,7 +3518,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_409086e7d13acead).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_409086e7d13acead"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFileName`](../../docs/core_catalog/bindings/image.lm2#L78669)
 
@@ -3244,7 +3538,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_90a5af98a126e695).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_90a5af98a126e695"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFileno`](../../docs/core_catalog/bindings/image.lm2#L78713)
 
@@ -3275,7 +3571,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_8529c80af56ed092).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_8529c80af56ed092"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L77649)
 
@@ -3291,7 +3589,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2086fcb9db45882b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_2086fcb9db45882b"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetCloseProc`](../../docs/core_catalog/bindings/image.lm2#L78603)
 
@@ -3309,7 +3609,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_187370964aacabcd).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_187370964aacabcd"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetMode`](../../docs/core_catalog/bindings/image.lm2#L78727)
 
@@ -3327,7 +3629,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2ddc4c296b2d696d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_2ddc4c296b2d696d"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFOpen`](../../docs/core_catalog/bindings/image.lm2#L77242)
 
@@ -3345,7 +3649,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_14f3b07949f990f4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_14f3b07949f990f4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L77279)
 
@@ -3361,7 +3667,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e1a1dc5ee55ded25).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_e1a1dc5ee55ded25"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L78592)
 
@@ -3377,7 +3685,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_cc2c2737f00f8acd).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_cc2c2737f00f8acd"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L79019)
 
@@ -3393,7 +3703,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0d93ccd814d07697).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_0d93ccd814d07697"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L77484)
 
@@ -3409,7 +3721,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b6ed0ba09abd0ae8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_b6ed0ba09abd0ae8"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L77522)
 
@@ -3427,7 +3741,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_50f31fb7d12463c3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_50f31fb7d12463c3"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFOpenOptionsSetMaxSingleMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L77536)
 
@@ -3445,7 +3761,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_70f4c4f33f29ecea).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_70f4c4f33f29ecea"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L77496)
 
@@ -3461,7 +3779,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_df072e46746d1476).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_df072e46746d1476"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFOpenW`](../../docs/core_catalog/bindings/image.lm2#L77346)
 
@@ -3479,7 +3799,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0995f39b4a2e6f7d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_0995f39b4a2e6f7d"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L77360)
 
@@ -3495,7 +3817,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_7c022437737fc613).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_7c022437737fc613"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L77734)
 
@@ -3511,7 +3835,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_be2bc553eb1ac087).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_be2bc553eb1ac087"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetClientdata`](../../docs/core_catalog/bindings/image.lm2#L77885)
 
@@ -3529,7 +3855,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_93c995472fb61b11).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_93c995472fb61b11"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetFileName`](../../docs/core_catalog/bindings/image.lm2#L77638)
 
@@ -3547,7 +3875,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c99669b805e2d0d7).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_c99669b805e2d0d7"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetFileno`](../../docs/core_catalog/bindings/image.lm2#L77673)
 
@@ -3565,7 +3895,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_53024d794b1ce445).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_53024d794b1ce445"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetMode`](../../docs/core_catalog/bindings/image.lm2#L77680)
 
@@ -3583,7 +3915,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e5328a2d35478bd7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_e5328a2d35478bd7"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-resources-diagnostics"></a>
 ### Diagnostics and library information
@@ -3608,7 +3942,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e592f8646a758913).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_e592f8646a758913"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFErrorExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_44446e60d02774c0)
 
@@ -3620,7 +3956,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_44446e60d02774c0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_44446e60d02774c0"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFErrorExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_41497ac628389a63)
 
@@ -3632,7 +3970,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_41497ac628389a63).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_41497ac628389a63"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L79162)
 
@@ -3648,7 +3988,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_76e0c4e696c94d70).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_76e0c4e696c94d70"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetConfiguredCODECs`](../../docs/core_catalog/bindings/image.lm2#L78584)
 
@@ -3669,7 +4011,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_581ba05e313b9013).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_581ba05e313b9013"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L78573)
 
@@ -3697,7 +4041,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e431c40c18f4fcd4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_e431c40c18f4fcd4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFIsCODECConfigured`](../../docs/core_catalog/bindings/image.lm2#L79153)
 
@@ -3718,7 +4064,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f0701bb764382ae6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_f0701bb764382ae6"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L78547)
 
@@ -3734,7 +4082,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_0835b957c51240b4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_0835b957c51240b4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L77215)
 
@@ -3750,7 +4100,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ee236d3c225a9e82).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_ee236d3c225a9e82"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L77200)
 
@@ -3766,7 +4118,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_dc3f46e3ee5abb15).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_dc3f46e3ee5abb15"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L77220)
 
@@ -3782,7 +4136,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_687c3e87744108ea).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_687c3e87744108ea"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L77205)
 
@@ -3798,7 +4154,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_98db305019e654b9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_98db305019e654b9"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L79010)
 
@@ -3814,7 +4172,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_465110cddc65ee67).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_465110cddc65ee67"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFWarning`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_fed3a927e75c05ae)
 
@@ -3826,7 +4186,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_fed3a927e75c05ae).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_fed3a927e75c05ae"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFWarningExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5b4acd641e597672)
 
@@ -3838,7 +4200,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5b4acd641e597672).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_5b4acd641e597672"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFWarningExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3800512ee49a1863)
 
@@ -3850,7 +4214,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3800512ee49a1863).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_3800512ee49a1863"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-resources-format"></a>
 ### Sample representation and byte order
@@ -3899,7 +4265,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b8fc4b2cb6320a09).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_b8fc4b2cb6320a09"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L77252)
 
@@ -3915,7 +4283,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_4cf7b52b520f4da9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_4cf7b52b520f4da9"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L78950)
 
@@ -3931,7 +4301,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_d3fb917aa6d28da6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_d3fb917aa6d28da6"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFIsBigEndian`](../../docs/core_catalog/bindings/image.lm2#L78739)
 
@@ -3949,7 +4321,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_afdb2f613c7e81d6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_afdb2f613c7e81d6"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFIsBigTIFF`](../../docs/core_catalog/bindings/image.lm2#L78745)
 
@@ -3967,7 +4341,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_155e1eadb483a51f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_155e1eadb483a51f"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFIsByteSwapped`](../../docs/core_catalog/bindings/image.lm2#L78751)
 
@@ -3985,7 +4361,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c64e1b49f4c3aff0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_c64e1b49f4c3aff0"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFIsMSB2LSB`](../../docs/core_catalog/bindings/image.lm2#L78757)
 
@@ -4003,7 +4381,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c92fe91053e52bbf).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_c92fe91053e52bbf"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFIsUpSampled`](../../docs/core_catalog/bindings/image.lm2#L78769)
 
@@ -4021,7 +4401,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_acbd6252251b79e4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_acbd6252251b79e4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-resources-file-access"></a>
 ### File-access callbacks
@@ -4048,7 +4430,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_137116ccc523adf8).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_137116ccc523adf8"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetSeekProc`](../../docs/core_catalog/bindings/image.lm2#L78639)
 
@@ -4081,7 +4465,9 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_c19e78d8cd579d7f).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_c19e78d8cd579d7f"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\tiff\TIFFGetUnmapFileProc`](../../docs/core_catalog/bindings/image.lm2#L78659)
 
@@ -4099,6 +4485,8 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_f9b37096c068f4b2).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
+  <a id="reading-method-capi_f9b37096c068f4b2"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

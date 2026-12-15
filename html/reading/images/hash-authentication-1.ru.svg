@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">Одинаковый вход даёт одинаковый digest</title>
+<desc id="description">Hash не использует secret key и сам по себе не доказывает, кто создал сообщение.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">Одинаковый вход даёт одинаковый digest</tspan>
+</text>
+<rect x="40" y="180" width="210" height="150" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="145" y="262.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="145" dy="0">Bytes</tspan>
+</text>
+<text x="145" y="390" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="145" dy="0">1</tspan>
+</text>
+<line x1="262" y1="255" x2="339" y2="255" stroke="#24324a" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="355" y="180" width="210" height="150" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="460" y="262.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="460" dy="0">Hash</tspan>
+</text>
+<text x="460" y="390" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="460" dy="0">2</tspan>
+</text>
+<line x1="577" y1="255" x2="654" y2="255" stroke="#24324a" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="670" y="180" width="210" height="150" rx="15" fill="#8bd47b" stroke="#24324a" stroke-width="5"/>
+<text x="775" y="262.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="775" dy="0">Digest</tspan>
+</text>
+<text x="775" y="390" text-anchor="middle" font-size="26" fill="#24324a">
+<tspan x="775" dy="0">3</tspan>
+</text>
+</g>
+</svg>

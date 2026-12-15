@@ -70,7 +70,7 @@ math\ea_libc\lmx_ea_abs(input_value)
 
 Source: [lmx_ea_libc.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-64) · [LMX adapter: math.lm2:1291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1291)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_582f7d6d42446691"></a>
@@ -104,7 +104,7 @@ seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_com
 
 Source: [lmx_ea_libc.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-59) · [LMX adapter: seq.lm2:2247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2247)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_1d19b0ee2943cd26"></a>
@@ -135,7 +135,7 @@ os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
 
 Source: [lmx_ea_libc.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-58) · [LMX adapter: os.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4606)
 
-**Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_7a9c6b5ec7388ce2"></a>
@@ -166,7 +166,7 @@ math\ea_libc\lmx_ea_div(input_a input_b)
 
 Source: [lmx_ea_libc.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-68) · [LMX adapter: math.lm2:1281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1281)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_81358cc9833f4734"></a>
@@ -196,7 +196,7 @@ math\ea_libc\lmx_ea_fabs(input_value)
 
 Source: [lmx_ea_libc.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-81) · [LMX adapter: math.lm2:1261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1261)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_deabe52783243778"></a>
@@ -226,7 +226,7 @@ math\ea_libc\lmx_ea_fabsf(input_value)
 
 Source: [lmx_ea_libc.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-80) · [LMX adapter: math.lm2:1271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1271)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_f11f474f4e7dff2e"></a>
@@ -256,7 +256,7 @@ math\ea_libc\lmx_ea_fls(input_value)
 
 Source: [lmx_ea_libc.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-77) · [LMX adapter: math.lm2:1291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1291)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2d108501493de904"></a>
@@ -286,7 +286,7 @@ math\ea_libc\lmx_ea_flsl(input_value)
 
 Source: [lmx_ea_libc.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-78) · [LMX adapter: math.lm2:1345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1345)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_e92da7a5a91c5453"></a>
@@ -316,7 +316,7 @@ math\ea_libc\lmx_ea_flsll(input_value)
 
 Source: [lmx_ea_libc.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-79) · [LMX adapter: math.lm2:1374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1374)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_5469bac945ea6632"></a>
@@ -349,7 +349,7 @@ seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
 
 Source: [lmx_ea_libc.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-62) · [LMX adapter: seq.lm2:2264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2264)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4c1457398634b472"></a>
@@ -383,7 +383,7 @@ seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context in
 
 Source: [lmx_ea_libc.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-63) · [LMX adapter: seq.lm2:2294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2294)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_d2948e57fe591eb2"></a>
@@ -413,7 +413,7 @@ math\ea_libc\lmx_ea_imaxabs(input_value)
 
 Source: [lmx_ea_libc.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-67) · [LMX adapter: math.lm2:1316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1316)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_23d06dff8a7bf394"></a>
@@ -444,7 +444,7 @@ math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
 
 Source: [lmx_ea_libc.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-71) · [LMX adapter: math.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1306)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_e5bc4b24504078cb"></a>
@@ -474,7 +474,7 @@ text\ea_libc\lmx_ea_isalnum(input_ch)
 
 Source: [lmx_ea_libc.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-18) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_3b4535afa504ce1c"></a>
@@ -504,7 +504,7 @@ text\ea_libc\lmx_ea_isalpha(input_ch)
 
 Source: [lmx_ea_libc.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-19) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_cd2e82028847f303"></a>
@@ -534,7 +534,7 @@ text\ea_libc\lmx_ea_isascii(input_ch)
 
 Source: [lmx_ea_libc.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-20) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_387a25d37a5c0768"></a>
@@ -564,7 +564,7 @@ text\ea_libc\lmx_ea_isblank(input_ch)
 
 Source: [lmx_ea_libc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-21) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_68c5efc446c2355c"></a>
@@ -594,7 +594,7 @@ text\ea_libc\lmx_ea_iscntrl(input_ch)
 
 Source: [lmx_ea_libc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-22) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_9a2aed75c5c48fc4"></a>
@@ -624,7 +624,7 @@ text\ea_libc\lmx_ea_isdigit(input_ch)
 
 Source: [lmx_ea_libc.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-23) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_88d2a49b6601dc3d"></a>
@@ -654,7 +654,7 @@ text\ea_libc\lmx_ea_isgraph(input_ch)
 
 Source: [lmx_ea_libc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-24) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_dae5ed49158f2718"></a>
@@ -684,7 +684,7 @@ text\ea_libc\lmx_ea_islower(input_ch)
 
 Source: [lmx_ea_libc.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-25) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_444249b92f83877b"></a>
@@ -714,7 +714,7 @@ text\ea_libc\lmx_ea_isprint(input_ch)
 
 Source: [lmx_ea_libc.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-26) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4837bc69ae28d6db"></a>
@@ -744,7 +744,7 @@ text\ea_libc\lmx_ea_ispunct(input_ch)
 
 Source: [lmx_ea_libc.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-27) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_70b7e7aaec43040c"></a>
@@ -774,7 +774,7 @@ text\ea_libc\lmx_ea_isspace(input_ch)
 
 Source: [lmx_ea_libc.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-28) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_c06fee2119988cf1"></a>
@@ -804,7 +804,7 @@ text\ea_libc\lmx_ea_isupper(input_ch)
 
 Source: [lmx_ea_libc.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-29) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_6eeefe0602ba068d"></a>
@@ -848,7 +848,7 @@ The classification is nonzero for “7”, making `allowed` equal to 1. The clas
 
 Source: [lmx_ea_libc.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-82) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9572)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_948646d5de508299"></a>
@@ -878,7 +878,7 @@ text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
 
 Source: [lmx_ea_libc.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-83) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9572)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_6962c9adda983a8a"></a>
@@ -908,7 +908,7 @@ text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
 
 Source: [lmx_ea_libc.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-84) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9572)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4c4d278fdc6084fe"></a>
@@ -938,7 +938,7 @@ text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
 
 Source: [lmx_ea_libc.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-85) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9572)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_925fe7e90e803d0c"></a>
@@ -968,7 +968,7 @@ text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
 
 Source: [lmx_ea_libc.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-86) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9572)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2807173db2507c60"></a>
@@ -998,7 +998,7 @@ text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
 
 Source: [lmx_ea_libc.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-87) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9572)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_6d928da308b2070e"></a>
@@ -1028,7 +1028,7 @@ text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
 
 Source: [lmx_ea_libc.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-88) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9572)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_1829053fbb0edc07"></a>
@@ -1058,7 +1058,7 @@ text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
 
 Source: [lmx_ea_libc.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-89) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9572)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_324696f2076e537b"></a>
@@ -1088,7 +1088,7 @@ text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
 
 Source: [lmx_ea_libc.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-90) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9572)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_c343c25b57e928b5"></a>
@@ -1118,7 +1118,7 @@ text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
 
 Source: [lmx_ea_libc.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-91) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9572)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_882686ad9b257eb6"></a>
@@ -1148,7 +1148,7 @@ text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
 
 Source: [lmx_ea_libc.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-92) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9572)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_ba7b1015a91ce359"></a>
@@ -1178,7 +1178,7 @@ text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
 
 Source: [lmx_ea_libc.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-93) · [LMX adapter: text.lm2:9572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9572)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_a0ad1e46f99deb5a"></a>
@@ -1208,7 +1208,7 @@ text\ea_libc\lmx_ea_isxdigit(input_ch)
 
 Source: [lmx_ea_libc.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-30) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_b72175bf5ca4bcf3"></a>
@@ -1238,7 +1238,7 @@ math\ea_libc\lmx_ea_labs(input_value)
 
 Source: [lmx_ea_libc.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-65) · [LMX adapter: math.lm2:1336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1336)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_5988ffbe970a835a"></a>
@@ -1269,7 +1269,7 @@ math\ea_libc\lmx_ea_ldiv(input_a input_b)
 
 Source: [lmx_ea_libc.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-69) · [LMX adapter: math.lm2:1326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1326)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_50165eb495cd789e"></a>
@@ -1299,7 +1299,7 @@ math\ea_libc\lmx_ea_llabs(input_value)
 
 Source: [lmx_ea_libc.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-66) · [LMX adapter: math.lm2:1365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1365)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_8d958d9728488890"></a>
@@ -1330,7 +1330,7 @@ math\ea_libc\lmx_ea_lldiv(input_a input_b)
 
 Source: [lmx_ea_libc.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-70) · [LMX adapter: math.lm2:1355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1355)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_3b3ba37911e6f72b"></a>
@@ -1362,7 +1362,7 @@ os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
 
 Source: [lmx_ea_libc.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-38) · [LMX adapter: os.lm2:4534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4534)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_e3d3c92578b9a147"></a>
@@ -1394,7 +1394,7 @@ os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
 
 Source: [lmx_ea_libc.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-37) · [LMX adapter: os.lm2:4521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4521)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_195a6386dbe920a8"></a>
@@ -1426,7 +1426,7 @@ os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
 
 Source: [lmx_ea_libc.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-34) · [LMX adapter: os.lm2:4571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4571)
 
-**Further reading:** [DevDocs: memcpy (related C operation)](https://devdocs.io/c/string/byte/memcpy) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_7d3aad6999a6938d"></a>
@@ -1459,7 +1459,7 @@ os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_
 
 Source: [lmx_ea_libc.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-40) · [LMX adapter: os.lm2:4555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4555)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_a801a34c83a6bb99"></a>
@@ -1491,7 +1491,7 @@ os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
 
 Source: [lmx_ea_libc.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-35) · [LMX adapter: os.lm2:4571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4571)
 
-**Further reading:** [DevDocs: memmove (related C operation)](https://devdocs.io/c/string/byte/memmove) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_9aec3123261ce331"></a>
@@ -1523,7 +1523,7 @@ os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
 
 Source: [lmx_ea_libc.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-39) · [LMX adapter: os.lm2:4534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4534)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_186cf5fad08173b8"></a>
@@ -1555,7 +1555,7 @@ os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
 
 Source: [lmx_ea_libc.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-36) · [LMX adapter: os.lm2:4592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4592)
 
-**Further reading:** [DevDocs: memset (related C operation)](https://devdocs.io/c/string/byte/memset) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_2b8cc9503a024faf"></a>
@@ -1586,7 +1586,7 @@ seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
 
 Source: [lmx_ea_libc.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-60) · [LMX adapter: seq.lm2:2279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2279)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_e095861ff5677b80"></a>
@@ -1616,7 +1616,7 @@ seq\ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input
 
 Source: [lmx_ea_libc.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-61) · [LMX adapter: seq.lm2:2311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2311)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_8a0f7e5dfb168d21"></a>
@@ -1644,7 +1644,7 @@ random\ea_libc\lmx_ea_rand()
 
 Source: [lmx_ea_libc.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-74) · [LMX adapter: random.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-273)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_7f214dd7071225bf"></a>
@@ -1674,7 +1674,7 @@ random\ea_libc\lmx_ea_rand_r(input_state)
 
 Source: [lmx_ea_libc.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-75) · [LMX adapter: random.lm2:283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-283)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_477788641df03cf1"></a>
@@ -1702,7 +1702,7 @@ random\ea_libc\lmx_ea_srand(input_seed)
 
 Source: [lmx_ea_libc.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-76) · [LMX adapter: random.lm2:293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-293)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_3a6fd19398f31ffe"></a>
@@ -1733,7 +1733,7 @@ text\ea_libc\lmx_ea_strchr(input_s input_c)
 
 Source: [lmx_ea_libc.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-46) · [LMX adapter: text.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_0d5d07337858b7a6"></a>
@@ -1764,7 +1764,7 @@ text\ea_libc\lmx_ea_strchrnul(input_s input_c)
 
 Source: [lmx_ea_libc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-47) · [LMX adapter: text.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_f16b3223a7de23a8"></a>
@@ -1795,7 +1795,7 @@ text\ea_libc\lmx_ea_strcmp(input_a input_b)
 
 Source: [lmx_ea_libc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-43) · [LMX adapter: text.lm2:1343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1343)
 
-**Further reading:** [DevDocs: strcmp (related C operation)](https://devdocs.io/c/string/byte/strcmp) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_b424c41a817776bd"></a>
@@ -1826,7 +1826,7 @@ text\ea_libc\lmx_ea_strcoll(input_a input_b)
 
 Source: [lmx_ea_libc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-45) · [LMX adapter: text.lm2:1343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1343)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_4b4594aaf822e48b"></a>
@@ -1857,7 +1857,7 @@ text\ea_libc\lmx_ea_strcspn(input_s input_reject)
 
 Source: [lmx_ea_libc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-52) · [LMX adapter: text.lm2:1389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1389)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 <a id="scenario-more_systems_ea_overlap_move"></a>
 **Remove a prefix using overlapping memory ranges**
@@ -1914,7 +1914,7 @@ text\ea_libc\lmx_ea_strdup(input_s)
 
 Source: [lmx_ea_libc.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-56) · [LMX adapter: text.lm2:1399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1399)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_0dafa6ac0fc5efb1"></a>
@@ -1944,7 +1944,7 @@ text\ea_libc\lmx_ea_strlen(input_s)
 
 Source: [lmx_ea_libc.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-41) · [LMX adapter: text.lm2:1408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1408)
 
-**Further reading:** [DevDocs: strlen (related C operation)](https://devdocs.io/c/string/byte/strlen) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_893acb003324ce93"></a>
@@ -1976,7 +1976,7 @@ text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
 
 Source: [lmx_ea_libc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-44) · [LMX adapter: text.lm2:1503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1503)
 
-**Further reading:** [DevDocs: strncmp (related C operation)](https://devdocs.io/c/string/byte/strncmp) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_af70e9b7496fadeb"></a>
@@ -2007,7 +2007,7 @@ text\ea_libc\lmx_ea_strndup(input_s input_n)
 
 Source: [lmx_ea_libc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-57) · [LMX adapter: text.lm2:1590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1590)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_b65c4b69b25773d0"></a>
@@ -2038,7 +2038,7 @@ text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
 
 Source: [lmx_ea_libc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-42) · [LMX adapter: text.lm2:1579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1579)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_b87fbb57672d5fc6"></a>
@@ -2070,7 +2070,7 @@ text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
 
 Source: [lmx_ea_libc.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-50) · [LMX adapter: text.lm2:1515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1515)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_a052a2f5cfd18d9c"></a>
@@ -2101,7 +2101,7 @@ text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
 
 Source: [lmx_ea_libc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-53) · [LMX adapter: text.lm2:1359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1359)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_fe23867f572ba5f5"></a>
@@ -2132,7 +2132,7 @@ text\ea_libc\lmx_ea_strrchr(input_s input_c)
 
 Source: [lmx_ea_libc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-48) · [LMX adapter: text.lm2:1528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1528)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_4727878fa1459595"></a>
@@ -2163,7 +2163,7 @@ text\ea_libc\lmx_ea_strspn(input_s input_accept)
 
 Source: [lmx_ea_libc.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-51) · [LMX adapter: text.lm2:1369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1369)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_aed8f20708db2b49"></a>
@@ -2194,7 +2194,7 @@ text\ea_libc\lmx_ea_strstr(input_s input_needle)
 
 Source: [lmx_ea_libc.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-49) · [LMX adapter: text.lm2:1379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1379)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_c386dfe19cc64895"></a>
@@ -2225,7 +2225,7 @@ text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
 
 Source: [lmx_ea_libc.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-54) · [LMX adapter: text.lm2:1602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1602)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_c9c6d0a2e021197d"></a>
@@ -2257,7 +2257,7 @@ text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
 
 Source: [lmx_ea_libc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-55) · [LMX adapter: text.lm2:1614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1614)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_200a47fe616baea8"></a>
@@ -2289,7 +2289,7 @@ text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
 
 Source: [lmx_ea_libc.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-72) · [LMX adapter: text.lm2:1552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1552)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_6d1f6cefc50d5e7f"></a>
@@ -2321,7 +2321,7 @@ text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
 
 Source: [lmx_ea_libc.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-73) · [LMX adapter: text.lm2:1565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1565)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_83bf3228014ee731"></a>
@@ -2351,7 +2351,7 @@ text\ea_libc\lmx_ea_toascii(input_ch)
 
 Source: [lmx_ea_libc.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-31) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_5ade8e04ec5676be"></a>
@@ -2381,7 +2381,7 @@ text\ea_libc\lmx_ea_tolower(input_ch)
 
 Source: [lmx_ea_libc.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-32) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_d2556c868cc855f7"></a>
@@ -2411,7 +2411,7 @@ text\ea_libc\lmx_ea_toupper(input_ch)
 
 Source: [lmx_ea_libc.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-33) · [LMX adapter: text.lm2:1418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_6802a02e168f542e"></a>
@@ -2441,7 +2441,7 @@ text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
 
 Source: [lmx_ea_libc.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-94) · [LMX adapter: text.lm2:9556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9556)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4f3011b6e5f53d8c"></a>
@@ -2471,7 +2471,7 @@ text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
 
 Source: [lmx_ea_libc.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-95) · [LMX adapter: text.lm2:9556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9556)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_6afd8f3ab868a826"></a>
@@ -2502,7 +2502,7 @@ text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
 
 Source: [lmx_ea_libc.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-97) · [LMX adapter: text.lm2:9649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9649)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_b60b4a06924be000"></a>
@@ -2532,4 +2532,4 @@ text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
 
 Source: [lmx_ea_libc.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=en#line-96) · [LMX adapter: text.lm2:9545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9545)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)

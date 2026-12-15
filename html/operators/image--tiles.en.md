@@ -63,7 +63,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_51dcaf983d581812).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_51dcaf983d581812"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-tiles-connect"></a>
 ### Cell connectivity
@@ -92,7 +94,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9c40e5826bd2e1d6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_9c40e5826bd2e1d6"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L76045)
 
@@ -131,7 +135,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f4f68748e9e2c5b4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_f4f68748e9e2c5b4"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L75015)
 
@@ -149,7 +155,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_467a2d02c0bdd49f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_467a2d02c0bdd49f"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L75000)
 
@@ -167,7 +175,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_10bfab31d13a94a6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_10bfab31d13a94a6"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L76166)
 
@@ -195,7 +205,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_487151b028e10e0b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_487151b028e10e0b"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L76171)
 
@@ -211,7 +223,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_bec6d8d551a229a3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_bec6d8d551a229a3"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L74984)
 
@@ -239,7 +253,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_becf28a738447ad2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_becf28a738447ad2"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L74956)
 
@@ -257,7 +273,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f782f266dbbe23e2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_f782f266dbbe23e2"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 <a id="family-tiles-tiles"></a>
 ### Creating and using tiles
@@ -286,7 +304,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1a428404bb9918e3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_1a428404bb9918e3"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L76181)
 
@@ -304,7 +324,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_88cde5c564e536f0).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_88cde5c564e536f0"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L75066)
 
@@ -322,7 +344,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8db19f06df79f425).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_8db19f06df79f425"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L76008)
 
@@ -340,7 +364,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cacd7946fdd106cd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_cacd7946fdd106cd"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L75028)
 
@@ -371,7 +397,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0853a51ca9ccf512).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_0853a51ca9ccf512"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L75045)
 
@@ -389,7 +417,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_d6e525df10f9f125).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_d6e525df10f9f125"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 <a id="family-tiles-voxel"></a>
 ### Voxel blocks and meshes
@@ -445,7 +475,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c23a3aa620f90f15).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_c23a3aa620f90f15"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L75845)
 
@@ -479,7 +511,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cad5b81aac518059).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_cad5b81aac518059"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L76022)
 
@@ -497,7 +531,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9323da8a4d91dc5f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_9323da8a4d91dc5f"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L76248)
 
@@ -515,7 +551,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_47a5add2bf4f4318).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_47a5add2bf4f4318"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L75819)
 
@@ -547,7 +585,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_894c56fd76f583d9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_894c56fd76f583d9"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L75803)
 
@@ -565,7 +605,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_33173954bd4faaad).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_33173954bd4faaad"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L75928)
 
@@ -581,7 +623,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4e6ed1e86da81520).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_4e6ed1e86da81520"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L76036)
 
@@ -608,7 +652,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f74867018c1588ee).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_f74867018c1588ee"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L76228)
 
@@ -738,7 +784,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_96928e739589ca31).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_96928e739589ca31"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L76218)
 
@@ -786,7 +834,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_48c07bffc0480c33).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_48c07bffc0480c33"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L76237)
 
@@ -811,7 +861,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_352cb68408eab05c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_352cb68408eab05c"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L75916)
 
@@ -829,7 +881,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1ff5891f545ded51).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_1ff5891f545ded51"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L75833)
 
@@ -847,7 +901,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e807f3f0c7e7629b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_e807f3f0c7e7629b"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L75897)
 
@@ -865,7 +921,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8bb6498540afc200).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_8bb6498540afc200"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L75861)
 
@@ -890,7 +948,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_5f1ff31e3abe52cd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_5f1ff31e3abe52cd"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L75878)
 
@@ -923,7 +983,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_7a680001d3816fa5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_7a680001d3816fa5"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 <a id="family-tiles-editor"></a>
 ### Tile-map editing
@@ -952,7 +1014,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_715d3351c35f2904).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_715d3351c35f2904"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L76191)
 
@@ -970,7 +1034,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_dabac9fe3dccbdce).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_dabac9fe3dccbdce"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L73995)
 
@@ -995,7 +1061,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_511292a4e83e5d18).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_511292a4e83e5d18"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L75773)
 
@@ -1020,7 +1088,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4fb3a4259d2c5406).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_4fb3a4259d2c5406"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L76197)
 
@@ -1047,7 +1117,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_806236b1268dae8d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_806236b1268dae8d"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75742)
 
@@ -1077,7 +1149,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a7605ed409c7cf0d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_a7605ed409c7cf0d"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L75729)
 
@@ -1095,7 +1169,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_af3317934b98a7f6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_af3317934b98a7f6"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L75594)
 
@@ -1113,7 +1189,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4a0d48d8520c0ff9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_4a0d48d8520c0ff9"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L75607)
 
@@ -1131,7 +1209,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_2c4cadb7c10b5f9c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_2c4cadb7c10b5f9c"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L75695)
 
@@ -1147,7 +1227,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_5fc3b37f804d5b6f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_5fc3b37f804d5b6f"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L75679)
 
@@ -1165,7 +1247,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4d8c6aeb7b46cccf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_4d8c6aeb7b46cccf"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L75529)
 
@@ -1193,7 +1277,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f6f9ee0790aaa186).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_f6f9ee0790aaa186"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L75620)
 
@@ -1209,7 +1295,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6d06964fb6fff5d4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_6d06964fb6fff5d4"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L75754)
 
@@ -1236,7 +1324,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9588c99fd0c14ae8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_9588c99fd0c14ae8"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L75580)
 
@@ -1254,7 +1344,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ec07c5eec417aa7c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_ec07c5eec417aa7c"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L74059)
 
@@ -1272,7 +1364,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4df59943f9f126f7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_4df59943f9f126f7"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L75566)
 
@@ -1290,7 +1384,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_d7c89bc5cab91b33).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_d7c89bc5cab91b33"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L75665)
 
@@ -1308,7 +1404,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1191b307ec9adde5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_1191b307ec9adde5"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L75636)
 
@@ -1326,7 +1424,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e09398c2769cea36).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_e09398c2769cea36"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L73980)
 
@@ -1357,7 +1457,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_eeac7db476c9d225).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_eeac7db476c9d225"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L75651)
 
@@ -1375,7 +1477,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_05f69fb1070ac321).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_05f69fb1070ac321"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L75712)
 
@@ -1393,7 +1497,9 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8b7857ec52df51c1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_8b7857ec52df51c1"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L75551)
 
@@ -1409,6 +1515,8 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a6f92922be9c6daf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_a6f92922be9c6daf"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)

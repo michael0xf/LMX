@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">Два channels в buffer</title>
+<desc id="description">В чередующемся представлении каждый audio frame объединяет значения левого и правого channels за один момент.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">Два channels в buffer</tspan>
+</text>
+<rect x="90" y="155" width="176" height="170" rx="10" fill="none" stroke="#24324a" stroke-width="4"/>
+<rect x="95" y="185" width="78" height="100" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="134" y="242.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="134" dy="0">L0</tspan>
+</text>
+<rect x="180" y="185" width="78" height="100" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="219" y="242.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="219" dy="0">R0</tspan>
+</text>
+<text x="175" y="360" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="175" dy="0">0</tspan>
+</text>
+<rect x="275" y="155" width="176" height="170" rx="10" fill="none" stroke="#24324a" stroke-width="4"/>
+<rect x="280" y="185" width="78" height="100" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="319" y="242.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="319" dy="0">L1</tspan>
+</text>
+<rect x="365" y="185" width="78" height="100" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="404" y="242.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="404" dy="0">R1</tspan>
+</text>
+<text x="360" y="360" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="360" dy="0">1</tspan>
+</text>
+<rect x="460" y="155" width="176" height="170" rx="10" fill="none" stroke="#24324a" stroke-width="4"/>
+<rect x="465" y="185" width="78" height="100" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="504" y="242.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="504" dy="0">L2</tspan>
+</text>
+<rect x="550" y="185" width="78" height="100" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="589" y="242.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="589" dy="0">R2</tspan>
+</text>
+<text x="545" y="360" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="545" dy="0">2</tspan>
+</text>
+<rect x="645" y="155" width="176" height="170" rx="10" fill="none" stroke="#24324a" stroke-width="4"/>
+<rect x="650" y="185" width="78" height="100" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="689" y="242.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="689" dy="0">L3</tspan>
+</text>
+<rect x="735" y="185" width="78" height="100" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="774" y="242.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="774" dy="0">R3</tspan>
+</text>
+<text x="730" y="360" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="730" dy="0">3</tspan>
+</text>
+<text x="460" y="430" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="460" dy="0">Левый · Правый · Audio frame</tspan>
+</text>
+</g>
+</svg>

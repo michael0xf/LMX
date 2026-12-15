@@ -75,7 +75,7 @@ os\memory\apr\allocator_align(input_allocator input_size)
 
 Source: [apr_allocator.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-107) · [LMX adapter: os.lm2:3435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3435) · [apr_allocator.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-114) · [LMX adapter: os.lm2:3435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3435)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_318d11e9d0f69b86"></a>
@@ -108,7 +108,7 @@ os\memory\apr\allocator_alloc(input_allocator input_size)
 
 Source: [apr_allocator.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-86) · [LMX adapter: os.lm2:3448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3448) · [apr_allocator.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-92) · [LMX adapter: os.lm2:3448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3448)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_875643dd310abb71"></a>
@@ -140,7 +140,7 @@ os\memory\apr\allocator_create(input_allocator)
 
 Source: [apr_allocator.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-69) · [LMX adapter: os.lm2:4155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4155) · [apr_allocator.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-74) · [LMX adapter: os.lm2:4155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4155)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_f3aaa74a489016b3"></a>
@@ -170,7 +170,7 @@ os\memory\apr\allocator_destroy(input_allocator)
 
 Source: [apr_allocator.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-77) · [LMX adapter: os.lm2:4010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4010) · [apr_allocator.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-83) · [LMX adapter: os.lm2:4010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4010)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_270d86c1591665e0"></a>
@@ -201,7 +201,7 @@ os\memory\apr\allocator_free(input_allocator input_memnode)
 
 Source: [apr_allocator.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-96) · [LMX adapter: os.lm2:3472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3472) · [apr_allocator.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-103) · [LMX adapter: os.lm2:3472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3472)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_833d8e9dc148ec00"></a>
@@ -232,7 +232,7 @@ os\memory\apr\allocator_max_free_set(input_allocator input_size)
 
 Source: [apr_allocator.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-141) · [LMX adapter: os.lm2:3460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3460) · [apr_allocator.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-147) · [LMX adapter: os.lm2:3460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3460)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_e44fc3456354c4f3"></a>
@@ -264,7 +264,7 @@ os\memory\apr\allocator_mutex_get(input_allocator)
 
 Source: [apr_allocator.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-163) · [LMX adapter: os.lm2:4000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4000) · [apr_allocator.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-167) · [LMX adapter: os.lm2:4000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4000)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_0b8c6b15c455b603"></a>
@@ -295,7 +295,7 @@ os\memory\apr\allocator_mutex_set(input_allocator input_mutex)
 
 Source: [apr_allocator.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-154) · [LMX adapter: os.lm2:3498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3498) · [apr_allocator.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-159) · [LMX adapter: os.lm2:3498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3498)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_8a0710ee47396f9b"></a>
@@ -327,7 +327,7 @@ os\memory\apr\allocator_owner_get(input_allocator)
 
 Source: [apr_allocator.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-134) · [LMX adapter: os.lm2:3990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3990) · [apr_allocator.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-138) · [LMX adapter: os.lm2:3990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3990)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_74411d37e3b45a0f"></a>
@@ -358,7 +358,7 @@ os\memory\apr\allocator_owner_set(input_allocator input_pool)
 
 Source: [apr_allocator.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-125) · [LMX adapter: os.lm2:3485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3485) · [apr_allocator.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_allocator.h&lang=en#line-130) · [LMX adapter: os.lm2:3485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3485)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_fce9271aefbeb732"></a>
@@ -390,7 +390,7 @@ os\apr\app_initialize(input_argc input_argv input_env)
 
 Source: [apr_general.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-186) · [LMX adapter: os.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1024) · [apr_general.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-198) · [LMX adapter: os.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1024)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_12f730edb47f9831"></a>
@@ -424,7 +424,7 @@ seq\apr\array_append(input_p input_first input_second)
 
 Source: [apr_tables.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-199) · [LMX adapter: seq.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-311) · [apr_tables.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-206) · [LMX adapter: seq.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-311)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_a806ec14dcd21d8c"></a>
@@ -455,7 +455,7 @@ seq\apr\array_cat(input_dst input_src)
 
 Source: [apr_tables.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-168) · [LMX adapter: seq.lm2:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-130) · [apr_tables.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-174) · [LMX adapter: seq.lm2:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-130)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_d8495f5f495dc06a"></a>
@@ -485,7 +485,7 @@ seq\apr\array_clear(input_arr)
 
 Source: [apr_tables.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-160) · [LMX adapter: seq.lm2:591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-591) · [apr_tables.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-166) · [LMX adapter: seq.lm2:591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-591)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_6ce4f2cbf944e471"></a>
@@ -518,7 +518,7 @@ seq\apr\array_copy(input_p input_arr)
 
 Source: [apr_tables.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-177) · [LMX adapter: seq.lm2:269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-269) · [apr_tables.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-186) · [LMX adapter: seq.lm2:269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-269)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_f93fd254360b10e0"></a>
@@ -551,7 +551,7 @@ seq\apr\array_copy_hdr(input_p input_arr)
 
 Source: [apr_tables.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-188) · [LMX adapter: seq.lm2:269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-269) · [apr_tables.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-196) · [LMX adapter: seq.lm2:269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-269)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_ec8178bedba39003"></a>
@@ -585,7 +585,7 @@ seq\apr\array_make(input_p input_nelts input_elt_size)
 
 Source: [apr_tables.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-114) · [LMX adapter: seq.lm2:237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-237) · [apr_tables.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-121) · [LMX adapter: seq.lm2:237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-237)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_08bc17debf0c4d3b"></a>
@@ -617,7 +617,7 @@ seq\apr\array_pop(input_arr)
 
 Source: [apr_tables.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-152) · [LMX adapter: seq.lm2:571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-571) · [apr_tables.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-158) · [LMX adapter: seq.lm2:571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-571)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_f5b61bc87ddf3f13"></a>
@@ -651,7 +651,7 @@ seq\apr\array_pstrcat(input_p input_arr input_sep)
 
 Source: [apr_tables.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-210) · [LMX adapter: seq.lm2:293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-293) · [apr_tables.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-221) · [LMX adapter: seq.lm2:293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-293)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_a65f7b06606b0c65"></a>
@@ -683,7 +683,7 @@ seq\apr\array_push(input_arr)
 
 Source: [apr_tables.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-124) · [LMX adapter: seq.lm2:571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-571) · [apr_tables.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-131) · [LMX adapter: seq.lm2:571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-571)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_1816d53010ddb39e"></a>
@@ -716,7 +716,7 @@ text\apr\atoi64(input_buf)
 
 Source: [apr_strings.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-355) · [LMX adapter: text.lm2:163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-163) · [apr_strings.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-362) · [LMX adapter: text.lm2:163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-163)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_77f1eca4c5ef643e"></a>
@@ -762,7 +762,7 @@ os\thread\apr\atomic_add32(input_mem input_val)
 
 Source: [apr_atomic.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-68) · [LMX adapter: os.lm2:9423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9423) · [apr_atomic.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-74) · [LMX adapter: os.lm2:9423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9423)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_3b69c55fe7ebdd1a"></a>
@@ -795,7 +795,7 @@ os\thread\apr\atomic_add64(input_mem input_val)
 
 Source: [apr_atomic.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-135) · [LMX adapter: os.lm2:9478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9478) · [apr_atomic.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-141) · [LMX adapter: os.lm2:9478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9478)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_12665e4fc12cd068"></a>
@@ -842,7 +842,7 @@ os\thread\apr\atomic_cas32(input_mem input_with input_cmp)
 
 Source: [apr_atomic.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-97) · [LMX adapter: os.lm2:9463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9463) · [apr_atomic.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-105) · [LMX adapter: os.lm2:9463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9463)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_c1c7ee2bd6f657a8"></a>
@@ -876,7 +876,7 @@ os\thread\apr\atomic_cas64(input_mem input_with input_cmp)
 
 Source: [apr_atomic.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-164) · [LMX adapter: os.lm2:9518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9518) · [apr_atomic.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-172) · [LMX adapter: os.lm2:9518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9518)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_87f87f4135af563a"></a>
@@ -924,7 +924,7 @@ os\thread\apr\atomic_casptr(input_mem input_with input_cmp)
 
 Source: [apr_atomic.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-183) · [LMX adapter: os.lm2:9547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9547) · [apr_atomic.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-191) · [LMX adapter: os.lm2:9547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9547)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_20ae26dad1f950e0"></a>
@@ -969,7 +969,7 @@ os\thread\apr\atomic_dec32(input_mem)
 
 Source: [apr_atomic.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-90) · [LMX adapter: os.lm2:9913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9913) · [apr_atomic.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-95) · [LMX adapter: os.lm2:9913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9913)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_cb0cbd1745c47af9"></a>
@@ -1001,7 +1001,7 @@ os\thread\apr\atomic_dec64(input_mem)
 
 Source: [apr_atomic.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-157) · [LMX adapter: os.lm2:9942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9942) · [apr_atomic.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-162) · [LMX adapter: os.lm2:9942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9942)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_87c940f161b9501b"></a>
@@ -1046,7 +1046,7 @@ os\thread\apr\atomic_inc32(input_mem)
 
 Source: [apr_atomic.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-83) · [LMX adapter: os.lm2:9896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9896) · [apr_atomic.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-88) · [LMX adapter: os.lm2:9896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9896)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_62b5b2b442cea557"></a>
@@ -1078,7 +1078,7 @@ os\thread\apr\atomic_inc64(input_mem)
 
 Source: [apr_atomic.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-150) · [LMX adapter: os.lm2:9925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9925) · [apr_atomic.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-155) · [LMX adapter: os.lm2:9925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9925)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_2404a740fc7b054d"></a>
@@ -1124,7 +1124,7 @@ os\thread\apr\atomic_init(input_p)
 
 Source: [apr_atomic.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-38) · [LMX adapter: os.lm2:9670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9670) · [apr_atomic.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-47) · [LMX adapter: os.lm2:9670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9670)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_373b08403921b3b5"></a>
@@ -1169,7 +1169,7 @@ os\thread\apr\atomic_read32(input_mem)
 
 Source: [apr_atomic.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-55) · [LMX adapter: os.lm2:9896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9896) · [apr_atomic.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-59) · [LMX adapter: os.lm2:9896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9896)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_862ad80b30756355"></a>
@@ -1201,7 +1201,7 @@ os\thread\apr\atomic_read64(input_mem)
 
 Source: [apr_atomic.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-122) · [LMX adapter: os.lm2:9925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9925) · [apr_atomic.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-126) · [LMX adapter: os.lm2:9925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9925)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_39316844b3acdee7"></a>
@@ -1245,7 +1245,7 @@ os\thread\apr\atomic_set32(input_mem input_val)
 
 Source: [apr_atomic.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-61) · [LMX adapter: os.lm2:9444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9444) · [apr_atomic.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-66) · [LMX adapter: os.lm2:9444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9444)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_0d093b8e71723400"></a>
@@ -1276,7 +1276,7 @@ os\thread\apr\atomic_set64(input_mem input_val)
 
 Source: [apr_atomic.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-128) · [LMX adapter: os.lm2:9499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9499) · [apr_atomic.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-133) · [LMX adapter: os.lm2:9499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9499)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_00b136861fbc657a"></a>
@@ -1320,7 +1320,7 @@ os\thread\apr\atomic_sub32(input_mem input_val)
 
 Source: [apr_atomic.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-76) · [LMX adapter: os.lm2:9444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9444) · [apr_atomic.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-81) · [LMX adapter: os.lm2:9444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9444)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_953ee642f88ce588"></a>
@@ -1351,7 +1351,7 @@ os\thread\apr\atomic_sub64(input_mem input_val)
 
 Source: [apr_atomic.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-143) · [LMX adapter: os.lm2:9499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9499) · [apr_atomic.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-148) · [LMX adapter: os.lm2:9499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9499)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_4b2ccf03812ad8db"></a>
@@ -1397,7 +1397,7 @@ os\thread\apr\atomic_xchg32(input_mem input_val)
 
 Source: [apr_atomic.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-108) · [LMX adapter: os.lm2:9423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9423) · [apr_atomic.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-114) · [LMX adapter: os.lm2:9423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9423)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_f12c4351973db402"></a>
@@ -1430,7 +1430,7 @@ os\thread\apr\atomic_xchg64(input_mem input_val)
 
 Source: [apr_atomic.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-175) · [LMX adapter: os.lm2:9478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9478) · [apr_atomic.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-181) · [LMX adapter: os.lm2:9478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9478)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_0cbd9ff42723f5c9"></a>
@@ -1476,7 +1476,7 @@ os\thread\apr\atomic_xchgptr(input_mem input_with)
 
 Source: [apr_atomic.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-193) · [LMX adapter: os.lm2:9533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9533) · [apr_atomic.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_atomic.h&lang=en#line-199) · [LMX adapter: os.lm2:9533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9533)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Linearizability](https://en.wikipedia.org/wiki/Linearizability) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_ac42ff0a28855383"></a>
@@ -1509,7 +1509,7 @@ text\apr\collapse_spaces(input_dest input_src)
 
 Source: [apr_strings.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-210) · [LMX adapter: text.lm2:925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-925) · [apr_strings.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-217) · [LMX adapter: text.lm2:925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-925)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_19c1783d5f276695"></a>
@@ -1556,7 +1556,7 @@ to allow a check for truncation.
 
 Source: [apr_strings.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-185) · [LMX adapter: text.lm2:939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-939) · [apr_strings.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-207) · [LMX adapter: text.lm2:939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-939)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_2138d1aa91721d2c"></a>
@@ -1588,7 +1588,7 @@ random\apr\crypto_sha256_new(input_p)
 
 Source: [apr_random.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-56) · [LMX adapter: random.lm2:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-130) · [apr_random.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-60) · [LMX adapter: random.lm2:130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-130)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_34cd3dcb19149a75"></a>
@@ -1630,7 +1630,7 @@ since: New in 1.6.
 
 Source: [apr_cstr.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-214) · [LMX adapter: text.lm2:1161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1161) · [apr_cstr.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-223) · [LMX adapter: text.lm2:1161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1161)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_cfe5c5a79504024b"></a>
@@ -1672,7 +1672,7 @@ since: New in 1.6.
 
 Source: [apr_cstr.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-203) · [LMX adapter: text.lm2:509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-509) · [apr_cstr.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-212) · [LMX adapter: text.lm2:509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-509)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_11cb29a87809e0b1"></a>
@@ -1715,7 +1715,7 @@ since: New in 1.6.
 
 Source: [apr_cstr.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-264) · [LMX adapter: text.lm2:1193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1193) · [apr_cstr.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-274) · [LMX adapter: text.lm2:1193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1193)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_ccf274db4b6e1781"></a>
@@ -1758,7 +1758,7 @@ since: New in 1.6.
 
 Source: [apr_cstr.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-252) · [LMX adapter: text.lm2:874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-874) · [apr_cstr.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-262) · [LMX adapter: text.lm2:874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-874)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_44941b95dfee448e"></a>
@@ -1802,7 +1802,7 @@ since: New in 1.6.
 
 Source: [apr_cstr.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-149) · [LMX adapter: text.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-207) · [apr_cstr.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-161) · [LMX adapter: text.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-207)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_25c75f872f774a49"></a>
@@ -1847,7 +1847,7 @@ since: New in 1.6.
 
 Source: [apr_cstr.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-163) · [LMX adapter: text.lm2:266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-266) · [apr_cstr.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-175) · [LMX adapter: text.lm2:266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-266)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_ce193ffa5ddc0802"></a>
@@ -1886,7 +1886,7 @@ since: New in 1.6.
 
 Source: [apr_cstr.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-127) · [LMX adapter: text.lm2:174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-174) · [apr_cstr.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-133) · [LMX adapter: text.lm2:174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-174)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_62136220c38a4d21"></a>
@@ -1926,7 +1926,7 @@ since: New in 1.6
 
 Source: [apr_cstr.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-99) · [LMX adapter: text.lm2:332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-332) · [apr_cstr.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-104) · [LMX adapter: text.lm2:332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-332)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_a7de0f68b5cca661"></a>
@@ -1966,7 +1966,7 @@ since: New in 1.6
 
 Source: [apr_cstr.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-107) · [LMX adapter: text.lm2:332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-332) · [apr_cstr.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-111) · [LMX adapter: text.lm2:332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-332)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_75435625dd422052"></a>
@@ -2006,7 +2006,7 @@ since: New in 1.6.
 
 Source: [apr_cstr.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-276) · [LMX adapter: text.lm2:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-220) · [apr_cstr.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-283) · [LMX adapter: text.lm2:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-220)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_da04f6f860128155"></a>
@@ -2059,7 +2059,7 @@ since: New in 1.6
 
 Source: [apr_cstr.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-65) · [LMX adapter: text.lm2:299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-299) · [apr_cstr.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-81) · [LMX adapter: text.lm2:299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-299)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_fb196e7cfc44af2c"></a>
@@ -2100,7 +2100,7 @@ since: New in 1.6
 
 Source: [apr_cstr.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-86) · [LMX adapter: text.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-443) · [apr_cstr.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-92) · [LMX adapter: text.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-443)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_67a569395887c8c2"></a>
@@ -2154,7 +2154,7 @@ since: New in 1.6.
 
 Source: [apr_cstr.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-179) · [LMX adapter: text.lm2:523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-523) · [apr_cstr.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-198) · [LMX adapter: text.lm2:523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-523)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_edd19154dbe31d33"></a>
@@ -2211,7 +2211,7 @@ since: New in 1.6.
 
 Source: [apr_cstr.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-225) · [LMX adapter: text.lm2:888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-888) · [apr_cstr.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-247) · [LMX adapter: text.lm2:888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-888)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_a61220feb4e1dbd6"></a>
@@ -2253,7 +2253,7 @@ since: New in 1.6.
 
 Source: [apr_cstr.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-114) · [LMX adapter: text.lm2:373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-373) · [apr_cstr.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_cstr.h&lang=en#line-125) · [LMX adapter: text.lm2:373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-373)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_cb65e57320ae16da"></a>
@@ -2286,7 +2286,7 @@ os\time\apr\ctime(input_date_str input_t)
 
 Source: [apr_time.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-199) · [LMX adapter: os.lm2:13763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13763) · [apr_time.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-209) · [LMX adapter: os.lm2:13763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13763)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_3165a34b7313dd81"></a>
@@ -2328,7 +2328,7 @@ document\binary\apr\decode_base16(input_dest input_src input_slen input_flags in
 
 Source: [apr_encode.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-561) · [LMX adapter: document.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275) · [apr_encode.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-582) · [LMX adapter: document.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4c9205777c369a1b"></a>
@@ -2370,7 +2370,7 @@ document\binary\apr\decode_base16_binary(input_dest input_src input_slen input_f
 
 Source: [apr_encode.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-585) · [LMX adapter: document.lm2:451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-451) · [apr_encode.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-606) · [LMX adapter: document.lm2:451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-451)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_b5c1ce9bec8bffb5"></a>
@@ -2412,7 +2412,7 @@ document\binary\apr\decode_base32(input_dest input_src input_slen input_flags in
 
 Source: [apr_encode.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-397) · [LMX adapter: document.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275) · [apr_encode.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-418) · [LMX adapter: document.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_caef99ffcca2ed3c"></a>
@@ -2454,7 +2454,7 @@ document\binary\apr\decode_base32_binary(input_dest input_src input_slen input_f
 
 Source: [apr_encode.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-421) · [LMX adapter: document.lm2:451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-451) · [apr_encode.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-442) · [LMX adapter: document.lm2:451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-451)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_688b34c38afc3349"></a>
@@ -2496,7 +2496,7 @@ document\binary\apr\decode_base64(input_dest input_src input_slen input_flags in
 
 Source: [apr_encode.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-228) · [LMX adapter: document.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275) · [apr_encode.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-250) · [LMX adapter: document.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How binary data travels through a text-only channel](../../../../html/read.html?doc=html/reading/base64.en.md&lang=en)
 
 
 <a id="method-capi_83e08e9cb4cb5d5d"></a>
@@ -2538,7 +2538,7 @@ document\binary\apr\decode_base64_binary(input_dest input_src input_slen input_f
 
 Source: [apr_encode.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-253) · [LMX adapter: document.lm2:451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-451) · [apr_encode.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-275) · [LMX adapter: document.lm2:451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-451)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How binary data travels through a text-only channel](../../../../html/read.html?doc=html/reading/base64.en.md&lang=en)
 
 
 <a id="method-capi_520432253d0f410c"></a>
@@ -2570,7 +2570,7 @@ fs\apr\dir_close(input_thedir)
 
 Source: [apr_file_info.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-248) · [LMX adapter: fs.lm2:1016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1016) · [apr_file_info.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-252) · [LMX adapter: fs.lm2:1016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1016)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_d0740ae945ca9a98"></a>
@@ -2604,7 +2604,7 @@ fs\apr\dir_make(input_path input_perm input_pool)
 
 Source: [apr_file_io.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-895) · [LMX adapter: fs.lm2:241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-241) · [apr_file_io.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-901) · [LMX adapter: fs.lm2:241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-241)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_9f33f97e584c1b1a"></a>
@@ -2638,7 +2638,7 @@ fs\apr\dir_make_recursive(input_path input_perm input_pool)
 
 Source: [apr_file_io.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-904) · [LMX adapter: fs.lm2:241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-241) · [apr_file_io.h:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-911) · [LMX adapter: fs.lm2:241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-241)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_58d3f8992031c0ae"></a>
@@ -2672,7 +2672,7 @@ fs\apr\dir_open(input_new_dir input_dirname input_pool)
 
 Source: [apr_file_info.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-238) · [LMX adapter: fs.lm2:765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-765) · [apr_file_info.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-244) · [LMX adapter: fs.lm2:765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-765)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_4ed769e871310094"></a>
@@ -2716,7 +2716,7 @@ entries are available, APR_ENOENT is returned.
 
 Source: [apr_file_info.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-254) · [LMX adapter: fs.lm2:643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-643) · [apr_file_info.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-267) · [LMX adapter: fs.lm2:643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-643)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_be557cc404fa2da8"></a>
@@ -2749,7 +2749,7 @@ fs\apr\dir_remove(input_path input_pool)
 
 Source: [apr_file_io.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-915) · [LMX adapter: fs.lm2:396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-396) · [apr_file_io.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-922) · [LMX adapter: fs.lm2:396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-396)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_8e52ae2a98e41d7b"></a>
@@ -2781,7 +2781,7 @@ fs\apr\dir_rewind(input_thedir)
 
 Source: [apr_file_info.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-270) · [LMX adapter: fs.lm2:1016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1016) · [apr_file_info.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-274) · [LMX adapter: fs.lm2:1016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1016)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_67188f2b45dcc57e"></a>
@@ -2826,7 +2826,7 @@ os\apr\dso_error(input_dso input_buf input_bufsize)
 
 Source: [apr_dso.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-78) · [LMX adapter: os.lm2:516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-516) · [apr_dso.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-84) · [LMX adapter: os.lm2:516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-516)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_ff55f1bc0152a70c"></a>
@@ -2871,7 +2871,7 @@ os\apr\dso_load(input_res_handle input_path input_ctx)
 
 Source: [apr_dso.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-51) · [LMX adapter: os.lm2:1070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1070) · [apr_dso.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-59) · [LMX adapter: os.lm2:1070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1070)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_536eed7b2f3a1871"></a>
@@ -2916,7 +2916,7 @@ os\apr\dso_sym(input_ressym input_handle input_symname)
 
 Source: [apr_dso.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-68) · [LMX adapter: os.lm2:501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-501) · [apr_dso.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-74) · [LMX adapter: os.lm2:501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-501)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_6bb665cf0f04d669"></a>
@@ -2959,7 +2959,7 @@ os\apr\dso_unload(input_handle)
 
 Source: [apr_dso.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-62) · [LMX adapter: os.lm2:1444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1444) · [apr_dso.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=en#line-66) · [LMX adapter: os.lm2:1444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1444)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_9db2edfa2a75cd61"></a>
@@ -2998,7 +2998,7 @@ document\binary\apr\encode_base16(input_dest input_src input_slen input_flags in
 
 Source: [apr_encode.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-483) · [LMX adapter: document.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275) · [apr_encode.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-501) · [LMX adapter: document.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_707f4b5ed133e322"></a>
@@ -3037,7 +3037,7 @@ document\binary\apr\encode_base16_binary(input_dest input_src input_slen input_f
 
 Source: [apr_encode.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-504) · [LMX adapter: document.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-393) · [apr_encode.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-520) · [LMX adapter: document.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-393)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_d72d6aac7a7af5e2"></a>
@@ -3076,7 +3076,7 @@ document\binary\apr\encode_base32(input_dest input_src input_slen input_flags in
 
 Source: [apr_encode.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-318) · [LMX adapter: document.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275) · [apr_encode.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-337) · [LMX adapter: document.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_05475446fd031b31"></a>
@@ -3115,7 +3115,7 @@ document\binary\apr\encode_base32_binary(input_dest input_src input_slen input_f
 
 Source: [apr_encode.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-340) · [LMX adapter: document.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-393) · [apr_encode.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-357) · [LMX adapter: document.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-393)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_c6abc19fc9e0d94b"></a>
@@ -3154,7 +3154,7 @@ document\binary\apr\encode_base64(input_dest input_src input_slen input_flags in
 
 Source: [apr_encode.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-147) · [LMX adapter: document.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275) · [apr_encode.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-167) · [LMX adapter: document.lm2:275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-275)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How binary data travels through a text-only channel](../../../../html/read.html?doc=html/reading/base64.en.md&lang=en)
 
 
 <a id="method-capi_4bddd0d97753e159"></a>
@@ -3193,7 +3193,7 @@ document\binary\apr\encode_base64_binary(input_dest input_src input_slen input_f
 
 Source: [apr_encode.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-170) · [LMX adapter: document.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-393) · [apr_encode.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-188) · [LMX adapter: document.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-393)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How binary data travels through a text-only channel](../../../../html/read.html?doc=html/reading/base64.en.md&lang=en)
 
 
 <a id="method-capi_07eebfbbe25f6baf"></a>
@@ -3226,7 +3226,7 @@ os\apr\env_delete(input_envvar input_pool)
 
 Source: [apr_env.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-54) · [LMX adapter: os.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-473) · [apr_env.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-59) · [LMX adapter: os.lm2:473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-473)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_ba986ba3495420e2"></a>
@@ -3260,7 +3260,7 @@ os\apr\env_get(input_value input_envvar input_pool)
 
 Source: [apr_env.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-36) · [LMX adapter: os.lm2:1366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1366) · [apr_env.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-42) · [LMX adapter: os.lm2:1366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1366)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_a171191e79501ac3"></a>
@@ -3294,7 +3294,7 @@ os\apr\env_set(input_envvar input_value input_pool)
 
 Source: [apr_env.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-45) · [LMX adapter: os.lm2:446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-446) · [apr_env.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=en#line-51) · [LMX adapter: os.lm2:446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-446)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_c75ccc117ee11c48"></a>
@@ -3341,7 +3341,7 @@ If quote is not zero, the double quote character will also be escaped.
 
 Source: [apr_escape.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-303) · [LMX adapter: text.lm2:1003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1003) · [apr_escape.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-322) · [LMX adapter: text.lm2:1003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1003)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_f75cd60bbac14859"></a>
@@ -3386,7 +3386,7 @@ If toasc is not zero, any non ascii character will be encoded as
 
 Source: [apr_escape.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-237) · [LMX adapter: text.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1024) · [apr_escape.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-253) · [LMX adapter: text.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1024)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_9feb97c3afad6cd3"></a>
@@ -3422,7 +3422,7 @@ text\apr\escape_hex(input_dest input_src input_srclen input_colon input_len)
 
 Source: [apr_escape.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-345) · [LMX adapter: text.lm2:1121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1121) · [apr_escape.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-354) · [LMX adapter: text.lm2:1121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1121)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_ce0dbe7f794cfc9d"></a>
@@ -3458,7 +3458,7 @@ text\apr\escape_ldap(input_dest input_src input_srclen input_flags input_len)
 
 Source: [apr_escape.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-397) · [LMX adapter: text.lm2:1141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1141) · [apr_escape.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-408) · [LMX adapter: text.lm2:1141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1141)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_1776000e12102593"></a>
@@ -3503,7 +3503,7 @@ something with a '/' in it (and thus does not prefix "./").
 
 Source: [apr_escape.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-168) · [LMX adapter: text.lm2:981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-981) · [apr_escape.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-187) · [LMX adapter: text.lm2:981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-981)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_72e952d197f1cf64"></a>
@@ -3539,7 +3539,7 @@ text\apr\escape_path_segment(input_escaped input_str input_slen input_len)
 
 Source: [apr_escape.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-144) · [LMX adapter: text.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1045) · [apr_escape.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-154) · [LMX adapter: text.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1045)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_0460221c9d7632a6"></a>
@@ -3582,7 +3582,7 @@ Shell escaping causes characters to be prefixed with a '\' character.
 
 Source: [apr_escape.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-73) · [LMX adapter: text.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1045) · [apr_escape.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-85) · [LMX adapter: text.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1045)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_bab85f5ed6b14f12"></a>
@@ -3618,7 +3618,7 @@ text\apr\escape_urlencoded(input_escaped input_str input_slen input_len)
 
 Source: [apr_escape.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-211) · [LMX adapter: text.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1045) · [apr_escape.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-222) · [LMX adapter: text.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1045)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_81ded4b79e7ab9c0"></a>
@@ -3653,7 +3653,7 @@ fs\apr\file_append(input_from_path input_to_path input_perms input_pool)
 
 Source: [apr_file_io.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-308) · [LMX adapter: fs.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-280) · [apr_file_io.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-323) · [LMX adapter: fs.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-280)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_b082afbc4ce7eb92"></a>
@@ -3696,7 +3696,7 @@ warning: Platforms which do not implement this feature will return
 
 Source: [apr_file_io.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-862) · [LMX adapter: fs.lm2:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-195) · [apr_file_io.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-878) · [LMX adapter: fs.lm2:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-195)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_ac9e30e222cf1ef1"></a>
@@ -3730,7 +3730,7 @@ fs\apr\file_buffer_set(input_thefile input_buffer input_bufsize)
 
 Source: [apr_file_io.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-655) · [LMX adapter: fs.lm2:596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-596) · [apr_file_io.h:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-666) · [LMX adapter: fs.lm2:596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-596)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_2e8365ad0dce8f9f"></a>
@@ -3762,7 +3762,7 @@ fs\apr\file_buffer_size_get(input_thefile)
 
 Source: [apr_file_io.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-670) · [LMX adapter: fs.lm2:1065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1065) · [apr_file_io.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-674) · [LMX adapter: fs.lm2:1065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1065)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_4fc11637ae78cc36"></a>
@@ -3794,7 +3794,7 @@ fs\apr\file_close(input_file)
 
 Source: [apr_file_io.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-254) · [LMX adapter: fs.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1045) · [apr_file_io.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-258) · [LMX adapter: fs.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1045)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_622f6a0911a2975c"></a>
@@ -3836,7 +3836,7 @@ warning: If the new file already exists, its contents will be overwritten.
 
 Source: [apr_file_io.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-291) · [LMX adapter: fs.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-280) · [apr_file_io.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-303) · [LMX adapter: fs.lm2:280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-280)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_9492d6c0968a0290"></a>
@@ -3870,7 +3870,7 @@ fs\apr\file_data_get(input_data input_key input_file)
 
 Source: [apr_file_io.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-816) · [LMX adapter: fs.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-734) · [apr_file_io.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-822) · [LMX adapter: fs.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-734)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_1b34cac6d3ac8dda"></a>
@@ -3905,7 +3905,7 @@ fs\apr\file_data_set(input_file input_data input_key input_cleanup)
 
 Source: [apr_file_io.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-825) · [LMX adapter: fs.lm2:533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-533) · [apr_file_io.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-832) · [LMX adapter: fs.lm2:533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-533)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_0a844364560d5893"></a>
@@ -3937,7 +3937,7 @@ fs\apr\file_datasync(input_thefile)
 
 Source: [apr_file_io.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-611) · [LMX adapter: fs.lm2:1075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075) · [apr_file_io.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-615) · [LMX adapter: fs.lm2:1075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_c0b7800318bdd098"></a>
@@ -3971,7 +3971,7 @@ fs\apr\file_dup(input_new_file input_old_file input_p)
 
 Source: [apr_file_io.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-617) · [LMX adapter: fs.lm2:836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-836) · [apr_file_io.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-624) · [LMX adapter: fs.lm2:836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-836)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_ec633c45883679ca"></a>
@@ -4005,7 +4005,7 @@ fs\apr\file_dup2(input_new_file input_old_file input_p)
 
 Source: [apr_file_io.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-628) · [LMX adapter: fs.lm2:568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-568) · [apr_file_io.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-636) · [LMX adapter: fs.lm2:568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-568)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_ac8f030924868b5c"></a>
@@ -4037,7 +4037,7 @@ fs\apr\file_eof(input_fptr)
 
 Source: [apr_file_io.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-328) · [LMX adapter: fs.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1055) · [apr_file_io.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-333) · [LMX adapter: fs.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1055)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_1046752e221e8a0b"></a>
@@ -4084,7 +4084,7 @@ Calling `run` yields a `apr_int32_t` value that another method of the same input
 
 Source: [apr_file_io.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-943) · [LMX adapter: fs.lm2:1033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1033) · [apr_file_io.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-948) · [LMX adapter: fs.lm2:1033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1033)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_16b398c43792622f"></a>
@@ -4116,7 +4116,7 @@ fs\apr\file_flush(input_thefile)
 
 Source: [apr_file_io.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-599) · [LMX adapter: fs.lm2:1075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075) · [apr_file_io.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-603) · [LMX adapter: fs.lm2:1075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_19695abc2f106907"></a>
@@ -4149,7 +4149,7 @@ fs\apr\file_getc(input_ch input_thefile)
 
 Source: [apr_file_io.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-567) · [LMX adapter: fs.lm2:707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-707) · [apr_file_io.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-572) · [LMX adapter: fs.lm2:707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-707)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_d47bd9b96bb6d82a"></a>
@@ -4183,7 +4183,7 @@ fs\apr\file_gets(input_str input_len input_thefile)
 
 Source: [apr_file_io.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-581) · [LMX adapter: fs.lm2:691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-691) · [apr_file_io.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-589) · [LMX adapter: fs.lm2:691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-691)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_52bf3629dbf4a40b"></a>
@@ -4217,7 +4217,7 @@ fs\apr\file_info_get(input_finfo input_wanted input_thefile)
 
 Source: [apr_file_io.h:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-924) · [LMX adapter: fs.lm2:658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-658) · [apr_file_io.h:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-930) · [LMX adapter: fs.lm2:658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-658)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_7a67f89a6fdcaa8e"></a>
@@ -4250,7 +4250,7 @@ fs\apr\file_link(input_from_path input_to_path)
 
 Source: [apr_file_io.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-282) · [LMX adapter: fs.lm2:163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-163) · [apr_file_io.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-288) · [LMX adapter: fs.lm2:163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-163)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_a143e04bc1047cbc"></a>
@@ -4283,7 +4283,7 @@ fs\apr\file_lock(input_thefile input_type)
 
 Source: [apr_file_io.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-789) · [LMX adapter: fs.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-498) · [apr_file_io.h:798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-798) · [LMX adapter: fs.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-498)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_d52131b97f4ac852"></a>
@@ -4329,7 +4329,7 @@ array.
 
 Source: [apr_file_io.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-966) · [LMX adapter: fs.lm2:890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-890) · [apr_file_io.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-983) · [LMX adapter: fs.lm2:890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-890)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_bdefca3781d3a09d"></a>
@@ -4371,7 +4371,7 @@ warning: Platforms which do not implement this feature will return
 
 Source: [apr_file_io.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-883) · [LMX adapter: fs.lm2:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-265) · [apr_file_io.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-891) · [LMX adapter: fs.lm2:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-265)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_5bd3395cb8ed3871"></a>
@@ -4404,7 +4404,7 @@ fs\apr\file_name_get(input_new_path input_thefile)
 
 Source: [apr_file_io.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-808) · [LMX adapter: fs.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-345) · [apr_file_io.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-813) · [LMX adapter: fs.lm2:345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-345)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_62db23e9835d74ca"></a>
@@ -4438,7 +4438,7 @@ fs\apr\file_namedpipe_create(input_filename input_perm input_pool)
 
 Source: [apr_file_io.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-760) · [LMX adapter: fs.lm2:227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-227) · [apr_file_io.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-766) · [LMX adapter: fs.lm2:227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-227)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_d1827ef6050e00ff"></a>
@@ -4485,7 +4485,7 @@ Advisory only, apr_socket_sendfile does not check this flag #APR_FOPEN_LARGEFILE
 
 Source: [apr_file_io.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-212) · [LMX adapter: fs.lm2:814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-814) · [apr_file_io.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-250) · [LMX adapter: fs.lm2:814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-814)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_60246772f8fee89f"></a>
@@ -4528,7 +4528,7 @@ See remarks for apr_file_open_stderr().
 
 Source: [apr_file_io.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-373) · [LMX adapter: fs.lm2:780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-780) · [apr_file_io.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-390) · [LMX adapter: fs.lm2:780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-780)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_5e9c73078a15e3a1"></a>
@@ -4571,7 +4571,7 @@ See remarks for apr_file_open_stderr().
 
 Source: [apr_file_io.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-415) · [LMX adapter: fs.lm2:780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-780) · [apr_file_io.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-432) · [LMX adapter: fs.lm2:780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-780)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_4690aacf9a0e88a0"></a>
@@ -4614,7 +4614,7 @@ See remarks for apr_file_open_stderr().
 
 Source: [apr_file_io.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-394) · [LMX adapter: fs.lm2:780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-780) · [apr_file_io.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-411) · [LMX adapter: fs.lm2:780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-780)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_31b5660a33f5ad6b"></a>
@@ -4658,7 +4658,7 @@ platforms.
 
 Source: [apr_file_io.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-335) · [LMX adapter: fs.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-861) · [apr_file_io.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-350) · [LMX adapter: fs.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-861)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_9ad779bc6b9d0370"></a>
@@ -4691,7 +4691,7 @@ fs\apr\file_open_stdin(input_thefile input_pool)
 
 Source: [apr_file_io.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-363) · [LMX adapter: fs.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-861) · [apr_file_io.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-370) · [LMX adapter: fs.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-861)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_fb0dab6eaaeb4e6c"></a>
@@ -4724,7 +4724,7 @@ fs\apr\file_open_stdout(input_thefile input_pool)
 
 Source: [apr_file_io.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-353) · [LMX adapter: fs.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-861) · [apr_file_io.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-360) · [LMX adapter: fs.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-861)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_57f929965ebd4766"></a>
@@ -4769,7 +4769,7 @@ warning: Platforms which do not implement this feature will return
 
 Source: [apr_file_io.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-847) · [LMX adapter: fs.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-214) · [apr_file_io.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-859) · [LMX adapter: fs.lm2:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-214)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_7a96ecbcbc374075"></a>
@@ -4810,7 +4810,7 @@ deprecated: @see apr_file_pipe_create_pools()
 
 Source: [apr_file_io.h:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-691) · [LMX adapter: fs.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-947) · [apr_file_io.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-704) · [LMX adapter: fs.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-947)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_cc8a7d22733b4991"></a>
@@ -4854,7 +4854,7 @@ deprecated: @see apr_file_pipe_create_pools()
 
 Source: [apr_file_io.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-708) · [LMX adapter: fs.lm2:908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-908) · [apr_file_io.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-728) · [LMX adapter: fs.lm2:908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-908)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_0901a5455c854fd6"></a>
@@ -4897,7 +4897,7 @@ Create an anonymous pipe which portably supports async timeout options, placing 
 
 Source: [apr_file_io.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-733) · [LMX adapter: fs.lm2:927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-927) · [apr_file_io.h:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-754) · [LMX adapter: fs.lm2:927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-927)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_12df88ef2f19ba88"></a>
@@ -4930,7 +4930,7 @@ fs\apr\file_pipe_timeout_get(input_thepipe input_timeout)
 
 Source: [apr_file_io.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-770) · [LMX adapter: fs.lm2:583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-583) · [apr_file_io.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-775) · [LMX adapter: fs.lm2:583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-583)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_dab7da466f853bde"></a>
@@ -4963,7 +4963,7 @@ fs\apr\file_pipe_timeout_set(input_thepipe input_timeout)
 
 Source: [apr_file_io.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-778) · [LMX adapter: fs.lm2:417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-417) · [apr_file_io.h:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-784) · [LMX adapter: fs.lm2:417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-417)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_6556b8497bfb4ee7"></a>
@@ -4995,7 +4995,7 @@ APR_DECLARE_NONSTD ( int ) apr_file_printf ( apr_file_t * fptr , const char * fo
 
 Source: [apr_file_io.h:836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-836) · [LMX description: platform_extra_apr.lmx:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr.lmx&lang=en#line-378) · [apr_file_io.h:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-843) · [LMX description: platform_extra_apr.lmx:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr.lmx&lang=en#line-378)
 
-**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_dabc8e32d904d8aa"></a>
@@ -5028,7 +5028,7 @@ fs\apr\file_putc(input_ch input_thefile)
 
 Source: [apr_file_io.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-560) · [LMX adapter: fs.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-175) · [apr_file_io.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-565) · [LMX adapter: fs.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-175)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_8b179abc63941d00"></a>
@@ -5061,7 +5061,7 @@ fs\apr\file_puts(input_str input_thefile)
 
 Source: [apr_file_io.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-592) · [LMX adapter: fs.lm2:371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-371) · [apr_file_io.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-597) · [LMX adapter: fs.lm2:371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-371)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_7316e6875aa50689"></a>
@@ -5103,7 +5103,7 @@ or other error to be returned.  #APR_EINTR is never returned.
 
 Source: [apr_file_io.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-436) · [LMX adapter: fs.lm2:550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-550) · [apr_file_io.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-453) · [LMX adapter: fs.lm2:550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-550)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_df6e4d6aaea5281c"></a>
@@ -5149,7 +5149,7 @@ error is _always_ returned.
 
 Source: [apr_file_io.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-493) · [LMX adapter: fs.lm2:513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-513) · [apr_file_io.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-513) · [LMX adapter: fs.lm2:513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-513)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_70800fd3450d4b86"></a>
@@ -5182,7 +5182,7 @@ fs\apr\file_remove(input_path input_pool)
 
 Source: [apr_file_io.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-260) · [LMX adapter: fs.lm2:396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-396) · [apr_file_io.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-267) · [LMX adapter: fs.lm2:396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-396)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_03437c3735bb5f9b"></a>
@@ -5225,7 +5225,7 @@ possible.
 
 Source: [apr_file_io.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-269) · [LMX adapter: fs.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-311) · [apr_file_io.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-278) · [LMX adapter: fs.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-311)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_12cbfb044421a2ec"></a>
@@ -5259,7 +5259,7 @@ fs\apr\file_seek(input_thefile input_where input_offset)
 
 Source: [apr_file_io.h:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-676) · [LMX adapter: fs.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-444) · [apr_file_io.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-687) · [LMX adapter: fs.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-444)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_27b8c0e3e4ff41ed"></a>
@@ -5293,7 +5293,7 @@ fs\apr\file_setaside(input_new_file input_old_file input_p)
 
 Source: [apr_file_io.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-640) · [LMX adapter: fs.lm2:836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-836) · [apr_file_io.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-651) · [LMX adapter: fs.lm2:836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-836)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_2eba101bfc2753c6"></a>
@@ -5325,7 +5325,7 @@ fs\apr\file_sync(input_thefile)
 
 Source: [apr_file_io.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-605) · [LMX adapter: fs.lm2:1075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075) · [apr_file_io.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-609) · [LMX adapter: fs.lm2:1075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_c74c947e0c5d767e"></a>
@@ -5358,7 +5358,7 @@ fs\apr\file_trunc(input_fp input_offset)
 
 Source: [apr_file_io.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-935) · [LMX adapter: fs.lm2:431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-431) · [apr_file_io.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-941) · [LMX adapter: fs.lm2:431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-431)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_077f3893eb90d63e"></a>
@@ -5391,7 +5391,7 @@ fs\apr\file_ungetc(input_ch input_thefile)
 
 Source: [apr_file_io.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-574) · [LMX adapter: fs.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-175) · [apr_file_io.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-579) · [LMX adapter: fs.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-175)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_bb8e3cd0d573fbdb"></a>
@@ -5423,7 +5423,7 @@ fs\apr\file_unlock(input_thefile)
 
 Source: [apr_file_io.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-800) · [LMX adapter: fs.lm2:1075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075) · [apr_file_io.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-804) · [LMX adapter: fs.lm2:1075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1075)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_bb33ed27d5708a6e"></a>
@@ -5465,7 +5465,7 @@ be returned.  #APR_EINTR is never returned.
 
 Source: [apr_file_io.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-456) · [LMX adapter: fs.lm2:481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-481) · [apr_file_io.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-471) · [LMX adapter: fs.lm2:481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-481)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_defbdecafd6ab312"></a>
@@ -5511,7 +5511,7 @@ accompanying error is _always_ returned.
 
 Source: [apr_file_io.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-517) · [LMX adapter: fs.lm2:461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-461) · [apr_file_io.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-537) · [LMX adapter: fs.lm2:461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-461)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_3886f11bc50ef52a"></a>
@@ -5554,7 +5554,7 @@ operating system doesn't provide writev().
 
 Source: [apr_file_io.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-474) · [LMX adapter: fs.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-613) · [apr_file_io.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-489) · [LMX adapter: fs.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-613)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_263aea955ed78401"></a>
@@ -5589,7 +5589,7 @@ fs\apr\file_writev_full(input_thefile input_vec input_nvec input_nbytes)
 
 Source: [apr_file_io.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-543) · [LMX adapter: fs.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-613) · [apr_file_io.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-556) · [LMX adapter: fs.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-613)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_b1a5a55affbcff30"></a>
@@ -5622,7 +5622,7 @@ fs\apr\filepath_encoding(input_style input_p)
 
 Source: [apr_file_info.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-412) · [LMX adapter: fs.lm2:720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-720) · [apr_file_info.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-419) · [LMX adapter: fs.lm2:720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-720)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_f433b74409a52857"></a>
@@ -5656,7 +5656,7 @@ fs\apr\filepath_get(input_path input_flags input_p)
 
 Source: [apr_file_info.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-386) · [LMX adapter: fs.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-964) · [apr_file_info.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-393) · [LMX adapter: fs.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-964)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_ffb64ba2016ab025"></a>
@@ -5690,7 +5690,7 @@ fs\apr\filepath_list_merge(input_liststr input_pathelts input_p)
 
 Source: [apr_file_info.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-373) · [LMX adapter: fs.lm2:1000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1000) · [apr_file_info.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-382) · [LMX adapter: fs.lm2:1000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1000)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_9095b6d45911e65b"></a>
@@ -5724,7 +5724,7 @@ fs\apr\filepath_list_split(input_pathelts input_liststr input_p)
 
 Source: [apr_file_info.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-360) · [LMX adapter: fs.lm2:749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-749) · [apr_file_info.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-369) · [LMX adapter: fs.lm2:749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-749)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_d5706720145d03e1"></a>
@@ -5760,7 +5760,7 @@ fs\apr\filepath_merge(input_newpath input_rootpath input_addpath input_flags inp
 
 Source: [apr_file_info.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-341) · [LMX adapter: fs.lm2:979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-979) · [apr_file_info.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-354) · [LMX adapter: fs.lm2:979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-979)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_f37ebe768a936a24"></a>
@@ -5803,7 +5803,7 @@ For example:
 
 Source: [apr_lib.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=en#line-71) · [LMX adapter: text.lm2:185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-185) · [apr_lib.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=en#line-84) · [LMX adapter: text.lm2:185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-185)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_fe4c4aa63578b8c6"></a>
@@ -5847,7 +5847,7 @@ The function returns APR_ERELATIVE if filepath isn't rooted (an error), APR_EINC
 
 Source: [apr_file_info.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-313) · [LMX adapter: fs.lm2:325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-325) · [apr_file_info.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-336) · [LMX adapter: fs.lm2:325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-325)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_1ec7bf2314b39b02"></a>
@@ -5880,7 +5880,7 @@ fs\apr\filepath_set(input_path input_p)
 
 Source: [apr_file_info.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-396) · [LMX adapter: fs.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-384) · [apr_file_info.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-401) · [LMX adapter: fs.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-384)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_c503ed2843a35086"></a>
@@ -5957,7 +5957,7 @@ just find a substring matching the pattern.
 
 Source: [apr_fnmatch.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=en#line-65) · [LMX adapter: text.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-282) · [apr_fnmatch.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=en#line-120) · [LMX adapter: text.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-282)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_02268407ea42fabc"></a>
@@ -6000,7 +6000,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 Source: [apr_fnmatch.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=en#line-123) · [LMX adapter: text.lm2:196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-196) · [apr_fnmatch.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=en#line-128) · [LMX adapter: text.lm2:196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-196)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_83f41cb3509e3af4"></a>
@@ -6045,7 +6045,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [apr_general.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-236) · [LMX adapter: os.lm2:1381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1381) · [apr_general.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-241) · [LMX adapter: os.lm2:1381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1381)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_5e8566fa2a5ac576"></a>
@@ -6079,7 +6079,7 @@ net\apr\gethostname(input_buf input_len input_cont)
 
 Source: [apr_network_io.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-519) · [LMX adapter: net.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-634) · [apr_network_io.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-527) · [LMX adapter: net.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-634)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_e2d93950766f3614"></a>
@@ -6113,7 +6113,7 @@ net\apr\getnameinfo(input_hostname input_sa input_flags)
 
 Source: [apr_network_io.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-471) · [LMX adapter: net.lm2:805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-805) · [apr_network_io.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-479) · [LMX adapter: net.lm2:805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-805)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_cb3298ea05feb940"></a>
@@ -6153,7 +6153,7 @@ text\apr\getopt(input_os input_opts input_option_ch input_option_arg)
 
 Source: [apr_getopt.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=en#line-106) · [LMX adapter: text.lm2:461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-461) · [apr_getopt.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=en#line-122) · [LMX adapter: text.lm2:461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-461)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2d9d7b53a30c3592"></a>
@@ -6188,7 +6188,7 @@ text\apr\getopt_init(input_os input_cont input_argc input_argv)
 
 Source: [apr_getopt.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=en#line-94) · [LMX adapter: text.lm2:1175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1175) · [apr_getopt.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=en#line-103) · [LMX adapter: text.lm2:1175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1175)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_0c1366c721fc4af2"></a>
@@ -6234,7 +6234,7 @@ text\apr\getopt_long(input_os input_opts input_option_ch input_option_arg)
 
 Source: [apr_getopt.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=en#line-125) · [LMX adapter: text.lm2:482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-482) · [apr_getopt.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_getopt.h&lang=en#line-150) · [LMX adapter: text.lm2:482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-482)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_ff63549b30fa3571"></a>
@@ -6267,7 +6267,7 @@ net\apr\getservbyname(input_sockaddr input_servname)
 
 Source: [apr_network_io.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-812) · [LMX adapter: net.lm2:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-220) · [apr_network_io.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-817) · [LMX adapter: net.lm2:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-220)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_af828884b3263df4"></a>
@@ -6313,7 +6313,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [apr_user.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-136) · [LMX adapter: os.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-378) · [apr_user.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-145) · [LMX adapter: os.lm2:378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-378)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4bed8b3e6db7ab4d"></a>
@@ -6347,7 +6347,7 @@ os\apr\gid_get(input_groupid input_groupname input_p)
 
 Source: [apr_user.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-126) · [LMX adapter: os.lm2:531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-531) · [apr_user.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-133) · [LMX adapter: os.lm2:531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-531)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_dac79a01a564236f"></a>
@@ -6381,7 +6381,7 @@ os\apr\gid_name_get(input_groupname input_groupid input_p)
 
 Source: [apr_user.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-116) · [LMX adapter: os.lm2:1322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1322) · [apr_user.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-123) · [LMX adapter: os.lm2:1322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1322)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_f694402fb04517e4"></a>
@@ -6415,7 +6415,7 @@ os\thread\apr\global_mutex_child_init(input_mutex input_fname input_pool)
 
 Source: [apr_global_mutex.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-81) · [LMX adapter: os.lm2:9202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9202) · [apr_global_mutex.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-92) · [LMX adapter: os.lm2:9202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9202)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_24327330ee56849b"></a>
@@ -6462,7 +6462,7 @@ APR_LOCK_foo.  Only APR_LOCK_DEFAULT is portable.
 
 Source: [apr_global_mutex.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-51) · [LMX adapter: os.lm2:9180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9180) · [apr_global_mutex.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-76) · [LMX adapter: os.lm2:9180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9180)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_adc78b75b2e28bfe"></a>
@@ -6506,7 +6506,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [apr_global_mutex.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-130) · [LMX adapter: os.lm2:9620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9620) · [apr_global_mutex.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-134) · [LMX adapter: os.lm2:9620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9620)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_effb615d036cda06"></a>
@@ -6538,7 +6538,7 @@ os\thread\apr\global_mutex_lock(input_mutex)
 
 Source: [apr_global_mutex.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-97) · [LMX adapter: os.lm2:9620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9620) · [apr_global_mutex.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-102) · [LMX adapter: os.lm2:9620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9620)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_0dca1ba254f0e266"></a>
@@ -6570,7 +6570,7 @@ os\thread\apr\global_mutex_lockfile(input_mutex)
 
 Source: [apr_global_mutex.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-136) · [LMX adapter: os.lm2:9651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9651) · [apr_global_mutex.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-140) · [LMX adapter: os.lm2:9651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9651)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_67d5333986d167b6"></a>
@@ -6602,7 +6602,7 @@ os\thread\apr\global_mutex_mech(input_mutex)
 
 Source: [apr_global_mutex.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-142) · [LMX adapter: os.lm2:9610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9610) · [apr_global_mutex.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-147) · [LMX adapter: os.lm2:9610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9610)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_e700231df22454ca"></a>
@@ -6646,7 +6646,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [apr_global_mutex.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-149) · [LMX adapter: os.lm2:9651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9651) · [apr_global_mutex.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-154) · [LMX adapter: os.lm2:9651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9651)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_11510d4af85e2399"></a>
@@ -6687,7 +6687,7 @@ APR_TIMEUP without blocking if it the lock is already acquired.
 
 Source: [apr_global_mutex.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-113) · [LMX adapter: os.lm2:8653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8653) · [apr_global_mutex.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-121) · [LMX adapter: os.lm2:8653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8653)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_71e3667a6b2b301f"></a>
@@ -6728,7 +6728,7 @@ Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine
 
 Source: [apr_global_mutex.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-104) · [LMX adapter: os.lm2:9620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9620) · [apr_global_mutex.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-111) · [LMX adapter: os.lm2:9620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9620)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_e94506c0fe66291d"></a>
@@ -6760,7 +6760,7 @@ os\thread\apr\global_mutex_unlock(input_mutex)
 
 Source: [apr_global_mutex.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-124) · [LMX adapter: os.lm2:9620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9620) · [apr_global_mutex.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_global_mutex.h&lang=en#line-128) · [LMX adapter: os.lm2:9620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9620)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_ae0e1cb0f7483546"></a>
@@ -6790,7 +6790,7 @@ seq\apr\hash_clear(input_ht)
 
 Source: [apr_hash.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-198) · [LMX adapter: seq.lm2:658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-658) · [apr_hash.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-202) · [LMX adapter: seq.lm2:658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-658)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_8040cde72831c5c5"></a>
@@ -6823,7 +6823,7 @@ seq\apr\hash_copy(input_pool input_h)
 
 Source: [apr_hash.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-89) · [LMX adapter: seq.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-326) · [apr_hash.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-96) · [LMX adapter: seq.lm2:326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-326)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_3abbbeae1e474cb4"></a>
@@ -6855,7 +6855,7 @@ seq\apr\hash_count(input_ht)
 
 Source: [apr_hash.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-191) · [LMX adapter: seq.lm2:647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-647) · [apr_hash.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-196) · [LMX adapter: seq.lm2:647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-647)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_72cffc27c1115af5"></a>
@@ -6897,7 +6897,7 @@ see: apr_hash_do_callback_fn_t
 
 Source: [apr_hash.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-257) · [LMX adapter: seq.lm2:142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-142) · [apr_hash.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-269) · [LMX adapter: seq.lm2:142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-142)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_4d92d2fd83c6a60e"></a>
@@ -6953,7 +6953,7 @@ Example:
 
 Source: [apr_hash.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-121) · [LMX adapter: seq.lm2:252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-252) · [apr_hash.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-148) · [LMX adapter: seq.lm2:252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-252)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_ca121922ef57bf4f"></a>
@@ -6987,7 +6987,7 @@ seq\apr\hash_get(input_ht input_key input_klen)
 
 Source: [apr_hash.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-111) · [LMX adapter: seq.lm2:176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-176) · [apr_hash.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-118) · [LMX adapter: seq.lm2:176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-176)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_beac14c3a147531e"></a>
@@ -7019,7 +7019,7 @@ seq\apr\hash_make(input_pool)
 
 Source: [apr_hash.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-73) · [LMX adapter: seq.lm2:668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-668) · [apr_hash.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-78) · [LMX adapter: seq.lm2:668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-668)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_f5b411137a6b1ad1"></a>
@@ -7052,7 +7052,7 @@ seq\apr\hash_make_custom(input_pool input_hash_func)
 
 Source: [apr_hash.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-80) · [LMX adapter: seq.lm2:209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-209) · [apr_hash.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-86) · [LMX adapter: seq.lm2:209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-209)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_54ec0da7d783f923"></a>
@@ -7088,7 +7088,7 @@ seq\apr\hash_merge(input_p input_h1 input_h2 input_merger input_data)
 
 Source: [apr_hash.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-217) · [LMX adapter: seq.lm2:356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-356) · [apr_hash.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-231) · [LMX adapter: seq.lm2:356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-356)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_ed19e17ca820ddc0"></a>
@@ -7121,7 +7121,7 @@ seq\apr\hash_next(input_hi)
 
 Source: [apr_hash.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-150) · [LMX adapter: seq.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-602) · [apr_hash.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-156) · [LMX adapter: seq.lm2:602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-602)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_f9f4864d3b10d2f9"></a>
@@ -7155,7 +7155,7 @@ seq\apr\hash_overlay(input_p input_overlay input_base)
 
 Source: [apr_hash.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-204) · [LMX adapter: seq.lm2:340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-340) · [apr_hash.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-213) · [LMX adapter: seq.lm2:340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-340)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_7b5b408b917fc627"></a>
@@ -7188,7 +7188,7 @@ seq\apr\hash_set(input_ht input_key input_klen input_val)
 
 Source: [apr_hash.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-99) · [LMX adapter: seq.lm2:192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-192) · [apr_hash.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-108) · [LMX adapter: seq.lm2:192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-192)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_169e0646294fbf4d"></a>
@@ -7221,7 +7221,7 @@ seq\apr\hash_this(input_hi input_key input_klen input_val)
 
 Source: [apr_hash.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-158) · [LMX adapter: seq.lm2:159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-159) · [apr_hash.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-167) · [LMX adapter: seq.lm2:159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-159)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_45b03df6b0cd8b54"></a>
@@ -7253,7 +7253,7 @@ seq\apr\hash_this_key(input_hi)
 
 Source: [apr_hash.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-170) · [LMX adapter: seq.lm2:624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-624) · [apr_hash.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-175) · [LMX adapter: seq.lm2:624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-624)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_7c0ae68a74e0cf63"></a>
@@ -7300,7 +7300,7 @@ Calling `run` yields a `apr_ssize_t` value that another method of the same input
 
 Source: [apr_hash.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-177) · [LMX adapter: seq.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-613) · [apr_hash.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-182) · [LMX adapter: seq.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-613)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_e08e2974b22f92b6"></a>
@@ -7332,7 +7332,7 @@ seq\apr\hash_this_val(input_hi)
 
 Source: [apr_hash.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-184) · [LMX adapter: seq.lm2:635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-635) · [apr_hash.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-189) · [LMX adapter: seq.lm2:635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-635)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_d934674398779f9b"></a>
@@ -7365,7 +7365,7 @@ seq\apr\hashfunc_default(input_key input_klen)
 
 Source: [apr_hash.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-67) · [LMX adapter: seq.lm2:116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-116) · [apr_hash.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_hash.h&lang=en#line-70) · [LMX adapter: seq.lm2:116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-116)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How keys, hash tables and hashes help find values](../../../../html/read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 
 <a id="method-capi_ec6699cedc87f849"></a>
@@ -7395,7 +7395,7 @@ os\apr\initialize()
 
 Source: [apr_general.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-177) · [LMX adapter: os.lm2:1402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1402) · [apr_general.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-184) · [LMX adapter: os.lm2:1402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1402)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 <a id="scenario-more_systems_apr_hash_pool"></a>
 **Store settings in an APR pool hash table**
@@ -7466,7 +7466,7 @@ net\apr\ipsubnet_create(input_ipsub input_ipstr input_mask_or_numbits input_p)
 
 Source: [apr_network_io.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-819) · [LMX adapter: net.lm2:685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-685) · [apr_network_io.h:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-827) · [LMX adapter: net.lm2:685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-685)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_401e2c0c4bc33c57"></a>
@@ -7499,7 +7499,7 @@ net\apr\ipsubnet_test(input_ipsub input_sa)
 
 Source: [apr_network_io.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-832) · [LMX adapter: net.lm2:193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-193) · [apr_network_io.h:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-839) · [LMX adapter: net.lm2:193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-193)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_694533da2ba3c66f"></a>
@@ -7531,7 +7531,7 @@ seq\apr\is_empty_array(input_a)
 
 Source: [apr_tables.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-107) · [LMX adapter: seq.lm2:690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-690) · [apr_tables.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-112) · [LMX adapter: seq.lm2:690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-690)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4a9e6d7a999572b9"></a>
@@ -7563,7 +7563,7 @@ seq\apr\is_empty_table(input_t)
 
 Source: [apr_tables.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-100) · [LMX adapter: seq.lm2:702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-702) · [apr_tables.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-105) · [LMX adapter: seq.lm2:702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-702)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_169b2b30c2c15c0e"></a>
@@ -7608,7 +7608,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [apr_strings.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-295) · [LMX adapter: text.lm2:828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-828) · [apr_strings.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-301) · [LMX adapter: text.lm2:828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-828)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_ba5a73ada0e04b16"></a>
@@ -7641,7 +7641,7 @@ text\apr\ltoa(input_p input_n)
 
 Source: [apr_strings.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-303) · [LMX adapter: text.lm2:842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-842) · [apr_strings.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-309) · [LMX adapter: text.lm2:842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-842)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_1b1e1cff6f6941f6"></a>
@@ -7676,7 +7676,7 @@ text\apr\match_glob(input_dir_pattern input_result input_p)
 
 Source: [apr_fnmatch.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=en#line-130) · [LMX adapter: text.lm2:354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-354) · [apr_fnmatch.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_fnmatch.h&lang=en#line-143) · [LMX adapter: text.lm2:354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-354)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_48b2b3ca93f52e41"></a>
@@ -7709,7 +7709,7 @@ net\apr\mcast_hops(input_sock input_ttl)
 
 Source: [apr_network_io.h:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-917) · [LMX adapter: net.lm2:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-265) · [apr_network_io.h:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-924) · [LMX adapter: net.lm2:265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-265)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_dae6b0fe645c8d5b"></a>
@@ -7742,7 +7742,7 @@ net\apr\mcast_interface(input_sock input_iface)
 
 Source: [apr_network_io.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-936) · [LMX adapter: net.lm2:434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-434) · [apr_network_io.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-941) · [LMX adapter: net.lm2:434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-434)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_8c5fc94e10bc8139"></a>
@@ -7777,7 +7777,7 @@ net\apr\mcast_join(input_sock input_join input_iface input_source)
 
 Source: [apr_network_io.h:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-888) · [LMX adapter: net.lm2:501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-501) · [apr_network_io.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-897) · [LMX adapter: net.lm2:501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-501)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_98b532e76cbbeb59"></a>
@@ -7812,7 +7812,7 @@ net\apr\mcast_leave(input_sock input_addr input_iface input_source)
 
 Source: [apr_network_io.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-902) · [LMX adapter: net.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-485) · [apr_network_io.h:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-912) · [LMX adapter: net.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-485)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_ba2ca022e9b87077"></a>
@@ -7857,7 +7857,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [apr_network_io.h:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-927) · [LMX adapter: net.lm2:253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-253) · [apr_network_io.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-932) · [LMX adapter: net.lm2:253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-253)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_bcbf43e70d2837b3"></a>
@@ -7894,7 +7894,7 @@ os\memory\apr\mmap_create(input_newmmap input_file input_offset input_size input
 
 Source: [apr_mmap.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=en#line-120) · [LMX adapter: os.lm2:3724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3724) · [apr_mmap.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=en#line-133) · [LMX adapter: os.lm2:3724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3724)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_e551359168b3cee5"></a>
@@ -7926,7 +7926,7 @@ os\memory\apr\mmap_delete(input_mm)
 
 Source: [apr_mmap.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=en#line-148) · [LMX adapter: os.lm2:4020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4020) · [apr_mmap.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=en#line-152) · [LMX adapter: os.lm2:4020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4020)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_c72ae732ffed8e59"></a>
@@ -7960,7 +7960,7 @@ os\memory\apr\mmap_dup(input_new_mmap input_old_mmap input_p)
 
 Source: [apr_mmap.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=en#line-138) · [LMX adapter: os.lm2:3746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3746) · [apr_mmap.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=en#line-144) · [LMX adapter: os.lm2:3746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3746)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_62eede0a35b0dac0"></a>
@@ -7994,7 +7994,7 @@ os\memory\apr\mmap_offset(input_addr input_mm input_offset)
 
 Source: [apr_mmap.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=en#line-154) · [LMX adapter: os.lm2:3709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3709) · [apr_mmap.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_mmap.h&lang=en#line-160) · [LMX adapter: os.lm2:3709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3709)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2ef87a3e55c4c66f"></a>
@@ -8027,7 +8027,7 @@ text\apr\off_t_toa(input_p input_n)
 
 Source: [apr_strings.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-311) · [LMX adapter: text.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-565) · [apr_strings.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-317) · [LMX adapter: text.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-565)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4bcb529e3576d5b1"></a>
@@ -8059,7 +8059,7 @@ os\apr\os_default_encoding(input_pool)
 
 Source: [apr_portable.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-528) · [LMX adapter: os.lm2:1455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1455) · [apr_portable.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-532) · [LMX adapter: os.lm2:1455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1455)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_da2abbbe615049f4"></a>
@@ -8092,7 +8092,7 @@ os\apr\os_dir_get(input_thedir input_dir)
 
 Source: [apr_portable.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-234) · [LMX adapter: os.lm2:1138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1138) · [apr_portable.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-239) · [LMX adapter: os.lm2:1138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1138)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_21b2a10c25aad6b2"></a>
@@ -8126,7 +8126,7 @@ os\apr\os_dir_put(input_dir input_thedir input_cont)
 
 Source: [apr_portable.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-392) · [LMX adapter: os.lm2:1040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1040) · [apr_portable.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-398) · [LMX adapter: os.lm2:1040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1040)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_a73adf254f0a530a"></a>
@@ -8170,7 +8170,7 @@ os\apr\os_dso_handle_get(input_dso input_aprdso)
 
 Source: [apr_portable.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-508) · [LMX adapter: os.lm2:546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-546) · [apr_portable.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-513) · [LMX adapter: os.lm2:546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-546)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_e5f269d6ae4657e4"></a>
@@ -8215,7 +8215,7 @@ os\apr\os_dso_handle_put(input_dso input_thedso input_pool)
 
 Source: [apr_portable.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-498) · [LMX adapter: os.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1055) · [apr_portable.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-504) · [LMX adapter: os.lm2:1055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1055)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2e1c40dc84105770"></a>
@@ -8248,7 +8248,7 @@ os\apr\os_exp_time_get(input_ostime input_aprtime)
 
 Source: [apr_portable.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-271) · [LMX adapter: os.lm2:1151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1151) · [apr_portable.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-276) · [LMX adapter: os.lm2:1151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1151)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2646947f72102820"></a>
@@ -8282,7 +8282,7 @@ os\apr\os_exp_time_put(input_aprtime input_ostime input_cont)
 
 Source: [apr_portable.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-469) · [LMX adapter: os.lm2:961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-961) · [apr_portable.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-475) · [LMX adapter: os.lm2:961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-961)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_63495d02455c9e5a"></a>
@@ -8315,7 +8315,7 @@ os\apr\os_file_get(input_thefile input_file)
 
 Source: [apr_portable.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-224) · [LMX adapter: os.lm2:559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-559) · [apr_portable.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-231) · [LMX adapter: os.lm2:559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-559)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_7dc2d0b9efe37212"></a>
@@ -8350,7 +8350,7 @@ os\apr\os_file_put(input_file input_thefile input_flags input_cont)
 
 Source: [apr_portable.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-352) · [LMX adapter: os.lm2:1086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1086) · [apr_portable.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-361) · [LMX adapter: os.lm2:1086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1086)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_ca489cd225ebd756"></a>
@@ -8381,7 +8381,7 @@ os\apr\os_global_mutex_get(input_ospmutex input_pmutex)
 
 Source: [apr_portable.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-219) · [LMX adapter: os.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-573)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_a016da5902164ea8"></a>
@@ -8414,7 +8414,7 @@ os\apr\os_imp_time_get(input_ostime input_aprtime)
 
 Source: [apr_portable.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-279) · [LMX adapter: os.lm2:1164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1164) · [apr_portable.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-284) · [LMX adapter: os.lm2:1164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1164)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_1069d2a0e99e7c16"></a>
@@ -8448,7 +8448,7 @@ os\apr\os_imp_time_put(input_aprtime input_ostime input_cont)
 
 Source: [apr_portable.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-459) · [LMX adapter: os.lm2:976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-976) · [apr_portable.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-465) · [LMX adapter: os.lm2:976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-976)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_a3844acb91487cb2"></a>
@@ -8480,7 +8480,7 @@ os\apr\os_locale_encoding(input_pool)
 
 Source: [apr_portable.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-535) · [LMX adapter: os.lm2:1455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1455) · [apr_portable.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-541) · [LMX adapter: os.lm2:1455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1455)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_70414c2b6a6f2fd4"></a>
@@ -8514,7 +8514,7 @@ os\apr\os_pipe_put(input_file input_thefile input_cont)
 
 Source: [apr_portable.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-365) · [LMX adapter: os.lm2:1122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1122) · [apr_portable.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-373) · [LMX adapter: os.lm2:1122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1122)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_1ce656e6b232e2fc"></a>
@@ -8549,7 +8549,7 @@ os\apr\os_pipe_put_ex(input_file input_thefile input_register_cleanup input_cont
 
 Source: [apr_portable.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-377) · [LMX adapter: os.lm2:1104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1104) · [apr_portable.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-387) · [LMX adapter: os.lm2:1104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1104)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_f73beff92e8eee36"></a>
@@ -8603,7 +8603,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [apr_portable.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-250) · [LMX adapter: os.lm2:586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-586) · [apr_portable.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-255) · [LMX adapter: os.lm2:586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-586)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_103e1f21caace1ff"></a>
@@ -8646,7 +8646,7 @@ os\apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
 
 Source: [apr_portable.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-258) · [LMX adapter: os.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-599) · [apr_portable.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-267) · [LMX adapter: os.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-599)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_380e841a4697e681"></a>
@@ -8689,7 +8689,7 @@ os\apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
 
 Source: [apr_portable.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-431) · [LMX adapter: os.lm2:1211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1211) · [apr_portable.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-437) · [LMX adapter: os.lm2:1211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1211)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_daf00ada496a008e"></a>
@@ -8734,7 +8734,7 @@ os\apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_registe
 
 Source: [apr_portable.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-441) · [LMX adapter: os.lm2:1190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1190) · [apr_portable.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-453) · [LMX adapter: os.lm2:1190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1190)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_79b6ac03ba25b738"></a>
@@ -8767,7 +8767,7 @@ os\apr\os_shm_get(input_osshm input_shm)
 
 Source: [apr_portable.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-287) · [LMX adapter: os.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-615) · [apr_portable.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-292) · [LMX adapter: os.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-615)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_b3088b1c0338e653"></a>
@@ -8801,7 +8801,7 @@ os\apr\os_shm_put(input_shm input_osshm input_cont)
 
 Source: [apr_portable.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-479) · [LMX adapter: os.lm2:1226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1226) · [apr_portable.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-488) · [LMX adapter: os.lm2:1226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1226)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2d6b9c56693173de"></a>
@@ -8834,7 +8834,7 @@ os\apr\os_sock_get(input_thesock input_sock)
 
 Source: [apr_portable.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-242) · [LMX adapter: os.lm2:628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-628) · [apr_portable.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-247) · [LMX adapter: os.lm2:628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-628)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_0f878120e3651d19"></a>
@@ -8868,7 +8868,7 @@ os\apr\os_sock_make(input_apr_sock input_os_sock_info input_cont)
 
 Source: [apr_portable.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-417) · [LMX adapter: os.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1257) · [apr_portable.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-427) · [LMX adapter: os.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1257)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_addce4698f2509eb"></a>
@@ -8902,7 +8902,7 @@ os\apr\os_sock_put(input_sock input_thesock input_cont)
 
 Source: [apr_portable.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-402) · [LMX adapter: os.lm2:1274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1274) · [apr_portable.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-413) · [LMX adapter: os.lm2:1274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1274)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_c986fd177943dca4"></a>
@@ -8941,7 +8941,7 @@ os\apr\os_thread_current()
 
 Source: [apr_portable.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-335) · [LMX adapter: os.lm2:1393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1393) · [apr_portable.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-338) · [LMX adapter: os.lm2:1393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1393)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_fe3003a3f58e26b1"></a>
@@ -8994,7 +8994,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 Source: [apr_portable.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-340) · [LMX adapter: os.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-392) · [apr_portable.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-346) · [LMX adapter: os.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-392)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_56457c4e03d0c586"></a>
@@ -9036,7 +9036,7 @@ os\apr\os_thread_get(input_thethd input_thd)
 
 Source: [apr_portable.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-300) · [LMX adapter: os.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1177) · [apr_portable.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-305) · [LMX adapter: os.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1177)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_7e833a27ba316837"></a>
@@ -9079,7 +9079,7 @@ os\apr\os_thread_put(input_thd input_thethd input_cont)
 
 Source: [apr_portable.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-316) · [LMX adapter: os.lm2:1292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1292) · [apr_portable.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-322) · [LMX adapter: os.lm2:1292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1292)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_3aebe013c1f5ae7c"></a>
@@ -9121,7 +9121,7 @@ os\apr\os_threadkey_get(input_thekey input_key)
 
 Source: [apr_portable.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-308) · [LMX adapter: os.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-641) · [apr_portable.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-313) · [LMX adapter: os.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-641)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_49cdbfa2a44f2147"></a>
@@ -9164,7 +9164,7 @@ os\apr\os_threadkey_put(input_key input_thekey input_cont)
 
 Source: [apr_portable.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-326) · [LMX adapter: os.lm2:1307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1307) · [apr_portable.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-332) · [LMX adapter: os.lm2:1307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1307)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_07485b534ce4c6c1"></a>
@@ -9196,7 +9196,7 @@ os\apr\os_uuid_get(input_uuid_data)
 
 Source: [apr_portable.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-521) · [LMX adapter: os.lm2:1554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1554) · [apr_portable.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=en#line-524) · [LMX adapter: os.lm2:1554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1554)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4da0de8c89ad291c"></a>
@@ -9229,7 +9229,7 @@ os\memory\apr\palloc(input_p input_size)
 
 Source: [apr_pools.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-424) · [LMX adapter: os.lm2:3510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3510) · [apr_pools.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-430) · [LMX adapter: os.lm2:3510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3510)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_e919df55963b99fa"></a>
@@ -9263,7 +9263,7 @@ os\memory\apr\palloc_debug(input_p input_size input_file_line)
 
 Source: [apr_pools.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-436) · [LMX adapter: os.lm2:3532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3532) · [apr_pools.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-444) · [LMX adapter: os.lm2:3532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3532)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_3560b40ebcad44fd"></a>
@@ -9321,7 +9321,7 @@ return code.
 
 Source: [apr_network_io.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-483) · [LMX adapter: net.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-821) · [apr_network_io.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-513) · [LMX adapter: net.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-821)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_08b2fd8c4cf62db8"></a>
@@ -9355,7 +9355,7 @@ text\apr\password_get(input_prompt input_pwbuf input_bufsize)
 
 Source: [apr_lib.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=en#line-178) · [LMX adapter: text.lm2:315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-315) · [apr_lib.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=en#line-189) · [LMX adapter: text.lm2:315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-315)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_ef2fd7c12939a8ae"></a>
@@ -9388,7 +9388,7 @@ os\memory\apr\pcalloc(input_p input_size)
 
 Source: [apr_pools.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-456) · [LMX adapter: os.lm2:3510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3510) · [apr_pools.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-463) · [LMX adapter: os.lm2:3510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3510)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_721b6d3df265bbf9"></a>
@@ -9422,7 +9422,7 @@ os\memory\apr\pcalloc_debug(input_p input_size input_file_line)
 
 Source: [apr_pools.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-468) · [LMX adapter: os.lm2:3532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3532) · [apr_pools.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-476) · [LMX adapter: os.lm2:3532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3532)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_226196d816cff592"></a>
@@ -9460,7 +9460,7 @@ document\binary\apr\pdecode_base16(input_p input_src input_slen input_flags inpu
 
 Source: [apr_encode.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-609) · [LMX adapter: document.lm2:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82) · [apr_encode.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-623) · [LMX adapter: document.lm2:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_cca1eb2b12f2f6c2"></a>
@@ -9498,7 +9498,7 @@ document\binary\apr\pdecode_base16_binary(input_p input_src input_slen input_fla
 
 Source: [apr_encode.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-627) · [LMX adapter: document.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-175) · [apr_encode.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-641) · [LMX adapter: document.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-175)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_297ece0fd111b1f5"></a>
@@ -9536,7 +9536,7 @@ document\binary\apr\pdecode_base32(input_p input_src input_slen input_flags inpu
 
 Source: [apr_encode.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-445) · [LMX adapter: document.lm2:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82) · [apr_encode.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-460) · [LMX adapter: document.lm2:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4c71e00d05c83701"></a>
@@ -9574,7 +9574,7 @@ document\binary\apr\pdecode_base32_binary(input_p input_src input_slen input_fla
 
 Source: [apr_encode.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-464) · [LMX adapter: document.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-175) · [apr_encode.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-479) · [LMX adapter: document.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-175)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_d51f3374bdae55f3"></a>
@@ -9612,7 +9612,7 @@ document\binary\apr\pdecode_base64(input_p input_src input_slen input_flags inpu
 
 Source: [apr_encode.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-278) · [LMX adapter: document.lm2:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82) · [apr_encode.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-294) · [LMX adapter: document.lm2:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How binary data travels through a text-only channel](../../../../html/read.html?doc=html/reading/base64.en.md&lang=en)
 
 
 <a id="method-capi_ce384f583f23f9e5"></a>
@@ -9650,7 +9650,7 @@ document\binary\apr\pdecode_base64_binary(input_p input_src input_slen input_fla
 
 Source: [apr_encode.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-298) · [LMX adapter: document.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-175) · [apr_encode.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-314) · [LMX adapter: document.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-175)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How binary data travels through a text-only channel](../../../../html/read.html?doc=html/reading/base64.en.md&lang=en)
 
 
 <a id="method-capi_6faed1cb2468169b"></a>
@@ -9688,7 +9688,7 @@ document\binary\apr\pencode_base16(input_p input_src input_slen input_flags inpu
 
 Source: [apr_encode.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-524) · [LMX adapter: document.lm2:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82) · [apr_encode.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-539) · [LMX adapter: document.lm2:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_5e8dd1c9282f3be7"></a>
@@ -9726,7 +9726,7 @@ document\binary\apr\pencode_base16_binary(input_p input_src input_slen input_fla
 
 Source: [apr_encode.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-543) · [LMX adapter: document.lm2:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-226) · [apr_encode.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-557) · [LMX adapter: document.lm2:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-226)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_8425c9b9605718ba"></a>
@@ -9764,7 +9764,7 @@ document\binary\apr\pencode_base32(input_p input_src input_slen input_flags inpu
 
 Source: [apr_encode.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-360) · [LMX adapter: document.lm2:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82) · [apr_encode.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-375) · [LMX adapter: document.lm2:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_df90b5125e8ec03f"></a>
@@ -9802,7 +9802,7 @@ document\binary\apr\pencode_base32_binary(input_p input_src input_slen input_fla
 
 Source: [apr_encode.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-379) · [LMX adapter: document.lm2:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-226) · [apr_encode.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-393) · [LMX adapter: document.lm2:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-226)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_68b889904b38692e"></a>
@@ -9840,7 +9840,7 @@ document\binary\apr\pencode_base64(input_p input_src input_slen input_flags inpu
 
 Source: [apr_encode.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-191) · [LMX adapter: document.lm2:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82) · [apr_encode.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-207) · [LMX adapter: document.lm2:82](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-82)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How binary data travels through a text-only channel](../../../../html/read.html?doc=html/reading/base64.en.md&lang=en)
 
 
 <a id="method-capi_8403892f34d54a45"></a>
@@ -9878,7 +9878,7 @@ document\binary\apr\pencode_base64_binary(input_p input_src input_slen input_fla
 
 Source: [apr_encode.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-210) · [LMX adapter: document.lm2:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-226) · [apr_encode.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_encode.h&lang=en#line-225) · [LMX adapter: document.lm2:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-226)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Base64](https://en.wikipedia.org/wiki/Base64) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How binary data travels through a text-only channel](../../../../html/read.html?doc=html/reading/base64.en.md&lang=en)
 
 
 <a id="method-capi_439c88530ec57253"></a>
@@ -9923,7 +9923,7 @@ If quote is not zero, the double quote character will also be escaped.
 
 Source: [apr_escape.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-325) · [LMX adapter: text.lm2:703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-703) · [apr_escape.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-342) · [LMX adapter: text.lm2:703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-703)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_ef04623a076492de"></a>
@@ -9958,7 +9958,7 @@ text\apr\pescape_entity(input_p input_str input_toasc)
 
 Source: [apr_escape.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-256) · [LMX adapter: text.lm2:721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-721) · [apr_escape.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-267) · [LMX adapter: text.lm2:721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-721)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_8026b71bc847ee57"></a>
@@ -9994,7 +9994,7 @@ text\apr\pescape_hex(input_p input_src input_slen input_colon)
 
 Source: [apr_escape.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-357) · [LMX adapter: text.lm2:791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-791) · [apr_escape.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-367) · [LMX adapter: text.lm2:791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-791)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_98649d336583e089"></a>
@@ -10030,7 +10030,7 @@ text\apr\pescape_ldap(input_p input_src input_slen input_flags)
 
 Source: [apr_escape.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-411) · [LMX adapter: text.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-809) · [apr_escape.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-423) · [LMX adapter: text.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-809)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_67f6e595732efb9f"></a>
@@ -10079,7 +10079,7 @@ something with a '/' in it (and thus does not prefix "./").
 
 Source: [apr_escape.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-190) · [LMX adapter: text.lm2:687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-687) · [apr_escape.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-208) · [LMX adapter: text.lm2:687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-687)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_5ec4c2fc29c4905b"></a>
@@ -10113,7 +10113,7 @@ text\apr\pescape_path_segment(input_p input_str)
 
 Source: [apr_escape.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-157) · [LMX adapter: text.lm2:579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-579) · [apr_escape.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-165) · [LMX adapter: text.lm2:579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-579)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_e3f5be933867d5a9"></a>
@@ -10156,7 +10156,7 @@ If no characters were escaped, the original string is returned.
 
 Source: [apr_escape.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-88) · [LMX adapter: text.lm2:579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-579) · [apr_escape.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-100) · [LMX adapter: text.lm2:579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-579)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2f4f6874bb5ca484"></a>
@@ -10202,7 +10202,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [apr_escape.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-225) · [LMX adapter: text.lm2:579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-579) · [apr_escape.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-234) · [LMX adapter: text.lm2:579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-579)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_f54519932b76938a"></a>
@@ -10236,7 +10236,7 @@ text\apr\pmemdup(input_p input_m input_n)
 
 Source: [apr_strings.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-127) · [LMX adapter: text.lm2:775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-775) · [apr_strings.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-135) · [LMX adapter: text.lm2:775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-775)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_fbbcb3cf99ab7549"></a>
@@ -10271,7 +10271,7 @@ net\event\apr\poll(input_aprset input_numsock input_nsds input_timeout)
 
 Source: [apr_poll.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-284) · [LMX adapter: net.lm2:9647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9647) · [apr_poll.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-300) · [LMX adapter: net.lm2:9647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9647)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_565872ba9edffc6f"></a>
@@ -10301,7 +10301,7 @@ net\event\apr\poll_method_defname()
 
 Source: [apr_poll.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-310) · [LMX adapter: net.lm2:9801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9801) · [apr_poll.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-314) · [LMX adapter: net.lm2:9801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9801)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_5d33fd3aa0ac3aba"></a>
@@ -10343,7 +10343,7 @@ If the events of interest for a descriptor change, you must first remove the des
 
 Source: [apr_poll.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-361) · [LMX adapter: net.lm2:9622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9622) · [apr_poll.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-378) · [LMX adapter: net.lm2:9622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9622)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_848f4f22b877663a"></a>
@@ -10378,7 +10378,7 @@ net\event\apr\pollcb_create(input_pollcb input_size input_p input_flags)
 
 Source: [apr_poll.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-319) · [LMX adapter: net.lm2:9717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9717) · [apr_poll.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-333) · [LMX adapter: net.lm2:9717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9717)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_0185c22b8fd3ccd9"></a>
@@ -10414,7 +10414,7 @@ net\event\apr\pollcb_create_ex(input_pollcb input_size input_p input_flags input
 
 Source: [apr_poll.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-338) · [LMX adapter: net.lm2:9737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9737) · [apr_poll.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-355) · [LMX adapter: net.lm2:9737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9737)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_1cec3b7b8348c78f"></a>
@@ -10446,7 +10446,7 @@ net\event\apr\pollcb_method_name(input_pollcb)
 
 Source: [apr_poll.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-433) · [LMX adapter: net.lm2:9823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9823) · [apr_poll.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-437) · [LMX adapter: net.lm2:9823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9823)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_a890da2b8f3e6d30"></a>
@@ -10481,7 +10481,7 @@ net\event\apr\pollcb_poll(input_pollcb input_timeout input_func input_baton)
 
 Source: [apr_poll.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-403) · [LMX adapter: net.lm2:9600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9600) · [apr_poll.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-420) · [LMX adapter: net.lm2:9600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9600)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_612dda35d37ee29b"></a>
@@ -10514,7 +10514,7 @@ net\event\apr\pollcb_remove(input_pollcb input_descriptor)
 
 Source: [apr_poll.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-380) · [LMX adapter: net.lm2:9622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9622) · [apr_poll.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-389) · [LMX adapter: net.lm2:9622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9622)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_8693b60fab130aa4"></a>
@@ -10558,7 +10558,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [apr_poll.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-425) · [LMX adapter: net.lm2:9812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9812) · [apr_poll.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-431) · [LMX adapter: net.lm2:9812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9812)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_404ae28788c9ec88"></a>
@@ -10602,7 +10602,7 @@ If the pollset has been created with APR_POLLSET_NOCOPY, the apr_pollfd_t struct
 
 Source: [apr_poll.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-203) · [LMX adapter: net.lm2:9691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9691) · [apr_poll.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-229) · [LMX adapter: net.lm2:9691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9691)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_c6f73288fc413dbb"></a>
@@ -10648,7 +10648,7 @@ Some poll methods (including APR_POLLSET_KQUEUE, APR_POLLSET_PORT, and APR_POLLS
 
 Source: [apr_poll.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-125) · [LMX adapter: net.lm2:9759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9759) · [apr_poll.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-154) · [LMX adapter: net.lm2:9759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9759)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_7543601591e1a4f9"></a>
@@ -10695,7 +10695,7 @@ Some poll methods (including APR_POLLSET_KQUEUE, APR_POLLSET_PORT, and APR_POLLS
 
 Source: [apr_poll.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-159) · [LMX adapter: net.lm2:9779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9779) · [apr_poll.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-191) · [LMX adapter: net.lm2:9779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9779)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2943a4e815559b68"></a>
@@ -10727,7 +10727,7 @@ net\event\apr\pollset_destroy(input_pollset)
 
 Source: [apr_poll.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-197) · [LMX adapter: net.lm2:9834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9834) · [apr_poll.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-201) · [LMX adapter: net.lm2:9834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9834)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_93bf8456bc63757f"></a>
@@ -10759,7 +10759,7 @@ net\event\apr\pollset_method_name(input_pollset)
 
 Source: [apr_poll.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-304) · [LMX adapter: net.lm2:9851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9851) · [apr_poll.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-308) · [LMX adapter: net.lm2:9851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9851)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_860d9c2027098f28"></a>
@@ -10794,7 +10794,7 @@ net\event\apr\pollset_poll(input_pollset input_timeout input_num input_descripto
 
 Source: [apr_poll.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-253) · [LMX adapter: net.lm2:9669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9669) · [apr_poll.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-271) · [LMX adapter: net.lm2:9669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9669)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_66ebe91fdc60e200"></a>
@@ -10836,7 +10836,7 @@ Option (1) is recommended, but option (2) is allowed for implementations where o
 
 Source: [apr_poll.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-232) · [LMX adapter: net.lm2:9691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9691) · [apr_poll.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-250) · [LMX adapter: net.lm2:9691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9691)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_e2cd60cd48fc85d7"></a>
@@ -10868,7 +10868,7 @@ net\event\apr\pollset_wakeup(input_pollset)
 
 Source: [apr_poll.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-276) · [LMX adapter: net.lm2:9834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9834) · [apr_poll.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_poll.h&lang=en#line-282) · [LMX adapter: net.lm2:9834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9834)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_b070189d90fa1695"></a>
@@ -10900,7 +10900,7 @@ os\memory\apr\pool_abort_get(input_pool)
 
 Source: [apr_pools.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-502) · [LMX adapter: os.lm2:4083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4083) · [apr_pools.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-507) · [LMX adapter: os.lm2:4083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4083)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_db2ca0eee6fd6981"></a>
@@ -10931,7 +10931,7 @@ os\memory\apr\pool_abort_set(input_abortfunc input_pool)
 
 Source: [apr_pools.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-490) · [LMX adapter: os.lm2:3371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3371) · [apr_pools.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-498) · [LMX adapter: os.lm2:3371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3371)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_639abca20c8ad815"></a>
@@ -10963,7 +10963,7 @@ os\memory\apr\pool_allocator_get(input_pool)
 
 Source: [apr_pools.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-350) · [LMX adapter: os.lm2:4094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4094) · [apr_pools.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-354) · [LMX adapter: os.lm2:4094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4094)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_580a134934c66df9"></a>
@@ -11005,7 +11005,7 @@ function replaced with `child_cleanup.`
 
 Source: [apr_pools.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-667) · [LMX adapter: os.lm2:3593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3593) · [apr_pools.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-679) · [LMX adapter: os.lm2:3593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3593)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_c24379bca1948eb0"></a>
@@ -11033,7 +11033,7 @@ os\memory\apr\pool_cleanup_for_exec()
 
 Source: [apr_pools.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-709) · [LMX adapter: os.lm2:3961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3961) · [apr_pools.h:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-715) · [LMX adapter: os.lm2:3961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3961)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_4116059f17dec9ea"></a>
@@ -11076,7 +11076,7 @@ function
 
 Source: [apr_pools.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-651) · [LMX adapter: os.lm2:3609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3609) · [apr_pools.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-663) · [LMX adapter: os.lm2:3609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3609)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_386e1f35338c8740"></a>
@@ -11115,7 +11115,7 @@ Passed to apr_pool_cleanup_register() when no cleanup is required.
 
 Source: [apr_pools.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-700) · [LMX adapter: os.lm2:3979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3979) · [apr_pools.h:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-707) · [LMX adapter: os.lm2:3979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3979)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_2f79ced5aab73f05"></a>
@@ -11148,7 +11148,7 @@ os\memory\apr\pool_cleanup_register(input_p input_data input_plain_cleanup input
 
 Source: [apr_pools.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-619) · [LMX adapter: os.lm2:3623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3623) · [apr_pools.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-628) · [LMX adapter: os.lm2:3623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3623)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_0a859421a8778e76"></a>
@@ -11191,7 +11191,7 @@ with `data` as the argument.
 
 Source: [apr_pools.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-685) · [LMX adapter: os.lm2:3679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3679) · [apr_pools.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-696) · [LMX adapter: os.lm2:3679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3679)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_145dfedb678bf212"></a>
@@ -11228,7 +11228,7 @@ see: apr_pool_destroy()
 
 Source: [apr_pools.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-357) · [LMX adapter: os.lm2:4055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4055) · [apr_pools.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-365) · [LMX adapter: os.lm2:4055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4055)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_e3dd53daabcb4e6d"></a>
@@ -11259,7 +11259,7 @@ os\memory\apr\pool_clear_debug(input_p input_file_line)
 
 Source: [apr_pools.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-367) · [LMX adapter: os.lm2:3557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3557) · [apr_pools.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-380) · [LMX adapter: os.lm2:3557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3557)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_4e896e8777faf2b5"></a>
@@ -11290,7 +11290,7 @@ os\memory\apr\pool_create(input_newpool input_parent)
 
 Source: [apr_pools.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-301) · [LMX adapter: os.lm2:3817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3817) · [apr_pools.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-314) · [LMX adapter: os.lm2:3817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3817)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_033469b03fb18737"></a>
@@ -11320,7 +11320,7 @@ os\memory\apr\pool_create_core(input_newpool)
 
 Source: [apr_pools.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-327) · [LMX adapter: os.lm2:4166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4166) · [apr_pools.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-332) · [LMX adapter: os.lm2:4166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4166)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_fd68067c798b54f6"></a>
@@ -11361,7 +11361,7 @@ deprecated: @see apr_pool_create_unmanaged_ex.
 
 Source: [apr_pools.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-202) · [LMX adapter: os.lm2:3761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3761) · [apr_pools.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-206) · [LMX adapter: os.lm2:3761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3761) · [apr_pools.c:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-1131) · [apr_pools.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-210) · [LMX adapter: os.lm2:3761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3761)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_d9fcf5692234bffe"></a>
@@ -11403,7 +11403,7 @@ deprecated: @see apr_pool_create_unmanaged_ex_debug.
 
 Source: [apr_pools.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-260) · [LMX adapter: os.lm2:3788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3788) · [apr_pools.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-264) · [LMX adapter: os.lm2:3788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3788) · [apr_pools.c:2086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2086) · [apr_pools.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-269) · [LMX adapter: os.lm2:3788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3788)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_4c29962c25cfc890"></a>
@@ -11438,7 +11438,7 @@ os\memory\apr\pool_create_ex(input_newpool input_parent input_abort_fn input_all
 
 Source: [apr_pools.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-181) · [LMX adapter: os.lm2:3855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3855) · [apr_pools.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-196) · [LMX adapter: os.lm2:3855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3855)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_f4c521c3410a9d05"></a>
@@ -11474,7 +11474,7 @@ os\memory\apr\pool_create_ex_debug(input_newpool input_parent input_abort_fn inp
 
 Source: [apr_pools.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-231) · [LMX adapter: os.lm2:3833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3833) · [apr_pools.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-247) · [LMX adapter: os.lm2:3833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3833)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_a2345c5ec91a6c1f"></a>
@@ -11502,7 +11502,7 @@ os\memory\apr\pool_create_unmanaged(input_newpool)
 
 Source: [apr_pools.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-333) · [LMX adapter: os.lm2:4166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4166)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_6b48a0a89d83f65c"></a>
@@ -11546,7 +11546,7 @@ invocation of apr_proc_create(), so resources created in an
 
 Source: [apr_pools.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-210) · [LMX adapter: os.lm2:3761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3761) · [apr_pools.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-226) · [LMX adapter: os.lm2:3761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3761)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_ef36af741f11d7eb"></a>
@@ -11581,7 +11581,7 @@ os\memory\apr\pool_create_unmanaged_ex_debug(input_newpool input_abort_fn input_
 
 Source: [apr_pools.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-269) · [LMX adapter: os.lm2:3788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3788) · [apr_pools.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-284) · [LMX adapter: os.lm2:3788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3788)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_228191a45a91b2fd"></a>
@@ -11611,7 +11611,7 @@ os\memory\apr\pool_destroy(input_p)
 
 Source: [apr_pools.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-389) · [LMX adapter: os.lm2:4055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4055) · [apr_pools.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-395) · [LMX adapter: os.lm2:4055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4055)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_bcd8bf9a73c6c582"></a>
@@ -11642,7 +11642,7 @@ os\memory\apr\pool_destroy_debug(input_p input_file_line)
 
 Source: [apr_pools.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-397) · [LMX adapter: os.lm2:3557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3557) · [apr_pools.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-410) · [LMX adapter: os.lm2:3557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3557)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_66fe0561c79c44b1"></a>
@@ -11674,7 +11674,7 @@ os\memory\apr\pool_find(input_mem)
 
 Source: [apr_pools.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-770) · [LMX adapter: os.lm2:3359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3359) · [apr_pools.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-775) · [LMX adapter: os.lm2:3359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3359)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_c90d9119c769e4a8"></a>
@@ -11704,7 +11704,7 @@ os\memory\apr\pool_initialize()
 
 Source: [apr_pools.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-158) · [LMX adapter: os.lm2:3951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3951) · [apr_pools.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-164) · [LMX adapter: os.lm2:3951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3951)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_3dff6f432232e09d"></a>
@@ -11738,7 +11738,7 @@ os\memory\apr\pool_is_ancestor(input_a input_b)
 
 Source: [apr_pools.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-518) · [LMX adapter: os.lm2:4031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4031) · [apr_pools.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-529) · [LMX adapter: os.lm2:4031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4031)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_a48199a06c350de9"></a>
@@ -11769,7 +11769,7 @@ os\memory\apr\pool_join(input_p input_sub)
 
 Source: [apr_pools.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-762) · [LMX adapter: os.lm2:4045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4045) · [apr_pools.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-767) · [LMX adapter: os.lm2:4045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4045)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_cd866911a67e0599"></a>
@@ -11800,7 +11800,7 @@ os\memory\apr\pool_lock(input_pool input_flag)
 
 Source: [apr_pools.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-786) · [LMX adapter: os.lm2:3667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3667) · [apr_pools.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-791) · [LMX adapter: os.lm2:3667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3667)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_64768c8245805e25"></a>
@@ -11832,7 +11832,7 @@ os\thread\apr\pool_note_subprocess(input_a input_proc input_how)
 
 Source: [apr_thread_proc.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-787) · [LMX adapter: os.lm2:8680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8680) · [apr_thread_proc.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-800) · [LMX adapter: os.lm2:8680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8680)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_75531af439b99605"></a>
@@ -11881,7 +11881,7 @@ Calling `run` yields a `apr_size_t` value that another method of the same input 
 
 Source: [apr_pools.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-777) · [LMX adapter: os.lm2:3654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3654) · [apr_pools.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-783) · [LMX adapter: os.lm2:3654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3654)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_3ef48c53a5b202c0"></a>
@@ -11913,7 +11913,7 @@ os\memory\apr\pool_parent_get(input_pool)
 
 Source: [apr_pools.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-510) · [LMX adapter: os.lm2:4072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4072) · [apr_pools.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-515) · [LMX adapter: os.lm2:4072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4072)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_d982e928f1b828e1"></a>
@@ -11954,7 +11954,7 @@ a function that will be called before any of the subpools are destroyed.
 
 Source: [apr_pools.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-634) · [LMX adapter: os.lm2:3640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3640) · [apr_pools.h:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-646) · [LMX adapter: os.lm2:3640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3640)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_9696868f98f7de64"></a>
@@ -11985,7 +11985,7 @@ os\memory\apr\pool_tag(input_pool input_tag)
 
 Source: [apr_pools.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-531) · [LMX adapter: os.lm2:3581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3581) · [apr_pools.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-536) · [LMX adapter: os.lm2:3581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3581)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_b8b357993637937f"></a>
@@ -12013,7 +12013,7 @@ os\memory\apr\pool_terminate()
 
 Source: [apr_pools.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-166) · [LMX adapter: os.lm2:3961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3961) · [apr_pools.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-172) · [LMX adapter: os.lm2:3961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3961)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_d94cf1f5aa14f77b"></a>
@@ -12047,7 +12047,7 @@ os\memory\apr\pool_userdata_get(input_data input_key input_pool)
 
 Source: [apr_pools.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-594) · [LMX adapter: os.lm2:3694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3694) · [apr_pools.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-600) · [LMX adapter: os.lm2:3694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3694)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_37424d303ceb7aa2"></a>
@@ -12099,7 +12099,7 @@ key names is a typical way to help ensure this uniqueness.
 
 Source: [apr_pools.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-544) · [LMX adapter: os.lm2:3401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3401) · [apr_pools.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-563) · [LMX adapter: os.lm2:3401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3401)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_e2d1f7c8137ac563"></a>
@@ -12151,7 +12151,7 @@ pool should have a life span at least as long as the pool itself.
 
 Source: [apr_pools.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-569) · [LMX adapter: os.lm2:3418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3418) · [apr_pools.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=en#line-588) · [LMX adapter: os.lm2:3418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3418)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_8082b29d759e385d"></a>
@@ -12205,7 +12205,7 @@ use apr_proc_wait for that.
 
 Source: [apr_thread_proc.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-607) · [LMX adapter: os.lm2:8734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8734) · [apr_thread_proc.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-623) · [LMX adapter: os.lm2:8734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8734)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_6393b7e1c6aa72b4"></a>
@@ -12237,7 +12237,7 @@ os\thread\apr\proc_detach(input_daemonize)
 
 Source: [apr_thread_proc.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-695) · [LMX adapter: os.lm2:8542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8542) · [apr_thread_proc.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-701) · [LMX adapter: os.lm2:8542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8542)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_abfc3e230f98aaba"></a>
@@ -12270,7 +12270,7 @@ os\thread\apr\proc_fork(input_proc input_cont)
 
 Source: [apr_thread_proc.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-596) · [LMX adapter: os.lm2:8785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8785) · [apr_thread_proc.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-604) · [LMX adapter: os.lm2:8785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8785)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2bdce5611f79d8a4"></a>
@@ -12303,7 +12303,7 @@ os\thread\apr\proc_kill(input_proc input_sig)
 
 Source: [apr_thread_proc.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-780) · [LMX adapter: os.lm2:8757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8757) · [apr_thread_proc.h:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-785) · [LMX adapter: os.lm2:8757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8757)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_a228df205062c310"></a>
@@ -12346,7 +12346,7 @@ os\thread\apr\proc_mutex_child_init(input_mutex input_fname input_pool)
 
 Source: [apr_proc_mutex.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-87) · [LMX adapter: os.lm2:9240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9240) · [apr_proc_mutex.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-98) · [LMX adapter: os.lm2:9240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9240)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_4dac23351169cce9"></a>
@@ -12395,7 +12395,7 @@ created mutex
 
 Source: [apr_proc_mutex.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-141) · [LMX adapter: os.lm2:9599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9599) · [apr_proc_mutex.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-147) · [LMX adapter: os.lm2:9599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9599)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_c08bfc73b1d4dd26"></a>
@@ -12448,7 +12448,7 @@ APR_LOCK_foo.  Only APR_LOCK_DEFAULT is portable.
 
 Source: [apr_proc_mutex.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-61) · [LMX adapter: os.lm2:9220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9220) · [apr_proc_mutex.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-82) · [LMX adapter: os.lm2:9220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9220)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_0d736cb8fc874bcc"></a>
@@ -12487,7 +12487,7 @@ os\thread\apr\proc_mutex_defname()
 
 Source: [apr_proc_mutex.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-170) · [LMX adapter: os.lm2:9571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9571) · [apr_proc_mutex.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-173) · [LMX adapter: os.lm2:9571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9571)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_5183c36b875fc808"></a>
@@ -12528,7 +12528,7 @@ os\thread\apr\proc_mutex_destroy(input_mutex)
 
 Source: [apr_proc_mutex.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-135) · [LMX adapter: os.lm2:9702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9702) · [apr_proc_mutex.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-139) · [LMX adapter: os.lm2:9702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9702)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_f3b484c45f5f183c"></a>
@@ -12569,7 +12569,7 @@ os\thread\apr\proc_mutex_lock(input_mutex)
 
 Source: [apr_proc_mutex.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-102) · [LMX adapter: os.lm2:9702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9702) · [apr_proc_mutex.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-107) · [LMX adapter: os.lm2:9702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9702)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_e0bacd822e283019"></a>
@@ -12610,7 +12610,7 @@ os\thread\apr\proc_mutex_lockfile(input_mutex)
 
 Source: [apr_proc_mutex.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-149) · [LMX adapter: os.lm2:9733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9733) · [apr_proc_mutex.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-154) · [LMX adapter: os.lm2:9733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9733)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_c87de296cd827bea"></a>
@@ -12651,7 +12651,7 @@ os\thread\apr\proc_mutex_mech(input_mutex)
 
 Source: [apr_proc_mutex.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-156) · [LMX adapter: os.lm2:9692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9692) · [apr_proc_mutex.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-161) · [LMX adapter: os.lm2:9692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9692)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_7def6ba9a5a09d98"></a>
@@ -12692,7 +12692,7 @@ os\thread\apr\proc_mutex_name(input_mutex)
 
 Source: [apr_proc_mutex.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-163) · [LMX adapter: os.lm2:9733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9733) · [apr_proc_mutex.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-168) · [LMX adapter: os.lm2:9733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9733)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_5fc86599d92fc5ca"></a>
@@ -12742,7 +12742,7 @@ APR_TIMEUP without blocking if it the lock is already acquired.
 
 Source: [apr_proc_mutex.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-118) · [LMX adapter: os.lm2:8697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8697) · [apr_proc_mutex.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-126) · [LMX adapter: os.lm2:8697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8697)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_a1299c8ead96ee28"></a>
@@ -12792,7 +12792,7 @@ Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine
 
 Source: [apr_proc_mutex.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-109) · [LMX adapter: os.lm2:9702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9702) · [apr_proc_mutex.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-116) · [LMX adapter: os.lm2:9702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9702)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_96be46d91cb2f282"></a>
@@ -12833,7 +12833,7 @@ os\thread\apr\proc_mutex_unlock(input_mutex)
 
 Source: [apr_proc_mutex.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-129) · [LMX adapter: os.lm2:9702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9702) · [apr_proc_mutex.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_proc_mutex.h&lang=en#line-133) · [LMX adapter: os.lm2:9702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9702)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_a0f99c20c20ebb3f"></a>
@@ -12883,7 +12883,7 @@ else
 
 Source: [apr_thread_proc.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-738) · [LMX adapter: os.lm2:8770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8770) · [apr_thread_proc.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-758) · [LMX adapter: os.lm2:8770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8770)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_b8a86d42524ca2eb"></a>
@@ -12914,7 +12914,7 @@ os\thread\apr\proc_other_child_refresh(input_ocr input_reason)
 
 Source: [apr_thread_proc.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-762) · [LMX adapter: os.lm2:8667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8667) · [apr_thread_proc.h:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-769) · [LMX adapter: os.lm2:8667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8667)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2bdb404b47081028"></a>
@@ -12944,7 +12944,7 @@ os\thread\apr\proc_other_child_refresh_all(input_reason)
 
 Source: [apr_thread_proc.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-772) · [LMX adapter: os.lm2:8553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8553) · [apr_thread_proc.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-778) · [LMX adapter: os.lm2:8553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8553)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_9e25d0cf0feb594e"></a>
@@ -12978,7 +12978,7 @@ os\thread\apr\proc_other_child_register(input_proc input_maintenance input_data 
 
 Source: [apr_thread_proc.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-703) · [LMX adapter: os.lm2:8711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8711) · [apr_thread_proc.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-720) · [LMX adapter: os.lm2:8711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8711)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_6e5a622c84fbf213"></a>
@@ -13018,7 +13018,7 @@ function.
 
 Source: [apr_thread_proc.h:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-727) · [LMX adapter: os.lm2:9590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9590) · [apr_thread_proc.h:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-736) · [LMX adapter: os.lm2:9590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9590)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_d68365ba7ac6d9cc"></a>
@@ -13070,7 +13070,7 @@ APR_CHILD_NOTDONE  -- child is still running.
 
 Source: [apr_thread_proc.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-630) · [LMX adapter: os.lm2:8799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8799) · [apr_thread_proc.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-656) · [LMX adapter: os.lm2:8799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8799)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_98595f99f92a2c81"></a>
@@ -13115,7 +13115,7 @@ os\thread\apr\proc_wait_all_procs(input_proc input_exitcode input_exitwhy input_
 
 Source: [apr_thread_proc.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-660) · [LMX adapter: os.lm2:8821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8821) · [apr_thread_proc.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-686) · [LMX adapter: os.lm2:8821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8821)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_c5a55bd9366b6a6a"></a>
@@ -13157,7 +13157,7 @@ os\thread\apr\procattr_addrspace_set(input_attr input_addrspace)
 
 Source: [apr_thread_proc.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-552) · [LMX adapter: os.lm2:8861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8861) · [apr_thread_proc.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-559) · [LMX adapter: os.lm2:8861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8861)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_74302cb3fcc9cad2"></a>
@@ -13200,7 +13200,7 @@ os\thread\apr\procattr_child_err_set(input_attr input_child_err input_parent_err
 
 Source: [apr_thread_proc.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-456) · [LMX adapter: os.lm2:9374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9374) · [apr_thread_proc.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-469) · [LMX adapter: os.lm2:9374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9374)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_49dc93b444814606"></a>
@@ -13242,7 +13242,7 @@ os\thread\apr\procattr_child_errfn_set(input_attr input_errfn)
 
 Source: [apr_thread_proc.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-523) · [LMX adapter: os.lm2:8974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8974) · [apr_thread_proc.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-534) · [LMX adapter: os.lm2:8974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8974)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_aaa739b070aad5d0"></a>
@@ -13292,7 +13292,7 @@ Set the child_in and/or parent_in values to existing apr_file_t values. This is 
 
 Source: [apr_thread_proc.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-420) · [LMX adapter: os.lm2:9390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9390) · [apr_thread_proc.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-435) · [LMX adapter: os.lm2:9390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9390)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_0a5385c48d26640d"></a>
@@ -13335,7 +13335,7 @@ os\thread\apr\procattr_child_out_set(input_attr input_child_out input_parent_out
 
 Source: [apr_thread_proc.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-439) · [LMX adapter: os.lm2:9406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9406) · [apr_thread_proc.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-452) · [LMX adapter: os.lm2:9406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9406)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_269e91fef18b4dbb"></a>
@@ -13377,7 +13377,7 @@ os\thread\apr\procattr_cmdtype_set(input_attr input_cmd)
 
 Source: [apr_thread_proc.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-483) · [LMX adapter: os.lm2:8846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8846) · [apr_thread_proc.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-494) · [LMX adapter: os.lm2:8846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8846)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_73c23d7931ea7f08"></a>
@@ -13419,7 +13419,7 @@ os\thread\apr\procattr_create(input_new_attr input_cont)
 
 Source: [apr_thread_proc.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-394) · [LMX adapter: os.lm2:9258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9258) · [apr_thread_proc.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-399) · [LMX adapter: os.lm2:9258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9258)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_04d669c849cce5ce"></a>
@@ -13461,7 +13461,7 @@ os\thread\apr\procattr_detach_set(input_attr input_detach)
 
 Source: [apr_thread_proc.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-497) · [LMX adapter: os.lm2:8890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8890) · [apr_thread_proc.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-502) · [LMX adapter: os.lm2:8890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8890)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_a599a995339db2c0"></a>
@@ -13503,7 +13503,7 @@ os\thread\apr\procattr_dir_set(input_attr input_dir)
 
 Source: [apr_thread_proc.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-473) · [LMX adapter: os.lm2:8933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8933) · [apr_thread_proc.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-480) · [LMX adapter: os.lm2:8933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8933)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_5f97ecd763560aac"></a>
@@ -13545,7 +13545,7 @@ os\thread\apr\procattr_error_check_set(input_attr input_chk)
 
 Source: [apr_thread_proc.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-537) · [LMX adapter: os.lm2:8874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8874) · [apr_thread_proc.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-549) · [LMX adapter: os.lm2:8874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8874)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_929599908ab0d436"></a>
@@ -13587,7 +13587,7 @@ os\thread\apr\procattr_group_set(input_attr input_groupname)
 
 Source: [apr_thread_proc.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-574) · [LMX adapter: os.lm2:8946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8946) · [apr_thread_proc.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-579) · [LMX adapter: os.lm2:8946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8946)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2aca5ad89811b014"></a>
@@ -13643,7 +13643,7 @@ into the stdio stream fd slot!
 
 Source: [apr_thread_proc.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-402) · [LMX adapter: os.lm2:8903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8903) · [apr_thread_proc.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-416) · [LMX adapter: os.lm2:8903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8903)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_7dfe5d7c867548fd"></a>
@@ -13677,7 +13677,7 @@ os\thread\apr\procattr_limit_set(input_attr input_what input_limit)
 
 Source: [apr_thread_proc.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-506) · [LMX adapter: os.lm2:8918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8918) · [apr_thread_proc.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-518) · [LMX adapter: os.lm2:8918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8918)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_fdfc8af80a29aed3"></a>
@@ -13721,7 +13721,7 @@ os\thread\apr\procattr_perms_set_register(input_attr input_perms_set_fn input_da
 
 Source: [apr_thread_proc.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-583) · [LMX adapter: os.lm2:8990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8990) · [apr_thread_proc.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-590) · [LMX adapter: os.lm2:8990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8990)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_6b2dc9fc33ec48df"></a>
@@ -13764,7 +13764,7 @@ os\thread\apr\procattr_user_set(input_attr input_username input_password)
 
 Source: [apr_thread_proc.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-562) · [LMX adapter: os.lm2:8959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8959) · [apr_thread_proc.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-570) · [LMX adapter: os.lm2:8959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8959)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_b95e6bb5770b2c3d"></a>
@@ -13796,7 +13796,7 @@ APR_DECLARE_NONSTD ( char * ) apr_psprintf ( apr_pool_t * p , const char * fmt ,
 
 Source: [apr_strings.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-174) · [LMX description: platform_extra_apr.lmx:652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr.lmx&lang=en#line-652) · [apr_strings.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-182) · [LMX description: platform_extra_apr.lmx:652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr.lmx&lang=en#line-652)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_57214cabfddf0ade"></a>
@@ -13827,7 +13827,7 @@ APR_DECLARE_NONSTD ( char * ) apr_pstrcat ( apr_pool_t * p , ... ) __attribute__
 
 Source: [apr_strings.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-141) · [LMX description: platform_extra_apr.lmx:653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr.lmx&lang=en#line-653) · [apr_strings.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-147) · [LMX description: platform_extra_apr.lmx:653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr.lmx&lang=en#line-653)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_5d4ac8c23534e143"></a>
@@ -13862,7 +13862,7 @@ text\apr\pstrcatv(input_p input_vec input_nvec input_nbytes)
 
 Source: [apr_strings.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-153) · [LMX adapter: text.lm2:856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-856) · [apr_strings.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-161) · [LMX adapter: text.lm2:856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-856)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_10bbc57a0873c1a0"></a>
@@ -13895,7 +13895,7 @@ text\apr\pstrdup(input_p input_s)
 
 Source: [apr_strings.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-89) · [LMX adapter: text.lm2:624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-624) · [apr_strings.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-95) · [LMX adapter: text.lm2:624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-624)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_70c18b1ef91f5938"></a>
@@ -13929,7 +13929,7 @@ text\apr\pstrmemdup(input_p input_s input_n)
 
 Source: [apr_strings.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-97) · [LMX adapter: text.lm2:638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-638) · [apr_strings.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-109) · [LMX adapter: text.lm2:638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-638)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_3fc2951dc009fa86"></a>
@@ -13963,7 +13963,7 @@ text\apr\pstrndup(input_p input_s input_n)
 
 Source: [apr_strings.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-115) · [LMX adapter: text.lm2:638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-638) · [apr_strings.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-125) · [LMX adapter: text.lm2:638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-638)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_dfd8f651bff7f9bf"></a>
@@ -13997,7 +13997,7 @@ text\apr\punescape_entity(input_p input_str)
 
 Source: [apr_escape.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-288) · [LMX adapter: text.lm2:579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-579) · [apr_escape.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-300) · [LMX adapter: text.lm2:579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-579)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4b6935b0cc14a460"></a>
@@ -14033,7 +14033,7 @@ text\apr\punescape_hex(input_p input_str input_colon input_len)
 
 Source: [apr_escape.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-383) · [LMX adapter: text.lm2:740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-740) · [apr_escape.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-394) · [LMX adapter: text.lm2:740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-740)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_8911c3512dc69be3"></a>
@@ -14072,7 +14072,7 @@ text\apr\punescape_url(input_p input_url input_forbid input_reserved input_plus)
 
 Source: [apr_escape.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-124) · [LMX adapter: text.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-667) · [apr_escape.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-140) · [LMX adapter: text.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-667)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_b2950deafd0f3167"></a>
@@ -14106,7 +14106,7 @@ text\apr\pvsprintf(input_p input_fmt input_ap)
 
 Source: [apr_strings.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-164) · [LMX adapter: text.lm2:759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-759) · [apr_strings.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-172) · [LMX adapter: text.lm2:759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-759)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4a8a1d1159d364bb"></a>
@@ -14138,7 +14138,7 @@ random\apr\random_add_entropy(input_g input_entropy_ input_bytes)
 
 Source: [apr_random.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-83) · [LMX adapter: random.lm2:77](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-77) · [apr_random.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-89) · [LMX adapter: random.lm2:77](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-77)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2a4868e783cf5acd"></a>
@@ -14168,7 +14168,7 @@ random\apr\random_after_fork(input_proc)
 
 Source: [apr_random.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-132) · [LMX adapter: random.lm2:151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-151) · [apr_random.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-145) · [LMX adapter: random.lm2:151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-151)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_8359bf13a12286fe"></a>
@@ -14198,7 +14198,7 @@ random\apr\random_barrier(input_g)
 
 Source: [apr_random.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-111) · [LMX adapter: random.lm2:164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-164) · [apr_random.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-116) · [LMX adapter: random.lm2:164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-164)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_9d1d43dd36251ef3"></a>
@@ -14232,7 +14232,7 @@ random\apr\random_init(input_g input_p input_pool_hash input_key_hash input_prng
 
 Source: [apr_random.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-65) · [LMX adapter: random.lm2:114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-114) · [apr_random.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-73) · [LMX adapter: random.lm2:114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-114)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_943dbc67fa2274c0"></a>
@@ -14266,7 +14266,7 @@ random\apr\random_insecure_bytes(input_g input_random input_bytes)
 
 Source: [apr_random.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-92) · [LMX adapter: random.lm2:91](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-91) · [apr_random.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-98) · [LMX adapter: random.lm2:91](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-91)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_7097c4b924104409"></a>
@@ -14298,7 +14298,7 @@ random\apr\random_insecure_ready(input_r)
 
 Source: [apr_random.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-125) · [LMX adapter: random.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-173) · [apr_random.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-130) · [LMX adapter: random.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-173)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_7326c957fecf2a12"></a>
@@ -14332,7 +14332,7 @@ random\apr\random_secure_bytes(input_g input_random input_bytes)
 
 Source: [apr_random.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-102) · [LMX adapter: random.lm2:91](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-91) · [apr_random.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-108) · [LMX adapter: random.lm2:91](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-91)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_17be0c1ef0ac75b6"></a>
@@ -14364,7 +14364,7 @@ random\apr\random_secure_ready(input_r)
 
 Source: [apr_random.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-118) · [LMX adapter: random.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-173) · [apr_random.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-123) · [LMX adapter: random.lm2:173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-173)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_f4ea98b6c7ecb778"></a>
@@ -14396,7 +14396,7 @@ random\apr\random_standard_new(input_p)
 
 Source: [apr_random.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-77) · [LMX adapter: random.lm2:140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-140) · [apr_random.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_random.h&lang=en#line-81) · [LMX adapter: random.lm2:140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-140)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_3376efedcb637eec"></a>
@@ -14429,7 +14429,7 @@ os\time\apr\rfc822_date(input_date_str input_t)
 
 Source: [apr_time.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-187) · [LMX adapter: os.lm2:13763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13763) · [apr_time.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-195) · [LMX adapter: os.lm2:13763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13763)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_b3b9b225b1d9f692"></a>
@@ -14478,7 +14478,7 @@ warning: This must be called before any threads are created
 
 Source: [apr_thread_proc.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-807) · [LMX adapter: os.lm2:9562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9562) · [apr_thread_proc.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-811) · [LMX adapter: os.lm2:9562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9562)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_748a7819af53c4c0"></a>
@@ -14512,7 +14512,7 @@ os\memory\apr\shm_attach(input_m input_filename input_pool)
 
 Source: [apr_shm.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-160) · [LMX adapter: os.lm2:3918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3918) · [apr_shm.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-169) · [LMX adapter: os.lm2:3918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3918)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_08dba13bfc0dc8c0"></a>
@@ -14547,7 +14547,7 @@ os\memory\apr\shm_attach_ex(input_m input_filename input_pool input_flags)
 
 Source: [apr_shm.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-173) · [LMX adapter: os.lm2:3934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3934) · [apr_shm.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-183) · [LMX adapter: os.lm2:3934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_10a659799c0540d3"></a>
@@ -14579,7 +14579,7 @@ os\memory\apr\shm_baseaddr_get(input_m)
 
 Source: [apr_shm.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-195) · [LMX adapter: os.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4141) · [apr_shm.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-204) · [LMX adapter: os.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4141)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_b0448267e7a093da"></a>
@@ -14625,7 +14625,7 @@ In order to supply the caller with the requested size it may be necessary for th
 
 Source: [apr_shm.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-46) · [LMX adapter: os.lm2:3876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3876) · [apr_shm.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-70) · [LMX adapter: os.lm2:3876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3876)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_0d92c691e5e3bb4d"></a>
@@ -14672,7 +14672,7 @@ In order to supply the caller with the requested size it may be necessary for th
 
 Source: [apr_shm.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-90) · [LMX adapter: os.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3896) · [apr_shm.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-115) · [LMX adapter: os.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3896)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_435f3c6374cb57ba"></a>
@@ -14704,7 +14704,7 @@ os\memory\apr\shm_delete(input_m)
 
 Source: [apr_shm.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-139) · [LMX adapter: os.lm2:4105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4105) · [apr_shm.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-152) · [LMX adapter: os.lm2:4105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4105)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_57d7292358fa4c0a"></a>
@@ -14736,7 +14736,7 @@ os\memory\apr\shm_destroy(input_m)
 
 Source: [apr_shm.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-154) · [LMX adapter: os.lm2:4105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4105) · [apr_shm.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-158) · [LMX adapter: os.lm2:4105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4105)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_b0ef60bbcc4775e6"></a>
@@ -14768,7 +14768,7 @@ os\memory\apr\shm_detach(input_m)
 
 Source: [apr_shm.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-188) · [LMX adapter: os.lm2:4105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4105) · [apr_shm.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-193) · [LMX adapter: os.lm2:4105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4105)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_336c214381fd8f9c"></a>
@@ -14808,7 +14808,7 @@ Remove named resource associated with a shared memory segment, preventing attach
 
 Source: [apr_shm.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-121) · [LMX adapter: os.lm2:3386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3386) · [apr_shm.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-136) · [LMX adapter: os.lm2:3386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-3386)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_09b93b9ae4b68927"></a>
@@ -14855,7 +14855,7 @@ Calling `run` yields a `apr_size_t` value that another method of the same input 
 
 Source: [apr_shm.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-206) · [LMX adapter: os.lm2:4131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4131) · [apr_shm.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_shm.h&lang=en#line-211) · [LMX adapter: os.lm2:4131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4131)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4f0e92b8d9167b02"></a>
@@ -14888,7 +14888,7 @@ os\thread\apr\signal(input_signo input_func)
 
 Source: [apr_signal.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=en#line-59) · [LMX adapter: os.lm2:8593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8593) · [apr_signal.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=en#line-64) · [LMX adapter: os.lm2:8593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8593)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_7c2f7cddeb7efffa"></a>
@@ -14920,7 +14920,7 @@ os\thread\apr\signal_block(input_signum)
 
 Source: [apr_signal.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=en#line-89) · [LMX adapter: os.lm2:8563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8563) · [apr_signal.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=en#line-94) · [LMX adapter: os.lm2:8563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8563)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_d40215d10b5e8da7"></a>
@@ -14964,7 +14964,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [apr_signal.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=en#line-75) · [LMX adapter: os.lm2:8581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8581) · [apr_signal.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=en#line-80) · [LMX adapter: os.lm2:8581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8581)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_3353b4a9098d206f"></a>
@@ -15002,7 +15002,7 @@ on the version of autoconf used.
 
 Source: [signals.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fsignals.c&lang=en#line-110) · [apr_signal.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=en#line-82) · [LMX adapter: os.lm2:9682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9682) · [apr_signal.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=en#line-87) · [LMX adapter: os.lm2:9682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9682)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_1d4abd801065e6ef"></a>
@@ -15043,7 +15043,7 @@ handled by the operating system or its native signals interface).
 
 Source: [apr_thread_proc.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-813) · [LMX adapter: os.lm2:8528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8528) · [apr_thread_proc.h:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-827) · [LMX adapter: os.lm2:8528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8528)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_78d2cfce5229a4ab"></a>
@@ -15075,7 +15075,7 @@ os\thread\apr\signal_unblock(input_signum)
 
 Source: [apr_signal.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=en#line-96) · [LMX adapter: os.lm2:8563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8563) · [apr_signal.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_signal.h&lang=en#line-101) · [LMX adapter: os.lm2:8563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8563)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_fc2536677cfcbb5d"></a>
@@ -15108,7 +15108,7 @@ os\apr\skiplist_add(input_sl input_data)
 
 Source: [apr_skiplist.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-233) · [LMX adapter: os.lm2:723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-723) · [apr_skiplist.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-241) · [LMX adapter: os.lm2:723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-723)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_df2b4e2888d2fcb5"></a>
@@ -15142,7 +15142,7 @@ os\apr\skiplist_add_compare(input_sl input_data input_comp)
 
 Source: [apr_skiplist.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-223) · [LMX adapter: os.lm2:759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-759) · [apr_skiplist.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-230) · [LMX adapter: os.lm2:759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-759)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_0bac282c926a8a72"></a>
@@ -15174,7 +15174,7 @@ os\apr\skiplist_add_index(input_sl input_XXX1 input_XXX2)
 
 Source: [apr_skiplist.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-112) · [LMX adapter: os.lm2:654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-654) · [apr_skiplist.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-122) · [LMX adapter: os.lm2:654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-654)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_24e99b44c16298b5"></a>
@@ -15207,7 +15207,7 @@ os\apr\skiplist_alloc(input_sl input_size)
 
 Source: [apr_skiplist.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-67) · [LMX adapter: os.lm2:946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-946) · [apr_skiplist.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-76) · [LMX adapter: os.lm2:946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-946)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_a05e3436021b76ad"></a>
@@ -15238,7 +15238,7 @@ os\apr\skiplist_destroy(input_sl input_myfree)
 
 Source: [apr_skiplist.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-312) · [LMX adapter: os.lm2:690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-690) · [apr_skiplist.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-317) · [LMX adapter: os.lm2:690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-690)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_ee80e28f8c4b5c15"></a>
@@ -15270,7 +15270,7 @@ os\apr\skiplist_element(input_iter)
 
 Source: [apr_skiplist.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-197) · [LMX adapter: os.lm2:1506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1506) · [apr_skiplist.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-201) · [LMX adapter: os.lm2:1506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1506)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_f869fdb583a2d3b1"></a>
@@ -15304,7 +15304,7 @@ os\apr\skiplist_find(input_sl input_data input_iter)
 
 Source: [apr_skiplist.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-145) · [LMX adapter: os.lm2:853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-853) · [apr_skiplist.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-153) · [LMX adapter: os.lm2:853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-853)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_817768bcb84df6eb"></a>
@@ -15339,7 +15339,7 @@ os\apr\skiplist_find_compare(input_sl input_data input_iter input_func)
 
 Source: [apr_skiplist.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-131) · [LMX adapter: os.lm2:892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-892) · [apr_skiplist.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-140) · [LMX adapter: os.lm2:892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-892)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_cb8814c0e4c1d123"></a>
@@ -15370,7 +15370,7 @@ os\apr\skiplist_free(input_sl input_mem)
 
 Source: [apr_skiplist.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-78) · [LMX adapter: os.lm2:744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-744) · [apr_skiplist.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-88) · [LMX adapter: os.lm2:744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-744)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_5e3d2b0d4304015e"></a>
@@ -15402,7 +15402,7 @@ os\apr\skiplist_getlist(input_sl)
 
 Source: [apr_skiplist.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-125) · [LMX adapter: os.lm2:1495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1495) · [apr_skiplist.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-129) · [LMX adapter: os.lm2:1495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1495)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_5c8b710c41614701"></a>
@@ -15434,7 +15434,7 @@ os\apr\skiplist_height(input_sl)
 
 Source: [apr_skiplist.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-340) · [LMX adapter: os.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1527) · [apr_skiplist.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-344) · [LMX adapter: os.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1527)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_21ca28a32df250ae"></a>
@@ -15467,7 +15467,7 @@ os\apr\skiplist_init(input_sl input_p)
 
 Source: [apr_skiplist.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-90) · [LMX adapter: os.lm2:1243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1243) · [apr_skiplist.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-97) · [LMX adapter: os.lm2:1243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1243)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_6a9b950114caf5c0"></a>
@@ -15500,7 +15500,7 @@ os\apr\skiplist_insert(input_sl input_data)
 
 Source: [apr_skiplist.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-213) · [LMX adapter: os.lm2:723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-723) · [apr_skiplist.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-221) · [LMX adapter: os.lm2:723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-723)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_620e1ef06441c747"></a>
@@ -15534,7 +15534,7 @@ os\apr\skiplist_insert_compare(input_sl input_data input_comp)
 
 Source: [apr_skiplist.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-203) · [LMX adapter: os.lm2:759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-759) · [apr_skiplist.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-210) · [LMX adapter: os.lm2:759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-759)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_92d72ea72b5439b8"></a>
@@ -15568,7 +15568,7 @@ os\apr\skiplist_last(input_sl input_data input_iter)
 
 Source: [apr_skiplist.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-168) · [LMX adapter: os.lm2:853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-853) · [apr_skiplist.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-176) · [LMX adapter: os.lm2:853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-853)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_80a7b3bf158061a3"></a>
@@ -15603,7 +15603,7 @@ os\apr\skiplist_last_compare(input_sl input_data input_iter input_comp)
 
 Source: [apr_skiplist.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-155) · [LMX adapter: os.lm2:876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-876) · [apr_skiplist.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-164) · [LMX adapter: os.lm2:876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-876)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_64102e55fd811d81"></a>
@@ -15636,7 +15636,7 @@ os\apr\skiplist_merge(input_sl1 input_sl2)
 
 Source: [apr_skiplist.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-368) · [LMX adapter: os.lm2:1473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1473) · [apr_skiplist.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-373) · [LMX adapter: os.lm2:1473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1473)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_f648c139ab3a4f71"></a>
@@ -15669,7 +15669,7 @@ os\apr\skiplist_next(input_sl input_iter)
 
 Source: [apr_skiplist.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-179) · [LMX adapter: os.lm2:924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-924) · [apr_skiplist.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-186) · [LMX adapter: os.lm2:924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-924)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_51fba7ba690bfc8a"></a>
@@ -15701,7 +15701,7 @@ os\apr\skiplist_peek(input_sl)
 
 Source: [apr_skiplist.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-327) · [LMX adapter: os.lm2:1484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1484) · [apr_skiplist.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-332) · [LMX adapter: os.lm2:1484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1484)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_043797c40684c978"></a>
@@ -15734,7 +15734,7 @@ os\apr\skiplist_pop(input_sl input_myfree)
 
 Source: [apr_skiplist.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-319) · [LMX adapter: os.lm2:677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-677) · [apr_skiplist.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-325) · [LMX adapter: os.lm2:677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-677)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2c93d4ebb5b045b7"></a>
@@ -15766,7 +15766,7 @@ os\apr\skiplist_preheight(input_sl)
 
 Source: [apr_skiplist.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-346) · [LMX adapter: os.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1527) · [apr_skiplist.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-350) · [LMX adapter: os.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1527)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_fe42934ba09fcd6c"></a>
@@ -15799,7 +15799,7 @@ os\apr\skiplist_previous(input_sl input_iter)
 
 Source: [apr_skiplist.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-188) · [LMX adapter: os.lm2:924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-924) · [apr_skiplist.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-195) · [LMX adapter: os.lm2:924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-924)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2c834201de754cbc"></a>
@@ -15833,7 +15833,7 @@ os\apr\skiplist_remove(input_sl input_data input_myfree)
 
 Source: [apr_skiplist.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-292) · [LMX adapter: os.lm2:782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-782) · [apr_skiplist.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-303) · [LMX adapter: os.lm2:782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-782)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_c00c04170f05d87a"></a>
@@ -15864,7 +15864,7 @@ os\apr\skiplist_remove_all(input_sl input_myfree)
 
 Source: [apr_skiplist.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-305) · [LMX adapter: os.lm2:690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-690) · [apr_skiplist.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-310) · [LMX adapter: os.lm2:690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-690)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_50c47cb3e95e2f9a"></a>
@@ -15899,7 +15899,7 @@ os\apr\skiplist_remove_compare(input_sl input_data input_myfree input_comp)
 
 Source: [apr_skiplist.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-279) · [LMX adapter: os.lm2:816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-816) · [apr_skiplist.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-289) · [LMX adapter: os.lm2:816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-816)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_801e2b4b717d26fa"></a>
@@ -15933,7 +15933,7 @@ os\apr\skiplist_remove_node(input_sl input_iter input_myfree)
 
 Source: [apr_skiplist.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-269) · [LMX adapter: os.lm2:909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-909) · [apr_skiplist.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-275) · [LMX adapter: os.lm2:909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-909)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_7ffec6ccde8ab614"></a>
@@ -15967,7 +15967,7 @@ os\apr\skiplist_replace(input_sl input_data input_myfree)
 
 Source: [apr_skiplist.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-257) · [LMX adapter: os.lm2:799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-799) · [apr_skiplist.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-266) · [LMX adapter: os.lm2:799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-799)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_b18dff08a1e78bca"></a>
@@ -16002,7 +16002,7 @@ os\apr\skiplist_replace_compare(input_sl input_data input_myfree input_comp)
 
 Source: [apr_skiplist.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-243) · [LMX adapter: os.lm2:834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-834) · [apr_skiplist.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-253) · [LMX adapter: os.lm2:834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-834)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_d4d62e9ce62635d9"></a>
@@ -16034,7 +16034,7 @@ os\apr\skiplist_set_compare(input_sl input_XXX1 input_XXX2)
 
 Source: [apr_skiplist.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-99) · [LMX adapter: os.lm2:654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-654) · [apr_skiplist.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-109) · [LMX adapter: os.lm2:654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-654)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_b22f932a198d4d51"></a>
@@ -16087,7 +16087,7 @@ note: Should be called before any insertion/add.
 
 Source: [apr_skiplist.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-352) · [LMX adapter: os.lm2:709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-709) · [apr_skiplist.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-366) · [LMX adapter: os.lm2:709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-709)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_22aaadfb0d4800eb"></a>
@@ -16131,7 +16131,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 Source: [apr_skiplist.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-334) · [LMX adapter: os.lm2:1543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1543) · [apr_skiplist.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=en#line-338) · [LMX adapter: os.lm2:1543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1543)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_157454e1a40ae3f8"></a>
@@ -16168,7 +16168,7 @@ warning: May sleep for longer than the specified time.
 
 Source: [apr_time.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-178) · [LMX adapter: os.lm2:13685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13685) · [apr_time.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-183) · [LMX adapter: os.lm2:13685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13685)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_991f4101bce15119"></a>
@@ -16201,7 +16201,7 @@ APR_DECLARE_NONSTD ( int ) apr_snprintf ( char * buf , apr_size_t len , const ch
 
 Source: [apr_strings.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-271) · [LMX description: platform_extra_apr.lmx:727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr.lmx&lang=en#line-727) · [apr_strings.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-279) · [LMX description: platform_extra_apr.lmx:727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr.lmx&lang=en#line-727)
 
-**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_58e672ff480f8f50"></a>
@@ -16242,7 +16242,7 @@ are equivalent.
 
 Source: [apr_network_io.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-781) · [LMX adapter: net.lm2:853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-853) · [apr_network_io.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-791) · [LMX adapter: net.lm2:853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-853)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_d80d960e9f0a04e5"></a>
@@ -16276,7 +16276,7 @@ net\apr\sockaddr_info_copy(input_dst input_src input_p)
 
 Source: [apr_network_io.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-434) · [LMX adapter: net.lm2:743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-743) · [apr_network_io.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-440) · [LMX adapter: net.lm2:743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-743)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_96ed36c6d182b4f9"></a>
@@ -16313,7 +16313,7 @@ net\apr\sockaddr_info_get(input_sa input_hostname input_family input_port input_
 
 Source: [apr_network_io.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-403) · [LMX adapter: net.lm2:717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-717) · [apr_network_io.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-427) · [LMX adapter: net.lm2:717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-717)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_3f1678c992562b53"></a>
@@ -16346,7 +16346,7 @@ net\apr\sockaddr_ip_get(input_addr input_sockaddr)
 
 Source: [apr_network_io.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-763) · [LMX adapter: net.lm2:791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-791) · [apr_network_io.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-770) · [LMX adapter: net.lm2:791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-791)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_6e3e8e77c218b581"></a>
@@ -16380,7 +16380,7 @@ net\apr\sockaddr_ip_getbuf(input_buf input_buflen input_sockaddr)
 
 Source: [apr_network_io.h:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-773) · [LMX adapter: net.lm2:618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-618) · [apr_network_io.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-778) · [LMX adapter: net.lm2:618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-618)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_97abe7954c805e0b"></a>
@@ -16433,7 +16433,7 @@ initialized and is the wildcard address.
 
 Source: [apr_network_io.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-794) · [LMX adapter: net.lm2:865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-865) · [apr_network_io.h:802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-802) · [LMX adapter: net.lm2:865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-865)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_ec8295c4ee12c188"></a>
@@ -16469,7 +16469,7 @@ net\apr\sockaddr_zone_get(input_sa input_name input_id input_p)
 
 Source: [apr_network_io.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-455) · [LMX adapter: net.lm2:650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-650) · [apr_network_io.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-466) · [LMX adapter: net.lm2:650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-650)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_472d2d2a84f1dbdf"></a>
@@ -16503,7 +16503,7 @@ net\apr\sockaddr_zone_set(input_sa input_zone_id)
 
 Source: [apr_network_io.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-444) · [LMX adapter: net.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-207) · [apr_network_io.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-451) · [LMX adapter: net.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-207)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_89aaa2a776f6b29d"></a>
@@ -16546,7 +16546,7 @@ at the same time.
 
 Source: [apr_network_io.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-364) · [LMX adapter: net.lm2:775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-775) · [apr_network_io.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-375) · [LMX adapter: net.lm2:775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-775)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_5c836d88c621b287"></a>
@@ -16580,7 +16580,7 @@ net\apr\socket_accept_filter(input_sock input_name input_args)
 
 Source: [apr_network_io.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-842) · [LMX adapter: net.lm2:533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-533) · [apr_network_io.h:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-851) · [LMX adapter: net.lm2:533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-533)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_3953c4beeffce1a6"></a>
@@ -16614,7 +16614,7 @@ net\apr\socket_addr_get(input_sa input_which input_sock)
 
 Source: [apr_network_io.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-751) · [LMX adapter: net.lm2:701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-701) · [apr_network_io.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-759) · [LMX adapter: net.lm2:701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-701)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_eeff56ba0531e5a2"></a>
@@ -16647,7 +16647,7 @@ net\apr\socket_atmark(input_sock input_atmark)
 
 Source: [apr_network_io.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-742) · [LMX adapter: net.lm2:564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-564) · [apr_network_io.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-748) · [LMX adapter: net.lm2:564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-564)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_8690cde3668e6083"></a>
@@ -16681,7 +16681,7 @@ net\apr\socket_atreadeof(input_sock input_atreadeof)
 
 Source: [apr_network_io.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-388) · [LMX adapter: net.lm2:576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-576) · [apr_network_io.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-400) · [LMX adapter: net.lm2:576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-576)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_edbb6a3b227375ae"></a>
@@ -16714,7 +16714,7 @@ net\apr\socket_bind(input_sock input_sa)
 
 Source: [apr_network_io.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-344) · [LMX adapter: net.lm2:446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-446) · [apr_network_io.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-351) · [LMX adapter: net.lm2:446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-446)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_05d69f9e4ef6480b"></a>
@@ -16746,7 +16746,7 @@ net\apr\socket_close(input_thesocket)
 
 Source: [apr_network_io.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-338) · [LMX adapter: net.lm2:842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-842) · [apr_network_io.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-342) · [LMX adapter: net.lm2:842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-842)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_92aeb9216719bc30"></a>
@@ -16779,7 +16779,7 @@ net\apr\socket_connect(input_sock input_sa)
 
 Source: [apr_network_io.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-379) · [LMX adapter: net.lm2:446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-446) · [apr_network_io.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-385) · [LMX adapter: net.lm2:446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-446)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_080db3e2d5a1a304"></a>
@@ -16824,7 +16824,7 @@ at the same time.
 
 Source: [apr_network_io.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-306) · [LMX adapter: net.lm2:758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-758) · [apr_network_io.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-317) · [LMX adapter: net.lm2:758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-758)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_b8cd4ab9f246e0d7"></a>
@@ -16858,7 +16858,7 @@ net\apr\socket_data_get(input_data input_key input_sock)
 
 Source: [apr_network_io.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-529) · [LMX adapter: net.lm2:670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-670) · [apr_network_io.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-535) · [LMX adapter: net.lm2:670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-670)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_fddebd00063e1216"></a>
@@ -16893,7 +16893,7 @@ net\apr\socket_data_set(input_sock input_data input_key input_cleanup)
 
 Source: [apr_network_io.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-538) · [LMX adapter: net.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-379) · [apr_network_io.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-545) · [LMX adapter: net.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-379)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_daa49d1e37e35939"></a>
@@ -16926,7 +16926,7 @@ net\apr\socket_listen(input_sock input_backlog)
 
 Source: [apr_network_io.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-354) · [LMX adapter: net.lm2:279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-279) · [apr_network_io.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-361) · [LMX adapter: net.lm2:279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-279)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_402b34f7a18965fc"></a>
@@ -16960,7 +16960,7 @@ net\apr\socket_opt_get(input_sock input_opt input_on)
 
 Source: [apr_network_io.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-712) · [LMX adapter: net.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-313) · [apr_network_io.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-731) · [LMX adapter: net.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-313)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_1eaae524a8b2b8ce"></a>
@@ -16994,7 +16994,7 @@ net\apr\socket_opt_set(input_sock input_opt input_on)
 
 Source: [apr_network_io.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-672) · [LMX adapter: net.lm2:293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-293) · [apr_network_io.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-695) · [LMX adapter: net.lm2:293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-293)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_e244bd1ee2991a06"></a>
@@ -17027,7 +17027,7 @@ net\apr\socket_protocol_get(input_sock input_protocol)
 
 Source: [apr_network_io.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-855) · [LMX adapter: net.lm2:593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-593) · [apr_network_io.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-860) · [LMX adapter: net.lm2:593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-593)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_d350334eedb35b07"></a>
@@ -17076,7 +17076,7 @@ APR_EINTR is never returned.
 
 Source: [apr_network_io.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-650) · [LMX adapter: net.lm2:518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-518) · [apr_network_io.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-669) · [LMX adapter: net.lm2:518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-518)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_b4a1b33dbe04722b"></a>
@@ -17112,7 +17112,7 @@ net\apr\socket_recvfrom(input_from input_sock input_flags input_buf input_len)
 
 Source: [apr_network_io.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-603) · [LMX adapter: net.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-233) · [apr_network_io.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-616) · [LMX adapter: net.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-233)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_c6e0327c06e5dfa3"></a>
@@ -17161,7 +17161,7 @@ osreldate.h is only needed on FreeBSD for sendfile detection
 
 Source: [sendrecv.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-25) · [apr_network_io.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-549) · [LMX adapter: net.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-364) · [apr_network_io.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-566) · [LMX adapter: net.lm2:364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-364)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_6cb21d3b75285246"></a>
@@ -17209,7 +17209,7 @@ net\apr\socket_sendfile(input_sock input_file input_hdtr input_offset input_len 
 
 Source: [apr_network_io.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-623) · [LMX adapter: net.lm2:396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-396) · [apr_network_io.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-641) · [LMX adapter: net.lm2:396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-396)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_56a72a2ba0239006"></a>
@@ -17243,7 +17243,7 @@ net\apr\socket_sendto(input_sock input_where input_flags input_buf input_len)
 
 Source: [apr_network_io.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-591) · [LMX adapter: net.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-467) · [apr_network_io.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-598) · [LMX adapter: net.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-467)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_dfb1277ddd06ef11"></a>
@@ -17292,7 +17292,7 @@ APR_EINTR is never returned.
 
 Source: [apr_network_io.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-569) · [LMX adapter: net.lm2:547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-547) · [apr_network_io.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-587) · [LMX adapter: net.lm2:547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-547)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_a6d37b218a2e3cce"></a>
@@ -17332,7 +17332,7 @@ see: apr_shutdown_how_e
 
 Source: [apr_network_io.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-322) · [LMX adapter: net.lm2:348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-348) · [apr_network_io.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-335) · [LMX adapter: net.lm2:348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-348)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_054734347793cbed"></a>
@@ -17365,7 +17365,7 @@ net\apr\socket_timeout_get(input_sock input_t)
 
 Source: [apr_network_io.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-734) · [LMX adapter: net.lm2:421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-421) · [apr_network_io.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-739) · [LMX adapter: net.lm2:421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-421)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_d2af1d4035e3ba20"></a>
@@ -17398,7 +17398,7 @@ net\apr\socket_timeout_set(input_sock input_t)
 
 Source: [apr_network_io.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-698) · [LMX adapter: net.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-333) · [apr_network_io.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-709) · [LMX adapter: net.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-333)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_198a73cb1e943d44"></a>
@@ -17431,7 +17431,7 @@ net\apr\socket_type_get(input_sock input_type)
 
 Source: [apr_network_io.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-804) · [LMX adapter: net.lm2:605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-605) · [apr_network_io.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_network_io.h&lang=en#line-809) · [LMX adapter: net.lm2:605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-605)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_87070d34a5343c60"></a>
@@ -17475,7 +17475,7 @@ to verify that what you're looking for is there.
 
 Source: [apr_file_info.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-215) · [LMX adapter: fs.lm2:673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-673) · [apr_file_info.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=en#line-229) · [LMX adapter: fs.lm2:673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-673)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_fcd46e3fceb303d0"></a>
@@ -17509,7 +17509,7 @@ os\apr\strerror(input_statcode input_buf input_bufsize)
 
 Source: [apr_errno.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_errno.h&lang=en#line-46) · [LMX adapter: os.lm2:431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-431) · [apr_errno.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_errno.h&lang=en#line-52) · [LMX adapter: os.lm2:431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-431)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_179fb7f14ebef23d"></a>
@@ -17542,7 +17542,7 @@ text\apr\strfsize(input_size input_buf)
 
 Source: [apr_strings.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-364) · [LMX adapter: text.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-233) · [apr_strings.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-372) · [LMX adapter: text.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-233)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_6e56d70812d582f8"></a>
@@ -17578,7 +17578,7 @@ os\time\apr\strftime(input_s input_retsize input_max input_format input_tm)
 
 Source: [apr_time.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-211) · [LMX adapter: os.lm2:13786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13786) · [apr_time.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-219) · [LMX adapter: os.lm2:13786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13786)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_632ed7047bb42203"></a>
@@ -17613,7 +17613,7 @@ text\apr\strnatcasecmp(input_a input_b)
 
 Source: [apr_strings.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-78) · [LMX adapter: text.lm2:141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-141) · [apr_strings.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-87) · [LMX adapter: text.lm2:141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-141)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_f4e856cdebc56894"></a>
@@ -17648,7 +17648,7 @@ text\apr\strnatcmp(input_a input_b)
 
 Source: [apr_strings.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-68) · [LMX adapter: text.lm2:141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-141) · [apr_strings.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-76) · [LMX adapter: text.lm2:141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-141)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_3dd159736f622e34"></a>
@@ -17683,7 +17683,7 @@ text\apr\strtoff(input_offset input_buf input_end input_base)
 
 Source: [apr_strings.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-319) · [LMX adapter: text.lm2:543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-543) · [apr_strings.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-335) · [LMX adapter: text.lm2:543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-543)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_512a8872340ea112"></a>
@@ -17718,7 +17718,7 @@ text\apr\strtoi64(input_buf input_end input_base)
 
 Source: [apr_strings.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-338) · [LMX adapter: text.lm2:388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-388) · [apr_strings.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-353) · [LMX adapter: text.lm2:388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-388)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_d47d5b4be968b85e"></a>
@@ -17764,7 +17764,7 @@ toklen = last - retval; if (*last) --toklen;
 
 Source: [apr_strings.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-230) · [LMX adapter: text.lm2:1103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1103) · [apr_strings.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-247) · [LMX adapter: text.lm2:1103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1103)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_0b186a7aa0028107"></a>
@@ -17796,7 +17796,7 @@ seq\apr\table_add(input_t input_key input_val)
 
 Source: [apr_tables.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-338) · [LMX adapter: seq.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-467) · [apr_tables.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-347) · [LMX adapter: seq.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-467)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_1d86e2408ff87add"></a>
@@ -17828,7 +17828,7 @@ seq\apr\table_addn(input_t input_key input_val)
 
 Source: [apr_tables.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-350) · [LMX adapter: seq.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-467) · [apr_tables.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-360) · [LMX adapter: seq.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-467)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_dc7a9d5abbebe46a"></a>
@@ -17858,7 +17858,7 @@ seq\apr\table_clear(input_t)
 
 Source: [apr_tables.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-255) · [LMX adapter: seq.lm2:680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-680) · [apr_tables.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-259) · [LMX adapter: seq.lm2:680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-680)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_baf2ce631863eb23"></a>
@@ -17891,7 +17891,7 @@ seq\apr\table_clone(input_p input_t)
 
 Source: [apr_tables.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-244) · [LMX adapter: seq.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-379) · [apr_tables.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-252) · [LMX adapter: seq.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-379)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_c9b8fa503766bb28"></a>
@@ -17930,7 +17930,7 @@ separated by the string ", ".
 
 Source: [apr_tables.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-488) · [LMX adapter: seq.lm2:544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-544) · [apr_tables.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-499) · [LMX adapter: seq.lm2:544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-544)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_ff482533b6a62fc5"></a>
@@ -17970,7 +17970,7 @@ warning: The table keys and respective values are not copied
 
 Source: [apr_tables.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-234) · [LMX adapter: seq.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-379) · [apr_tables.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-241) · [LMX adapter: seq.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-379)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_bd5e5f28cadf9be7"></a>
@@ -18016,7 +18016,7 @@ see: apr_table_do_callback_fn_t @see apr_table_vdo
 
 Source: [apr_tables.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-388) · [LMX description: platform_extra_apr.lmx:776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr.lmx&lang=en#line-776) · [apr_tables.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-407) · [LMX description: platform_extra_apr.lmx:776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fplatform_extra_apr.lmx&lang=en#line-776)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_23f6e39c03c5bfdf"></a>
@@ -18048,7 +18048,7 @@ seq\apr\table_elts(input_t)
 
 Source: [apr_tables.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-93) · [LMX adapter: seq.lm2:713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-713) · [apr_tables.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-98) · [LMX adapter: seq.lm2:713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-713)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_a57c5c75fb227616"></a>
@@ -18081,7 +18081,7 @@ seq\apr\table_get(input_t input_key)
 
 Source: [apr_tables.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-261) · [LMX adapter: seq.lm2:557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-557) · [apr_tables.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-268) · [LMX adapter: seq.lm2:557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-557)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_156197f95e4362cc"></a>
@@ -18115,7 +18115,7 @@ seq\apr\table_getm(input_p input_t input_key)
 
 Source: [apr_tables.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-270) · [LMX adapter: seq.lm2:402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-402) · [apr_tables.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-279) · [LMX adapter: seq.lm2:402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-402)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_87a7fbc53448997b"></a>
@@ -18155,7 +18155,7 @@ warning: This table can only store text data
 
 Source: [apr_tables.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-225) · [LMX adapter: seq.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-223) · [apr_tables.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-232) · [LMX adapter: seq.lm2:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-223)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_01847e0abbc1806d"></a>
@@ -18187,7 +18187,7 @@ seq\apr\table_merge(input_t input_key input_val)
 
 Source: [apr_tables.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-314) · [LMX adapter: seq.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-467) · [apr_tables.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-323) · [LMX adapter: seq.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-467)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_97036fed819452a9"></a>
@@ -18219,7 +18219,7 @@ seq\apr\table_mergen(input_t input_key input_val)
 
 Source: [apr_tables.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-326) · [LMX adapter: seq.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-467) · [apr_tables.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-335) · [LMX adapter: seq.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-467)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_b6d9e668c8bd83cb"></a>
@@ -18279,7 +18279,7 @@ the same pool.
 
 Source: [apr_tables.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-456) · [LMX adapter: seq.lm2:529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-529) · [apr_tables.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-485) · [LMX adapter: seq.lm2:529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-529) · [apr_tables.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-445) · [LMX adapter: seq.lm2:529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-529) · [apr_tables.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-446) · [LMX adapter: seq.lm2:529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-529) · [apr_tables.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-447) · [LMX adapter: seq.lm2:529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-529)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_3d45fa020f8cf79a"></a>
@@ -18313,7 +18313,7 @@ seq\apr\table_overlay(input_p input_overlay input_base)
 
 Source: [apr_tables.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-363) · [LMX adapter: seq.lm2:419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-419) · [apr_tables.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-370) · [LMX adapter: seq.lm2:419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-419)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_456a6b06fd8aa13f"></a>
@@ -18345,7 +18345,7 @@ seq\apr\table_set(input_t input_key input_val)
 
 Source: [apr_tables.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-282) · [LMX adapter: seq.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-467) · [apr_tables.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-291) · [LMX adapter: seq.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-467)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_9ab1abdeab615ef7"></a>
@@ -18386,7 +18386,7 @@ not change after they have been added..
 
 Source: [apr_tables.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-294) · [LMX adapter: seq.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-467) · [apr_tables.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-304) · [LMX adapter: seq.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-467)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_6464c2e6aeb95325"></a>
@@ -18417,7 +18417,7 @@ seq\apr\table_unset(input_t input_key)
 
 Source: [apr_tables.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-307) · [LMX adapter: seq.lm2:455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-455) · [apr_tables.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-312) · [LMX adapter: seq.lm2:455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-455)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_743bf60dc1c16323"></a>
@@ -18463,7 +18463,7 @@ see: apr_table_do_callback_fn_t @see apr_table_do
 
 Source: [apr_tables.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-414) · [LMX adapter: seq.lm2:434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-434) · [apr_tables.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_tables.h&lang=en#line-433) · [LMX adapter: seq.lm2:434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-434)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2fc657f8e04622e5"></a>
@@ -18504,7 +18504,7 @@ an application can use for temporary storage.
 
 Source: [apr_file_io.h:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-987) · [LMX adapter: fs.lm2:358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-358) · [apr_file_io.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=en#line-996) · [LMX adapter: fs.lm2:358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-358)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_e088ee009e819d70"></a>
@@ -18539,7 +18539,7 @@ see: apr_terminate2
 
 Source: [apr_general.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-202) · [LMX adapter: os.lm2:1422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1422) · [apr_general.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-213) · [LMX adapter: os.lm2:1422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1422)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_0e010497c34f7c33"></a>
@@ -18567,7 +18567,7 @@ os\apr\terminate2()
 
 Source: [apr_general.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-215) · [LMX adapter: os.lm2:1422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1422) · [apr_general.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-224) · [LMX adapter: os.lm2:1422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1422)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4a4f0d687a25bb69"></a>
@@ -18608,7 +18608,7 @@ os\thread\apr\thread_cond_broadcast(input_cond)
 
 Source: [apr_thread_cond.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=en#line-110) · [LMX adapter: os.lm2:9752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9752) · [apr_thread_cond.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=en#line-117) · [LMX adapter: os.lm2:9752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9752)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Monitor (synchronization)](https://en.wikipedia.org/wiki/Monitor_%28synchronization%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_658f656c34840ce4"></a>
@@ -18650,7 +18650,7 @@ os\thread\apr\thread_cond_create(input_cond input_pool)
 
 Source: [apr_thread_cond.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=en#line-52) · [LMX adapter: os.lm2:9271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9271) · [apr_thread_cond.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=en#line-59) · [LMX adapter: os.lm2:9271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9271)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Monitor (synchronization)](https://en.wikipedia.org/wiki/Monitor_%28synchronization%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_9ad0c362b679e0a7"></a>
@@ -18691,7 +18691,7 @@ os\thread\apr\thread_cond_destroy(input_cond)
 
 Source: [apr_thread_cond.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=en#line-119) · [LMX adapter: os.lm2:9752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9752) · [apr_thread_cond.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=en#line-123) · [LMX adapter: os.lm2:9752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9752)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Monitor (synchronization)](https://en.wikipedia.org/wiki/Monitor_%28synchronization%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_5a0176a86e5dc358"></a>
@@ -18732,7 +18732,7 @@ os\thread\apr\thread_cond_signal(input_cond)
 
 Source: [apr_thread_cond.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=en#line-100) · [LMX adapter: os.lm2:9752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9752) · [apr_thread_cond.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=en#line-108) · [LMX adapter: os.lm2:9752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9752)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Monitor (synchronization)](https://en.wikipedia.org/wiki/Monitor_%28synchronization%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_8dee70d327cfd42e"></a>
@@ -18775,7 +18775,7 @@ os\thread\apr\thread_cond_timedwait(input_cond input_mutex input_timeout)
 
 Source: [apr_thread_cond.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=en#line-80) · [LMX adapter: os.lm2:9037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9037) · [apr_thread_cond.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=en#line-96) · [LMX adapter: os.lm2:9037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9037)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Monitor (synchronization)](https://en.wikipedia.org/wiki/Monitor_%28synchronization%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_bf894035f4d34ff3"></a>
@@ -18817,7 +18817,7 @@ os\thread\apr\thread_cond_wait(input_cond input_mutex)
 
 Source: [apr_thread_cond.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=en#line-62) · [LMX adapter: os.lm2:9020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9020) · [apr_thread_cond.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_cond.h&lang=en#line-77) · [LMX adapter: os.lm2:9020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9020)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Monitor (synchronization)](https://en.wikipedia.org/wiki/Monitor_%28synchronization%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_6b17f758e8e883ed"></a>
@@ -18862,7 +18862,7 @@ os\thread\apr\thread_create(input_new_thread input_attr input_func input_data in
 
 Source: [apr_thread_proc.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-259) · [LMX adapter: os.lm2:9327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9327) · [apr_thread_proc.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-267) · [LMX adapter: os.lm2:9327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9327)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_5a67951d8b140ad3"></a>
@@ -18905,7 +18905,7 @@ os\thread\apr\thread_data_get(input_data input_key input_thread)
 
 Source: [apr_thread_proc.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-320) · [LMX adapter: os.lm2:9137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9137) · [apr_thread_proc.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-326) · [LMX adapter: os.lm2:9137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9137)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_5c70efbbafb566f7"></a>
@@ -18949,7 +18949,7 @@ os\thread\apr\thread_data_set(input_data input_key input_cleanup input_thread)
 
 Source: [apr_thread_proc.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-329) · [LMX adapter: os.lm2:8606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8606) · [apr_thread_proc.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-336) · [LMX adapter: os.lm2:8606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8606)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_203b7ce3ab50e361"></a>
@@ -18990,7 +18990,7 @@ os\thread\apr\thread_detach(input_thd)
 
 Source: [apr_thread_proc.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-314) · [LMX adapter: os.lm2:9862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9862) · [apr_thread_proc.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-318) · [LMX adapter: os.lm2:9862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9862)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_24d080d7da64b67d"></a>
@@ -19032,7 +19032,7 @@ os\thread\apr\thread_exit(input_thd input_retval)
 
 Source: [apr_thread_proc.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-272) · [LMX adapter: os.lm2:9086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9086) · [apr_thread_proc.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-277) · [LMX adapter: os.lm2:9086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9086)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_d7b205692d049219"></a>
@@ -19074,7 +19074,7 @@ os\thread\apr\thread_join(input_retval input_thd)
 
 Source: [apr_thread_proc.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-280) · [LMX adapter: os.lm2:9007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9007) · [apr_thread_proc.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-285) · [LMX adapter: os.lm2:9007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9007)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_dfc91ed87e6c0e90"></a>
@@ -19126,7 +19126,7 @@ it will behave as either a nested or an unnested lock.
 
 Source: [apr_thread_mutex.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=en#line-52) · [LMX adapter: os.lm2:9284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9284) · [apr_thread_mutex.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=en#line-67) · [LMX adapter: os.lm2:9284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9284)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_b1f44a2b523467e6"></a>
@@ -19167,7 +19167,7 @@ os\thread\apr\thread_mutex_destroy(input_mutex)
 
 Source: [apr_thread_mutex.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=en#line-103) · [LMX adapter: os.lm2:9779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9779) · [apr_thread_mutex.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=en#line-107) · [LMX adapter: os.lm2:9779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9779)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_00d9f6a1d3377d42"></a>
@@ -19208,7 +19208,7 @@ os\thread\apr\thread_mutex_lock(input_mutex)
 
 Source: [apr_thread_mutex.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=en#line-70) · [LMX adapter: os.lm2:9779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9779) · [apr_thread_mutex.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=en#line-75) · [LMX adapter: os.lm2:9779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9779)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_c26720ecf799ffc5"></a>
@@ -19258,7 +19258,7 @@ APR_TIMEUP without blocking if it the lock is already acquired.
 
 Source: [apr_thread_mutex.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=en#line-86) · [LMX adapter: os.lm2:9057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9057) · [apr_thread_mutex.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=en#line-94) · [LMX adapter: os.lm2:9057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9057)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_0afb38cf3b106506"></a>
@@ -19308,7 +19308,7 @@ Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine
 
 Source: [apr_thread_mutex.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=en#line-77) · [LMX adapter: os.lm2:9779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9779) · [apr_thread_mutex.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=en#line-84) · [LMX adapter: os.lm2:9779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9779)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_0116a22d236ed4c5"></a>
@@ -19349,7 +19349,7 @@ os\thread\apr\thread_mutex_unlock(input_mutex)
 
 Source: [apr_thread_mutex.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=en#line-97) · [LMX adapter: os.lm2:9779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9779) · [apr_thread_mutex.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_mutex.h&lang=en#line-101) · [LMX adapter: os.lm2:9779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9779)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_553093cfd65cd4d7"></a>
@@ -19403,7 +19403,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [apr_thread_proc.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-302) · [LMX adapter: os.lm2:9071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9071) · [apr_thread_proc.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-311) · [LMX adapter: os.lm2:9071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9071)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_3c7cbb51d4bdf87a"></a>
@@ -19445,7 +19445,7 @@ os\thread\apr\thread_once_init(input_control input_p)
 
 Source: [apr_thread_proc.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-293) · [LMX adapter: os.lm2:9301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9301) · [apr_thread_proc.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-299) · [LMX adapter: os.lm2:9301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9301)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_437ba53d5061ce11"></a>
@@ -19488,7 +19488,7 @@ os\thread\apr\thread_rwlock_create(input_rwlock input_pool)
 
 Source: [apr_thread_rwlock.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=en#line-53) · [LMX adapter: os.lm2:9314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9314) · [apr_thread_rwlock.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=en#line-60) · [LMX adapter: os.lm2:9314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9314)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_3169cadf575645d8"></a>
@@ -19530,7 +19530,7 @@ os\thread\apr\thread_rwlock_destroy(input_rwlock)
 
 Source: [apr_thread_rwlock.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=en#line-109) · [LMX adapter: os.lm2:9811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9811) · [apr_thread_rwlock.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=en#line-113) · [LMX adapter: os.lm2:9811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9811)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_ee94d01ba0b043c7"></a>
@@ -19572,7 +19572,7 @@ os\thread\apr\thread_rwlock_rdlock(input_rwlock)
 
 Source: [apr_thread_rwlock.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=en#line-62) · [LMX adapter: os.lm2:9811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9811) · [apr_thread_rwlock.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=en#line-68) · [LMX adapter: os.lm2:9811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9811)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_2f8f2e4250b44774"></a>
@@ -19623,7 +19623,7 @@ Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine
 
 Source: [apr_thread_rwlock.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=en#line-70) · [LMX adapter: os.lm2:9811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9811) · [apr_thread_rwlock.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=en#line-80) · [LMX adapter: os.lm2:9811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9811)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_9215c67bb1aa4bc7"></a>
@@ -19674,7 +19674,7 @@ Note: it is important that the APR_STATUS_IS_EBUSY(s) macro be used to determine
 
 Source: [apr_thread_rwlock.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=en#line-91) · [LMX adapter: os.lm2:9811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9811) · [apr_thread_rwlock.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=en#line-100) · [LMX adapter: os.lm2:9811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9811)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_1f3200c267743e08"></a>
@@ -19716,7 +19716,7 @@ os\thread\apr\thread_rwlock_unlock(input_rwlock)
 
 Source: [apr_thread_rwlock.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=en#line-102) · [LMX adapter: os.lm2:9811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9811) · [apr_thread_rwlock.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=en#line-107) · [LMX adapter: os.lm2:9811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9811)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_c92499534570acd4"></a>
@@ -19758,7 +19758,7 @@ os\thread\apr\thread_rwlock_wrlock(input_rwlock)
 
 Source: [apr_thread_rwlock.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=en#line-82) · [LMX adapter: os.lm2:9811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9811) · [apr_thread_rwlock.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_rwlock.h&lang=en#line-89) · [LMX adapter: os.lm2:9811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9811)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_762411f74a110ec3"></a>
@@ -19795,7 +19795,7 @@ os\thread\apr\thread_yield()
 
 Source: [apr_thread_proc.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-288) · [LMX adapter: os.lm2:9580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9580) · [apr_thread_proc.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-291) · [LMX adapter: os.lm2:9580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9580)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_0360965bfc86e0de"></a>
@@ -19837,7 +19837,7 @@ os\thread\apr\threadattr_create(input_new_attr input_cont)
 
 Source: [apr_thread_proc.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-214) · [LMX adapter: os.lm2:9346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9346) · [apr_thread_proc.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-219) · [LMX adapter: os.lm2:9346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9346)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_4f581a6bcc874e5f"></a>
@@ -19879,7 +19879,7 @@ os\thread\apr\threadattr_detach_get(input_attr)
 
 Source: [apr_thread_proc.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-230) · [LMX adapter: os.lm2:9873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9873) · [apr_thread_proc.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-236) · [LMX adapter: os.lm2:9873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9873)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_920e659408179403"></a>
@@ -19921,7 +19921,7 @@ os\thread\apr\threadattr_detach_set(input_attr input_on)
 
 Source: [apr_thread_proc.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-222) · [LMX adapter: os.lm2:9099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9099) · [apr_thread_proc.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-227) · [LMX adapter: os.lm2:9099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9099)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_7abd52b8140a5e6c"></a>
@@ -19987,7 +19987,7 @@ for performance.
 
 Source: [apr_thread_proc.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-246) · [LMX adapter: os.lm2:9112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9112) · [apr_thread_proc.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-256) · [LMX adapter: os.lm2:9112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9112)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_6a03d3c14887632a"></a>
@@ -20029,7 +20029,7 @@ os\thread\apr\threadattr_stacksize_set(input_attr input_stacksize)
 
 Source: [apr_thread_proc.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-238) · [LMX adapter: os.lm2:9124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9124) · [apr_thread_proc.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-243) · [LMX adapter: os.lm2:9124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9124)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_59f79af9b9425f6b"></a>
@@ -20072,7 +20072,7 @@ os\thread\apr\threadkey_data_get(input_data input_key input_threadkey)
 
 Source: [apr_thread_proc.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-372) · [LMX adapter: os.lm2:9152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9152) · [apr_thread_proc.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-378) · [LMX adapter: os.lm2:9152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9152)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_f85de2d81b2fafaf"></a>
@@ -20116,7 +20116,7 @@ os\thread\apr\threadkey_data_set(input_data input_key input_cleanup input_thread
 
 Source: [apr_thread_proc.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-381) · [LMX adapter: os.lm2:8623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8623) · [apr_thread_proc.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-388) · [LMX adapter: os.lm2:8623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8623)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_7b179646dba6cb5d"></a>
@@ -20159,7 +20159,7 @@ os\thread\apr\threadkey_private_create(input_key input_dest input_cont)
 
 Source: [apr_thread_proc.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-340) · [LMX adapter: os.lm2:9359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9359) · [apr_thread_proc.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-346) · [LMX adapter: os.lm2:9359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9359)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_7d1f8af118e375d1"></a>
@@ -20200,7 +20200,7 @@ os\thread\apr\threadkey_private_delete(input_key)
 
 Source: [apr_thread_proc.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-366) · [LMX adapter: os.lm2:9885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9885) · [apr_thread_proc.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-370) · [LMX adapter: os.lm2:9885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9885)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_970c41216e7f1c24"></a>
@@ -20242,7 +20242,7 @@ os\thread\apr\threadkey_private_get(input_new_mem input_key)
 
 Source: [apr_thread_proc.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-350) · [LMX adapter: os.lm2:9167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9167) · [apr_thread_proc.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-355) · [LMX adapter: os.lm2:9167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-9167)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_1c58d2c71405ed84"></a>
@@ -20284,7 +20284,7 @@ os\thread\apr\threadkey_private_set(input_priv input_key)
 
 Source: [apr_thread_proc.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-358) · [LMX adapter: os.lm2:8640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8640) · [apr_thread_proc.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_thread_proc.h&lang=en#line-363) · [LMX adapter: os.lm2:8640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-8640)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How threads share work and coordinate access to data](../../../../html/read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 
 <a id="method-capi_4e36f93219853dcb"></a>
@@ -20317,7 +20317,7 @@ os\time\apr\time_ansi_put(input_result input_input)
 
 Source: [apr_time.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-125) · [LMX adapter: os.lm2:13750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13750) · [apr_time.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-130) · [LMX adapter: os.lm2:13750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13750)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_ed2162fe7a0e0f9e"></a>
@@ -20347,7 +20347,7 @@ os\time\apr\time_clock_hires(input_p)
 
 Source: [apr_time.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-223) · [LMX adapter: os.lm2:13815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13815) · [apr_time.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-229) · [LMX adapter: os.lm2:13815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13815)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_fc31fd26b23c19cf"></a>
@@ -20380,7 +20380,7 @@ os\time\apr\time_exp_get(input_result input_input)
 
 Source: [apr_time.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-160) · [LMX adapter: os.lm2:13730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13730) · [apr_time.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-166) · [LMX adapter: os.lm2:13730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13730)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_adc89d8f25415d8c"></a>
@@ -20413,7 +20413,7 @@ os\time\apr\time_exp_gmt(input_result input_input)
 
 Source: [apr_time.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-144) · [LMX adapter: os.lm2:13695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13695) · [apr_time.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-149) · [LMX adapter: os.lm2:13695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13695)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_0f84c73a934ea3e9"></a>
@@ -20446,7 +20446,7 @@ os\time\apr\time_exp_gmt_get(input_result input_input)
 
 Source: [apr_time.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-169) · [LMX adapter: os.lm2:13730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13730) · [apr_time.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-175) · [LMX adapter: os.lm2:13730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13730)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_f0d846bd4809ec2f"></a>
@@ -20479,7 +20479,7 @@ os\time\apr\time_exp_lt(input_result input_input)
 
 Source: [apr_time.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-152) · [LMX adapter: os.lm2:13695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13695) · [apr_time.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-157) · [LMX adapter: os.lm2:13695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13695)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_84a38d165422abb1"></a>
@@ -20513,7 +20513,7 @@ os\time\apr\time_exp_tz(input_result input_input input_offs)
 
 Source: [apr_time.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-133) · [LMX adapter: os.lm2:13715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13715) · [apr_time.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-140) · [LMX adapter: os.lm2:13715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13715)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_ec5bf39100b0e76b"></a>
@@ -20541,7 +20541,7 @@ os\time\apr\time_now()
 
 Source: [apr_time.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-84) · [LMX adapter: os.lm2:13804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13804) · [apr_time.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_time.h&lang=en#line-87) · [LMX adapter: os.lm2:13804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13804)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_3ee8a3f6ef50feaa"></a>
@@ -20575,7 +20575,7 @@ text\apr\tokenize_to_argv(input_arg_str input_argv_out input_token_context)
 
 Source: [apr_strings.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-219) · [LMX adapter: text.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-408) · [apr_strings.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-226) · [LMX adapter: text.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-408)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_54bf12fa39f833ac"></a>
@@ -20609,7 +20609,7 @@ os\apr\uid_compare(input_left input_right)
 
 Source: [apr_user.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-102) · [LMX adapter: os.lm2:405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-405) · [apr_user.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-111) · [LMX adapter: os.lm2:405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-405)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_9c32122c6786e730"></a>
@@ -20643,7 +20643,7 @@ os\apr\uid_current(input_userid input_groupid input_p)
 
 Source: [apr_user.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-59) · [LMX adapter: os.lm2:1009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1009) · [apr_user.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-66) · [LMX adapter: os.lm2:1009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1009)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_16bfe2587ea0333e"></a>
@@ -20678,7 +20678,7 @@ os\apr\uid_get(input_userid input_groupid input_username input_p)
 
 Source: [apr_user.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-80) · [LMX adapter: os.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-991) · [apr_user.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-88) · [LMX adapter: os.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-991)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_66f78dd68d01cb06"></a>
@@ -20712,7 +20712,7 @@ os\apr\uid_homepath_get(input_dirname input_username input_p)
 
 Source: [apr_user.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-91) · [LMX adapter: os.lm2:1352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1352) · [apr_user.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-98) · [LMX adapter: os.lm2:1352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1352)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_3dca7d36c50bc847"></a>
@@ -20746,7 +20746,7 @@ os\apr\uid_name_get(input_username input_userid input_p)
 
 Source: [apr_user.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-70) · [LMX adapter: os.lm2:1337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1337) · [apr_user.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=en#line-77) · [LMX adapter: os.lm2:1337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1337)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_a15ab67580cd2856"></a>
@@ -20782,7 +20782,7 @@ text\apr\unescape_entity(input_unescaped input_str input_slen input_len)
 
 Source: [apr_escape.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-270) · [LMX adapter: text.lm2:1082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1082) · [apr_escape.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-285) · [LMX adapter: text.lm2:1082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1082)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_322dab08ab10f540"></a>
@@ -20819,7 +20819,7 @@ text\apr\unescape_hex(input_dest input_str input_slen input_colon input_len)
 
 Source: [apr_escape.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-370) · [LMX adapter: text.lm2:423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-423) · [apr_escape.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-380) · [LMX adapter: text.lm2:423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-423)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_9a334432cc364e84"></a>
@@ -20859,7 +20859,7 @@ text\apr\unescape_url(input_escaped input_url input_slen input_forbid input_rese
 
 Source: [apr_escape.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-103) · [LMX adapter: text.lm2:957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-957) · [apr_escape.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_escape.h&lang=en#line-120) · [LMX adapter: text.lm2:957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-957)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_4bfc5ebc665dab20"></a>
@@ -20889,7 +20889,7 @@ os\apr\version(input_pvsn)
 
 Source: [apr_version.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=en#line-146) · [LMX adapter: os.lm2:1517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1517) · [apr_version.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=en#line-152) · [LMX adapter: os.lm2:1517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1517)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_593dc0c95709b738"></a>
@@ -20931,7 +20931,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [apr_version.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=en#line-154) · [LMX adapter: os.lm2:1413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1413) · [apr_version.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=en#line-155) · [LMX adapter: os.lm2:1413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1413)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_c4088f2b6183da14"></a>
@@ -21032,7 +21032,7 @@ or until apr_vformatter returns.
 
 Source: [apr_lib.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=en#line-102) · [LMX adapter: text.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-249) · [apr_lib.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_lib.h&lang=en#line-174) · [LMX adapter: text.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-249)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_85f9c69ce458b4d0"></a>
@@ -21067,7 +21067,7 @@ text\apr\vsnprintf(input_buf input_len input_format input_ap)
 
 Source: [apr_strings.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-283) · [LMX adapter: text.lm2:908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-908) · [apr_strings.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_strings.h&lang=en#line-291) · [LMX adapter: text.lm2:908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-908)
 
-**Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_7394fa4c6174db2f"></a>
@@ -21109,7 +21109,7 @@ pre-BONE BeOS, so this check should be sufficient and simpler
 
 Source: [waitio.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fsupport%2Funix%2Fwaitio.c&lang=en#line-23) · [apr_support.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_support.h&lang=en#line-39) · [LMX adapter: net.lm2:9583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9583) · [apr_support.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_support.h&lang=en#line-48) · [LMX adapter: net.lm2:9583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9583)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: What the standard library provides and how programs stay portable](../../../../html/read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 
 <a id="method-capi_2d197b9d1cdc1d36"></a>
@@ -21143,7 +21143,7 @@ os\apr\memchr(input_s input_c input_n)
 
 Source: [apr_general.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-158) · [LMX adapter: os.lm2:486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-486) · [apr_general.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-167) · [LMX adapter: os.lm2:486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-486)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_bb9748c98bd1db26"></a>
@@ -21183,7 +21183,7 @@ The following two routines were donated for SVR4 by Andreas Vogel
 
 Source: [apr_cpystrn.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=en#line-246) · [apr_general.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-121) · [LMX adapter: os.lm2:419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-419) · [apr_general.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-127) · [LMX adapter: os.lm2:419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-419)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 
 <a id="method-capi_2fdef6af28758033"></a>
@@ -21215,4 +21215,4 @@ os\apr\strncasecmp(input_a input_b input_n)
 
 Source: [apr_general.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-133) · [LMX adapter: os.lm2:460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-460)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+[Explore: Why a character, a byte and a visible letter have different lengths](../../../../html/read.html?doc=html/reading/unicode-text.en.md&lang=en)

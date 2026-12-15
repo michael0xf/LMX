@@ -68,7 +68,7 @@ ui\terminal\libvterm\vterm_build(input_builder)
 
 Source: [vterm.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=en#line-48) · [vterm.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-338) · [LMX adapter: ui.lm2:13056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13056)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_f67aa59dbb9b9df8"></a>
@@ -97,7 +97,7 @@ ui\terminal\libvterm\vterm_check_version(input_major input_minor)
 
 Source: [vterm.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-323) · [LMX adapter: ui.lm2:12261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12261)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_be609c042b02976e"></a>
@@ -128,7 +128,7 @@ ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
 
 Source: [vterm.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-195) · [LMX adapter: ui.lm2:12346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12346) · [vterm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-199) · [LMX adapter: ui.lm2:12346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12346)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_227a9c57f3389ea0"></a>
@@ -174,7 +174,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [vterm.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-205) · [LMX adapter: ui.lm2:13044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13044) · [vterm.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-208) · [LMX adapter: ui.lm2:13044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13044)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_83ea1f683507bbe2"></a>
@@ -207,7 +207,7 @@ ui\terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
 
 Source: [vterm.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-183) · [LMX adapter: ui.lm2:12358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12358) · [vterm.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-186) · [LMX adapter: ui.lm2:12358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12358)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_019a709477c59251"></a>
@@ -238,7 +238,7 @@ ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_
 
 Source: [vterm.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-628) · [LMX adapter: ui.lm2:12295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12295)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_07121186a227ba91"></a>
@@ -282,7 +282,7 @@ ui\terminal\libvterm\vterm_free(input_vt)
 
 Source: [vterm.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-345) · [LMX adapter: ui.lm2:12943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12943) · [vterm-dump.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-242)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_f01f95274566fd96"></a>
@@ -312,7 +312,7 @@ ui\terminal\libvterm\vterm_get_attr_type(input_attr)
 
 Source: [vterm.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-618) · [LMX adapter: ui.lm2:12228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12228)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_30fadd04f31dc713"></a>
@@ -342,7 +342,7 @@ ui\terminal\libvterm\vterm_get_prop_type(input_prop)
 
 Source: [vterm.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-619) · [LMX adapter: ui.lm2:12250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12250)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_04ecb73768a778a9"></a>
@@ -372,7 +372,7 @@ ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
 
 Source: [vterm.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-347) · [LMX adapter: ui.lm2:12904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12904)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_a997d3a3397f5c92"></a>
@@ -402,7 +402,7 @@ ui\terminal\libvterm\vterm_get_utf8(input_vt)
 
 Source: [vterm.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-350) · [LMX adapter: ui.lm2:13013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13013)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_1c04d5e5b12cc7e6"></a>
@@ -454,7 +454,7 @@ ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
 
 Source: [vterm.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-353) · [LMX adapter: ui.lm2:12602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12602) · [vterm-dump.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-236)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_90536870260477b1"></a>
@@ -495,7 +495,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 Source: [vterm.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-372) · [LMX adapter: ui.lm2:12943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12943)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_f505fd0f1bb22226"></a>
@@ -525,7 +525,7 @@ ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
 
 Source: [vterm.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-369) · [LMX adapter: ui.lm2:12589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12589)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_7aa2b2b1cb10b997"></a>
@@ -553,7 +553,7 @@ ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
 
 Source: [vterm.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-371) · [LMX adapter: ui.lm2:12943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12943)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_8ba2589fb922ce4e"></a>
@@ -583,7 +583,7 @@ ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
 
 Source: [vterm.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-368) · [LMX adapter: ui.lm2:12723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12723)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_efd529beb786bf8f"></a>
@@ -614,7 +614,7 @@ ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed inpu
 
 Source: [vterm.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-375) · [LMX adapter: ui.lm2:12653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12653)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_3e384bf9a2a1a9ce"></a>
@@ -645,7 +645,7 @@ ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
 
 Source: [vterm.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-374) · [LMX adapter: ui.lm2:12639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12639)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_89640449f9e1bbb3"></a>
@@ -698,7 +698,7 @@ ui\terminal\libvterm\vterm_new(input_rows input_cols)
 
 Source: [vterm.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-340) · [LMX adapter: ui.lm2:12270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12270) · [vterm.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-341) · [LMX adapter: ui.lm2:12270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12270) · [vterm-dump.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-228)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 <a id="scenario-more_systems_terminal_cursor"></a>
 **Apply carriage return to a terminal screen**
@@ -771,7 +771,7 @@ ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs 
 
 Source: [vterm.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-342) · [LMX adapter: ui.lm2:12330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12330) · [vterm.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-343) · [LMX adapter: ui.lm2:12330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12330)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_1a9f4034070d4c76"></a>
@@ -801,7 +801,7 @@ ui\terminal\libvterm\vterm_obtain_screen(input_vt)
 
 Source: [vterm.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-546) · [LMX adapter: ui.lm2:12925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12925)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_d1da4cd62d5f5846"></a>
@@ -831,7 +831,7 @@ ui\terminal\libvterm\vterm_obtain_state(input_vt)
 
 Source: [vterm.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-457) · [LMX adapter: ui.lm2:12934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12934)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_bc77f92f848ea8a1"></a>
@@ -861,7 +861,7 @@ ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
 
 Source: [vterm.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-362) · [LMX adapter: ui.lm2:13022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13022)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_1e940cdd92a9508d"></a>
@@ -891,7 +891,7 @@ ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
 
 Source: [vterm.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-363) · [LMX adapter: ui.lm2:13022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13022)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_4189fea112c1b213"></a>
@@ -935,7 +935,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 Source: [vterm.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-359) · [LMX adapter: ui.lm2:13022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13022) · [vterm.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-361) · [LMX adapter: ui.lm2:13022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13022)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_2f4df65fd6cac47e"></a>
@@ -969,7 +969,7 @@ ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
 
 Source: [vterm.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-365) · [LMX adapter: ui.lm2:12694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12694) · [vterm.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-366) · [LMX adapter: ui.lm2:12694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12694)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_fcb66b4b84a3f48b"></a>
@@ -1012,7 +1012,7 @@ The next pass skips the call. Set the flag again when the settings change.
 
 Source: [vterm.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-357) · [LMX adapter: ui.lm2:12681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12681)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_b56507befabaa18b"></a>
@@ -1042,7 +1042,7 @@ ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
 
 Source: [vterm.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-416) · [LMX adapter: ui.lm2:12916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12916)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_73924eec648e5832"></a>
@@ -1092,7 +1092,7 @@ ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_u
 
 Source: [vterm.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-415) · [LMX adapter: ui.lm2:12709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12709) · [vterm-dump.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-230)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_4452c67a1ff86acb"></a>
@@ -1143,7 +1143,7 @@ ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
 
 Source: [vterm.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-418) · [LMX adapter: ui.lm2:12668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12668) · [vterm.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-421) · [LMX adapter: ui.lm2:12668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12668) · [vterm-dump.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-231)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_e5cf20a7d347d0f6"></a>
@@ -1176,7 +1176,7 @@ ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
 
 Source: [vterm.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-37) · [LMX adapter: ui.lm2:12238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12238) · [vterm.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-38) · [LMX adapter: ui.lm2:12238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12238)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_eaa1e66a9ccf2476"></a>
@@ -1209,7 +1209,7 @@ ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
 
 Source: [vterm.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-50) · [LMX adapter: ui.lm2:12282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12282) · [vterm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-51) · [LMX adapter: ui.lm2:12282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12282)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_458aa5ed4a42d0b0"></a>
@@ -1241,7 +1241,7 @@ ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
 
 Source: [vterm.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-57) · [LMX adapter: ui.lm2:12372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12372) · [vterm.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-58) · [LMX adapter: ui.lm2:12372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12372)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_045d2378cdbcc563"></a>
@@ -1272,7 +1272,7 @@ ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
 
 Source: [vterm.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-602) · [LMX adapter: ui.lm2:12763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12763) · [vterm.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-606) · [LMX adapter: ui.lm2:12763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12763)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_05c683806eaffc60"></a>
@@ -1303,7 +1303,7 @@ ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
 
 Source: [vterm.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-556) · [LMX adapter: ui.lm2:12396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12396) · [vterm.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-559) · [LMX adapter: ui.lm2:12396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12396)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_ed1341e7a5f773e4"></a>
@@ -1332,7 +1332,7 @@ ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
 
 Source: [vterm.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-554) · [LMX adapter: ui.lm2:12418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12418)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_fd754292cb5c7dd3"></a>
@@ -1360,7 +1360,7 @@ ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
 
 Source: [vterm.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-570) · [LMX adapter: ui.lm2:12976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12976)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_683b0a4f8e541da8"></a>
@@ -1393,7 +1393,7 @@ ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent inp
 
 Source: [vterm.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-596) · [LMX adapter: ui.lm2:12775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12775)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_c0e2b2ac90c6fc92"></a>
@@ -1423,7 +1423,7 @@ ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
 
 Source: [vterm.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-549) · [LMX adapter: ui.lm2:12962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12962)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_785d273718067876"></a>
@@ -1457,7 +1457,7 @@ ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
 
 Source: [screen.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=en#line-970) · [vterm.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-598) · [LMX adapter: ui.lm2:12748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12748)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_7fa46852b5b4ab83"></a>
@@ -1492,7 +1492,7 @@ ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len i
 
 Source: [vterm.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-575) · [LMX adapter: ui.lm2:12807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12807) · [vterm.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-576) · [LMX adapter: ui.lm2:12807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12807)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_b3d6ef158424b050"></a>
@@ -1525,7 +1525,7 @@ ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len inpu
 
 Source: [vterm.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-577) · [LMX adapter: ui.lm2:12791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12791)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_cd6e95f0fd7d1944"></a>
@@ -1555,7 +1555,7 @@ ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
 
 Source: [vterm.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-552) · [LMX adapter: ui.lm2:12962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12962)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_1efba1fdf20de5cb"></a>
@@ -1586,7 +1586,7 @@ ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
 
 Source: [vterm.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-600) · [LMX adapter: ui.lm2:12736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12736)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_5ce61d39f0b6a75b"></a>
@@ -1615,7 +1615,7 @@ ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
 
 Source: [vterm.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-573) · [LMX adapter: ui.lm2:12407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12407)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_f0098d09cae5d12a"></a>
@@ -1645,7 +1645,7 @@ ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks inp
 
 Source: [vterm.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-548) · [LMX adapter: ui.lm2:12442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12442)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_aee53d16e0045d42"></a>
@@ -1674,7 +1674,7 @@ ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
 
 Source: [vterm.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-571) · [LMX adapter: ui.lm2:12385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12385)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_2cffd7d8c381b9e0"></a>
@@ -1706,7 +1706,7 @@ ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_
 
 Source: [vterm.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-608) · [LMX adapter: ui.lm2:12429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12429) · [vterm.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-612) · [LMX adapter: ui.lm2:12429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12429)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_886cfa9f8a24aec6"></a>
@@ -1736,7 +1736,7 @@ ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_
 
 Source: [vterm.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-551) · [LMX adapter: ui.lm2:12456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12456)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_fccd963344d5302c"></a>
@@ -1769,7 +1769,7 @@ ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward
 
 Source: [vterm.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-621) · [LMX adapter: ui.lm2:12310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12310)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_b7a6ef968218c237"></a>
@@ -1799,7 +1799,7 @@ ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
 
 Source: [vterm.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-348) · [LMX adapter: ui.lm2:12627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12627)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_ca8bfde612dab884"></a>
@@ -1861,7 +1861,7 @@ The next pass skips the call. Set the flag again when the settings change.
 
 Source: [vterm.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-351) · [LMX adapter: ui.lm2:12616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12616) · [vterm-dump.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=en#line-229)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_8c9ee29f273bbf0e"></a>
@@ -1892,7 +1892,7 @@ ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
 
 Source: [vterm.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-478) · [LMX adapter: ui.lm2:12866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12866) · [vterm.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-488) · [LMX adapter: ui.lm2:12866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12866)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_faf312a9966e23c4"></a>
@@ -1920,7 +1920,7 @@ ui\terminal\libvterm\vterm_state_focus_in(input_state)
 
 Source: [vterm.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-474) · [LMX adapter: ui.lm2:12999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12999)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_a14240399b2d9956"></a>
@@ -1948,7 +1948,7 @@ ui\terminal\libvterm\vterm_state_focus_out(input_state)
 
 Source: [vterm.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-475) · [LMX adapter: ui.lm2:12999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12999)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_c137b70e854df2ee"></a>
@@ -1978,7 +1978,7 @@ ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
 
 Source: [vterm.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-460) · [LMX adapter: ui.lm2:12985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12985)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_34ca528ffcc31c4e"></a>
@@ -2020,7 +2020,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 Source: [vterm.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-466) · [LMX adapter: ui.lm2:12892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12892)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_3e04f86b8912a23e"></a>
@@ -2050,7 +2050,7 @@ ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg
 
 Source: [vterm.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-467) · [LMX adapter: ui.lm2:12879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12879)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_fb542d4f37658ab1"></a>
@@ -2081,7 +2081,7 @@ ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
 
 Source: [vterm.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-476) · [LMX adapter: ui.lm2:12839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12839)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_bf437423a05bbe50"></a>
@@ -2111,7 +2111,7 @@ ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input
 
 Source: [vterm.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-468) · [LMX adapter: ui.lm2:12852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12852)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_fa8c8c1620e2089c"></a>
@@ -2143,7 +2143,7 @@ ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
 
 Source: [vterm.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-472) · [LMX adapter: ui.lm2:12824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12824)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_c4a6ca7ba3adeca6"></a>
@@ -2173,7 +2173,7 @@ ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
 
 Source: [vterm.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-463) · [LMX adapter: ui.lm2:12985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12985)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_19941ef2b7805c22"></a>
@@ -2202,7 +2202,7 @@ ui\terminal\libvterm\vterm_state_reset(input_state input_hard)
 
 Source: [vterm.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-465) · [LMX adapter: ui.lm2:12508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12508)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_28bf56124e7472eb"></a>
@@ -2232,7 +2232,7 @@ ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_fra
 
 Source: [vterm.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-493) · [LMX adapter: ui.lm2:12485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12485)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_11e3f68f71657fea"></a>
@@ -2261,7 +2261,7 @@ ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_h
 
 Source: [vterm.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-471) · [LMX adapter: ui.lm2:12498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12498)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_63fc385ca2cbf368"></a>
@@ -2291,7 +2291,7 @@ ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input
 
 Source: [vterm.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-459) · [LMX adapter: ui.lm2:12561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12561)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_6d26dc0bcdfb03b0"></a>
@@ -2321,7 +2321,7 @@ ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg
 
 Source: [vterm.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-469) · [LMX adapter: ui.lm2:12532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12532)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_487c619a32b5f535"></a>
@@ -2351,7 +2351,7 @@ ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input
 
 Source: [vterm.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-470) · [LMX adapter: ui.lm2:12519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12519)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_da1727c93f89e1a5"></a>
@@ -2383,7 +2383,7 @@ ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callb
 
 Source: [vterm.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-490) · [LMX adapter: ui.lm2:12544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12544)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_8c3ccc8ff2f4f1e0"></a>
@@ -2415,7 +2415,7 @@ ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
 
 Source: [vterm.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-473) · [LMX adapter: ui.lm2:12470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12470)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)
 
 
 <a id="method-capi_ea995af0b7f35903"></a>
@@ -2445,4 +2445,4 @@ ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fa
 
 Source: [vterm.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=en#line-462) · [LMX adapter: ui.lm2:12575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-12575)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Terminal emulator](https://en.wikipedia.org/wiki/Terminal_emulator) · [Author's source: libvterm](https://www.leonerd.org.uk/code/libvterm/)
+[Explore: How terminals converse with programs through text and commands](../../../../html/read.html?doc=html/reading/terminal.en.md&lang=en)

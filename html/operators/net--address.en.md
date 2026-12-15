@@ -49,7 +49,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a0bb2cacd2331a24).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_a0bb2cacd2331a24"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ipsubnet_create`](../../docs/core_catalog/bindings/net.lm2#L696)
 
@@ -67,7 +69,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ca6dfa9394dae105).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_ca6dfa9394dae105"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\ipsubnet_test`](../../docs/core_catalog/bindings/net.lm2#L202)
 
@@ -87,7 +91,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_401e2c0c4bc33c57).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_401e2c0c4bc33c57"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\parse_addr_port`](../../docs/core_catalog/bindings/net.lm2#L837)
 
@@ -127,7 +133,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3560b40ebcad44fd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_3560b40ebcad44fd"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\sockaddr_equal`](../../docs/core_catalog/bindings/net.lm2#L861)
 
@@ -153,7 +161,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_58e672ff480f8f50).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_58e672ff480f8f50"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\sockaddr_info_copy`](../../docs/core_catalog/bindings/net.lm2#L753)
 
@@ -171,7 +181,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d80d960e9f0a04e5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_d80d960e9f0a04e5"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\sockaddr_info_get`](../../docs/core_catalog/bindings/net.lm2#L738)
 
@@ -189,7 +201,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_96ed36c6d182b4f9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_96ed36c6d182b4f9"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\sockaddr_ip_get`](../../docs/core_catalog/bindings/net.lm2#L800)
 
@@ -207,7 +221,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3f1678c992562b53).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_3f1678c992562b53"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\sockaddr_ip_getbuf`](../../docs/core_catalog/bindings/net.lm2#L629)
 
@@ -225,7 +241,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6e3e8e77c218b581).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_6e3e8e77c218b581"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\sockaddr_is_wildcard`](../../docs/core_catalog/bindings/net.lm2#L872)
 
@@ -264,7 +282,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_97abe7954c805e0b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_97abe7954c805e0b"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\sockaddr_zone_get`](../../docs/core_catalog/bindings/net.lm2#L665)
 
@@ -285,7 +305,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ec8295c4ee12c188).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_ec8295c4ee12c188"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\sockaddr_zone_set`](../../docs/core_catalog/bindings/net.lm2#L216)
 
@@ -306,7 +328,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_472d2d2a84f1dbdf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_472d2d2a84f1dbdf"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\socket_addr_get`](../../docs/core_catalog/bindings/net.lm2#L712)
 
@@ -324,7 +348,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3953c4beeffce1a6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_3953c4beeffce1a6"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\autoip_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23808)
 
@@ -345,7 +371,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0973d5e144689de5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_0973d5e144689de5"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_endpoint_equals`](../../docs/core_catalog/bindings/net.lm2#L3661)
 
@@ -361,7 +389,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_250538f5fde876c0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_250538f5fde876c0"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_endpoint_init`](../../docs/core_catalog/bindings/net.lm2#L3843)
 
@@ -377,7 +407,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_6d407134d422aa73).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_6d407134d422aa73"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
   <a id="scenario-more_systems_cute_endpoint"></a>
   **Parse a node address and compare endpoints**
@@ -421,7 +453,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_5fe3b37bea1cc0a4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_5fe3b37bea1cc0a4"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp_supplied_address`](../../docs/core_catalog/bindings/net.lm2#L23513)
 
@@ -442,7 +476,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_93dbb5f406e9aa92).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_93dbb5f406e9aa92"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dns_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19029)
 
@@ -460,7 +496,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e4f7865d3416b5a8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_e4f7865d3416b5a8"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\dns_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19051)
 
@@ -476,7 +514,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5cff9e259752b40c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_5cff9e259752b40c"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\dns_init`](../../docs/core_catalog/bindings/net.lm2#L23149)
 
@@ -494,7 +534,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f83a60215cff8134).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f83a60215cff8134"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\dns_local_addhost`](../../docs/core_catalog/bindings/net.lm2#L18943)
 
@@ -512,7 +554,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c76984ec56aba2ed).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_c76984ec56aba2ed"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\dns_local_iterate`](../../docs/core_catalog/bindings/net.lm2#L19156)
 
@@ -530,7 +574,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d73eb5cd155531fe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_d73eb5cd155531fe"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\dns_local_lookup`](../../docs/core_catalog/bindings/net.lm2#L19068)
 
@@ -548,7 +594,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8a623c2847d3d3d0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_8a623c2847d3d3d0"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\dns_local_removehost`](../../docs/core_catalog/bindings/net.lm2#L18955)
 
@@ -566,7 +614,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_61c881fe49451eb9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_61c881fe49451eb9"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\dns_setserver`](../../docs/core_catalog/bindings/net.lm2#L22975)
 
@@ -582,7 +632,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c4338fdbe8a7070d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_c4338fdbe8a7070d"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\dns_tmr`](../../docs/core_catalog/bindings/net.lm2#L23156)
 
@@ -600,7 +652,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5c79c682a6d16b91).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_5c79c682a6d16b91"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\dyad_getAddress`](../../docs/core_catalog/bindings/net.lm2#L8048)
 
@@ -636,7 +690,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_9017edee0747072a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [C source: dyad.h:96 (dyad: dyad_getAddress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.h&lang=en#line-96) · [LMX adapter: net.lm2:8042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8042)
+  <a id="reading-method-capi_9017edee0747072a"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\enet_address_get_host`](../../docs/core_catalog/bindings/net.lm2#L9055)
 
@@ -658,7 +714,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_19318b3d400c50b3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:558 (enet: enet_address_get_host)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-558) · [LMX adapter: net.lm2:9044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9044)
+  <a id="reading-method-capi_19318b3d400c50b3"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_address_get_host_ip`](../../docs/core_catalog/bindings/net.lm2#L9064)
 
@@ -680,7 +738,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_1eef69c015e6b309).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:548 (enet: enet_address_get_host_ip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-548) · [LMX adapter: net.lm2:9044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9044)
+  <a id="reading-method-capi_1eef69c015e6b309"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_address_set_host`](../../docs/core_catalog/bindings/net.lm2#L8680)
 
@@ -702,7 +762,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_d6f0944f0ff4b699).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:538 (enet: enet_address_set_host)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-538) · [LMX adapter: net.lm2:8670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8670)
+  <a id="reading-method-capi_d6f0944f0ff4b699"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_address_set_host_ip`](../../docs/core_catalog/bindings/net.lm2#L8689)
 
@@ -724,7 +786,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_23884bc6b11fd201).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:528 (enet: enet_address_set_host_ip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-528) · [LMX adapter: net.lm2:8670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8670)
+  <a id="reading-method-capi_23884bc6b11fd201"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_socket_get_address`](../../docs/core_catalog/bindings/net.lm2#L8550)
 
@@ -740,7 +804,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_ce0122f343d445d6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:501 (enet: enet_socket_get_address)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-501) · [LMX adapter: net.lm2:8543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8543)
+  <a id="reading-method-capi_ce0122f343d445d6"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\etharp_find_addr`](../../docs/core_catalog/bindings/net.lm2#L20852)
 
@@ -767,7 +833,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c3f08dbfcdbfa5b9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_c3f08dbfcdbfa5b9"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\icmp6_time_exceeded_with_addrs`](../../docs/core_catalog/bindings/net.lm2#L21300)
 
@@ -794,7 +862,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_76bca386e9de63b9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_76bca386e9de63b9"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\inet_chksum`](../../docs/core_catalog/bindings/net.lm2#L19143)
 
@@ -822,7 +892,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_222715dbd9a83724).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_222715dbd9a83724"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\inet_chksum_pbuf`](../../docs/core_catalog/bindings/net.lm2#L24028)
 
@@ -842,7 +914,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4b69b2d2b7f21107).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_4b69b2d2b7f21107"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\inet_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21924)
 
@@ -870,7 +944,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6821539add3ce2d7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_6821539add3ce2d7"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\inet_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L21983)
 
@@ -898,7 +974,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9ad56bd0a17e1c4e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_9ad56bd0a17e1c4e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ip_chksum_pseudo`](../../docs/core_catalog/bindings/net.lm2#L21963)
 
@@ -926,7 +1004,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7a55dff495418bef).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_7a55dff495418bef"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ip_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22024)
 
@@ -953,7 +1033,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6955220926bd153e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_6955220926bd153e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ipaddr_addr`](../../docs/core_catalog/bindings/net.lm2#L18697)
 
@@ -981,7 +1063,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8c66d3294d16a594).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_8c66d3294d16a594"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ipaddr_aton`](../../docs/core_catalog/bindings/net.lm2#L18999)
 
@@ -999,7 +1083,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9a9dfc7aa76bbcda).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_9a9dfc7aa76bbcda"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ipaddr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23491)
 
@@ -1018,7 +1104,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_344b542a49ed64dd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_344b542a49ed64dd"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ipaddr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19782)
 
@@ -1037,7 +1125,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_09f3c6eb32f33055).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_09f3c6eb32f33055"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\lwip_chksum_copy`](../../docs/core_catalog/bindings/net.lm2#L19582)
 
@@ -1055,7 +1145,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1bf8dd8d9281e989).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_1bf8dd8d9281e989"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\lwip_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L18715)
 
@@ -1069,7 +1161,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1d8db589e4f5f93e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_1d8db589e4f5f93e"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\lwip_gethostbyname_r`](../../docs/core_catalog/bindings/net.lm2#L19101)
 
@@ -1083,7 +1177,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a3b7790af57db46f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_a3b7790af57db46f"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\lwip_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L19200)
 
@@ -1097,7 +1193,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b7dca365e3fd5af9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_b7dca365e3fd5af9"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\lwip_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L19184)
 
@@ -1111,7 +1209,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a77c357e5dea907a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_a77c357e5dea907a"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\nd6_get_next_hop_addr_or_queue`](../../docs/core_catalog/bindings/net.lm2#L21128)
 
@@ -1143,7 +1243,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7f5410867428691d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_7f5410867428691d"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netconn_getaddr`](../../docs/core_catalog/bindings/net.lm2#L20414)
 
@@ -1159,7 +1261,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ec0679517a7e4df3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_ec0679517a7e4df3"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netconn_gethostbyname`](../../docs/core_catalog/bindings/net.lm2#L19010)
 
@@ -1173,7 +1277,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_339aae79c03bb8cd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_339aae79c03bb8cd"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\netconn_gethostbyname_addrtype`](../../docs/core_catalog/bindings/net.lm2#L19081)
 
@@ -1187,7 +1293,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_eaa14f0b84bae02e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_eaa14f0b84bae02e"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\netif_add_noaddr`](../../docs/core_catalog/bindings/net.lm2#L20662)
 
@@ -1203,7 +1311,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8f38614b7a99fd66).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:431 (lwip: netif_add_noaddr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-431) · [LMX adapter: net.lm2:20651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20651)
+  <a id="reading-method-capi_8f38614b7a99fd66"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L20834)
 
@@ -1219,7 +1329,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f65d1973a0cb9b82).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:437 (lwip: netif_set_addr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-437) · [LMX adapter: net.lm2:20826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20826)
+  <a id="reading-method-capi_f65d1973a0cb9b82"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_set_ipaddr`](../../docs/core_catalog/bindings/net.lm2#L20759)
 
@@ -1243,7 +1355,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9269998fdd5a4e05).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:453 (lwip: netif_set_ipaddr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-453) · [LMX adapter: net.lm2:20753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20753)
+  <a id="reading-method-capi_9269998fdd5a4e05"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netifapi_netif_set_addr`](../../docs/core_catalog/bindings/net.lm2#L20822)
 
@@ -1257,7 +1371,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_08a0c12a16e9916c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_08a0c12a16e9916c"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\udp_netif_ip_addr_changed`](../../docs/core_catalog/bindings/net.lm2#L23501)
 
@@ -1275,7 +1391,9 @@ Conversions connect textual addresses with their fields; comparison and subnet t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4392af4e2680d76b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_4392af4e2680d76b"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 <a id="example-capi_250538f5fde876c0"></a>
 #### LMX example · `cn_endpoint_equals`
@@ -1324,7 +1442,9 @@ Host and service names are mapped to network addresses and ports.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2020d0728e621c37).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:129 (lwip: altcp_get_tcp_addrinfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-129) · [LMX adapter: net.lm2:20095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20095)
+  <a id="reading-method-capi_2020d0728e621c37"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\gethostname`](../../docs/core_catalog/bindings/net.lm2#L645)
 
@@ -1342,7 +1462,9 @@ Host and service names are mapped to network addresses and ports.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5e8566fa2a5ac576).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_5e8566fa2a5ac576"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L816)
 
@@ -1360,7 +1482,9 @@ Host and service names are mapped to network addresses and ports.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e2d93950766f3614).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_e2d93950766f3614"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\getservbyname`](../../docs/core_catalog/bindings/net.lm2#L228)
 
@@ -1378,7 +1502,9 @@ Host and service names are mapped to network addresses and ports.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ff63549b30fa3571).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_ff63549b30fa3571"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\dns_getserver`](../../docs/core_catalog/bindings/net.lm2#L24407)
 
@@ -1409,7 +1535,9 @@ Host and service names are mapped to network addresses and ports.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4e688b14f5cd2869).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_4e688b14f5cd2869"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\lwip_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L23553)
 
@@ -1423,7 +1551,9 @@ Host and service names are mapped to network addresses and ports.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c9bfdff3aee62e42).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_c9bfdff3aee62e42"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\lwip_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L18878)
 
@@ -1437,7 +1567,9 @@ Host and service names are mapped to network addresses and ports.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1ef9855c36a9876f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_1ef9855c36a9876f"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 - [`net\tcp_tcp_get_tcp_addrinfo`](../../docs/core_catalog/bindings/net.lm2#L22235)
 
@@ -1453,7 +1585,9 @@ Host and service names are mapped to network addresses and ports.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_215dd4f45f215147).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_215dd4f45f215147"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 ### IPv4 addresses
 
@@ -1490,7 +1624,9 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b3727d2e819510fd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_b3727d2e819510fd"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ip4_addr_netmask_valid`](../../docs/core_catalog/bindings/net.lm2#L24347)
 
@@ -1510,7 +1646,9 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d07e10ad3700a329).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_d07e10ad3700a329"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ip4addr_aton`](../../docs/core_catalog/bindings/net.lm2#L18971)
 
@@ -1530,7 +1668,9 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0810ebfd7bd991e2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_0810ebfd7bd991e2"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
   <a id="scenario-more_systems_lwip_ipv4_text"></a>
   **Parse an IPv4 address and validate its netmask**
@@ -1599,7 +1739,9 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_02c15d2561ad512e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_02c15d2561ad512e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ip4addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19708)
 
@@ -1620,7 +1762,9 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_af029e02368b0c3a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_af029e02368b0c3a"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 <a id="example-capi_d07e10ad3700a329"></a>
 #### LMX example · `ip4_addr_netmask_valid`
@@ -1672,7 +1816,9 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e385a4a49b4694fc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_e385a4a49b4694fc"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ip6_chksum_pseudo_partial`](../../docs/core_catalog/bindings/net.lm2#L22004)
 
@@ -1692,7 +1838,9 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ed5b1a38749aa87e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_ed5b1a38749aa87e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ip6_select_source_address`](../../docs/core_catalog/bindings/net.lm2#L20898)
 
@@ -1711,7 +1859,9 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_30e35ffc503bc459).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_30e35ffc503bc459"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\ip6addr_aton`](../../docs/core_catalog/bindings/net.lm2#L18986)
 
@@ -1731,7 +1881,9 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ac074ebf4a5a8a4e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_ac074ebf4a5a8a4e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ip6addr_ntoa`](../../docs/core_catalog/bindings/net.lm2#L23422)
 
@@ -1772,7 +1924,9 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fbb2e1839d1607d5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_fbb2e1839d1607d5"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ip6addr_ntoa_r`](../../docs/core_catalog/bindings/net.lm2#L19753)
 
@@ -1793,7 +1947,9 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_592b33c7fe421852).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_592b33c7fe421852"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_add_ip6_address`](../../docs/core_catalog/bindings/net.lm2#L20945)
 
@@ -1809,7 +1965,9 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_158dcf23e8be74fe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:542 (lwip: netif_add_ip6_address)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-542) · [LMX adapter: net.lm2:20936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20936)
+  <a id="reading-method-capi_158dcf23e8be74fe"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_create_ip6_linklocal_address`](../../docs/core_catalog/bindings/net.lm2#L21197)
 
@@ -1825,7 +1983,9 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9d7272d93c0cf265).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:541 (lwip: netif_create_ip6_linklocal_address)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-541) · [LMX adapter: net.lm2:21190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21190)
+  <a id="reading-method-capi_9d7272d93c0cf265"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_get_ip6_addr_match`](../../docs/core_catalog/bindings/net.lm2#L20931)
 
@@ -1855,7 +2015,9 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7b60527f0073ecca).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:540 (lwip: netif_get_ip6_addr_match)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-540) · [LMX adapter: net.lm2:20921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20921)
+  <a id="reading-method-capi_7b60527f0073ecca"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_ip6_addr_set`](../../docs/core_catalog/bindings/net.lm2#L21141)
 
@@ -1878,7 +2040,9 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_83bfd2befb82d702).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:536 (lwip: netif_ip6_addr_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-536) · [LMX adapter: net.lm2:21133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21133)
+  <a id="reading-method-capi_83bfd2befb82d702"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_ip6_addr_set_parts`](../../docs/core_catalog/bindings/net.lm2#L21158)
 
@@ -1896,7 +2060,9 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f165209ce296f021).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:537 (lwip: netif_ip6_addr_set_parts)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-537) · [LMX adapter: net.lm2:21146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21146)
+  <a id="reading-method-capi_f165209ce296f021"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_ip6_addr_set_state`](../../docs/core_catalog/bindings/net.lm2#L21185)
 
@@ -1912,6 +2078,8 @@ This family handles IPv6 addresses, their text form and interface state.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8a800cd23640b783).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:539 (lwip: netif_ip6_addr_set_state)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-539) · [LMX adapter: net.lm2:21177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21177)
+  <a id="reading-method-capi_8a800cd23640b783"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Network operations](net.en.md)

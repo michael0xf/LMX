@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">Локальные вклады</title>
+<desc id="description">Перекрывающиеся локальные веса показывают, какие control points участвуют в данном участке.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">Локальные вклады</tspan>
+</text>
+<line x1="95" y1="385" x2="825" y2="385" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="95" y1="385" x2="95" y2="135" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M 135.00 385.00 L 295.00 170.00 L 455.00 385.00" fill="none" stroke="#64c9e8" stroke-width="7"/>
+<path d="M 295.00 385.00 L 455.00 170.00 L 615.00 385.00" fill="none" stroke="#ffcf58" stroke-width="7"/>
+<path d="M 455.00 385.00 L 615.00 170.00 L 775.00 385.00" fill="none" stroke="#8bd47b" stroke-width="7"/>
+<text x="460" y="440" text-anchor="middle" font-size="23" fill="#24324a">
+<tspan x="460" dy="0">Параметр · Вес · Basis functions</tspan>
+</text>
+</g>
+</svg>

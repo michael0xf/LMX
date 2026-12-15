@@ -51,7 +51,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_6333411f696f30d9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:360 (nanomodbus: nmbs_read_coils)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-360) · [Адаптер LMX: net.lm2:26653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26653)
+  <a id="reading-method-capi_6333411f696f30d9"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L26798)
 
@@ -71,7 +73,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_16c74b04ce969c29).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:518 (nanomodbus: nmbs_read_device_identification)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-518) · [Адаптер LMX: net.lm2:26784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26784)
+  <a id="reading-method-capi_16c74b04ce969c29"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L26532)
 
@@ -91,7 +95,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_ffb2855e26f471c4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:478 (nanomodbus: nmbs_read_device_identification_basic)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-478) · [Адаптер LMX: net.lm2:26518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26518)
+  <a id="reading-method-capi_ffb2855e26f471c4"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L26843)
 
@@ -111,7 +117,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_78416b4a0135c0fb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:506 (nanomodbus: nmbs_read_device_identification_extended)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-506) · [Адаптер LMX: net.lm2:26823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26823)
+  <a id="reading-method-capi_78416b4a0135c0fb"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L26513)
 
@@ -131,7 +139,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_eaa752d188749f18).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:491 (nanomodbus: nmbs_read_device_identification_regular)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-491) · [Адаптер LMX: net.lm2:26498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26498)
+  <a id="reading-method-capi_eaa752d188749f18"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L26681)
 
@@ -151,7 +161,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_896bc9e7db416b69).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:370 (nanomodbus: nmbs_read_discrete_inputs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-370) · [Адаптер LMX: net.lm2:26669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26669)
+  <a id="reading-method-capi_896bc9e7db416b69"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L26727)
 
@@ -171,7 +183,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_9e0077755d086aae).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:439 (nanomodbus: nmbs_read_file_record)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-439) · [Адаптер LMX: net.lm2:26713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26713)
+  <a id="reading-method-capi_9e0077755d086aae"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L26698)
 
@@ -191,7 +205,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_3c2112b0822b51ca).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:380 (nanomodbus: nmbs_read_holding_registers)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-380) · [Адаптер LMX: net.lm2:26686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686)
+  <a id="reading-method-capi_3c2112b0822b51ca"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L26708)
 
@@ -211,7 +227,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_8743e02e095efe8b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:390 (nanomodbus: nmbs_read_input_registers)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-390) · [Адаптер LMX: net.lm2:26686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686)
+  <a id="reading-method-capi_8743e02e095efe8b"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L26749)
 
@@ -231,7 +249,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_14ee930cb1545d43).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:465 (nanomodbus: nmbs_read_write_registers)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-465) · [Адаптер LMX: net.lm2:26732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26732)
+  <a id="reading-method-capi_14ee930cb1545d43"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L26564)
 
@@ -268,7 +288,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_c6ee27c00e06ebbe).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:538 (nanomodbus: nmbs_receive_raw_pdu_response)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-538) · [Адаптер LMX: net.lm2:26552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26552)
+  <a id="reading-method-capi_c6ee27c00e06ebbe"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26474)
 
@@ -286,7 +308,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_649c240b0b841837).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:285 (nanomodbus: nmbs_set_read_timeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-285) · [Адаптер LMX: net.lm2:26458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458)
+  <a id="reading-method-capi_649c240b0b841837"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 <a id="purpose-write"></a>
 ## Запись регистров и битов
@@ -316,7 +340,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_0b3db436a56508fa).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:529 (nanomodbus: nmbs_send_raw_pdu)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-529) · [Адаптер LMX: net.lm2:26766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26766)
+  <a id="reading-method-capi_0b3db436a56508fa"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L26648)
 
@@ -336,7 +362,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_79551df3b5374d3f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:451 (nanomodbus: nmbs_write_file_record)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-451) · [Адаптер LMX: net.lm2:26634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26634)
+  <a id="reading-method-capi_79551df3b5374d3f"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L26612)
 
@@ -356,7 +384,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_5869c1097fc90d25).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:418 (nanomodbus: nmbs_write_multiple_coils)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-418) · [Адаптер LMX: net.lm2:26600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26600)
+  <a id="reading-method-capi_5869c1097fc90d25"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L26629)
 
@@ -376,7 +406,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_d598ed73619d0437).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:428 (nanomodbus: nmbs_write_multiple_registers)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-428) · [Адаптер LMX: net.lm2:26617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26617)
+  <a id="reading-method-capi_d598ed73619d0437"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L26580)
 
@@ -413,7 +445,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_429f92611ca5076b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:399 (nanomodbus: nmbs_write_single_coil)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-399) · [Адаптер LMX: net.lm2:26569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26569)
+  <a id="reading-method-capi_429f92611ca5076b"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L26595)
 
@@ -433,7 +467,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_9660b78995c131cb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:408 (nanomodbus: nmbs_write_single_register)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-408) · [Адаптер LMX: net.lm2:26585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26585)
+  <a id="reading-method-capi_9660b78995c131cb"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 <a id="purpose-connection"></a>
 ## Соединение, адресация и параметры
@@ -462,7 +498,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_63c99a8e5a69fb81).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:308 (nanomodbus: nmbs_callbacks_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-308) · [Адаптер LMX: net.lm2:26860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26860)
+  <a id="reading-method-capi_63c99a8e5a69fb81"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L26547)
 
@@ -482,7 +520,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_fa0c996e9eac46f4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:344 (nanomodbus: nmbs_client_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-344) · [Адаптер LMX: net.lm2:26537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26537)
+  <a id="reading-method-capi_fa0c996e9eac46f4"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L26453)
 
@@ -500,7 +540,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_bce7824b23c58671).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:546 (nanomodbus: nmbs_crc_calc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-546) · [Адаптер LMX: net.lm2:26443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26443)
+  <a id="reading-method-capi_bce7824b23c58671"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
   <a id="scenario-more_systems_modbus_crc"></a>
   **Проверить контрольную сумму запроса Modbus**
@@ -543,7 +585,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_148e00fd8ed9464d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:296 (nanomodbus: nmbs_platform_conf_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-296) · [Адаптер LMX: net.lm2:26870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26870)
+  <a id="reading-method-capi_148e00fd8ed9464d"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L26818)
 
@@ -563,7 +607,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_c00a582f5b2df6c3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:318 (nanomodbus: nmbs_server_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-318) · [Адаптер LMX: net.lm2:26803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26803)
+  <a id="reading-method-capi_c00a582f5b2df6c3"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L26889)
 
@@ -583,7 +629,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_346021da5466ae43).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:328 (nanomodbus: nmbs_server_poll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-328) · [Адаптер LMX: net.lm2:26880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26880)
+  <a id="reading-method-capi_346021da5466ae43"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L26465)
 
@@ -601,7 +649,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_e5d2ecb1ab826809).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:291 (nanomodbus: nmbs_set_byte_timeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-291) · [Адаптер LMX: net.lm2:26458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458)
+  <a id="reading-method-capi_e5d2ecb1ab826809"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L26486)
 
@@ -619,7 +669,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_ef6d0e3a2b01d6ec).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:334 (nanomodbus: nmbs_set_callbacks_arg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-334) · [Адаптер LMX: net.lm2:26479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26479)
+  <a id="reading-method-capi_ef6d0e3a2b01d6ec"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L26761)
 
@@ -637,7 +689,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_9843b2b70f975cfa).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:350 (nanomodbus: nmbs_set_destination_rtu_address)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-350) · [Адаптер LMX: net.lm2:26754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26754)
+  <a id="reading-method-capi_9843b2b70f975cfa"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L26493)
 
@@ -655,7 +709,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_c0fef3744b773109).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:302 (nanomodbus: nmbs_set_platform_arg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-302) · [Адаптер LMX: net.lm2:26479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26479)
+  <a id="reading-method-capi_c0fef3744b773109"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 - [`net\modbus\nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L26855)
 
@@ -687,7 +743,9 @@ Modbus обращается к битам и регистрам устройст
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_3ba89788dff69a56).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Modbus](https://ru.wikipedia.org/wiki/Modbus) · [Исходник C: nanomodbus.h:554 (nanomodbus: nmbs_strerror)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-554) · [Адаптер LMX: net.lm2:26848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26848)
+  <a id="reading-method-capi_3ba89788dff69a56"></a>
+
+  [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
 <a id="example-capi_bce7824b23c58671"></a>
 ### Пример на LMX · `nmbs_crc_calc`

@@ -1046,6 +1046,8 @@ def render_markdown(record, language="en", compact=False, translations=None, con
     if compact:
         lines += [("[Полная справка](" if ru else "[Full method reference](") + "../../docs/core_catalog/" + localized_help_file(record["help_file"], language) + "#" + record["help_anchor"] + ").", ""]
     if record.get("external_references"):
+        if compact and record.get("reading_topic"):
+            lines += ['<a id="reading-' + record["help_anchor"] + '"></a>', ""]
         lines += [render_external_references(record["external_references"], language,
                                              record=record, compact=compact), ""]
     if worked:
@@ -1064,8 +1066,8 @@ def inferred_meaning(argument):
     return bool(argument.get("description")) and argument.get("meaning_kind", "").startswith("inferred_")
 
 
-def render_external_references(references, language="en", *, record=None, compact=False):
-    """Keep conceptual reading separate from C-contract evidence."""
+def render_reference_sources(references, language="en", *, record=None, compact=False):
+    """Render retained sources for reading-page footers and independent fixtures."""
     ru = language.lower().startswith("ru")
     labels = ({"devdocs": "DevDocs", "wikipedia": "Википедия", "official": "Документация",
                "upstream": "Репозиторий", "repository": "Репозиторий"} if ru else
@@ -1101,6 +1103,19 @@ def render_external_references(references, language="en", *, record=None, compac
                 link += " · " + adapter
         links.append(link)
     return ("**По теме:** " if ru else "**Further reading:** ") + " · ".join(links)
+
+
+def render_external_references(references, language="en", *, record=None, compact=False):
+    """Use the shared reading leaf for records projected with the taxonomy.
+
+    Independent API callers and small catalogues without a reading taxonomy
+    keep the previous source-list renderer. Production help generation assigns
+    a reviewed leaf to every record before calling this function.
+    """
+    if record is not None and record.get("reading_topic"):
+        from reading_links import render_reading_link
+        return render_reading_link(record, language, compact=compact)
+    return render_reference_sources(references, language, record=record, compact=compact)
 
 
 def render_help_pages(records, components, languages=("en", "ru"), translations=None, material=None, worked=()):
@@ -1424,6 +1439,8 @@ class MethodHelp:
         self.records = enrich_argument_meanings(self.records, load_argument_help(self.root))
         displayed = enrich_external_references(self.records, self.components,
                                                load_external_references(self.root))
+        from reading_links import attach_reading_topics, load_reading_topics
+        displayed = attach_reading_topics(displayed, load_reading_topics(self.root))
         if getattr(self, "retained_only", False):
             implementations = load_index(self.root, displayed, required=True, verify_sources=False)
         else:

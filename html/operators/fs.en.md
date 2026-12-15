@@ -82,7 +82,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d9830a7767881e7f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetStorageSpaceRemaining](https://wiki.libsdl.org/SDL3/SDL_GetStorageSpaceRemaining) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d9830a7767881e7f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4256)
 
@@ -100,7 +102,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_031d6b881f475947).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:605 (spiffs: SPIFFS_check)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-605) · [LMX adapter: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4250)
+  <a id="reading-method-capi_031d6b881f475947"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4268)
 
@@ -130,7 +134,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_dca7746b18558b3d).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:634 (spiffs: SPIFFS_format)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-634) · [LMX adapter: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4250)
+  <a id="reading-method-capi_dca7746b18558b3d"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4245)
 
@@ -159,7 +165,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_0174057ca7a93fa8).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:684 (spiffs: SPIFFS_gc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-684) · [LMX adapter: fs.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4234)
+  <a id="reading-method-capi_0174057ca7a93fa8"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4176)
 
@@ -195,7 +203,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_5c1f460d045df2e3).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:665 (spiffs: SPIFFS_gc_quick)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-665) · [LMX adapter: fs.lm2:4166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4166)
+  <a id="reading-method-capi_5c1f460d045df2e3"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3903)
 
@@ -213,7 +223,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_ba9e4ef8efb9bb83).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:391 (spiffs: SPIFFS_mount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-391) · [LMX adapter: fs.lm2:3881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3881)
+  <a id="reading-method-capi_ba9e4ef8efb9bb83"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4284)
 
@@ -231,7 +243,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9f858b4a3277e95d).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:640 (spiffs: SPIFFS_mounted)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-640) · [LMX adapter: fs.lm2:4278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4278)
+  <a id="reading-method-capi_9f858b4a3277e95d"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4322)
 
@@ -276,7 +290,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_d2d4d784d9a22385).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:373 (spiffs: SPIFFS_probe_fs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-373) · [LMX adapter: fs.lm2:4315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4315)
+  <a id="reading-method-capi_d2d4d784d9a22385"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4299)
 
@@ -294,7 +310,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_bc3e2686f725ce0d).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:401 (spiffs: SPIFFS_unmount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-401) · [LMX adapter: fs.lm2:4288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4288)
+  <a id="reading-method-capi_bc3e2686f725ce0d"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4274)
 
@@ -312,7 +330,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9c3719bb0e0fe071).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:800 (spiffs: SPIFFS_vis)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-800) · [LMX adapter: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4250)
+  <a id="reading-method-capi_9c3719bb0e0fe071"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\disk_initialize`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_294fd1e9db8023cd)
 
@@ -326,7 +346,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_294fd1e9db8023cd).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_294fd1e9db8023cd"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\disk_ioctl`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f3e0a702e5211500)
 
@@ -338,7 +360,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f3e0a702e5211500).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_f3e0a702e5211500"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\disk_read`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_53c49a3680375bd3)
 
@@ -350,7 +374,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_53c49a3680375bd3).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_53c49a3680375bd3"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\disk_status`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0445fa7edc9e5266)
 
@@ -362,7 +388,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0445fa7edc9e5266).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_0445fa7edc9e5266"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\disk_write`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_7de8397035465e24)
 
@@ -374,7 +402,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_7de8397035465e24).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_7de8397035465e24"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1727)
 
@@ -392,7 +422,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_161f538904957afb).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_161f538904957afb"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1768)
 
@@ -410,7 +442,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_eeab82ac7969cd42).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_eeab82ac7969cd42"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1798)
 
@@ -428,7 +462,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_3ba4962843481532).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_3ba4962843481532"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1576)
 
@@ -446,7 +482,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_3d0c9226b48a115f).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_3d0c9226b48a115f"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1863)
 
@@ -464,7 +502,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f44ffb14ab3399f1).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_f44ffb14ab3399f1"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2632)
 
@@ -495,7 +535,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d121f19bace7d4eb).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:484 (littlefs: lfs_format)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-484) · [LMX adapter: fs.lm2:2623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2623)
+  <a id="reading-method-capi_d121f19bace7d4eb"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2915)
 
@@ -531,7 +573,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_44fe64437205c7fa).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:763 (littlefs: lfs_fs_gc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-763) · [LMX adapter: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2909)
+  <a id="reading-method-capi_44fe64437205c7fa"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2605)
 
@@ -562,7 +606,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_a00f8b023b4041c8).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:777 (littlefs: lfs_fs_grow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-777) · [LMX adapter: fs.lm2:2597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2597)
+  <a id="reading-method-capi_a00f8b023b4041c8"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2921)
 
@@ -592,7 +638,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_a1e4e1d35ef5a281).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:745 (littlefs: lfs_fs_mkconsistent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-745) · [LMX adapter: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2909)
+  <a id="reading-method-capi_a1e4e1d35ef5a281"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2592)
 
@@ -621,7 +669,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d281d61542ee7c6e).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:734 (littlefs: lfs_fs_traverse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-734) · [LMX adapter: fs.lm2:2582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2582)
+  <a id="reading-method-capi_d281d61542ee7c6e"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2619)
 
@@ -654,7 +704,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_be348c9b5fab59dc).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:793 (littlefs: lfs_migrate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-793) · [LMX adapter: fs.lm2:2610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2610)
+  <a id="reading-method-capi_be348c9b5fab59dc"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2640)
 
@@ -684,7 +736,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_aced235de146b953).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:495 (littlefs: lfs_mount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-495) · [LMX adapter: fs.lm2:2623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2623)
+  <a id="reading-method-capi_aced235de146b953"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2927)
 
@@ -710,7 +764,9 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d2935483c91c5e03).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:501 (littlefs: lfs_unmount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-501) · [LMX adapter: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2909)
+  <a id="reading-method-capi_d2935483c91c5e03"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 <a id="purpose-paths"></a>
 ## Paths and file names
@@ -785,7 +841,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97652b340912f89b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetBasePath](https://wiki.libsdl.org/SDL3/SDL_GetBasePath) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_97652b340912f89b"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3477)
 
@@ -819,7 +877,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b36a89da1a90c489).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetPathInfo](https://wiki.libsdl.org/SDL3/SDL_GetPathInfo) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b36a89da1a90c489"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3369)
 
@@ -898,7 +958,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2af244a456a90e8d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetPrefPath](https://wiki.libsdl.org/SDL3/SDL_GetPrefPath) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2af244a456a90e8d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3598)
 
@@ -928,7 +990,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_781a7a4ec93efa1f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetStoragePathInfo](https://wiki.libsdl.org/SDL3/SDL_GetStoragePathInfo) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_781a7a4ec93efa1f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3387)
 
@@ -975,7 +1039,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7b76c5154df8fd7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RemovePath](https://wiki.libsdl.org/SDL3/SDL_RemovePath) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c7b76c5154df8fd7"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3499)
 
@@ -1005,7 +1071,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f839314b14c1b49).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RemoveStoragePath](https://wiki.libsdl.org/SDL3/SDL_RemoveStoragePath) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2f839314b14c1b49"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3356)
 
@@ -1046,7 +1114,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_303d15e92f2a2e0d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RenamePath](https://wiki.libsdl.org/SDL3/SDL_RenamePath) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_303d15e92f2a2e0d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3541)
 
@@ -1076,7 +1146,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d60c14348e5b3d3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RenameStoragePath](https://wiki.libsdl.org/SDL3/SDL_RenameStoragePath) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_3d60c14348e5b3d3"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L729)
 
@@ -1094,7 +1166,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b1a5a55affbcff30).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_b1a5a55affbcff30"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L974)
 
@@ -1112,7 +1186,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f433b74409a52857).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_f433b74409a52857"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L1011)
 
@@ -1130,7 +1206,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ffb64ba2016ab025).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_ffb64ba2016ab025"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L760)
 
@@ -1148,7 +1226,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9095b6d45911e65b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_9095b6d45911e65b"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L995)
 
@@ -1166,7 +1246,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d5706720145d03e1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_d5706720145d03e1"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L340)
 
@@ -1193,7 +1275,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fe4c4aa63578b8c6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_fe4c4aa63578b8c6"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L392)
 
@@ -1211,7 +1295,9 @@ A path locates a file relative to a current directory, root or selected storage.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1ec7bf2314b39b02).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_1ec7bf2314b39b02"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 <a id="purpose-directories"></a>
 ## Directories and traversal
@@ -1271,7 +1357,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d6836e2b5b1f093f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateDirectory](https://wiki.libsdl.org/SDL3/SDL_CreateDirectory) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d6836e2b5b1f093f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3491)
 
@@ -1301,7 +1389,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_211db76e32ca46d5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateStorageDirectory](https://wiki.libsdl.org/SDL3/SDL_CreateStorageDirectory) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_211db76e32ca46d5"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3414)
 
@@ -1341,7 +1431,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_305bc1c363fa4943).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EnumerateDirectory](https://wiki.libsdl.org/SDL3/SDL_EnumerateDirectory) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_305bc1c363fa4943"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3517)
 
@@ -1384,7 +1476,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_831715042406bdf8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EnumerateStorageDirectory](https://wiki.libsdl.org/SDL3/SDL_EnumerateStorageDirectory) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_831715042406bdf8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3670)
 
@@ -1425,7 +1519,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c6d6b69233691886).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCurrentDirectory](https://wiki.libsdl.org/SDL3/SDL_GetCurrentDirectory) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c6d6b69233691886"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3446)
 
@@ -1470,7 +1566,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a7cbea0d7456677).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GlobDirectory](https://wiki.libsdl.org/SDL3/SDL_GlobDirectory) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2a7cbea0d7456677"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3562)
 
@@ -1521,7 +1619,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ea66b209feff787).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GlobStorageDirectory](https://wiki.libsdl.org/SDL3/SDL_GlobStorageDirectory) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4ea66b209feff787"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3924)
 
@@ -1539,7 +1639,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_e73c615f884b2035).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:435 (spiffs: SPIFFS_open_by_dirent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-435) · [LMX adapter: fs.lm2:3908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3908)
+  <a id="reading-method-capi_e73c615f884b2035"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\dir_close`](../../docs/core_catalog/bindings/fs.lm2#L1022)
 
@@ -1557,7 +1659,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_520432253d0f410c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_520432253d0f410c"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\dir_make`](../../docs/core_catalog/bindings/fs.lm2#L251)
 
@@ -1575,7 +1679,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d0740ae945ca9a98).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_d0740ae945ca9a98"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L260)
 
@@ -1593,7 +1699,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9f33f97e584c1b1a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_9f33f97e584c1b1a"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\dir_open`](../../docs/core_catalog/bindings/fs.lm2#L775)
 
@@ -1611,7 +1719,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_58d3f8992031c0ae).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_58d3f8992031c0ae"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\dir_read`](../../docs/core_catalog/bindings/fs.lm2#L653)
 
@@ -1639,7 +1749,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4ed769e871310094).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_4ed769e871310094"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L405)
 
@@ -1657,7 +1769,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_be557cc404fa2da8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_be557cc404fa2da8"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L1028)
 
@@ -1675,7 +1789,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8e52ae2a98e41d7b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_8e52ae2a98e41d7b"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L366)
 
@@ -1701,7 +1817,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2fc657f8e04622e5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_2fc657f8e04622e5"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1884)
 
@@ -1719,7 +1837,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f577d9c0633b09c8).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_f577d9c0633b09c8"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1890)
 
@@ -1737,7 +1857,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_bd2f150a1217df5d).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_bd2f150a1217df5d"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1548)
 
@@ -1755,7 +1877,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_8ec1ca3dd8b399b6).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_8ec1ca3dd8b399b6"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1525)
 
@@ -1773,7 +1897,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_b63876a51434d249).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_b63876a51434d249"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1896)
 
@@ -1791,7 +1917,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_749028598b9b9a9c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_749028598b9b9a9c"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2653)
 
@@ -1817,7 +1945,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_888448bad9b79919).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:680 (littlefs: lfs_dir_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-680) · [LMX adapter: fs.lm2:2645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2645)
+  <a id="reading-method-capi_888448bad9b79919"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2687)
 
@@ -1843,7 +1973,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d228af52ecc9100b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:674 (littlefs: lfs_dir_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-674) · [LMX adapter: fs.lm2:2677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2677)
+  <a id="reading-method-capi_d228af52ecc9100b"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2717)
 
@@ -1870,7 +2002,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_45e9f601871c8e69).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:687 (littlefs: lfs_dir_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-687) · [LMX adapter: fs.lm2:2707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2707)
+  <a id="reading-method-capi_45e9f601871c8e69"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2660)
 
@@ -1895,7 +2029,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_6ee038a45fe40691).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:708 (littlefs: lfs_dir_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-708) · [LMX adapter: fs.lm2:2645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2645)
+  <a id="reading-method-capi_6ee038a45fe40691"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2702)
 
@@ -1923,7 +2059,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_83d833cf91e17ead).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:695 (littlefs: lfs_dir_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-695) · [LMX adapter: fs.lm2:2692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2692)
+  <a id="reading-method-capi_83d833cf91e17ead"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2672)
 
@@ -1951,7 +2089,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_da313469df66e007).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:703 (littlefs: lfs_dir_tell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-703) · [LMX adapter: fs.lm2:2664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2664)
+  <a id="reading-method-capi_da313469df66e007"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2488)
 
@@ -1976,7 +2116,9 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_6236ae4923d8b151).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:667 (littlefs: lfs_mkdir)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-667) · [LMX adapter: fs.lm2:2480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2480)
+  <a id="reading-method-capi_6236ae4923d8b151"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 <a id="purpose-handles"></a>
 ## Opening and closing
@@ -2007,7 +2149,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_62db23e9835d74ca).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_62db23e9835d74ca"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L791)
 
@@ -2034,7 +2178,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_60246772f8fee89f).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_60246772f8fee89f"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L800)
 
@@ -2061,7 +2207,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5e9c73078a15e3a1).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_5e9c73078a15e3a1"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L809)
 
@@ -2088,7 +2236,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4690aacf9a0e88a0).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_4690aacf9a0e88a0"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L871)
 
@@ -2117,7 +2267,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_31b5660a33f5ad6b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_31b5660a33f5ad6b"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L878)
 
@@ -2135,7 +2287,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9ad779bc6b9d0370).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_9ad779bc6b9d0370"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L885)
 
@@ -2153,7 +2307,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fb0dab6eaaeb4e6c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_fb0dab6eaaeb4e6c"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L959)
 
@@ -2178,7 +2334,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7a96ecbcbc374075).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_7a96ecbcbc374075"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L922)
 
@@ -2205,7 +2363,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cc8a7d22733b4991).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_cc8a7d22733b4991"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L942)
 
@@ -2230,7 +2390,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0901a5455c854fd6).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_0901a5455c854fd6"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2051)
 
@@ -2261,7 +2423,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a8680cfcf445858e).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2020 (gb: gb_file_get_standard)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2020) · [LMX adapter: fs.lm2:2046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2046)
+  <a id="reading-method-capi_a8680cfcf445858e"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 ### Storage objects and system directories
 
@@ -2318,7 +2482,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f851946feb817339).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CloseStorage](https://wiki.libsdl.org/SDL3/SDL_CloseStorage) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f851946feb817339"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3335)
 
@@ -2362,7 +2528,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ccbd93bc0c53f339).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetUserFolder](https://wiki.libsdl.org/SDL3/SDL_GetUserFolder) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ccbd93bc0c53f339"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3398)
 
@@ -2402,7 +2570,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56af0fa2cf883a5a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OpenFileStorage](https://wiki.libsdl.org/SDL3/SDL_OpenFileStorage) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_56af0fa2cf883a5a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3647)
 
@@ -2446,7 +2616,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da91d02b23e15b1f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OpenStorage](https://wiki.libsdl.org/SDL3/SDL_OpenStorage) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_da91d02b23e15b1f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3428)
 
@@ -2483,7 +2655,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_141aba106bb0a091).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OpenTitleStorage](https://wiki.libsdl.org/SDL3/SDL_OpenTitleStorage) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_141aba106bb0a091"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3461)
 
@@ -2524,7 +2698,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c73bd0d00f7320bd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OpenUserStorage](https://wiki.libsdl.org/SDL3/SDL_OpenUserStorage) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c73bd0d00f7320bd"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### Opening, creating, closing and duplicating handles
 
@@ -2550,7 +2726,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_173f1b6ea97c8787).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:536 (spiffs: SPIFFS_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-536) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946)
+  <a id="reading-method-capi_173f1b6ea97c8787"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4310)
 
@@ -2568,7 +2746,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_d1d0605692f34462).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:591 (spiffs: SPIFFS_closedir)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-591) · [LMX adapter: fs.lm2:4304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4304)
+  <a id="reading-method-capi_d1d0605692f34462"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3876)
 
@@ -2586,7 +2766,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_3b805087fd28709b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:409 (spiffs: SPIFFS_creat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-409) · [LMX adapter: fs.lm2:3866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3866)
+  <a id="reading-method-capi_3b805087fd28709b"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3861)
 
@@ -2604,7 +2786,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_7828c9983e54fee1).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:420 (spiffs: SPIFFS_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-420) · [LMX adapter: fs.lm2:3848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3848)
+  <a id="reading-method-capi_7828c9983e54fee1"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4161)
 
@@ -2622,7 +2806,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_6b5a3d4c7e487728).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:451 (spiffs: SPIFFS_open_by_page)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-451) · [LMX adapter: fs.lm2:4146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4146)
+  <a id="reading-method-capi_6b5a3d4c7e487728"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3828)
 
@@ -2640,7 +2826,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9455808d5c3552c4).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:585 (spiffs: SPIFFS_opendir)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-585) · [LMX adapter: fs.lm2:3816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3816)
+  <a id="reading-method-capi_9455808d5c3552c4"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_close`](../../docs/core_catalog/bindings/fs.lm2#L1051)
 
@@ -2658,7 +2846,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4fc11637ae78cc36).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_4fc11637ae78cc36"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_dup`](../../docs/core_catalog/bindings/fs.lm2#L846)
 
@@ -2676,7 +2866,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c0b7800318bdd098).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_c0b7800318bdd098"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L578)
 
@@ -2694,7 +2886,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ec633c45883679ca).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_ec633c45883679ca"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L903)
 
@@ -2723,7 +2917,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d52131b97f4ac852).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_d52131b97f4ac852"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_open`](../../docs/core_catalog/bindings/fs.lm2#L831)
 
@@ -2752,7 +2948,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d1827ef6050e00ff).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_d1827ef6050e00ff"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_close`](../../docs/core_catalog/bindings/fs.lm2#L1840)
 
@@ -2785,7 +2983,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_40d9de916f340e83).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_40d9de916f340e83"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1829)
 
@@ -2803,7 +3003,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_1ba4f53c16859693).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_1ba4f53c16859693"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_open`](../../docs/core_catalog/bindings/fs.lm2#L1670)
 
@@ -2821,7 +3023,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_9e5d0e73fde725df).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_9e5d0e73fde725df"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1561)
 
@@ -2839,7 +3043,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_8f202c6ecdab47c7).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_8f202c6ecdab47c7"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\gb\file_close`](../../docs/core_catalog/bindings/fs.lm2#L2284)
 
@@ -2855,7 +3061,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a8d2ef6134158117).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2034 (gb: gb_file_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2034) · [LMX adapter: fs.lm2:2279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2279)
+  <a id="reading-method-capi_a8d2ef6134158117"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_create`](../../docs/core_catalog/bindings/fs.lm2#L2090)
 
@@ -2871,7 +3079,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_03e369028914cfcf).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2022 (gb: gb_file_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2022) · [LMX adapter: fs.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2083)
+  <a id="reading-method-capi_03e369028914cfcf"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\gb\file_open`](../../docs/core_catalog/bindings/fs.lm2#L2096)
 
@@ -2887,7 +3097,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_02cce8b6e229675f).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2023 (gb: gb_file_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2023) · [LMX adapter: fs.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2083)
+  <a id="reading-method-capi_02cce8b6e229675f"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2174)
 
@@ -2903,7 +3115,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b59661983b80b74f).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2024 (gb: gb_file_open_mode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2024) · [LMX adapter: fs.lm2:2165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2165)
+  <a id="reading-method-capi_b59661983b80b74f"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2730)
 
@@ -2931,7 +3145,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_fac298f7bfa02e40).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:602 (littlefs: lfs_file_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-602) · [LMX adapter: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2722)
+  <a id="reading-method-capi_fac298f7bfa02e40"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2780)
 
@@ -2959,7 +3175,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_690940a9fd865800).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:575 (littlefs: lfs_file_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-575) · [LMX adapter: fs.lm2:2768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2768)
+  <a id="reading-method-capi_690940a9fd865800"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2800)
 
@@ -2991,7 +3209,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_6e8b268b535e49a0).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:592 (littlefs: lfs_file_opencfg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-592) · [LMX adapter: fs.lm2:2785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2785)
+  <a id="reading-method-capi_6e8b268b535e49a0"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 ### Buffers, properties and supporting operations
 
@@ -3017,7 +3237,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_f1174040a3d05cbb).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:714 (spiffs: SPIFFS_set_file_callback_func)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-714) · [LMX adapter: fs.lm2:3997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3997)
+  <a id="reading-method-capi_f1174040a3d05cbb"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_append`](../../docs/core_catalog/bindings/fs.lm2#L295)
 
@@ -3035,7 +3257,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_81ded4b79e7ab9c0).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_81ded4b79e7ab9c0"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L209)
 
@@ -3061,7 +3285,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b082afbc4ce7eb92).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_b082afbc4ce7eb92"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L608)
 
@@ -3079,7 +3305,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ac9e30e222cf1ef1).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_ac9e30e222cf1ef1"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L744)
 
@@ -3097,7 +3325,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9492d6c0968a0290).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_9492d6c0968a0290"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L545)
 
@@ -3115,7 +3345,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1b34cac6d3ac8dda).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_1b34cac6d3ac8dda"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L1041)
 
@@ -3150,7 +3382,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1046752e221e8a0b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_1046752e221e8a0b"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L353)
 
@@ -3168,7 +3402,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5bd3395cb8ed3871).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_5bd3395cb8ed3871"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L222)
 
@@ -3198,7 +3434,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_57f929965ebd4766).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_57f929965ebd4766"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L856)
 
@@ -3216,7 +3454,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_27b8c0e3e4ff41ed).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_27b8c0e3e4ff41ed"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L439)
 
@@ -3234,7 +3474,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c74c947e0c5d767e).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_c74c947e0c5d767e"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1473)
 
@@ -3252,7 +3494,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_ac57f737ccf36558).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_ac57f737ccf36558"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1426)
 
@@ -3270,7 +3514,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_162b2d1a5b8bec64).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_162b2d1a5b8bec64"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2312)
 
@@ -3286,7 +3532,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_761b154322dc8fd6).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2053 (gb: gb_file_free_contents)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2053) · [LMX adapter: fs.lm2:2308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2308)
+  <a id="reading-method-capi_761b154322dc8fd6"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2266)
 
@@ -3302,7 +3550,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_dee8d3e8285f6394).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2040 (gb: gb_file_has_changed)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2040) · [LMX adapter: fs.lm2:2261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2261)
+  <a id="reading-method-capi_dee8d3e8285f6394"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_move`](../../docs/core_catalog/bindings/fs.lm2#L2013)
 
@@ -3318,7 +3568,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_474004d76d4a09e4).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2060 (gb: gb_file_move)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2060) · [LMX adapter: fs.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2007)
+  <a id="reading-method-capi_474004d76d4a09e4"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_name`](../../docs/core_catalog/bindings/fs.lm2#L2275)
 
@@ -3334,7 +3586,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ec3d9848c7b259b0).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2038 (gb: gb_file_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2038) · [LMX adapter: fs.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2270)
+  <a id="reading-method-capi_ec3d9848c7b259b0"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_new`](../../docs/core_catalog/bindings/fs.lm2#L2160)
 
@@ -3350,7 +3604,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c4b9bf1c4e91af21).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2025 (gb: gb_file_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2025) · [LMX adapter: fs.lm2:2149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2149)
+  <a id="reading-method-capi_c4b9bf1c4e91af21"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2186)
 
@@ -3366,7 +3622,9 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_6e2ddd6689a36a24).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2032 (gb: gb_file_skip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2032) · [LMX adapter: fs.lm2:2179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2179)
+  <a id="reading-method-capi_6e2ddd6689a36a24"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 <a id="purpose-reading"></a>
 ## Reading and seeking
@@ -3414,7 +3672,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aa12b3b3e250ad1a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ReadStorageFile](https://wiki.libsdl.org/SDL3/SDL_ReadStorageFile) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_aa12b3b3e250ad1a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3702)
 
@@ -3460,7 +3720,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6408e5f648424621).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_StorageReady](https://wiki.libsdl.org/SDL3/SDL_StorageReady) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6408e5f648424621"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3961)
 
@@ -3478,7 +3740,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_cb9acf17835425ae).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:691 (spiffs: SPIFFS_eof)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-691) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946)
+  <a id="reading-method-capi_cb9acf17835425ae"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4110)
 
@@ -3496,7 +3760,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_5cc8653fdc3557d3).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:483 (spiffs: SPIFFS_lseek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-483) · [LMX adapter: fs.lm2:4095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4095)
+  <a id="reading-method-capi_5cc8653fdc3557d3"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4041)
 
@@ -3516,7 +3782,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_5066c634cb8c45e1).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:461 (spiffs: SPIFFS_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-461) · [LMX adapter: fs.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4028)
+  <a id="reading-method-capi_5066c634cb8c45e1"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3769)
 
@@ -3536,7 +3804,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_b4ad350957b1335f).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:599 (spiffs: SPIFFS_readdir)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-599) · [LMX adapter: fs.lm2:3760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3760)
+  <a id="reading-method-capi_b4ad350957b1335f"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3992)
 
@@ -3554,7 +3824,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_fd1061728c57b3a0).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:698 (spiffs: SPIFFS_tell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-698) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946)
+  <a id="reading-method-capi_fd1061728c57b3a0"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_eof`](../../docs/core_catalog/bindings/fs.lm2#L1061)
 
@@ -3572,7 +3844,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ac8f030924868b5c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_ac8f030924868b5c"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_getc`](../../docs/core_catalog/bindings/fs.lm2#L715)
 
@@ -3590,7 +3864,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_19695abc2f106907).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_19695abc2f106907"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_gets`](../../docs/core_catalog/bindings/fs.lm2#L702)
 
@@ -3608,7 +3884,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d47bd9b96bb6d82a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_d47bd9b96bb6d82a"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_read`](../../docs/core_catalog/bindings/fs.lm2#L563)
 
@@ -3634,7 +3912,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7316e6875aa50689).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_7316e6875aa50689"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L528)
 
@@ -3663,7 +3943,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_df6e4d6aaea5281c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_df6e4d6aaea5281c"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L456)
 
@@ -3681,7 +3963,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_12cbfb044421a2ec).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_12cbfb044421a2ec"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L190)
 
@@ -3699,7 +3983,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_077f3893eb90d63e).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_077f3893eb90d63e"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1683)
 
@@ -3717,7 +4003,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_7191cb83e00d0cab).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_7191cb83e00d0cab"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1698)
 
@@ -3735,7 +4023,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0f9485a2f0b0de64).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_0f9485a2f0b0de64"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1589)
 
@@ -3753,7 +4043,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_52fdb19ad85e85a2).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_52fdb19ad85e85a2"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_read`](../../docs/core_catalog/bindings/fs.lm2#L1655)
 
@@ -3771,7 +4063,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_59fbb6e1ff4223b9).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_59fbb6e1ff4223b9"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1532)
 
@@ -3789,7 +4083,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_4d5f0efef7654c48).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_4d5f0efef7654c48"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\gb\file_read`](../../docs/core_catalog/bindings/fs.lm2#L2222)
 
@@ -3805,7 +4101,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_144a5a6b55ac0d77).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2035 (gb: gb_file_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2035) · [LMX adapter: fs.lm2:2213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2213)
+  <a id="reading-method-capi_144a5a6b55ac0d77"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2238)
 
@@ -3821,7 +4119,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_6df142cd4568c230).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2028 (gb: gb_file_read_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2028) · [LMX adapter: fs.lm2:2227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2227)
+  <a id="reading-method-capi_6df142cd4568c230"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2256)
 
@@ -3837,7 +4137,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_4266d094b7a15631).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2026 (gb: gb_file_read_at_check)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2026) · [LMX adapter: fs.lm2:2243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2243)
+  <a id="reading-method-capi_4266d094b7a15631"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2078)
 
@@ -3853,7 +4155,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_116d1014a0058092).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2052 (gb: gb_file_read_contents)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2052) · [LMX adapter: fs.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2069)
+  <a id="reading-method-capi_116d1014a0058092"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\gb\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2197)
 
@@ -3869,7 +4173,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_50077bcd4d58b0e3).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2030 (gb: gb_file_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2030) · [LMX adapter: fs.lm2:2190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2190)
+  <a id="reading-method-capi_50077bcd4d58b0e3"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2293)
 
@@ -3885,7 +4191,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0aaf7e7296ef4ae3).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2031 (gb: gb_file_seek_to_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2031) · [LMX adapter: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2288)
+  <a id="reading-method-capi_0aaf7e7296ef4ae3"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2303)
 
@@ -3901,7 +4209,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_bc5e55abee7354fd).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2033 (gb: gb_file_tell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2033) · [LMX adapter: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2288)
+  <a id="reading-method-capi_bc5e55abee7354fd"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2866)
 
@@ -3927,7 +4237,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_10fd33f8982a93bb).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:614 (littlefs: lfs_file_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-614) · [LMX adapter: fs.lm2:2854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2854)
+  <a id="reading-method-capi_10fd33f8982a93bb"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2737)
 
@@ -3953,7 +4265,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_1ce652a11d5ec996).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:652 (littlefs: lfs_file_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-652) · [LMX adapter: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2722)
+  <a id="reading-method-capi_1ce652a11d5ec996"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2849)
 
@@ -3979,7 +4293,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_fd0262a1d612a677).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:632 (littlefs: lfs_file_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-632) · [LMX adapter: fs.lm2:2837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2837)
+  <a id="reading-method-capi_fd0262a1d612a677"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2763)
 
@@ -4005,7 +4321,9 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_695b3e309f358952).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:646 (littlefs: lfs_file_tell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-646) · [LMX adapter: fs.lm2:2748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2748)
+  <a id="reading-method-capi_695b3e309f358952"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 <a id="example-capi_5066c634cb8c45e1"></a>
 ### LMX example · `SPIFFS_read`
@@ -4139,7 +4457,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_488ec7a9ef294808).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CopyFile](https://wiki.libsdl.org/SDL3/SDL_CopyFile) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_488ec7a9ef294808"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3532)
 
@@ -4169,7 +4489,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_591e50dac0874ec8).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CopyStorageFile](https://wiki.libsdl.org/SDL3/SDL_CopyStorageFile) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_591e50dac0874ec8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3580)
 
@@ -4201,7 +4523,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_95b9256cd3268895).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteStorageFile](https://wiki.libsdl.org/SDL3/SDL_WriteStorageFile) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_95b9256cd3268895"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3968)
 
@@ -4219,7 +4543,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_cbcbaa717885764c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:529 (spiffs: SPIFFS_fflush)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-529) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946)
+  <a id="reading-method-capi_cbcbaa717885764c"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3975)
 
@@ -4237,7 +4563,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_b0f084af325fcfbc).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:497 (spiffs: SPIFFS_fremove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-497) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946)
+  <a id="reading-method-capi_b0f084af325fcfbc"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4126)
 
@@ -4257,7 +4585,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_00062190d14f2844).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:506 (spiffs: SPIFFS_ftruncate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-506) · [LMX adapter: fs.lm2:4115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4115)
+  <a id="reading-method-capi_00062190d14f2844"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3782)
 
@@ -4275,7 +4605,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_d73c4f68368b6d7d).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:490 (spiffs: SPIFFS_remove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-490) · [LMX adapter: fs.lm2:3774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3774)
+  <a id="reading-method-capi_d73c4f68368b6d7d"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3796)
 
@@ -4293,7 +4625,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_4fdf5f03beb3949b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:544 (spiffs: SPIFFS_rename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-544) · [LMX adapter: fs.lm2:3787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3787)
+  <a id="reading-method-capi_4fdf5f03beb3949b"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4051)
 
@@ -4313,7 +4647,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9d3ee9e9dc17d877).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:471 (spiffs: SPIFFS_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-471) · [LMX adapter: fs.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4028)
+  <a id="reading-method-capi_9d3ee9e9dc17d877"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
   <a id="scenario-more_data_spiffs_remount"></a>
   **Persist a SPIFFS file in a flash model**
@@ -4395,7 +4731,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_622f6a0911a2975c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_622f6a0911a2975c"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L1081)
 
@@ -4413,7 +4751,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0a844364560d5893).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_0a844364560d5893"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_flush`](../../docs/core_catalog/bindings/fs.lm2#L1087)
 
@@ -4431,7 +4771,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_16b398c43792622f).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_16b398c43792622f"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_link`](../../docs/core_catalog/bindings/fs.lm2#L170)
 
@@ -4449,7 +4791,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7a67f89a6fdcaa8e).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_7a67f89a6fdcaa8e"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_printf`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6556b8497bfb4ee7)
 
@@ -4465,7 +4809,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6556b8497bfb4ee7).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_6556b8497bfb4ee7"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_putc`](../../docs/core_catalog/bindings/fs.lm2#L183)
 
@@ -4483,7 +4829,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dabc8e32d904d8aa).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_dabc8e32d904d8aa"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_puts`](../../docs/core_catalog/bindings/fs.lm2#L379)
 
@@ -4501,7 +4849,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8b179abc63941d00).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_8b179abc63941d00"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L412)
 
@@ -4519,7 +4869,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_70800fd3450d4b86).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_70800fd3450d4b86"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_rename`](../../docs/core_catalog/bindings/fs.lm2#L320)
 
@@ -4546,7 +4898,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_03437c3735bb5f9b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_03437c3735bb5f9b"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_sync`](../../docs/core_catalog/bindings/fs.lm2#L1093)
 
@@ -4564,7 +4918,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2eba101bfc2753c6).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_2eba101bfc2753c6"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_write`](../../docs/core_catalog/bindings/fs.lm2#L493)
 
@@ -4590,7 +4946,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bb33ed27d5708a6e).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_bb33ed27d5708a6e"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L476)
 
@@ -4619,7 +4977,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_defbdecafd6ab312).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_defbdecafd6ab312"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_writev`](../../docs/core_catalog/bindings/fs.lm2#L627)
 
@@ -4645,7 +5005,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3886f11bc50ef52a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_3886f11bc50ef52a"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L638)
 
@@ -4663,7 +5025,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_263aea955ed78401).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_263aea955ed78401"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1604)
 
@@ -4681,7 +5045,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_d54c3636327add94).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_d54c3636327add94"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1638)
 
@@ -4699,7 +5065,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_b164a46a855ab0ee).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_b164a46a855ab0ee"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_printf`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_2dd15c3e258451ba)
 
@@ -4713,7 +5081,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_2dd15c3e258451ba).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_2dd15c3e258451ba"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1499)
 
@@ -4731,7 +5101,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0a164f301bf89b8c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_0a164f301bf89b8c"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1740)
 
@@ -4749,7 +5121,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_d1566d0689001688).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_d1566d0689001688"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1874)
 
@@ -4767,7 +5141,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_88250c5e2d917287).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_88250c5e2d917287"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1846)
 
@@ -4785,7 +5161,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_70c715ab40f8b4d8).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_70c715ab40f8b4d8"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1852)
 
@@ -4803,7 +5181,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_414c58f1bb7b512d).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_414c58f1bb7b512d"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1902)
 
@@ -4821,7 +5201,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_cb32b6184aa1540f).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_cb32b6184aa1540f"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_write`](../../docs/core_catalog/bindings/fs.lm2#L1621)
 
@@ -4839,7 +5221,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_39ebf2fc77beda30).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_39ebf2fc77beda30"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
   <a id="scenario-more_data_fatfs_memory_disk"></a>
   **Store a FAT file on a memory-backed disk**
@@ -4896,7 +5280,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1559058ac8a22cb6).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2059 (gb: gb_file_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2059) · [LMX adapter: fs.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2056)
+  <a id="reading-method-capi_1559058ac8a22cb6"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\gb\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2022)
 
@@ -4912,7 +5298,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a60b72607ee02635).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2061 (gb: gb_file_remove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2061) · [LMX adapter: fs.lm2:2017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2017)
+  <a id="reading-method-capi_a60b72607ee02635"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2208)
 
@@ -4928,7 +5316,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7fa0e0d40894c993).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2039 (gb: gb_file_truncate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2039) · [LMX adapter: fs.lm2:2201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2201)
+  <a id="reading-method-capi_7fa0e0d40894c993"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\gb\file_write`](../../docs/core_catalog/bindings/fs.lm2#L2110)
 
@@ -4944,7 +5334,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e49789aceb5d7098).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2036 (gb: gb_file_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2036) · [LMX adapter: fs.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2101)
+  <a id="reading-method-capi_e49789aceb5d7098"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2126)
 
@@ -4960,7 +5352,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_96319c4b6766be36).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2029 (gb: gb_file_write_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2029) · [LMX adapter: fs.lm2:2115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2115)
+  <a id="reading-method-capi_96319c4b6766be36"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2144)
 
@@ -4976,7 +5370,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_24ae88842ef7d9bb).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2027 (gb: gb_file_write_at_check)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2027) · [LMX adapter: fs.lm2:2131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2131)
+  <a id="reading-method-capi_24ae88842ef7d9bb"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2744)
 
@@ -5002,7 +5398,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_fbd86351756b9f08).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:608 (littlefs: lfs_file_sync)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-608) · [LMX adapter: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2722)
+  <a id="reading-method-capi_fbd86351756b9f08"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2832)
 
@@ -5027,7 +5425,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_aaa6f67f738228e6).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:639 (littlefs: lfs_file_truncate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-639) · [LMX adapter: fs.lm2:2822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2822)
+  <a id="reading-method-capi_aaa6f67f738228e6"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2817)
 
@@ -5055,7 +5455,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_9de086690de004a7).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:624 (littlefs: lfs_file_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-624) · [LMX adapter: fs.lm2:2805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2805)
+  <a id="reading-method-capi_9de086690de004a7"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
   <a id="scenario-more_data_littlefs_remount"></a>
   **Keep a littlefs file across remounting**
@@ -5116,7 +5518,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_7e16810b5cc7fb9c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:510 (littlefs: lfs_remove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-510) · [LMX adapter: fs.lm2:2480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2480)
+  <a id="reading-method-capi_7e16810b5cc7fb9c"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2539)
 
@@ -5143,7 +5547,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_605604dc0f4d5f20).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:562 (littlefs: lfs_removeattr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-562) · [LMX adapter: fs.lm2:2529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2529)
+  <a id="reading-method-capi_605604dc0f4d5f20"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2509)
 
@@ -5171,7 +5577,9 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_165f07a9105c62e7).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:520 (littlefs: lfs_rename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-520) · [LMX adapter: fs.lm2:2500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2500)
+  <a id="reading-method-capi_165f07a9105c62e7"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 <a id="purpose-metadata"></a>
 ## File attributes, permissions and metadata
@@ -5213,7 +5621,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12abf134a1feb7ab).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetStorageFileSize](https://wiki.libsdl.org/SDL3/SDL_GetStorageFileSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_12abf134a1feb7ab"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`fs\SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4090)
 
@@ -5231,7 +5641,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_5234e69ce0b9efd2).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:522 (spiffs: SPIFFS_fstat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-522) · [LMX adapter: fs.lm2:4080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4080)
+  <a id="reading-method-capi_5234e69ce0b9efd2"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4023)
 
@@ -5249,7 +5661,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_460b0907e5239997).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:561 (spiffs: SPIFFS_fupdate_meta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-561) · [LMX adapter: fs.lm2:4013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4013)
+  <a id="reading-method-capi_460b0907e5239997"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3941)
 
@@ -5267,7 +5681,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_2736da3112d6b159).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:619 (spiffs: SPIFFS_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-619) · [LMX adapter: fs.lm2:3929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3929)
+  <a id="reading-method-capi_2736da3112d6b159"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3843)
 
@@ -5285,7 +5701,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_3e398e7ee15d5ca2).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:514 (spiffs: SPIFFS_stat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-514) · [LMX adapter: fs.lm2:3833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3833)
+  <a id="reading-method-capi_3e398e7ee15d5ca2"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3811)
 
@@ -5303,7 +5721,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_ecabda1cb65f9601).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:553 (spiffs: SPIFFS_update_meta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-553) · [LMX adapter: fs.lm2:3801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3801)
+  <a id="reading-method-capi_ecabda1cb65f9601"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L1071)
 
@@ -5321,7 +5741,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2e8365ad0dce8f9f).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_2e8365ad0dce8f9f"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L668)
 
@@ -5339,7 +5761,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_52bf3629dbf4a40b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_52bf3629dbf4a40b"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_lock`](../../docs/core_catalog/bindings/fs.lm2#L508)
 
@@ -5357,7 +5781,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a143e04bc1047cbc).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_a143e04bc1047cbc"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L275)
 
@@ -5383,7 +5809,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bdefca3781d3a09d).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_bdefca3781d3a09d"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L591)
 
@@ -5401,7 +5829,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_12df88ef2f19ba88).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_12df88ef2f19ba88"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L426)
 
@@ -5419,7 +5849,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dab7da466f853bde).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_dab7da466f853bde"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L1099)
 
@@ -5437,7 +5869,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bb8e3cd0d573fbdb).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_bb8e3cd0d573fbdb"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\stat`](../../docs/core_catalog/bindings/fs.lm2#L686)
 
@@ -5464,7 +5898,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_87070d34a5343c60).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_87070d34a5343c60"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`fs\f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1712)
 
@@ -5482,7 +5918,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_cede3b1efc930057).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_cede3b1efc930057"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1753)
 
@@ -5500,7 +5938,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_04909a77c6946780).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_04909a77c6946780"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1781)
 
@@ -5518,7 +5958,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_423a51211db1ed86).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_423a51211db1ed86"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2032)
 
@@ -5536,7 +5978,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3a32827dc94ed59b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2057 (gb: gb_file_exists)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2057) · [LMX adapter: fs.lm2:2026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2026)
+  <a id="reading-method-capi_3a32827dc94ed59b"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2041)
 
@@ -5552,7 +5996,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b14ce91ae27718ea).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2058 (gb: gb_file_last_write_time)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2058) · [LMX adapter: fs.lm2:2036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2036)
+  <a id="reading-method-capi_b14ce91ae27718ea"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\file_size`](../../docs/core_catalog/bindings/fs.lm2#L2298)
 
@@ -5568,7 +6014,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a7fae2b54f384058).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2037 (gb: gb_file_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2037) · [LMX adapter: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2288)
+  <a id="reading-method-capi_a7fae2b54f384058"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1808)
 
@@ -5584,7 +6032,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_6ece739b2b358b5c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_6ece739b2b358b5c"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2756)
 
@@ -5610,7 +6060,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_184f71b945ba3346).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:658 (littlefs: lfs_file_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-658) · [LMX adapter: fs.lm2:2748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2748)
+  <a id="reading-method-capi_184f71b945ba3346"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2937)
 
@@ -5653,7 +6105,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_2b2c64b0a60be730).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:725 (littlefs: lfs_fs_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-725) · [LMX adapter: fs.lm2:2931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2931)
+  <a id="reading-method-capi_2b2c64b0a60be730"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2879)
 
@@ -5681,7 +6135,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_d3841decb195e8a7).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:717 (littlefs: lfs_fs_stat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-717) · [LMX adapter: fs.lm2:2871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2871)
+  <a id="reading-method-capi_d3841decb195e8a7"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2577)
 
@@ -5715,7 +6171,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_980354c31342d150).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:541 (littlefs: lfs_getattr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-541) · [LMX adapter: fs.lm2:2563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2563)
+  <a id="reading-method-capi_980354c31342d150"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2558)
 
@@ -5744,7 +6202,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_9c2b2494b2cf7a90).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:552 (littlefs: lfs_setattr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-552) · [LMX adapter: fs.lm2:2544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2544)
+  <a id="reading-method-capi_9c2b2494b2cf7a90"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2524)
 
@@ -5770,7 +6230,9 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_627816752992aa9c).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs.h:527 (littlefs: lfs_stat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=en#line-527) · [LMX adapter: fs.lm2:2514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2514)
+  <a id="reading-method-capi_627816752992aa9c"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 <a id="purpose-support"></a>
 ## Buffers, memory and conversions
@@ -5798,7 +6260,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_987d276ada44983a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:815 (spiffs: SPIFFS_buffer_bytes_for_cache)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-815) · [LMX adapter: fs.lm2:4222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4222)
+  <a id="reading-method-capi_987d276ada44983a"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4218)
 
@@ -5816,7 +6280,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_cbd45b4bc8c53f12).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:808 (spiffs: SPIFFS_buffer_bytes_for_filedescs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-808) · [LMX adapter: fs.lm2:4210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4210)
+  <a id="reading-method-capi_cbd45b4bc8c53f12"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4191)
 
@@ -5850,7 +6316,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_faad740fc7c28d8f).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:779 (spiffs: SPIFFS_bytes_to_ix_map_entries)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-779) · [LMX adapter: fs.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4181)
+  <a id="reading-method-capi_faad740fc7c28d8f"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4293)
 
@@ -5868,7 +6336,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_cbb5602700c22c54).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:574 (spiffs: SPIFFS_clearerr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-574) · [LMX adapter: fs.lm2:4288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4288)
+  <a id="reading-method-capi_cbb5602700c22c54"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4262)
 
@@ -5886,7 +6356,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_064dc8b54420982e).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:568 (spiffs: SPIFFS_errno)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-568) · [LMX adapter: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4250)
+  <a id="reading-method-capi_064dc8b54420982e"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4075)
 
@@ -5917,7 +6389,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_e299f66c1cbf6e30).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:745 (spiffs: SPIFFS_ix_map)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-745) · [LMX adapter: fs.lm2:4056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4056)
+  <a id="reading-method-capi_e299f66c1cbf6e30"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4206)
 
@@ -5938,7 +6412,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_fd36db41e0b707f7).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:790 (spiffs: SPIFFS_ix_map_entries_to_bytes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-790) · [LMX adapter: fs.lm2:4195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4195)
+  <a id="reading-method-capi_fd36db41e0b707f7"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4141)
 
@@ -5956,7 +6432,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_9164d3b0c2a61b3a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:768 (spiffs: SPIFFS_ix_remap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-768) · [LMX adapter: fs.lm2:4130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-4130)
+  <a id="reading-method-capi_9164d3b0c2a61b3a"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3985)
 
@@ -5974,7 +6452,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_spiffs.md#method-capi_0a84ba82c555a96d).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: spiffs.h:759 (spiffs: SPIFFS_ix_unmap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=en#line-759) · [LMX adapter: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3946)
+  <a id="reading-method-capi_0a84ba82c555a96d"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1415)
 
@@ -5992,7 +6472,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_16f5f86e9828ccbc).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_16f5f86e9828ccbc"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1818)
 
@@ -6010,7 +6492,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_db041e9eb754e70b).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_db041e9eb754e70b"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1437)
 
@@ -6028,7 +6512,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_70763e2c8a569165).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_70763e2c8a569165"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1452)
 
@@ -6046,7 +6532,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_20112cada1e07768).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_20112cada1e07768"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1458)
 
@@ -6064,7 +6552,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_c9bc79d5ae9498a9).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_c9bc79d5ae9498a9"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1443)
 
@@ -6082,7 +6572,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_399423854342c596).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_399423854342c596"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1512)
 
@@ -6100,7 +6592,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_a0eb8380a2094c06).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_a0eb8380a2094c06"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1486)
 
@@ -6118,7 +6612,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_97db878b74e3c424).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_97db878b74e3c424"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1404)
 
@@ -6136,7 +6632,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_234f37c346faef77).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table) · [Author's source: fatfs](https://elm-chan.org/fsw/ff/)
+  <a id="reading-method-capi_234f37c346faef77"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3004)
 
@@ -6154,7 +6652,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_c67498f5d593b974).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:135 (littlefs: lfs_aligndown)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-135) · [LMX adapter: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2997)
+  <a id="reading-method-capi_c67498f5d593b974"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3010)
 
@@ -6170,7 +6670,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_736ce293ff8efd3e).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:139 (littlefs: lfs_alignup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-139) · [LMX adapter: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2997)
+  <a id="reading-method-capi_736ce293ff8efd3e"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2894)
 
@@ -6190,7 +6692,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_f288d7d026fe4d39).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:238 (littlefs: lfs_crc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-238) · [LMX adapter: fs.lm2:2884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2884)
+  <a id="reading-method-capi_f288d7d026fe4d39"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2959)
 
@@ -6208,7 +6712,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_2d0092af553b87ec).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:161 (littlefs: lfs_ctz)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-161) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  <a id="reading-method-capi_2d0092af553b87ec"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2904)
 
@@ -6226,7 +6732,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_9cca701c6004bf99).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:257 (littlefs: lfs_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-257) · [LMX adapter: fs.lm2:2899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2899)
+  <a id="reading-method-capi_9cca701c6004bf99"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2965)
 
@@ -6244,7 +6752,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_bd152e8b78fa2fcd).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:210 (littlefs: lfs_frombe32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-210) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  <a id="reading-method-capi_bd152e8b78fa2fcd"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2971)
 
@@ -6262,7 +6772,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_58291d026c5bef02).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:187 (littlefs: lfs_fromle32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-187) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  <a id="reading-method-capi_58291d026c5bef02"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2948)
 
@@ -6288,7 +6800,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_e625f27624dd60c8).
 
-  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:245 (littlefs: lfs_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-245) · [LMX adapter: fs.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2942)
+  <a id="reading-method-capi_e625f27624dd60c8"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3022)
 
@@ -6313,7 +6827,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_685b4aac2078dfa0).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:126 (littlefs: lfs_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-126) · [LMX adapter: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3014)
+  <a id="reading-method-capi_685b4aac2078dfa0"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3028)
 
@@ -6329,7 +6845,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_2f4bbe1e1dcf2f49).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:130 (littlefs: lfs_min)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-130) · [LMX adapter: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3014)
+  <a id="reading-method-capi_2f4bbe1e1dcf2f49"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2977)
 
@@ -6347,7 +6865,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_3476f2a76bf94a23).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:144 (littlefs: lfs_npw2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-144) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  <a id="reading-method-capi_3476f2a76bf94a23"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2983)
 
@@ -6365,7 +6885,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_809c15c037b7bbfc).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:170 (littlefs: lfs_popc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-170) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  <a id="reading-method-capi_809c15c037b7bbfc"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3039)
 
@@ -6383,7 +6905,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_6e6913024e7ed885).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:182 (littlefs: lfs_scmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-182) · [LMX adapter: fs.lm2:3032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-3032)
+  <a id="reading-method-capi_6e6913024e7ed885"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2988)
 
@@ -6399,7 +6923,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_c2e9f788e7390168).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:228 (littlefs: lfs_tobe32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-228) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  <a id="reading-method-capi_c2e9f788e7390168"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`fs\lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2993)
 
@@ -6415,7 +6941,9 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_littlefs.md#method-capi_df9ba43deda98c35).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Flash file system](https://en.wikipedia.org/wiki/Flash_file_system) · [Wikipedia: File system](https://en.wikipedia.org/wiki/File_system) · [C source: lfs_util.h:205 (littlefs: lfs_tole32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-205) · [LMX adapter: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-2953)
+  <a id="reading-method-capi_df9ba43deda98c35"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 <a id="example-capi_f288d7d026fe4d39"></a>
 ### LMX example · `lfs_crc`

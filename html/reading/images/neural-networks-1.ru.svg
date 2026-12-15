@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">Числа проходят слои</title>
+<desc id="description">Связи обозначают вычисления между слоями; реальные сети могут иметь гораздо больше элементов и другую структуру.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">Числа проходят слои</tspan>
+</text>
+<line x1="163" y1="160" x2="417" y2="125" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="163" y1="160" x2="417" y2="225" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="163" y1="160" x2="417" y2="325" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="163" y1="160" x2="417" y2="425" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="163" y1="285" x2="417" y2="125" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="163" y1="285" x2="417" y2="225" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="163" y1="285" x2="417" y2="325" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="163" y1="285" x2="417" y2="425" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="163" y1="410" x2="417" y2="125" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="163" y1="410" x2="417" y2="225" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="163" y1="410" x2="417" y2="325" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="163" y1="410" x2="417" y2="425" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="463" y1="125" x2="732" y2="225" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="463" y1="125" x2="732" y2="350" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="463" y1="225" x2="732" y2="225" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="463" y1="225" x2="732" y2="350" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="463" y1="325" x2="732" y2="225" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="463" y1="325" x2="732" y2="350" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="463" y1="425" x2="732" y2="225" stroke="#a9b3bd" stroke-width="2"/>
+<line x1="463" y1="425" x2="732" y2="350" stroke="#a9b3bd" stroke-width="2"/>
+<circle cx="140" cy="160" r="23" fill="#64c9e8" stroke="#24324a" stroke-width="4"/>
+<circle cx="140" cy="285" r="23" fill="#64c9e8" stroke="#24324a" stroke-width="4"/>
+<circle cx="140" cy="410" r="23" fill="#64c9e8" stroke="#24324a" stroke-width="4"/>
+<circle cx="440" cy="125" r="23" fill="#ffcf58" stroke="#24324a" stroke-width="4"/>
+<circle cx="440" cy="225" r="23" fill="#ffcf58" stroke="#24324a" stroke-width="4"/>
+<circle cx="440" cy="325" r="23" fill="#ffcf58" stroke="#24324a" stroke-width="4"/>
+<circle cx="440" cy="425" r="23" fill="#ffcf58" stroke="#24324a" stroke-width="4"/>
+<circle cx="755" cy="225" r="23" fill="#8bd47b" stroke="#24324a" stroke-width="4"/>
+<circle cx="755" cy="350" r="23" fill="#8bd47b" stroke="#24324a" stroke-width="4"/>
+<text x="140" y="475" text-anchor="middle" font-size="21" fill="#24324a">
+<tspan x="140" dy="0">Вход</tspan>
+</text>
+<text x="440" y="475" text-anchor="middle" font-size="21" fill="#24324a">
+<tspan x="440" dy="0">Hidden layer</tspan>
+</text>
+<text x="755" y="475" text-anchor="middle" font-size="21" fill="#24324a">
+<tspan x="755" dy="0">Выход</tspan>
+</text>
+<text x="620" y="120" text-anchor="middle" font-size="21" fill="#24324a">
+<tspan x="620" dy="0">Activation</tspan>
+</text>
+</g>
+</svg>

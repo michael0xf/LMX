@@ -60,7 +60,7 @@ random\xoshiro\c99_gsl_rng_uniform(input_rng)
 
 Source: [c99_gsl.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-27) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458) · [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-34) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458)
 
-**Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Continuous uniform distribution](https://en.wikipedia.org/wiki/Continuous_uniform_distribution) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
+[Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 
 <a id="method-capi_f2777f54811d33f3"></a>
@@ -88,7 +88,7 @@ random\xoshiro\lmx_rng_jump(input_rng)
 
 Source: [lmx_rng.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-12) · [LMX adapter: random.lm2:3487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3487)
 
-**Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
+[Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 
 <a id="method-capi_00e5ef6fcc01711f"></a>
@@ -118,7 +118,7 @@ random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
 
 Source: [lmx_rng.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-14) · [LMX adapter: random.lm2:3444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3444)
 
-**Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
+[Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 
 <a id="method-capi_6c3cf423212f5210"></a>
@@ -147,7 +147,7 @@ random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
 
 Source: [lmx_rng.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-15) · [LMX adapter: random.lm2:3418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3418) · [scientific_rng.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-176)
 
-**Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
+[Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 
 <a id="method-capi_ad1bf3aec6be9f2e"></a>
@@ -175,7 +175,7 @@ random\xoshiro\lmx_rng_long_jump(input_rng)
 
 Source: [lmx_rng.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-13) · [LMX adapter: random.lm2:3487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3487)
 
-**Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
+[Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 
 <a id="method-capi_7976a554554eb93e"></a>
@@ -205,7 +205,7 @@ random\xoshiro\lmx_rng_next(input_rng)
 
 Source: [lmx_rng.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-11) · [LMX adapter: random.lm2:3477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3477)
 
-**Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
+[Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 
 <a id="method-capi_57e95fda36331ea3"></a>
@@ -236,7 +236,7 @@ random\xoshiro\lmx_rng_seed(input_rng input_seed)
 
 Source: [lmx_rng.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-9) · [LMX adapter: random.lm2:3431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3431) · [lmx_rng.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-10) · [LMX adapter: random.lm2:3431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3431)
 
-**Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
+[Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 
 <a id="method-capi_134ad63c085e06c4"></a>
@@ -268,7 +268,7 @@ random\xoshiro\lmx_rng_uniform(input_rng)
 
 Source: [lmx_rng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-16) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458) · [lmx_rng.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-17) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458)
 
-**Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Continuous uniform distribution](https://en.wikipedia.org/wiki/Continuous_uniform_distribution) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
+[Explore: How random and low-discrepancy sequences explore possible outcomes](../../../../html/read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 <a id="scenario-more_science_repeatable_uniform"></a>
 **Repeating random coordinates**

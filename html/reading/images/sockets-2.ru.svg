@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">Границы TCP-чтений не равны сообщениям</title>
+<desc id="description">Один read может вернуть часть сообщения или части нескольких; framing восстанавливает прикладные границы.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">Границы TCP-чтений не равны сообщениям</tspan>
+</text>
+<rect x="105" y="145" width="55" height="66" rx="4" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
+<rect x="164" y="145" width="55" height="66" rx="4" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
+<rect x="223" y="145" width="55" height="66" rx="4" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
+<rect x="282" y="145" width="55" height="66" rx="4" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
+<rect x="341" y="145" width="55" height="66" rx="4" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
+<rect x="400" y="145" width="55" height="66" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
+<rect x="459" y="145" width="55" height="66" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
+<rect x="518" y="145" width="55" height="66" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
+<rect x="577" y="145" width="55" height="66" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
+<rect x="636" y="145" width="55" height="66" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
+<rect x="695" y="145" width="55" height="66" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
+<rect x="754" y="145" width="55" height="66" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
+<rect x="105" y="315" width="55" height="66" rx="4" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
+<rect x="164" y="315" width="55" height="66" rx="4" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
+<rect x="223" y="315" width="55" height="66" rx="4" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
+<rect x="282" y="315" width="55" height="66" rx="4" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
+<rect x="341" y="315" width="55" height="66" rx="4" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
+<rect x="400" y="315" width="55" height="66" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
+<rect x="459" y="315" width="55" height="66" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
+<rect x="518" y="315" width="55" height="66" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
+<rect x="577" y="315" width="55" height="66" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
+<rect x="636" y="315" width="55" height="66" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
+<rect x="695" y="315" width="55" height="66" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
+<rect x="754" y="315" width="55" height="66" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
+<rect x="99" y="138" width="296" height="80" rx="4" fill="none" stroke="#24324a" stroke-width="5"/>
+<rect x="398" y="138" width="415" height="80" rx="4" fill="none" stroke="#24324a" stroke-width="5"/>
+<rect x="99" y="308" width="178" height="80" rx="4" fill="none" stroke="#24324a" stroke-width="5"/>
+<rect x="280" y="308" width="296" height="80" rx="4" fill="none" stroke="#24324a" stroke-width="5"/>
+<rect x="579" y="308" width="234" height="80" rx="4" fill="none" stroke="#24324a" stroke-width="5"/>
+<text x="250" y="125" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="250" dy="0">Сообщение A</tspan>
+</text>
+<text x="600" y="125" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="600" dy="0">Сообщение B</tspan>
+</text>
+<text x="460" y="450" text-anchor="middle" font-size="25" fill="#24324a">
+<tspan x="460" dy="0">Части stream</tspan>
+</text>
+</g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">A coloured grid</title>
+<desc id="description">Each cell is one pixel; coloured groups show an image assembled from individual values.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">A coloured grid</tspan>
+</text>
+<rect x="105" y="135" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="157" y="135" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="209" y="135" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="261" y="135" width="49" height="49" rx="5" fill="#ad94ef" stroke="#24324a" stroke-width="3"/>
+<rect x="313" y="135" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="365" y="135" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="417" y="135" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="105" y="187" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="157" y="187" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="209" y="187" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="261" y="187" width="49" height="49" rx="5" fill="#ef7774" stroke="#24324a" stroke-width="3"/>
+<rect x="313" y="187" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="365" y="187" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="417" y="187" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="105" y="239" width="49" height="49" rx="5" fill="#8bd47b" stroke="#24324a" stroke-width="3"/>
+<rect x="157" y="239" width="49" height="49" rx="5" fill="#ad94ef" stroke="#24324a" stroke-width="3"/>
+<rect x="209" y="239" width="49" height="49" rx="5" fill="#ef7774" stroke="#24324a" stroke-width="3"/>
+<rect x="261" y="239" width="49" height="49" rx="5" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
+<rect x="313" y="239" width="49" height="49" rx="5" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
+<rect x="365" y="239" width="49" height="49" rx="5" fill="#8bd47b" stroke="#24324a" stroke-width="3"/>
+<rect x="417" y="239" width="49" height="49" rx="5" fill="#ad94ef" stroke="#24324a" stroke-width="3"/>
+<rect x="105" y="291" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="157" y="291" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="209" y="291" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="261" y="291" width="49" height="49" rx="5" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
+<rect x="313" y="291" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="365" y="291" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="417" y="291" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="105" y="343" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="157" y="343" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="209" y="343" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="261" y="343" width="49" height="49" rx="5" fill="#8bd47b" stroke="#24324a" stroke-width="3"/>
+<rect x="313" y="343" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="365" y="343" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<rect x="417" y="343" width="49" height="49" rx="5" fill="#ffffff" stroke="#24324a" stroke-width="3"/>
+<text x="285" y="440" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="285" dy="0">Image</tspan>
+</text>
+<rect x="600" y="180" width="62" height="95" rx="15" fill="#ef5b5b" stroke="#24324a" stroke-width="5"/>
+<text x="631" y="238" text-anchor="middle" font-size="28" fill="#24324a">
+<tspan x="631" dy="0">R</tspan>
+</text>
+<rect x="680" y="180" width="62" height="95" rx="15" fill="#8bd47b" stroke="#24324a" stroke-width="5"/>
+<text x="711" y="238" text-anchor="middle" font-size="28" fill="#24324a">
+<tspan x="711" dy="0">G</tspan>
+</text>
+<rect x="760" y="180" width="62" height="95" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="791" y="238" text-anchor="middle" font-size="28" fill="#24324a">
+<tspan x="791" dy="0">B</tspan>
+</text>
+<text x="710" y="330" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="710" dy="0">Pixel</tspan>
+</text>
+</g>
+</svg>

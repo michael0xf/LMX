@@ -6,6 +6,8 @@ include: "<stddef.h>"
 # The kind of the head of each place (Binding kinds: record of a layout, model, signature, Array, system TYPE) is told by the contract for the places of a DATA, by the row of each
 # declaration for the locals of the CODE, and kept by Typing in the node of the variable: one of each kind, and a formal of a target whose TYPE only the target sees. The same classification
 # tells the owner the head names (the record of a layout, the Structure of the program, the template of a signature) and the levels of pointers written over it, in the contract and in the row.
+# The result of a DATA, the TYPE its field return writes, is told the same by the contract (BindingData result_kind, result_owner, result_levels): a system TYPE, a record, a model, a signature, an
+# Array, and a Structure that only the target of a call holds.
 DataContractCheck:
     return: int
     run:
@@ -33,6 +35,18 @@ DataContractCheck:
         # a formal of a target whose TYPE is a Structure that only the target holds: classified in the scope of the DATA of the target, not in that of the caller
         if: DataContractCheck\source_count_which_to_int\check("callee:\n    Inner:\n        int: v\n    @Inner: x\n    return: int\n    go:\n        return: 1\nprobe:\n    return: int\n    run:\n        return: callee\\go(1)\n" 0U 9) != 0
             return: 8
+        # the TYPE the field return of a DATA writes, classified where the field stands, as a place of the DATA is: a record of a layout, a model, a signature, a language Array
+        if: DataContractCheck\source_count_which_to_int\check("layout:\n    Rec:\n        int: a\nprobe:\n    return: @Rec\n    run:\n        return: 1\n" 0U 10) != 0
+            return: 9
+        if: DataContractCheck\source_count_which_to_int\check("Pair:\n    int: a\n    int: b\n    return: int\nprobe:\n    return: @@Pair\n    run:\n        return: 1\n" 0U 11) != 0
+            return: 10
+        if: DataContractCheck\source_count_which_to_int\check("Pair:\n    int: a\n    int: b\n    return: int\nS :: @Pair\nprobe:\n    return: @S\n    run:\n        return: 1\n" 0U 12) != 0
+            return: 11
+        if: DataContractCheck\source_count_which_to_int\check("probe:\n    return: [3]int\n    run:\n        return: 1\n" 0U 13) != 0
+            return: 12
+        # a result whose TYPE is a Structure that only the target holds: classified in the scope of the DATA of the target, not in that of the caller
+        if: DataContractCheck\source_count_which_to_int\check("callee:\n    Inner:\n        int: v\n    return: @Inner\n    go:\n        return: 1\nprobe:\n    return: int\n    run:\n        return: callee\\go(1)\n" 0U 14) != 0
+            return: 13
         Platform\text\line("kernel data_contract: PASS")
         return: 0
     ---
@@ -110,11 +124,34 @@ DataContractCheck:
                 return: DataContractCheck\arena_context_to_int\locals(arena context)
             if: which = 9
                 return: DataContractCheck\arena_context_to_int\scope(arena context)
+            if: which = 14
+                return: DataContractCheck\arena_context_to_int\result_scope(arena context)
             own :@BindingData Binding\walk_to_ref_data\own(context)
             if: own = 0
                 return: 10
+            if: which = 10
+                rec :@KernelLmx DataContractCheck\arena_context_name_to_ref_lmx\record(arena context "Rec")
+                if: rec = 0
+                    return: 50
+                return: DataContractCheck\data_kind_owner_levels_to_int\result(own Binding\kinds\record rec 1U)
+            if: which = 11
+                pair :@KernelLmx DataContractCheck\arena_context_name_to_ref_lmx\structure(arena context "Pair")
+                if: pair = 0
+                    return: 50
+                return: DataContractCheck\data_kind_owner_levels_to_int\result(own Binding\kinds\model pair 2U)
+            if: which = 12
+                described :@KernelLmx DataContractCheck\arena_context_name_to_ref_lmx\structure(arena context "Pair")
+                if: described = 0
+                    return: 50
+                return: DataContractCheck\data_kind_owner_levels_to_int\result(own Binding\kinds\signature described 1U)
+            if: which = 13
+                return: DataContractCheck\data_kind_owner_levels_to_int\result(own Binding\kinds\array 0 0U)
             if: which = 1
-                return: DataContractCheck\arena_data_to_int\mixed(arena own)
+                mixed :int DataContractCheck\arena_data_to_int\mixed(arena own)
+                if: mixed != 0
+                    return: mixed
+                # the result `int` of that DATA is a system TYPE: no owner, no levels
+                return: DataContractCheck\data_kind_owner_levels_to_int\result(own Binding\kinds\typed 0 0U)
             if: which = 2
                 if: own\known != 1 || own\count != 1U || own\answer != Binding\answers\absent || own\result_slot != 0
                     return: 20
@@ -175,6 +212,24 @@ DataContractCheck:
             if: DataContractCheck\arena_name_text_to_int\spelled(arena x\name "x") = 0 || DataContractCheck\arena_name_text_to_int\spelled(arena x\head "int") = 0 || x\source != 0
                 return: 13
             return: 0
+        # the result of the target of a call whose TYPE is a Structure that the target alone holds: its owner is that Structure, found in the scope of the target, with one pointer over it
+        result_scope:
+            i :size_t 0U
+            row :@BindingResult 0
+            while: i < context\result_count
+                if: context\results[i]\kind = Binding\denotes\method
+                    row := context\results + i
+                i := i + 1U
+            if: row = 0
+                return: 10
+            data :@BindingData Binding\walk_result_to_ref_data\target(context row)
+            if: data = 0
+                return: 11
+            callee_data :@KernelLmx DataContractCheck\arena_context_name_to_ref_lmx\structure(arena context "callee")
+            inner :@KernelLmx DataContractCheck\arena_lmx_name_to_ref_lmx\member(arena callee_data "Inner")
+            if: inner = 0
+                return: 12
+            return: DataContractCheck\data_kind_owner_levels_to_int\result(data Binding\kinds\model inner 1U)
         # the places of the DATA, in the order of their declaration, one of each kind: a system TYPE, the record of a layout, a model, a signature, an Array
         formals:
             if: DataContractCheck\arena_context_index_wanted_to_int\formal(arena context 0U Binding\kinds\typed) != 0
@@ -413,3 +468,22 @@ DataContractCheck:
                     return: 0
                 i := i + 1U
             return: 1
+    ---
+    data_kind_owner_levels_to_int:
+        data :@BindingData
+        kind :int
+        owner :@KernelLmx
+        levels :size_t
+        return: int
+        # what the contract tells of the TYPE the result is written with, against the kind the case says (Binding kinds), the owner its head must name (0 for none) and the levels of pointers
+        # over it; 0 where all three are as given
+        result:
+            if: data = 0 || data\answer != Binding\answers\present
+                return: 1
+            if: data\result_kind != kind
+                return: 2
+            if: data\result_owner != owner
+                return: 3
+            if: data\result_levels != levels
+                return: 4
+            return: 0

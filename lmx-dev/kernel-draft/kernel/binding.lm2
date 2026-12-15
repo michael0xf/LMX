@@ -2452,30 +2452,7 @@ Binding:
                     if: at >= 1U && at < length(walk\container) && Binding\arena_place_to_int\backslash(arena (cast: (@@) walk\container\storage) + (at - 1U)) != 0
                         return: Binding\walk_slot_to_int\path(walk slot)
                 head := Names\arena_slot\lookup(arena slot)
-            if: head = 0 || Printer\arena_name\composite(arena head) != 0
-                return: 0
-            ats :size_t Builder\word\ats(head)
-            if: ats = length(head)
-                return: 0
-            base :@KernelLmx head
-            if: ats != 0U
-                base := Names\arena_bytes_count\intern(arena (cast: (@char) head\storage) + ats length(head) - ats)
-                if: base = 0
-                    return: -1
-            record :@@ Binding\walk_name\record(walk base)
-            if: record = 0 && Binding\arena_name_to_int\door(arena base) != 0
-                record := Binding\walk_name\door(walk base)
-            if: record != 0
-                walk\shape := Binding\shapes\record
-                walk\pointers := ats
-                walk\owner := (cast: (@KernelLmx) record@)
-                return: 0
-            if: Binding\walk_type_to_int\shape(walk Types\arena_spelling\system(arena base)) < 0
-                return: -1
-            walk\pointers := walk\pointers + ats
-            if: walk\shape != Binding\shapes\unknown || Builder\arena_word\base(arena base) != 0
-                return: 0
-            return: Binding\walk_slot_base_to_int\named(walk stands base)
+            return: Binding\walk_head_slot_to_int\shape(walk head stands)
         # what a TYPE written as a path, @Name\Name: x, is, as shape says: the words that stand before the Frame at slot in walk\container, each followed by a
         # backslash, the first with the @ of the pointer, looked up as every word is, back and up from where it stands, and each next one a Structure that is a member of
         # the one before; the name the Frame starts with is then a member of the last, and where it is a TYPE alias of the program, a name before ::, the shape is
@@ -2564,16 +2541,7 @@ Binding:
             if: held = 0
                 return: -1
             made :int Binding\walk_slot_to_int\kinded(walk slot)
-            told :@BindingHead walk\head
-            told\kind := made
-            told\levels := 0U
-            told\owner := 0
-            if: made != Binding\kinds\none && made != Binding\kinds\array && made > 0
-                told\levels := walk\pointers
-                if: walk\shape = Binding\shapes\record || walk\shape = Binding\shapes\model || walk\shape = Binding\shapes\link
-                    told\owner := walk\owner
-                if: walk\shape = Binding\shapes\signature
-                    told\owner := Binding\walk_slot_to_lmx\template(walk walk\alias)
+            Binding\walk_made_to_int\told(walk made)
             Binding\walk_held_to_int\restore(walk held)
             return: made
         # the kind that the row of the declaration bound at a slot tells (Binding kinds), as it was classified where the row was made; none where the slot was bound to anything else
@@ -2621,6 +2589,82 @@ Binding:
                 walk\place := Binding\stands\field
             walk\slot := slot
             return: 0
+    ---
+    walk_head_slot_to_int:
+        walk :@BindingWalk
+        head :@KernelLmx
+        stands :@@
+        return: int
+        # what the TYPE that a head names is, as Binding\shapes numbers it (the back part of shape, which is given the head and the place it stands at): into walk\shape, with the
+        # levels of pointer into walk\pointers and, where it is a record of the layout, lmx, or a Structure, that into walk\owner, and where it is a named signature, its slot into
+        # walk\alias. The word is looked up as every word is, back and up from stands, a Frame or the field return of a DATA. A head of parts, a square or a group, names none: unknown.
+        # -1 where memory is short
+        shape:
+            arena :@KernelArena walk\arena
+            walk\shape := Binding\shapes\unknown
+            walk\pointers := 0U
+            if: head = 0 || Printer\arena_name\composite(arena head) != 0
+                return: 0
+            ats :size_t Builder\word\ats(head)
+            if: ats = length(head)
+                return: 0
+            base :@KernelLmx head
+            if: ats != 0U
+                base := Names\arena_bytes_count\intern(arena (cast: (@char) head\storage) + ats length(head) - ats)
+                if: base = 0
+                    return: -1
+            record :@@ Binding\walk_name\record(walk base)
+            if: record = 0 && Binding\arena_name_to_int\door(arena base) != 0
+                record := Binding\walk_name\door(walk base)
+            if: record != 0
+                walk\shape := Binding\shapes\record
+                walk\pointers := ats
+                walk\owner := (cast: (@KernelLmx) record@)
+                return: 0
+            if: Binding\walk_type_to_int\shape(walk Types\arena_spelling\system(arena base)) < 0
+                return: -1
+            walk\pointers := walk\pointers + ats
+            if: walk\shape != Binding\shapes\unknown || Builder\arena_word\base(arena base) != 0
+                return: 0
+            return: Binding\walk_slot_base_to_int\named(walk stands base)
+        # the kind that the TYPE a head names is, as Binding kinds numbers it, the one reading of shape (an Array, which shape leaves unknown, told by the head) and its fields left in
+        # the walk; -1 where memory is short
+        kinded:
+            if: Binding\arena_head_to_int\array(walk\arena head) != 0
+                return: Binding\kinds\array
+            if: Binding\walk_head_slot_to_int\shape(walk head stands) < 0
+                return: -1
+            return: Binding\shape_to_int\kind(walk\shape)
+        # the same, with the walk left as it was found, and what the classification tells besides the kind (the levels and the owner) taken before it is put back, into walk\head
+        # (Binding walk_made_to_int told), as walk_slot_to_int classified does for the TYPE of a declaration; -1 where memory is short
+        classified:
+            held :@BindingHeld Binding\walk_to_ref_held\keep(walk)
+            if: held = 0
+                return: -1
+            made :int Binding\walk_head_slot_to_int\kinded(walk head stands)
+            Binding\walk_made_to_int\told(walk made)
+            Binding\walk_held_to_int\restore(walk held)
+            return: made
+    ---
+    walk_made_to_int:
+        walk :@BindingWalk
+        made :int
+        return: int
+        # what a classification that told the kind made left besides it, taken BEFORE the walk is put back, into walk\head: the kind, the levels of pointers over what the head names,
+        # and its owner, the record of a layout or the Structure of the program (lmx, whose record is that of the layout, among them) or, for a named signature, the template it
+        # describes (walk_slot_to_lmx template); none for an Array, a head that tells none and a system TYPE that is no record
+        told:
+            into :@BindingHead walk\head
+            into\kind := made
+            into\levels := 0U
+            into\owner := 0
+            if: made != Binding\kinds\none && made != Binding\kinds\array && made > 0
+                into\levels := walk\pointers
+                if: walk\shape = Binding\shapes\record || walk\shape = Binding\shapes\model || walk\shape = Binding\shapes\link
+                    into\owner := walk\owner
+                if: walk\shape = Binding\shapes\signature
+                    into\owner := Binding\walk_slot_to_lmx\template(walk walk\alias)
+            return: made
     ---
     walk_slot_base_to_int:
         walk :@BindingWalk
@@ -3670,6 +3714,15 @@ Binding:
                 if: word < length(body)
                     made\answer := Binding\answers\present
                     made\result_head := Names\arena_slot\lookup(arena (cast: (@@) body\storage) + word)
+                    # the kind of the TYPE the result is written with, the owner it names and the levels of pointers over it: the one classification of a head, made where the field return of the
+                    # DATA stands (the word is looked up back and up from there, so a Structure that only a target holds is found in the target), as for a place of the DATA
+                    told :int Binding\walk_head_slot_to_int\classified(walk made\result_head found)
+                    if: told < 0
+                        Binding\data_to_int\free(made)
+                        return: 0
+                    made\result_kind := told
+                    made\result_owner := walk\head\owner
+                    made\result_levels := walk\head\levels
                 return: made
             if: unproved = 0 && total != (cast: (size_t) -1) && guarded = 0
                 made\answer := Binding\answers\absent

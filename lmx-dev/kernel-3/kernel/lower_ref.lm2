@@ -66,6 +66,9 @@ LowerRef:
                 if: LowerOut\text_word_to_int\add(out "@KernelLmx") != 0
                     return: 1
                 return: 0
+            # the NAME of a declaration group is a place of its own, the TYPE of which the row of its binding holds
+            if: Printer\arena_place\field(job\grouping\binding\arena slot) = Printer\field\atom
+                return: Lower\binding_slot_to_int\group_text(job\grouping\binding slot out)
             return: Lower\arena_slot_to_int\type_text(job\grouping\binding\arena slot out)
     ---
     # whether the word at a node is a TYPE that names a signature, as the TYPE of a cast does (cast: (@Name) x): its result is a TYPE whose target is an alias

@@ -9,8 +9,8 @@ Leaf:
     value:
         return: 21
 Bad:
-    int: v 1
-    int: v 2
+    v :int 1
+    v :int 2
     return: int
     read:
         return: v

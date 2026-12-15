@@ -286,6 +286,33 @@ Lower:
                 return: length(spelled)
             return: at + 1U
     ---
+    # the TYPE of a place that is the NAME of a declaration group, written as the head of a TYPE Frame writes it, the head being what the row of its binding says (Binding
+    # walk_slot_to_ref_lmx head). 0 written, 1 where memory is short, 2 where the place has no spelling: a head of parts that is no Array, or a NAME that is given a value (an
+    # item `a := 1`: D2 writes it)
+    binding_slot_to_int:
+        binding :@BindingWalk
+        slot :@@
+        out :@LowerText
+        return: int
+        group_text:
+            arena :@KernelArena binding\arena
+            head :@KernelLmx Binding\walk_slot_to_ref_lmx\head(binding slot)
+            result :@BindingResult Binding\walk_slot_to_ref_result\result(binding slot)
+            if: head = 0 || result = 0
+                return: 2
+            if: Binding\walk_slot_to_ref_slot\source(binding slot) != 0
+                return: 2
+            if: Printer\arena_name\composite(arena head) != 0
+                written :@KernelLmx Printer\arena_structure\text(arena head)
+                if: written = 0 || length(written) < 1U || (cast: (@char) written\storage)[0] != '['
+                    return: 2
+                if: LowerOut\text_word_to_int\add(out "@KernelLmx") != 0
+                    return: 1
+                return: 0
+            if: LowerOut\text_lmx_to_int\add(out head) != 0
+                return: 1
+            return: 0
+    ---
     # the text of the value a record was written with, as toLmx writes the record `name :TYPE value`: what follows the TYPE; nothing written
     # where the record has no value; 0 written, 1 where memory is short
     arena_slot_to_int:
@@ -297,6 +324,11 @@ Lower:
         # where memory is short, 2 where it has no spelling
         type_text:
             if: Printer\arena_place\field(arena slot) = Printer\field\frame
+                # a Frame that holds more than one field is a group of several NAMEs, or of NAMEs given values: its places are the NAMEs (binding_slot_to_int group_text), and
+                # written as one place it would lose all but the first
+                group_body :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: Binding\arena_list_at_to_size_t\after(arena group_body 1U) < length(group_body)
+                    return: 2
                 head :@KernelLmx Names\arena_slot\lookup(arena slot)
                 # the head of a language Array is the TYPE of a pointer to Lmx
                 if: LowerSynth\arena_slot_to_int\array(arena slot) != 0

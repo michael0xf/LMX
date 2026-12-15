@@ -1351,7 +1351,7 @@ refused B6 0 1 0 0
 probe:
     return: int
     run:
-        int: ёж 1
+        ёж :int 1
 refused S9 0 1 0
 == cast_type_role 81 83 0
 API:

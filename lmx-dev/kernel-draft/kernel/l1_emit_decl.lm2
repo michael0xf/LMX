@@ -72,8 +72,8 @@ L1EmitDecl:
                 refused_node@ := named
             return: 1
     ---
-    # the name a refusal names for a cell: the name given, else the word of the cell when it is a word, else the name of the
-    # first child of its Structure (the head of a language Array is no word); 0 when there is none
+    # the name a refusal names for a cell: the name given, else the word of the cell when it is a word, else the name it declares (the Structure named by the
+    # variable, or the first child of the Frame its TYPE heads: the head of a language Array is no word); 0 when there is none
     owner:
         arena :@KernelArena
         cell :@@
@@ -87,13 +87,7 @@ L1EmitDecl:
             head :@KernelLmx L1Graph\declaration_head\of(arena cell)
             if: head != 0 && Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\characters(arena)
                 return: head
-            value :@KernelLmx cell@
-            if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
-                return: 0
-            first :size_t L1Graph\first_active\index(arena value 0U)
-            if: first >= L1Graph\slots\count(value)
-                return: 0
-            return: L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(value first))
+            return: L1Graph\declaration_name\lookup(arena cell)
     ---
     # the empty buffer of one job: 0 when it cannot be made
     buffer_start:

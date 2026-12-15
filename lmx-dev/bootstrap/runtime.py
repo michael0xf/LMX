@@ -625,6 +625,7 @@ static void lm_context_destroy(LmContext *context) {
     context->message.first = context->message.last = NULL;
 }
 
+/* @lmx-atomic-declarations@ */
 #ifdef LMX_CALLBACKS
 typedef struct LmxCallback LmxCallback;
 typedef void (*LmCallbackInvoke)(LmxCallback *);
@@ -707,12 +708,27 @@ static void lmx_callback_disarm(LmxCallback *packet) {
     if (packet) packet->threaded = 0;
 }
 
+/* The thread flag is one int, written and read through the same atomic provider as the other runtime atomics: the GNU libatomic
+ * generic ABI where LMX_USE_LIBATOMIC selects it (TinyCC), the GCC builtins elsewhere. The provider's prototypes come from the
+ * atomic declarations, which a unit carries before this code when it uses atomics or callbacks. */
+#if defined(LMX_USE_LIBATOMIC) && LMX_USE_LIBATOMIC
+#define LMX_THREAD_RELEASE 3
+#define LMX_THREAD_ACQUIRE 2
+#define LMX_THREAD_STORE(place, value, order) __atomic_store(sizeof(int), place, value, order)
+#define LMX_THREAD_LOAD(place, result, order) __atomic_load(sizeof(int), place, result, order)
+#else
+#define LMX_THREAD_RELEASE __ATOMIC_RELEASE
+#define LMX_THREAD_ACQUIRE __ATOMIC_ACQUIRE
+#define LMX_THREAD_STORE(place, value, order) __atomic_store(place, value, order)
+#define LMX_THREAD_LOAD(place, result, order) __atomic_load(place, result, order)
+#endif
 static void lmx_callback_mark_done(LmxCallback *packet) {
     if (!packet) return;
 #ifdef _WIN32
     InterlockedExchange((volatile LONG *)&packet->thread_done, 1);
 #else
-    __atomic_store_n(&packet->thread_done, 1, __ATOMIC_RELEASE);
+    int one = 1;
+    LMX_THREAD_STORE(&packet->thread_done, &one, LMX_THREAD_RELEASE);
 #endif
 }
 
@@ -722,7 +738,9 @@ static int lmx_callback_done(LmxCallback *packet) {
 #ifdef _WIN32
     return (int)InterlockedCompareExchange((volatile LONG *)&packet->thread_done, 0, 0);
 #else
-    return __atomic_load_n(&packet->thread_done, __ATOMIC_ACQUIRE);
+    int value = 0;
+    LMX_THREAD_LOAD(&packet->thread_done, &value, LMX_THREAD_ACQUIRE);
+    return value;
 #endif
 }
 
@@ -902,14 +920,17 @@ static void lm_comment(LmContext *context, Lmx *owner, size_t index, size_t plac
 }
 '''
 
-CORE_PRELUDE = _CORE_PART_0 + _CORE_PART_1 + _CORE_PART_2 + _CORE_PART_3 + _CORE_PART_4
+ATOMIC_PLACEHOLDER = "/* @lmx-atomic-declarations@ */\n"
+_CORE_BASE = _CORE_PART_0 + _CORE_PART_1 + _CORE_PART_2 + _CORE_PART_3 + _CORE_PART_4
+CORE_PRELUDE = _CORE_BASE.replace(ATOMIC_PLACEHOLDER, "")
 # Compatibility import for old component checks: there is only one name table.
 STRUCTURAL_NAME_CORE_PRELUDE = CORE_PRELUDE
 
 
-def core_prelude(has_square_names: bool = False) -> str:
-    """One representation, independent of the spelling of a declared TYPE."""
-    return CORE_PRELUDE
+def core_prelude(has_square_names: bool = False, atomics: bool = False) -> str:
+    """One representation, independent of the spelling of a declared TYPE; a unit that uses atomics or callbacks gets the
+    atomic declarations at the placeholder, before the first use."""
+    return CORE_PRELUDE_WITH_ATOMICS if atomics else CORE_PRELUDE
 
 
 ATOMIC_DECLARATIONS = r"""
@@ -934,6 +955,9 @@ extern void __atomic_exchange(size_t, volatile void *, void *, void *, int);
 #define LMX_ATOMIC_EXCHANGE(size, place, value, result, order) __atomic_exchange(place, value, result, order)
 #endif
 """
+
+
+CORE_PRELUDE_WITH_ATOMICS = _CORE_BASE.replace(ATOMIC_PLACEHOLDER, ATOMIC_DECLARATIONS)
 
 
 def thread_local_declarations(fields: list[tuple[str, str]]) -> str:

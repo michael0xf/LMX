@@ -385,8 +385,12 @@ def prepare_roles(program, entry: str | None) -> None:
             tokens = stmt.tokens
             index = 1 if (code_type_group(stmt, in_code) and tokens[0].kind == "name") else 0
             while index < len(tokens):
-                # A system TYPE spelling in a TYPE place is that TYPE (parse_type returns SCALARS first): it is not a member name.
-                if tokens[index].kind != "name" or tokens[index].text in SCALARS:
+                # A system TYPE spelling in a TYPE place is that TYPE (parse_type returns SCALARS first): not a member name.
+                # Followed by `\` and a name it is the first step of a written path into a group field (01 sections 4-5).
+                type_place = (tokens[index].text in SCALARS
+                              and not (index + 2 < len(tokens) and tokens[index + 1].text == "\\"
+                                       and tokens[index + 2].kind == "name"))
+                if tokens[index].kind != "name" or type_place:
                     index += 1
                     continue
                 parts = [tokens[index]]

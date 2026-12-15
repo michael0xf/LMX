@@ -113,7 +113,7 @@
       "target": "lmx-dev/bootstrap/completion.py",
       "sourceSha256": "8bcba03364911a1dd31b4b86fc01aef181f7460a2b84503b2f329a023252057d",
       "action": "copied_for_migration",
-      "activeSha256": "e6dc4678ecf0a984ffdd9fa0c976d0af5c855f17ac5894723d816bd5e7e0a755",
+      "activeSha256": "99e48edd29f8caf551a50c4dba5f1b265755c8d6f5d463cc5e338b0275b93480",
       "activeDiffersFromArchive": true
     },
     {

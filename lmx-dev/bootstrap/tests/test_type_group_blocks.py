@@ -42,6 +42,28 @@ Probe:
             return: 0
 """
 
+# The Clock shape of kernel-3 clock.lm2: a relative path `size_t\\half()` from a method of the same Structure into its
+# `size_t:` method group. The path starts with a system TYPE spelling and is a path step, not a TYPE place.
+CLOCK_SHAPE = """include: "<stddef.h>"
+
+Probe:
+    return: int
+    run:
+        return: Probe\\Clock\\check()
+    Clock:
+        return: int
+        size_t:
+            return: size_t
+            now:
+                return: 3U
+            half:
+                return: 5U
+        check:
+            if: size_t\\half() != 5U
+                return: 1
+            return: 0
+"""
+
 # A bare path to a field of a repeated block is refused: no occurrence was chosen.
 BARE_REPEATED_PATH = TWO_BLOCKS_CALLED.replace(
     "            if: root_id + child_id + first + second != 14U\n                return: 1\n",
@@ -95,11 +117,25 @@ class TypeGroupBlockTests(unittest.TestCase):
         # 0: both blocks hold the written values (2+3+4+5 = 14); 1: a value differs.
         self.assertEqual(executed.returncode, 0, f"native run failed\n{executed.stdout}\n{executed.stderr}")
 
+    def test_relative_path_into_a_same_structure_group_translates_compiles_and_runs(self):
+        probe = self.write_probe(CLOCK_SHAPE)
+        output = self.work / "clock.c"
+        translated = self.translate(probe, output)
+        self.assertEqual(translated.returncode, 0, f"LMX to C translation failed\n{translated.stdout}\n{translated.stderr}")
+        executable = self.work / "clock"
+        compiled = self.run_process([
+            self.gcc, "-std=c99", "-Wall", "-Wextra", "-Werror=implicit-function-declaration", output, "-o", executable,
+        ])
+        self.assertEqual(compiled.returncode, 0, f"C compilation failed\n{compiled.stdout}\n{compiled.stderr}")
+        executed = self.run_process([executable])
+        self.assertEqual(executed.returncode, 0, f"native run failed\n{executed.stdout}\n{executed.stderr}")
+
     def test_bare_path_to_a_repeated_block_field_is_refused_and_publishes_nothing(self):
         probe = self.write_probe(BARE_REPEATED_PATH)
         output = self.work / "refused.c"
         translated = self.translate(probe, output)
         self.assertNotEqual(translated.returncode, 0, "a bare path to a repeated block field must be refused")
+        self.assertIn("multiple 'size_t' Structures require an indexed selection", translated.stdout + translated.stderr)
         self.assertFalse(output.exists(), "a refused translation must not publish C")
 
 

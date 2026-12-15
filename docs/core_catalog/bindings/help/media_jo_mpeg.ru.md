@@ -71,7 +71,7 @@ video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_f
 
 Источник: [jo_mpeg.cpp:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mpeg%2Fjo_mpeg.cpp&lang=ru#line-39) · [jo_mpeg.cpp:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mpeg%2Fjo_mpeg.cpp&lang=ru#line-44)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 <a id="scenario-more_systems_mpeg_gray_clip"></a>
 **Закодировать короткий серый ролик MPEG-1**

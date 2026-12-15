@@ -396,6 +396,8 @@ C standard library описывает распространённые зада�
 
 [Terminal](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-content) показывает практическое использование standard streams для связи программ и человека.
 
+<a id="reading-figure-1"></a>
+
 ![Откуда приходит возможность](images/portable-c-1.ru.svg)
 
 Внешние операции имеют разные источники требований; наличие одной группы не гарантирует остальные.
@@ -414,6 +416,8 @@ C standard library описывает распространённые зада�
 <a id="reading-connection-jit-executables"></a>
 
 Чтобы вызвать сгенерированный код, недостаточно собрать байты: [JIT](../read.html?doc=html/reading/jit-executables.ru.md&lang=ru#reading-content) должен соблюдать соглашения целевой платформы.
+
+<a id="reading-figure-3"></a>
 
 ![У похожих вызовов могут быть разные источники](images/portable-c-3.ru.svg)
 
@@ -434,9 +438,86 @@ C standard library описывает распространённые зада�
 
 Одинаковое имя операции ещё не гарантирует одинаковых правил для [threads и locks](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru#reading-content) на разных платформах.
 
+<a id="reading-figure-2"></a>
+
 ![Как объявление встречает реализацию](images/portable-c-2.ru.svg)
 
 Знание формы вызова и наличие исполняемой реализации проверяются на разных этапах.
+
+## Bytes и строки требуют разных договоров
+
+C string заканчивается NUL byte: он указывает конец текста, но тоже занимает место. Buffer, то есть участок памяти с известной вместимостью, может содержать нулевые bytes внутри данных и потому требует отдельной длины. Для копирования важны размер и перекрытие; для сравнения — выбранный предел и смысл результата. Простой вызов становится понятным, когда рядом названы эти условия. [strlen](https://man7.org/linux/man-pages/man3/strlen.3.html#DESCRIPTION).
+
+<a id="reading-quote-3"></a>
+
+> strlen возвращает длину строки s в bytes.
+
+перевод [strlen возвращает длину строки s в bytes…](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html#:~:text=The%20strlen%20function%20returns%20the%20length%20of%20the%20string%20s%20in%20bytes.).
+
+
+<a id="reading-example-portable-c-length"></a>
+
+### Считаем bytes до NUL
+
+word указывает на C string «orbit»: пять ASCII bytes и завершающий NUL byte.
+
+```lmx
+text\ea_libc\lmx_ea_strlen(word)
+```
+
+Длина равна 5, хотя buffer занимает хотя бы 6 bytes. Эта операция не считает Unicode graphemes — воспринимаемые читателем символы.
+
+Пример и операции: [text\\ea\_libc\\lmx\_ea\_strlen](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1662).
+
+<a id="reading-figure-4"></a>
+
+![Пять букв, шесть bytes](images/portable-c-4.ru.svg)
+
+NUL хранится отдельно от пяти учитываемых bytes.
+
+<a id="reading-example-portable-c-overlap"></a>
+
+### Сдвигаем перекрывающиеся участки
+
+src указывает на первые четыре bytes ABCD; dst — на следующий byte того же writable buffer ABCDE.
+
+```lmx
+os\memory\ea_libc\lmx_ea_memmove(dst src 4)
+```
+
+В результате пять bytes равны AABCD. memmove допускает перекрытие; границы обоих участков всё равно должны оставаться внутри живой памяти.
+
+Пример и операции: [os\\memory\\ea\_libc\\lmx\_ea\_memmove](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4626).
+
+<a id="reading-figure-5"></a>
+
+![Перекрытие: ABCDE → AABCD](images/portable-c-5.ru.svg)
+
+Копируются исходные четыре bytes; результат не должен превращаться в AAAAA.
+
+## Переносится интерфейс, а не любое поведение
+
+C11 задаёт версию языка и standard library; APR — Apache Portable Runtime — отдельно сглаживает различия операционных систем. Header-only означает размещение реализации в подключаемых headers, а не отсутствие правил сборки. Ни один из этих вариантов не превращает pointer в самопроверяемый массив. В LMX adapter полезно узнавать знакомое имя C операции, но время жизни, допустимые размеры и release function всё равно берутся из её конкретного договора.
+
+<a id="reading-example-portable-c-prefix"></a>
+
+### Префикс не доказывает равенство строк
+
+first и second — C strings «orbit» и «orbital». Сравним только первые пять bytes.
+
+```lmx
+text\ea_libc\lmx_ea_strncmp(first second 5)
+```
+
+Результат 0 означает равенство выбранного префикса. Полные строки различны: ограничение n является частью вопроса, который мы задали.
+
+Пример и операции: [text\\ea\_libc\\lmx\_ea\_strncmp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1663).
+
+<a id="reading-figure-6"></a>
+
+![Равен только выбранный префикс](images/portable-c-6.ru.svg)
+
+Предел сравнения не включает различающий строки суффикс.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -2032,6 +2113,10 @@ C standard library описывает распространённые зада�
 
 2. C standard library — перевод [Application programming interface, или API, библиотеки C standard…](https://en.wikipedia.org/wiki/C_standard_library#:~:text=The%20application%20programming%20interface%20%28API%29%20of%20the%20C%20standard%20library).
 
+<a id="reading-source-3"></a>
+
+3. GNU C Library — String Length — перевод [strlen возвращает длину строки s в bytes…](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html#:~:text=The%20strlen%20function%20returns%20the%20length%20of%20the%20string%20s%20in%20bytes.).
+
 <details>
 <summary>Связанные материалы (374)</summary>
 
@@ -2414,5 +2499,7 @@ C standard library описывает распространённые зада�
 
 
 Wikipedia contributors: [C standard library — авторы и история изменений](https://en.wikipedia.org/wiki/C_standard_library?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+GNU C Library contributors: [GNU C Library — String Length](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html). [Условия источника](https://www.gnu.org/licenses/fdl-1.3.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

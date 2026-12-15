@@ -1754,6 +1754,8 @@ A sensor sends a thousand similarly shaped records. Repeating long field names i
 
 Serialization turns values and structure into a sequence that can be stored or transmitted. Copying raw memory is often unsuitable: addresses belong to one process, while byte order and field padding depend on the implementation. A message format explicitly describes how the receiver recovers numbers, strings, arrays and nested records.
 
+<a id="reading-figure-1"></a>
+
 ![One record in two representations](images/binary-messages-1.en.svg)
 
 The receiver reconstructs values according to the format, not the sender’s memory addresses.
@@ -1779,6 +1781,8 @@ Some formats rely on a schema known beforehand—a description of fields, their 
 
 Message fields need not match [socket](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content) read boundaries; the protocol reconstructs framing.
 
+<a id="reading-figure-2"></a>
+
 ![Field boundaries matter in a message](images/binary-messages-2.en.svg)
 
 This is a schematic tagged record; exact tags and lengths depend on the chosen format.
@@ -1796,9 +1800,87 @@ Portable wire formats must define representation instead of inheriting the sende
 
 The receiver needs message boundaries and size limits before allocating large buffers. Evolving a record should not casually reuse an old field identifier for a new meaning. Nesting limits, field presence and truncated input require rules of their own. These decisions turn a byte sequence into a dependable exchange between programs updated independently.
 
+<a id="reading-figure-3"></a>
+
 ![A declared length is not received data](images/binary-messages-3.en.svg)
 
 The header declares six payload bytes, but input ended after four. Two empty positions expose truncation: reading the declared length alone does not make the record complete.
+
+## Schemas and type markers help differently
+
+MessagePack and CBOR carry type markers inside a message. Protocol Buffers relies on a schema with field numbers; BSON also preserves document member names and types. These are different representation agreements. The receiver still checks the expected structure and size limits. “Binary” describes the byte representation, not an absence of metadata or automatic compatibility between arbitrary implementations. [CMP](https://github.com/camgunz/cmp#readme).
+
+<a id="reading-quote-3"></a>
+
+> CMP is a C implementation of the MessagePack serialization format.
+
+[CMP is a C implementation of the MessagePack…](https://github.com/camgunz/cmp#readme).
+
+
+<a id="reading-example-binary-messages-array"></a>
+
+### Declare two MessagePack array elements
+
+writer is a cmp_ctx_t with a configured write callback and a live output buffer.
+
+```lmx
+document\binary\cmp\cmp_write_array(writer 2)
+```
+
+The call writes a header for a two-element array. The two values have not yet been written; the return value reports whether the header was written.
+
+Example and operations: [document\\binary\\cmp\\cmp\_write\_array](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2686).
+
+<a id="reading-figure-4"></a>
+
+![The header promises two values](images/binary-messages-4.en.svg)
+
+The header sets the next-read contract; it does not supply the values.
+
+<a id="reading-example-binary-messages-values"></a>
+
+### Write two numbers after the header
+
+A two-element array header was successfully written through writer.
+
+```lmx
+document\binary\cmp\cmp_write_u32(writer 42)
+document\binary\cmp\cmp_write_u32(writer 7)
+```
+
+After checking both results, the MessagePack array is [42,7]. Its wire format, the transmitted byte representation, contains type markers rather than a raw copy of two C integers.
+
+Example and operations: [document\\binary\\cmp\\cmp\_write\_u32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2750).
+
+<a id="reading-figure-5"></a>
+
+![The header’s promise is fulfilled](images/binary-messages-5.en.svg)
+
+Both values follow one array header.
+
+## A header promises what must follow
+
+A container header states a length or element count. If it announces two values but only one is sent before an error, the message is incomplete. Framing marks message boundaries and answers the neighbouring question of where a whole document ends in a transport stream. A serializer converts values to bytes; a write callback carries them to a buffer or connection. Both stages’ failures must be preserved.
+
+<a id="reading-example-binary-messages-read"></a>
+
+### Read a value of the expected type
+
+reader is configured for the same MessagePack stream; its array header has been consumed. value points to a writable uint32_t.
+
+```lmx
+document\binary\cmp\cmp_read_u32(reader value)
+```
+
+The first value becomes 42 only on a successful read. A type mismatch or end of input must not turn into a “successful zero”.
+
+Example and operations: [document\\binary\\cmp\\cmp\_read\_u32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2671).
+
+<a id="reading-figure-6"></a>
+
+![Reading has a value and a status](images/binary-messages-6.en.svg)
+
+Type, length and input state are checked before using the result.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -3837,6 +3919,10 @@ Sources, translations and rights
 
 2. Serialization — [copying the memory layout of the data structure…](https://en.wikipedia.org/wiki/Serialization#:~:text=For%20some%20of%20these%20features%20to%20be%20useful).
 
+<a id="reading-source-3"></a>
+
+3. CMP — MessagePack implementation — [CMP is a C implementation of the MessagePack…](https://github.com/camgunz/cmp#readme).
+
 <details>
 <summary>Related materials (1736)</summary>
 
@@ -5581,5 +5667,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Serialization — contributors and revision history](https://en.wikipedia.org/wiki/Serialization?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Charles Gunyon and CMP contributors: [CMP — MessagePack implementation](https://github.com/camgunz/cmp). [Source terms](https://github.com/camgunz/cmp#readme).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

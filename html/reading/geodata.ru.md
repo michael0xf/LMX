@@ -246,6 +246,8 @@ Geometry хранит точки, линии или области, а attribute
 
 [Scientific arrays](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-content) помогают хранить измерения на сетке вместе с координатами и единицами.
 
+<a id="reading-figure-1"></a>
+
 ![Форма связана с записью](images/geodata-1.ru.svg)
 
 Идентификатор соединяет пространственную фигуру с её описанием.
@@ -264,6 +266,8 @@ Coordinate reference system, или CRS, объясняет смысл коор�
 <a id="reading-connection-geodesy"></a>
 
 [Geodesy](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-content) объясняет, почему выбор модели Земли и системы координат влияет на измеренные расстояния.
+
+<a id="reading-figure-2"></a>
 
 ![Совместить слои](images/geodata-2.ru.svg)
 
@@ -284,9 +288,98 @@ Shapefile обычно представляет набор связанных ф
 
 Поиск объектов карты ускоряет [spatial index](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content), если его координаты согласованы с координатами запроса.
 
+<a id="reading-figure-3"></a>
+
 ![Связанные части dataset передаются вместе](images/geodata-3.ru.svg)
 
 Условный комплект объединяет geometry, index, attributes и сведения о CRS. Эти части описывают один dataset; перенос одной геометрии не сохраняет автоматически его свойства и координатный смысл.
+
+<a id="reading-example-geodata-lmx-1"></a>
+
+### Сохранить attribute HEIGHT
+
+Пример создаёт свой временный attributes.dbf.
+
+```lmx
+table :geo\shapelib\DBFHandle geo\DBFCreate("attributes.dbf")
+Standard\assert(table != 0)
+Standard\assert(geo\DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
+Standard\assert(geo\DBFWriteDoubleAttribute(table 0 0 31.25))
+geo\DBFClose(table)
+```
+
+Field width 10 и precision 2 позволяют сохранить 31.25.
+
+Пример и операции: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=ru#line-7) · [geo\\DBFCreate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4542) · [geo\\DBFAddField](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4570) · [geo\\DBFWriteDoubleAttribute](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4770) · [geo\\DBFClose](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4459).
+
+<a id="reading-figure-4"></a>
+
+![Сохранить attribute HEIGHT](images/geodata-4.ru.svg)
+
+Field width 10 и precision 2 позволяют сохранить 31.25.
+
+## Attribute table — данные, а не подпись на карте
+
+В DBF-примере field HEIGHT получает значение 31.25 и снова читается после открытия файла. Field — именованный столбец attribute table — имеет тип, width и precision. Эти ограничения могут менять сохранённое значение. Geometry и attributes связываются записью feature, отдельного объекта; сортировать одну часть набора, забыв другую, значит разорвать эту связь.
+
+<a id="reading-quote-3"></a>
+
+> Dataset формата ESRI Shapefile состоит из нескольких файлов.
+
+перевод [Dataset формата ESRI Shapefile состоит из нескольких файлов…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
+
+
+<a id="reading-example-geodata-lmx-2"></a>
+
+### Открыть тот же attribute снова
+
+Файл создан и закрыт предыдущим фрагментом.
+
+```lmx
+table := geo\DBFOpen("attributes.dbf" "rb")
+Standard\assert(table != 0)
+Standard\assert(geo\DBFGetRecordCount(table) = 1 && geo\DBFGetFieldCount(table) = 1)
+Standard\assert(geo\DBFReadDoubleAttribute(table 0 0) = 31.25)
+geo\DBFClose(table)
+Standard\assert(Standard\remove("attributes.dbf") = 0)
+```
+
+Проверяются и dimensions table, и значение; затем fixture удаляется.
+
+Пример и операции: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=ru#line-12) · [geo\\DBFOpen](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4523) · [geo\\DBFGetRecordCount](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4511) · [geo\\DBFGetFieldCount](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4506) · [geo\\DBFReadDoubleAttribute](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4679) · [geo\\DBFClose](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4459).
+
+<a id="reading-figure-5"></a>
+
+![Открыть тот же attribute снова](images/geodata-5.ru.svg)
+
+Проверяются и dimensions table, и значение; затем fixture удаляется.
+
+## CRS проверяют до измерений
+
+CRS, coordinate reference system, сообщает, как понимать coordinates. Разность longitude в degrees не является distance в metres. Для сравнения layers выбирают согласованный CRS либо вычисляют geodesic distance на ellipsoid. У shapefile файлы .shp, .shx и .dbf выполняют разные роли; .prj может хранить описание CRS. Одинокий .dbf допустим как таблица, но сам по себе не содержит geometry.
+
+<a id="reading-example-geodata-lmx-3"></a>
+
+### Получить metres из coordinates
+
+Ellipsoid и output variables объявлены; input — degrees.
+
+```lmx
+geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
+geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
+Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
+Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
+```
+
+Geodesic calculation учитывает модель Земли, а не умножает degrees на одну константу повсюду.
+
+Пример и операции: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-15) · [geo\\geod\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2297) · [geo\\geod\_inverse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2059) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326).
+
+<a id="reading-figure-6"></a>
+
+![Получить metres из coordinates](images/geodata-6.ru.svg)
+
+Geodesic calculation учитывает модель Земли, а не умножает degrees на одну константу повсюду.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -466,6 +559,10 @@ Shapefile обычно представляет набор связанных ф
 <a id="reading-source-2"></a>
 
 2. Geographic information system — перевод [Geographic information systems используются во множестве technologies, processes…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
+
+<a id="reading-source-3"></a>
+
+3. QGIS: ESRI Shapefile format — перевод [Dataset формата ESRI Shapefile состоит из нескольких файлов…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
 
 <details>
 <summary>Связанные материалы (224)</summary>
@@ -699,5 +796,7 @@ Shapefile обычно представляет набор связанных ф
 
 
 Wikipedia contributors: [Geographic information system — авторы и история изменений](https://en.wikipedia.org/wiki/Geographic_information_system?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+QGIS contributors: [QGIS: ESRI Shapefile format](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst). [Условия источника](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

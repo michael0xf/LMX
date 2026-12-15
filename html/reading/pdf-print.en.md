@@ -599,6 +599,8 @@ Text appearance depends on [fonts and glyphs](../read.html?doc=html/reading/font
 
 A page may combine [raster and vector](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-content) objects, which scale differently.
 
+<a id="reading-figure-1"></a>
+
 ![A page combines different objects](images/pdf-print-1.en.svg)
 
 Different object types share the page coordinate system.
@@ -615,6 +617,8 @@ A PDF preserves a page description and its resources rather than relying on the 
 ## Visual order and reading order
 
 What looks like a paragraph may internally consist of many separately positioned fragments. Copying text therefore does not always recover a natural reading order. Structural tags, bookmarks and image descriptions help accessibility and navigation. An attractive page does not by itself guarantee a document suitable for searching, reading aloud or further processing.
+
+<a id="reading-figure-3"></a>
 
 ![Page position does not determine reading order](images/pdf-print-3.en.svg)
 
@@ -633,9 +637,86 @@ Logical tagging adds reading structure that cannot always be recovered from page
 
 Printing introduces page size, margins, image resolution and scaling choices. The same drawing can remain vector geometry or be rasterised in advance; the latter limits enlargement. When producing a document, check more than page presence: inspect clipped text, small caption readability and actual reading order. A valid file can still present an inconvenient page.
 
+<a id="reading-figure-2"></a>
+
 ![One layout, two viewing contexts](images/pdf-print-2.en.svg)
 
 Reproducing the layout requires attention to fonts, scale and final resolution.
+
+## Page coordinates are a placement agreement
+
+A point is a page unit equal to 1/72 inch. Font size, baseline coordinates and line thickness use that system rather than a particular display’s pixels. PDFGen text is positioned relative to the bottom of the page. The same PDF can therefore be displayed at different scales while preserving relative placement. A label and chart need one coordinate system and a consistent conversion of measurements. [PDFGen](https://github.com/AndreRenaud/PDFGen#pdfgen).
+
+<a id="reading-quote-3"></a>
+
+> Useful for embedding into other programs that require rudimentary PDF output.
+
+[Useful for embedding into other programs that require…](https://github.com/AndreRenaud/PDFGen#pdfgen).
+
+
+<a id="reading-example-pdf-print-text"></a>
+
+### Place text on a page
+
+pdf and page are an initialized PDFGen document and page; label is the C string Moon; colour is a chosen PDFGen colour.
+
+```lmx
+document\pdf\pdfgen\pdf_add_text(pdf page label 12.0 50.0 20.0 colour)
+```
+
+Text at size 12 is positioned at coordinates (50,20). These are page positions measured in points, not character offsets in a text stream.
+
+Example and operations: [document\\pdf\\pdfgen\\pdf\_add\_text](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97784).
+
+<a id="reading-figure-4"></a>
+
+![Size and position are separate values](images/pdf-print-4.en.svg)
+
+Coordinates specify placement; font size determines letter scale.
+
+<a id="reading-example-pdf-print-line"></a>
+
+### Draw a line of a specified length
+
+The same pdf, page and colour are used.
+
+```lmx
+document\pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 colour)
+```
+
+This draws a horizontal line 100 points long and 2 points thick. Both endpoints have y = 40.
+
+Example and operations: [document\\pdf\\pdfgen\\pdf\_add\_line](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97779).
+
+<a id="reading-figure-5"></a>
+
+![100 points between endpoints](images/pdf-print-5.en.svg)
+
+150 − 50 = 100 and y is unchanged, so the line is horizontal.
+
+## Saving a scene and making it readable
+
+A PDF page stores text and graphics placement operations. Placing individual words for a pleasing picture can produce an unexpected extraction order. Search, copying and assistive technology depend on usable text and reading order. Font coverage, availability of the required glyphs, needs checking against actual characters; a successful text-insertion call alone does not prove every letter will display correctly.
+
+<a id="reading-example-pdf-print-save"></a>
+
+### Save the prepared document
+
+The page has been populated; filename is the C string moon.pdf.
+
+```lmx
+document\pdf\pdfgen\pdf_save(pdf filename)
+```
+
+Check the save result. Successful file writing does not replace font, reading-order or print checks; release the document separately afterwards.
+
+Example and operations: [document\\pdf\\pdfgen\\pdf\_save](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97794).
+
+<a id="reading-figure-6"></a>
+
+![File output and reading quality are checked separately](images/pdf-print-6.en.svg)
+
+pdf_save success concerns document output; the other checks concern its contents.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1082,6 +1163,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. PDF — [enable reliable text extraction and accessibility…](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
+
+<a id="reading-source-3"></a>
+
+3. PDFGen — README — [Useful for embedding into other programs that require…](https://github.com/AndreRenaud/PDFGen#pdfgen).
 
 <details>
 <summary>Related materials (569)</summary>
@@ -1660,5 +1745,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [PDF — contributors and revision history](https://en.wikipedia.org/wiki/PDF?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+André Renaud and PDFGen contributors: [PDFGen — README](https://github.com/AndreRenaud/PDFGen). [Source terms](https://github.com/AndreRenaud/PDFGen#license).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -88,7 +88,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_f88f3b8907790d75"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4323)
 
@@ -142,7 +142,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_d3ac8e0380cf3b81"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L4286)
 
@@ -160,7 +160,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_282be5d5b487e620"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L4296)
 
@@ -195,7 +195,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_2a94760335a88863"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L4305)
 
@@ -213,7 +213,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_b21078314434359a"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L4314)
 
@@ -231,7 +231,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_a30e011ce2be5874"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3796)
 
@@ -331,7 +331,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_d1769036ef2fabe2"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L4258)
 
@@ -349,7 +349,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_889c7ea4839bccac"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L3204)
 
@@ -369,7 +369,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_001fdb51ec9c13d9"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L3170)
 
@@ -389,7 +389,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_4a4b1f85831acf7e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4045)
 
@@ -449,7 +449,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_38e735d69d31ee59"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L3579)
 
@@ -500,7 +500,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_bf92eed806b5b001"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L3529)
 
@@ -518,7 +518,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_664a01799b441110"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L3261)
 
@@ -547,7 +547,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_1d78958808f43284"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L3227)
 
@@ -565,7 +565,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_bdb4ba251bae1f39"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3407)
 
@@ -583,7 +583,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_0dbcb2b914e434eb"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3440)
 
@@ -601,7 +601,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_ae6952e90e5b4c19"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3245)
 
@@ -619,7 +619,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_2f4312725931e61f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3425)
 
@@ -637,7 +637,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_bc9efb2203fd2538"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3384)
 
@@ -667,7 +667,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_6ed06742887fccb8"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3346)
 
@@ -685,7 +685,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_9bb5d557a237e455"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3366)
 
@@ -703,7 +703,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_f3e6635e89d45395"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3555)
 
@@ -721,7 +721,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_a4d5473131f1a8f2"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4221)
 
@@ -781,7 +781,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_aa01665184b3d8e7"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4185)
 
@@ -881,7 +881,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_bd1512e94bf85461"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4199)
 
@@ -977,7 +977,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_4871cdaee08a9380"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4238)
 
@@ -1037,7 +1037,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_678a7efe1fc214b3"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L4334)
 
@@ -1064,7 +1064,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_ca3865903a08d756"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L4357)
 
@@ -1084,7 +1084,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_4fc665aa28ce59d9"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L4247)
 
@@ -1102,7 +1102,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
   <a id="reading-method-capi_79e3a0ca719132df"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 <a id="example-capi_019ad58396e9b129"></a>
 #### LMX example · `drwav_bytes_to_s16`

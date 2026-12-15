@@ -306,7 +306,7 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-digital-audio) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-digital-audio) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-digital-audio) · [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-digital-audio)
+**К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-digital-audio) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-digital-audio) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-digital-audio) · [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-digital-audio)
 
 <a id="reading-content"></a>
 
@@ -317,6 +317,8 @@ Digital audio — представление звука числами. Микр
 ## Две меры точности
 
 Sample rate задаёт число samples за секунду, а bit depth — разрядность их численного представления. Увеличение этих параметров решает разные задачи и требует больше данных. Перед оцифровкой ограничивают частоты входного сигнала: иначе слишком быстрые колебания могут выглядеть как более медленные. Это явление называется aliasing и не устраняется простым увеличением громкости.
+
+<a id="reading-figure-1"></a>
 
 ![Волна и samples](images/digital-audio-1.ru.svg)
 
@@ -341,6 +343,8 @@ Sample rate задаёт число samples за секунду, а bit depth �
 
 [Music synthesis](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-content) создаёт samples из событий и параметров инструмента, а не только из записанного звука.
 
+<a id="reading-figure-2"></a>
+
 ![Два channels в buffer](images/digital-audio-2.ru.svg)
 
 В чередующемся представлении каждый audio frame объединяет значения левого и правого channels за один момент.
@@ -364,13 +368,104 @@ Buffer — участок памяти с очередной порцией samp
 
 Перед изменением sample rate нужен подходящий [filter](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-content), иначе нежелательные частоты могут превратиться в искажение.
 
+<a id="reading-figure-3"></a>
+
 ![Большая очередь добавляет время ожидания](images/digital-audio-3.ru.svg)
 
 Все нарисованные blocks имеют одинаковую длительность, а новый звук стоит в хвосте очереди. В нижнем примере перед ним больше готовых данных: запас для scheduling вырос вместе с задержкой до воспроизведения.
 
+<a id="reading-example-digital-audio-lmx-1"></a>
+
+### Четыре mono frames
+
+WAV writer настроен на PCM mono, 8000 Hz, 16-bit; samples = [−1000,0,1000,2000].
+
+```lmx
+Standard\assert(audio\dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
+Standard\assert(audio\dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
+Standard\assert(audio\dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
+Standard\assert(audio\dr_wav\drwav_init_memory(@reader bytes size 0))
+Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
+Standard\assert(audio\dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
+Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
+```
+
+Четыре frames занимают восемь PCM bytes; WAV header сюда не входит.
+
+Пример и операции: [more\_systems\_wav\_memory.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.lm3&lang=ru#line-19) · [audio\\dr\_wav\\drwav\_init\_memory\_write](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4126) · [audio\\dr\_wav\\drwav\_write\_pcm\_frames](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3610) · [audio\\dr\_wav\\drwav\_uninit](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4334) · [audio\\dr\_wav\\drwav\_init\_memory](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3384) · [audio\\dr\_wav\\drwav\_read\_pcm\_frames\_s16](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3680).
+
+<a id="reading-figure-4"></a>
+
+![Четыре mono frames](images/digital-audio-4.ru.svg)
+
+Четыре frames занимают восемь PCM bytes; WAV header сюда не входит.
+
+## Frame собирает channels одного момента
+
+Для stereo один frame содержит левый и правый samples одного момента. При sample rate 48 000 frames/s и двух 16-bit channels поток занимает 192 000 bytes/s: 48 000 × 2 × 2. Interleaved layout хранит L₀, R₀, L₁, R₁; planar layout хранит channels раздельно. Библиотечный параметр count нужно читать внимательно: samples, frames и bytes дают разные размеры одного и того же buffer.
+
+<a id="reading-quote-3"></a>
+
+> Frame содержит по одному sample каждого channel.
+
+перевод [Frame содержит по одному sample каждого channel…](https://miniaud.io/docs/manual/index.html#:~:text=A%20%22frame%22%20is%20one%20sample%20for%20each%20channel.).
+
+
+<a id="reading-example-digital-audio-lmx-2"></a>
+
+### Повторить четыре samples
+
+Output имеет место для шести mono frames.
+
+```lmx
+samples :[]short [10 20 30 40]
+output :[6]short
+buffer :audio\miniaudio\ma_audio_buffer_ref
+Standard\assert(audio\miniaudio\ma_audio_buffer_ref_init(MiniaudioNative\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\MA_SUCCESS())
+Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\MA_TRUE()) = 6)
+```
+
+Loop даёт 10, 20, 30, 40, 10, 20.
+
+Пример и операции: [more\_systems\_audio\_buffer\_loop.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_audio_buffer_loop.lm3&lang=ru#line-8) · [audio\\miniaudio\\ma\_audio\_buffer\_ref\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-40131) · [audio\\miniaudio\\ma\_audio\_buffer\_ref\_read\_pcm\_frames](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-43963).
+
+<a id="reading-figure-5"></a>
+
+![Повторить четыре samples](images/digital-audio-5.ru.svg)
+
+Loop даёт 10, 20, 30, 40, 10, 20.
+
+## Loop и quantization можно услышать в числах
+
+Loop повторяет buffer: чтение шести frames из [10, 20, 30, 40] даёт [10, 20, 30, 40, 10, 20]. На стыке последнего и первого samples может появиться скачок — источник щелчка. Quantization, перевод амплитуды на конечную сетку значений, тоже меняет числа. В signed 16-bit PCM значения −1 и +1 из float-примера становятся −32768 и 32767: отрицательная и положительная границы несимметричны.
+
+<a id="reading-example-digital-audio-lmx-3"></a>
+
+### Float становится PCM16
+
+Пять amplitudes покрывают диапазон от −1 до +1.
+
+```lmx
+samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]
+pcm :[5]short
+audio\dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
+Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
+Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
+```
+
+Крайние outputs равны −32768 и 32767, а не симметричным integers.
+
+Пример и операции: [more\_systems\_mp3\_pcm\_quantize.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.lm3&lang=ru#line-7) · [audio\\dr\_mp3\\drmp3dec\_f32\_to\_s16](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2279).
+
+<a id="reading-figure-6"></a>
+
+![Float становится PCM16](images/digital-audio-6.ru.svg)
+
+Крайние outputs равны −32768 и 32767, а не симметричным integers.
+
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-digital-audio) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-digital-audio) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-digital-audio) · [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-digital-audio)
+**К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-digital-audio) · [Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-connection-digital-audio) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-digital-audio) · [Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru#reading-connection-digital-audio)
 
 <details>
 <summary>К разделам полной справки (1880)</summary>
@@ -2329,6 +2424,10 @@ Buffer — участок памяти с очередной порцией samp
 
 2. Digital audio — перевод [В системе digital audio аналоговый электрический сигнал, представляющий…](https://en.wikipedia.org/w/index.php?title=Digital_audio&oldid=1390802040#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. miniaudio: frames and samples — перевод [Frame содержит по одному sample каждого channel…](https://miniaud.io/docs/manual/index.html#:~:text=A%20%22frame%22%20is%20one%20sample%20for%20each%20channel.).
+
 <details>
 <summary>Связанные материалы (300)</summary>
 
@@ -2637,5 +2736,7 @@ Buffer — участок памяти с очередной порцией samp
 
 
 Wikipedia contributors: [Digital audio — авторы и история изменений](https://en.wikipedia.org/wiki/Digital_audio?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+David Reid / miniaudio contributors: [miniaudio: frames and samples](https://miniaud.io/docs/manual/index.html). [Условия источника](https://miniaud.io/docs/manual/index.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -647,6 +647,8 @@ A passenger queue, a shelf of numbered boxes and a folder tree all hold collecti
 
 An array arranges elements so their locations can be calculated from an index. This suits sequential traversal and access to a particular position. A dynamic array also keeps spare capacity: an addition occasionally requires a new region and moving existing elements. The collection size and allocated capacity therefore need not match.
 
+<a id="reading-figure-1"></a>
+
 ![Each element has a position](images/arrays-lists-1.en.svg)
 
 A regular layout lets an element location be calculated from its index and size.
@@ -667,6 +669,8 @@ A linked list stores links to neighbours; a tree stores parent and child relatio
 <a id="reading-connection-memory"></a>
 
 Contiguous arrays and separately allocated nodes impose different [allocation and lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) rules.
+
+<a id="reading-figure-2"></a>
 
 ![Each element has relationships](images/arrays-lists-2.en.svg)
 
@@ -693,9 +697,86 @@ When a key is known instead of a position, a [hash table](../read.html?doc=html/
 
 Nearest-object queries depend on coordinates: a [spatial index](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content) organises space rather than merely item positions.
 
+<a id="reading-figure-3"></a>
+
 ![Sorting brings a range together](images/arrays-lists-3.en.svg)
 
 The selected range is scattered in the upper array and contiguous in the sorted one. Rearranging values costs work now but can simplify later searches and range traversal.
+
+## One sequence, several representations
+
+A queue adds at one end and removes at the other; a ring buffer or linked list can implement it. A search tree maintains key order and navigates comparisons; a sorting algorithm orders an entire collection. A generic container supplies such operations for different element types. Start with the workload: positional access, key ranges, stable addresses or taking the next queued item. [STC](https://github.com/stclib/STC#readme).
+
+<a id="reading-quote-3"></a>
+
+> libdivsufsort is a software library that implements a lightweight suffix array construction algorithm.
+
+[libdivsufsort is a software library that implements a…](https://github.com/y-256/libdivsufsort#introduction).
+
+
+<a id="reading-example-arrays-lists-suffix-sort"></a>
+
+### Sort suffix starting positions
+
+text contains the six bytes banana; suffixes is a writable six-element saidx_t array. A terminating NUL is not included in n.
+
+```lmx
+text\search\libdivsufsort\divsufsort(text suffixes 6)
+```
+
+On success, suffixes contains 5, 3, 1, 0, 4, 2: suffix positions in lexicographic order. Check the return code first.
+
+Example and operations: [text\\search\\libdivsufsort\\divsufsort](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9221).
+
+<a id="reading-figure-4"></a>
+
+![banana: starting-position order](images/arrays-lists-4.en.svg)
+
+Positions are zero-based offsets into the original text.
+
+<a id="reading-example-arrays-lists-suffix-check"></a>
+
+### Check the constructed index
+
+text and suffixes are the same text and its completed suffix array. The last argument disables verbose output.
+
+```lmx
+text\search\libdivsufsort\sufcheck(text suffixes 6 0)
+```
+
+This checks the index against the text and its suffix ordering. Editing text does not automatically update the old index.
+
+Example and operations: [text\\search\\libdivsufsort\\sufcheck](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9231).
+
+<a id="reading-figure-5"></a>
+
+![Text and index are checked together](images/arrays-lists-5.en.svg)
+
+An index is meaningful for the exact byte sequence used to construct it.
+
+## A suffix array stores order, not copies
+
+A suffix array stores every suffix’s starting position, sorted by the suffixes themselves. In banana, a at position 5 comes first, followed by ana at position 3. No copy of every remaining tail is required. Suffixes sharing a prefix become neighbours, so searching for ana finds one interval in the index and obtains two original positions from it. [libdivsufsort](https://github.com/y-256/libdivsufsort#readme).
+
+<a id="reading-example-arrays-lists-suffix-search"></a>
+
+### Find two occurrences together
+
+pattern contains the three bytes ana; left points to a writable saidx_t for the found interval’s start. Other buffers are from the previous example.
+
+```lmx
+text\search\libdivsufsort\sa_search(text 6 pattern 3 suffixes 6 left)
+```
+
+Two matching suffixes are adjacent in the index: ana and anana. Their original positions are 3 and 1; index order differs from text order.
+
+Example and operations: [text\\search\\libdivsufsort\\sa\_search](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9227).
+
+<a id="reading-figure-6"></a>
+
+![Two matches form one interval](images/arrays-lists-6.en.svg)
+
+Adjacency in the suffix array turns multiple occurrences into a range.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1561,6 +1642,10 @@ Sources, translations and rights
 
 2. Array (data structure) — [can be computed from its index tuple by…](https://en.wikipedia.org/wiki/Array_(data_structure)#:~:text=An%20array%20is%20stored%20such%20that%20the%20position).
 
+<a id="reading-source-3"></a>
+
+3. libdivsufsort — Introduction — [libdivsufsort is a software library that implements a…](https://github.com/y-256/libdivsufsort#introduction).
+
 <details>
 <summary>Related materials (629)</summary>
 
@@ -2198,5 +2283,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Array (data structure) — contributors and revision history](https://en.wikipedia.org/wiki/Array_(data_structure)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Yuta Mori and libdivsufsort contributors: [libdivsufsort — Introduction](https://github.com/y-256/libdivsufsort). [Source terms](https://github.com/y-256/libdivsufsort/blob/master/LICENSE).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

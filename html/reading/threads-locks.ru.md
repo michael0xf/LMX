@@ -274,6 +274,8 @@
 
 Thread — отдельная последовательность исполнения; несколько threads выполняют разные части общей работы. На одном ядре они могут чередоваться, на нескольких — действительно работать параллельно. Shared memory облегчает обмен, но делает порядок обращений важным. Операция, выглядящая одной строкой программы, может состоять из нескольких шагов, между которыми scheduler — механизм выбора следующего исполнителя — отдаёт выполнение другому thread.
 
+<a id="reading-figure-1"></a>
+
 ![Почему исчезает одно увеличение](images/threads-locks-1.ru.svg)
 
 Два чтения старого значения и две записи одинакового нового значения теряют одно обновление.
@@ -288,6 +290,8 @@ Thread — отдельная последовательность исполн�
 ## Lock охраняет правило
 
 Mutex — lock, который пропускает в защищённый участок только один thread за раз. Так несколько связанных изменений могут сохранять общее условие. Например, изъятие товара и уменьшение остатка нужно видеть как согласованное изменение. Защита одной записи при незащищённом чтении не обеспечивает договор целиком. При нескольких locks заранее выбирают порядок захвата, иначе работники способны бесконечно ждать друг друга.
+
+<a id="reading-figure-2"></a>
 
 ![Порядок locks разрывает круг ожидания](images/threads-locks-2.ru.svg)
 
@@ -312,9 +316,87 @@ Condition variable позволяет thread приостановить рабо
 
 Часть ожиданий можно выразить через [event loop](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content), но он не отменяет синхронизацию данных, разделяемых с другими threads.
 
+<a id="reading-figure-3"></a>
+
 ![Пробуждение возвращает к проверке](images/threads-locks-3.ru.svg)
 
 Notification пробуждает ожидающего участника, но не заменяет проверку условия. Если после пробуждения условие всё ещё ложно, участник снова ждёт; работа продолжается только по ветви, где условие выполнено.
+
+## Atomicity относится к выбранной операции
+
+Atomicity означает, что операция наблюдается как неделимая. Прибавление к одному counter может быть atomic, но перевод элемента из одного списка в другой затрагивает уже два состояния. Mutex охраняет общий invariant — правило, которое должно оставаться истинным после изменения. Monitor объединяет защищённое состояние и правила доступа к нему; это полезная организация кода, а не обещание, что любой набор операций автоматически стал безопасным. [POSIX mutex](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
+
+<a id="reading-quote-3"></a>
+
+> pthread_mutex_unlock() освобождает mutex, на который указывает аргумент mutex.
+
+перевод [pthread\_mutex\_unlock() освобождает mutex, на который указывает аргумент mutex…](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
+
+
+<a id="reading-example-threads-locks-mutex"></a>
+
+### Открыть и закрыть protected region
+
+mutex — pointer на созданный cute_sync mutex. Между этими двумя вызовами приложение выполняет небольшой согласованный доступ к общей структуре.
+
+```lmx
+os\thread\cute_sync\cute_lock(mutex)
+os\thread\cute_sync\cute_unlock(mutex)
+```
+
+Показаны границы critical section — участка под lock. Одна пара вызовов без работы между ними ничего не меняет; все участники обязаны соблюдать тот же protocol.
+
+Пример и операции: [os\\thread\\cute\_sync\\cute\_lock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11042) · [os\\thread\\cute\_sync\\cute\_unlock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11063).
+
+<a id="reading-figure-4"></a>
+
+![Границы одной critical section](images/threads-locks-4.ru.svg)
+
+Все обращения к защищённому состоянию следуют одному правилу.
+
+<a id="reading-example-threads-locks-atomic"></a>
+
+### Одно неделимое прибавление
+
+counter — pointer на инициализированный cute_atomic_int_t со значением 7.
+
+```lmx
+os\thread\cute_sync\cute_atomic_add(counter 1)
+```
+
+Вызов возвращает прежнее значение 7, а counter становится 8. Эта atomic operation неделима, но не объединяет обновление другой переменной в ту же transaction.
+
+Пример и операции: [os\\thread\\cute\_sync\\cute\_atomic\_add](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11031).
+
+<a id="reading-figure-5"></a>
+
+![Counter: 7 → 8](images/threads-locks-5.ru.svg)
+
+Atomicity этой операции не распространяется на соседние переменные.
+
+## Semaphore считает разрешения
+
+Semaphore хранит число доступных разрешений. Producer добавляет разрешение после подготовки элемента; consumer забирает его перед обработкой. Это отличается от mutex, у которого важны владение и исключение одновременного доступа. Даже правильный счётчик разрешений не задаёт, где лежат данные и кто удаляет их из queue. Эти части связываются одним protocol, включая остановку и завершение ожидающих threads.
+
+<a id="reading-example-threads-locks-permit"></a>
+
+### Передаём разрешение ожидающему
+
+available — pointer на semaphore, счётчик разрешений; producer закончил подготовку одного элемента.
+
+```lmx
+os\thread\cute_sync\cute_semaphore_post(available)
+```
+
+Успешный post возвращает 1 и добавляет разрешение; 0 сообщает ошибку. Consumer отдельно вызывает wait, забирая разрешение или ожидая его; данными queue управляет согласованный protocol.
+
+Пример и операции: [os\\thread\\cute\_sync\\cute\_semaphore\_post](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11049).
+
+<a id="reading-figure-6"></a>
+
+![Один элемент — одно разрешение](images/threads-locks-6.ru.svg)
+
+Счёт разрешений и структура queue должны оставаться согласованными.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1006,6 +1088,10 @@ Notification пробуждает ожидающего участника, но 
 
 2. Thread (computing) — перевод [Несколько threads одного process могут исполняться concurrently, используя…](https://en.wikipedia.org/wiki/Thread_(computing)#:~:text=The%20multiple%20threads%20of%20a%20given%20process).
 
+<a id="reading-source-3"></a>
+
+3. POSIX — pthread\_mutex\_lock / unlock — перевод [pthread\_mutex\_unlock() освобождает mutex, на который указывает аргумент mutex…](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
+
 <details>
 <summary>Связанные материалы (256)</summary>
 
@@ -1270,5 +1356,7 @@ Notification пробуждает ожидающего участника, но 
 
 
 Wikipedia contributors: [Thread (computing) — авторы и история изменений](https://en.wikipedia.org/wiki/Thread_(computing)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+The Open Group and IEEE; POSIX manual hosted by man7.org: [POSIX — pthread\_mutex\_lock / unlock](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html). [Условия источника](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#COPYRIGHT).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

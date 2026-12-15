@@ -941,6 +941,8 @@ A [graphics pipeline](../read.html?doc=html/reading/graphics-pipeline.en.md&lang
 
 [Embeddings](../read.html?doc=html/reading/embeddings.en.md&lang=en#reading-content) use vectors to describe objects, separating mathematical coordinates from their domain meaning.
 
+<a id="reading-figure-1"></a>
+
 ![One shape in two positions](images/vectors-transforms-1.en.svg)
 
 Rotation changes vertex coordinates while preserving distances within the shape.
@@ -961,6 +963,8 @@ Matrices combine rotations and scaling. Homogeneous coordinates add a component 
 <a id="reading-connection-collisions"></a>
 
 [Collision detection](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-content) shows why object coordinates must be expressed in a compatible space.
+
+<a id="reading-figure-3"></a>
 
 ![Changing transform order changes the point](images/vectors-transforms-3.en.svg)
 
@@ -983,9 +987,101 @@ OBJ and glTF convey geometry differently; a scene may contain nodes, materials a
 
 [Splines](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content) provide another geometric object described by control-point coordinates.
 
+<a id="reading-figure-2"></a>
+
 ![Scene transformations](images/vectors-transforms-2.en.svg)
 
 Nodes represent scene parts; links indicate where parent transforms must be considered.
+
+<a id="reading-example-vectors-transforms-lmx-1"></a>
+
+### Direction separated from length
+
+start is (1,2,3), target is (4,6,3); output vectors are declared.
+
+```lmx
+math\linear\linmath\vec3_sub(difference target start)
+distance :float math\linear\vec3_len(difference)
+Standard\assert(distance > 0.0)
+math\linear\linmath\vec3_norm(direction difference)
+math\linear\linmath\vec3_scale(step direction 2.0)
+```
+
+Distance is 5, unit direction (0.6,0.8,0), and step (1.2,1.6,0).
+
+Example and operations: [linmath-unit-direction.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm3&lang=en#line-13) · [math\\linear\\linmath\\vec3\_sub](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25681) · [math\\linear\\vec3\_len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33735) · [math\\linear\\linmath\\vec3\_norm](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26166) · [math\\linear\\linmath\\vec3\_scale](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20642).
+
+<a id="reading-figure-4"></a>
+
+![Direction separated from length](images/vectors-transforms-4.en.svg)
+
+Distance is 5, unit direction (0.6,0.8,0), and step (1.2,1.6,0).
+
+## Direction, area and rotation
+
+Subtracting (1, 2, 3) from (4, 6, 3) gives (3, 4, 0), whose length is 5. The unit vector, a vector of length one, is (0.6, 0.8, 0): direction is separated from speed. A cross product produces a vector perpendicular to two inputs, useful for a surface normal and triangle area. A dot product sums paired coordinate products and measures directional agreement.
+
+<a id="reading-quote-3"></a>
+
+> euclidean norm (magnitude), also called L2 norm
+
+[euclidean norm (magnitude), also called L2 norm…](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm).
+
+
+<a id="reading-example-vectors-transforms-lmx-2"></a>
+
+### Area and normal of one triangle
+
+Vertices are a=(0,0,0), b=(3,0,0), c=(0,4,0); output vectors exist.
+
+```lmx
+math\linear\linmath\vec3_sub(ab b a)
+math\linear\linmath\vec3_sub(ac c a)
+math\linear\vec3_mul_cross(cross ab ac)
+area :float (0.5 * math\linear\vec3_len(cross))
+Standard\assert(area > 0.0)
+math\linear\linmath\vec3_norm(normal cross)
+Standard\assert(area = 6.0)
+```
+
+The cross product has length 12; half that length gives area 6.
+
+Example and operations: [linmath-triangle-normal.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-triangle-normal.lm3&lang=en#line-15) · [math\\linear\\linmath\\vec3\_sub](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25681) · [math\\linear\\vec3\_mul\_cross](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33550) · [math\\linear\\vec3\_len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33735) · [math\\linear\\linmath\\vec3\_norm](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26166).
+
+<a id="reading-figure-5"></a>
+
+![Area and normal of one triangle](images/vectors-transforms-5.en.svg)
+
+The cross product has length 12; half that length gives area 6.
+
+## A quaternion stores orientation, not position
+
+A unit quaternion uses four constrained numbers to represent a 3D rotation. In the example a quarter turn about z maps (1, 0, 0) to (0, 1, 0), preserving length. Translation, a positional shift, is separate. When exchanging OBJ, glTF and an application’s scene data, check coordinate order, units and axis conventions: the same numbers can describe different orientations under different conventions.
+
+<a id="reading-example-vectors-transforms-lmx-3"></a>
+
+### A quarter turn around z
+
+axis is (0,0,1), direction is (1,0,0), and turned is declared.
+
+```lmx
+rotation :math\linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
+math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
+math\linear\quat_mul_vec3(turned rotation direction)
+Standard\assert(math\fabs(turned[0]) < 1e-6)
+Standard\assert(math\fabs(turned[1] - 1.0) < 1e-6)
+Standard\assert(math\fabs(turned[2]) < 1e-6)
+```
+
+The angle is in radians; result (0,1,0) preserves direction length.
+
+Example and operations: [linmath-quaternion-turn.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.lm3&lang=en#line-11) · [math\\linear\\linmath\\quat\_rotate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18111) · [math\\linear\\quat\_mul\_vec3](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33483) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+
+<a id="reading-figure-6"></a>
+
+![A quarter turn around z](images/vectors-transforms-6.en.svg)
+
+The angle is in radians; result (0,1,0) preserves direction length.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -6033,6 +6129,10 @@ Sources, translations and rights
 
 2. Linear algebra — [two isomorphic vector spaces are "essentially the same"…](https://en.wikipedia.org/w/index.php?title=Linear_algebra&oldid=1381075036#Linear_maps).
 
+<a id="reading-source-3"></a>
+
+3. cglm: vec3 norm — [euclidean norm (magnitude), also called L2 norm…](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm).
+
 <details>
 <summary>Related materials (915)</summary>
 
@@ -6956,5 +7056,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Linear algebra — contributors and revision history](https://en.wikipedia.org/wiki/Linear_algebra?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+cglm contributors: [cglm: vec3 norm](https://cglm.readthedocs.io/en/latest/vec3.html). [Source terms](https://cglm.readthedocs.io/en/latest/vec3.html#c.glm_vec3_norm).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

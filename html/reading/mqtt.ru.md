@@ -343,6 +343,8 @@ Publisher, отправитель публикации, снабжает соо�
 
 Полученные сообщения удобно включать в [event processing](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content), сохраняя правила очереди и lifetime получателей.
 
+<a id="reading-figure-1"></a>
+
 ![Publisher не перечисляет получателей](images/mqtt-1.ru.svg)
 
 Broker сопоставляет topic публикации с subscriptions заинтересованных клиентов.
@@ -357,6 +359,8 @@ Broker сопоставляет topic публикации с subscriptions за
 ## Доставка имеет уровни
 
 QoS (quality of service) задаёт уровень гарантий доставки и protocol обмена подтверждениями и повторами. Его обещания нужно читать в границах MQTT-соединений, а не как универсальное доказательство выполнения бизнес-действия один раз. Retained message — последнее сообщение, которое publisher пометил для сохранения у broker и выдачи будущим подписчикам. Это удобно для состояния, но отличается от полного журнала событий и требует осторожности для команд.
+
+<a id="reading-figure-2"></a>
 
 ![Topic описывает область интереса](images/mqtt-2.ru.svg)
 
@@ -377,9 +381,86 @@ QoS (quality of service) задаёт уровень гарантий доста
 
 Датчик может получать значения через [fieldbus](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-content), а затем публиковать их через MQTT; у этих участков разные задачи и ограничения.
 
+<a id="reading-figure-3"></a>
+
 ![Last will хранится до неожиданного разрыва](images/mqtt-3.ru.svg)
 
 Client заранее передаёт Broker сообщение Last will. После неожиданного разрыва, удовлетворяющего правилам протокола, Broker публикует сохранённое сообщение подписчикам; исчезнувший client не отправляет его в момент отказа.
+
+## Topic, retained value и session отвечают на разные вопросы
+
+Topic — имя потока publications. Retained message сохраняет последнее retained value для будущего subscriber, нового получателя topic. Session хранит protocol state соединения и subscriptions по согласованным правилам. Поэтому «получить последнее измерение после подключения» и «продолжить прежнюю subscription» — не одно требование. Если measurement устаревает, timestamp и срок пригодности задают в application data, а не угадывают по времени получения.
+
+<a id="reading-quote-3"></a>
+
+> coreMQTT — компактный MQTT v5.0 client.
+
+перевод [coreMQTT — компактный MQTT v5.0 client…](https://github.com/FreeRTOS/coreMQTT#readme).
+
+
+<a id="reading-example-mqtt-packet-id"></a>
+
+### Получить packet identifier
+
+context — подключённый coreMQTT context; готовится publish с QoS 1.
+
+```lmx
+net\mqtt\coremqtt\MQTT_GetPacketId(context)
+```
+
+Ненулевой packet_id нужен protocol exchange. Это не application message ID, который можно использовать для бессрочной дедупликации действий.
+
+Пример и операции: [net\\mqtt\\coremqtt\\MQTT\_GetPacketId](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29196).
+
+<a id="reading-figure-4"></a>
+
+![Packet ID и event ID имеют разные lifetimes](images/mqtt-4.ru.svg)
+
+Packet identifier не является вечным именем действия приложения.
+
+<a id="reading-example-mqtt-publish"></a>
+
+### Отправить подготовленную publication
+
+info — MQTTPublishInfo_t с topic moon/temperature, payload и QoS 1; properties — допустимый MQTT 5 property builder; packet_id получен заранее.
+
+```lmx
+net\mqtt\coremqtt\MQTT_Publish(context info packet_id properties)
+```
+
+Проверяется status. Четвёртый аргумент относится к MQTT 5 properties в текущем adapter; payload и topic имеют явные длины внутри info.
+
+Пример и операции: [net\\mqtt\\coremqtt\\MQTT\_Publish](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29212).
+
+<a id="reading-figure-5"></a>
+
+![Topic, payload и QoS](images/mqtt-5.ru.svg)
+
+Topic маршрутизирует publication; payload интерпретирует application.
+
+## Protocol ID не заменяет identity события
+
+QoS, Quality of Service, задаёт protocol delivery agreement. Повторная delivery и повторное выполнение действия — разные уровни: команда «добавить один предмет» может потребовать собственного event ID и проверки уже обработанных событий. Packet identifier обслуживает ограниченный protocol exchange и затем переиспользуется. MQTT client также должен продолжать processing, чтобы получать acknowledgements и поддерживать согласованное состояние connection. [coreMQTT](https://github.com/FreeRTOS/coreMQTT#readme).
+
+<a id="reading-example-mqtt-process"></a>
+
+### Продолжать protocol после publish
+
+context остаётся живым и подключённым; callbacks готовы принять входящие messages и acknowledgements.
+
+```lmx
+net\mqtt\coremqtt\MQTT_ProcessLoop(context)
+```
+
+Processing обслуживает поступающие packets. Publish call и последующая обработка подтверждения — разные stages; состояние context нельзя менять несогласованно из нескольких threads.
+
+Пример и операции: [net\\mqtt\\coremqtt\\MQTT\_ProcessLoop](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29211).
+
+<a id="reading-figure-6"></a>
+
+![После publish приходит protocol work](images/mqtt-6.ru.svg)
+
+Это успешный путь QoS 1; errors и disconnect требуют отдельных branches.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -623,6 +704,10 @@ Client заранее передаёт Broker сообщение Last will. По
 <a id="reading-source-2"></a>
 
 2. MQTT — перевод [Каждый client может производить и получать данные, одновременно…](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
+
+<a id="reading-source-3"></a>
+
+3. coreMQTT — Client Library — перевод [coreMQTT — компактный MQTT v5.0 client…](https://github.com/FreeRTOS/coreMQTT#readme).
 
 <details>
 <summary>Связанные материалы (321)</summary>
@@ -953,5 +1038,7 @@ Client заранее передаёт Broker сообщение Last will. По
 
 
 Wikipedia contributors: [MQTT — авторы и история изменений](https://en.wikipedia.org/wiki/MQTT?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+FreeRTOS coreMQTT contributors: [coreMQTT — Client Library](https://github.com/FreeRTOS/coreMQTT). [Условия источника](https://github.com/FreeRTOS/coreMQTT/blob/main/LICENSE).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

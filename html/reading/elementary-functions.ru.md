@@ -140,6 +140,8 @@ Elementary functions — базовые зависимости вроде сте
 
 Exponential function описывает изменение, скорость которого пропорциональна текущему значению. Logarithm отвечает на обратный вопрос о масштабе или показателе. Root также обращает возведение в степень, но число возможных ответов зависит от области. Например, квадрат числа скрывает его знак; восстановление исходного значения требует дополнительного условия.
 
+<a id="reading-figure-1"></a>
+
 ![Рост с возрастающим наклоном](images/elementary-functions-1.ru.svg)
 
 Кривая показывает положительный exponential: с ростом значения растёт и скорость изменения.
@@ -154,6 +156,8 @@ Exponential function описывает изменение, скорость к�
 ## Угол становится координатами
 
 Sine и cosine связывают угол с положением на окружности. Они полезны для вращений и периодических процессов. Radians выражают угол через отношение длины дуги к радиусу; degrees используют другую шкалу. Передача degrees в функцию, ожидающую radians, даёт правдоподобное число с неправильным смыслом, поэтому единицы нужно фиксировать у границы интерфейса.
+
+<a id="reading-figure-2"></a>
 
 ![Угол на окружности](images/elementary-functions-2.ru.svg)
 
@@ -178,9 +182,98 @@ Sine и cosine связывают угол с положением на окру
 
 Если функция известна по точкам, [spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content) позволяет строить плавное приближение между ними.
 
+<a id="reading-figure-3"></a>
+
 ![Малая разность зависит от сохранённых цифр](images/elementary-functions-3.ru.svg)
 
 В учебном десятичном примере числа сначала округляются до семи знаков после точки. Различие 0.00000001 исчезает ещё до вычитания; специализированные вычисления малых значений помогают избегать потери нужных цифр в близких величинах.
+
+<a id="reading-example-elementary-functions-lmx-1"></a>
+
+### Сохранить малое изменение
+
+Все три переменные — double.
+
+```lmx
+double:
+    relativeChange := 1e-12
+    logarithmicChange := math\log1p(relativeChange)
+    recovered := math\expm1(logarithmicChange)
+Standard\assert(logarithmicChange > 0.0)
+Standard\assert(math\fabs(recovered - relativeChange) < 1e-27)
+```
+
+Функции log1p и expm1 работают с изменением порядка 10⁻¹².
+
+Пример и операции: [cephes-small-relative-change.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm3&lang=ru#line-7) · [math\\log1p](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-406) · [math\\expm1](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-321) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326).
+
+<a id="reading-figure-4"></a>
+
+![Сохранить малое изменение](images/elementary-functions-4.ru.svg)
+
+Функции log1p и expm1 работают с изменением порядка 10⁻¹².
+
+## Малое изменение лучше вычислять прямо
+
+Для x = 10⁻¹² выражение log(1 + x) сначала округляет сумму, а exp(x) − 1 вычитает близкие числа. Специальные функции log1p и expm1 вычисляют эти малые изменения без такой промежуточной потери значимых цифр. Их названия напоминают математические выражения, но algorithms учитывают трудную область около нуля. В примере композиция expm1(log1p(x)) восстанавливает x с заданной малой погрешностью.
+
+<a id="reading-quote-3"></a>
+
+> log1p(x) = log(1+x)
+
+перевод [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
+
+
+<a id="reading-example-elementary-functions-lmx-2"></a>
+
+### Вычислить calibration polynomial
+
+Coefficients перечислены от старшей степени: 2x² − 3x + 5.
+
+```lmx
+coefficients :[3]double [2.0, -3.0, 5.0]
+measurement :double math\polevl(3.0 @coefficients[0] 2)
+Standard\assert(measurement = 14.0)
+```
+
+При x = 3 результат 18 − 9 + 5 = 14.
+
+Пример и операции: [cephes-calibration-polynomial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-calibration-polynomial.lm3&lang=ru#line-7) · [math\\polevl](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-656).
+
+<a id="reading-figure-5"></a>
+
+![Вычислить calibration polynomial](images/elementary-functions-5.ru.svg)
+
+При x = 3 результат 18 − 9 + 5 = 14.
+
+## У функции есть единицы и область определения
+
+Trigonometric functions связывают angle с координатами; сначала нужно знать, измеряется angle в radians или degrees. Inverse trigonometric function выбирает одну branch — ветвь возможных ответов. Roots и logarithms также требуют проверить domain, допустимые аргументы. Hyperbolic functions похожи по именам, но описывают другие зависимости. В прикладном коде полезно отделять преобразование единиц от вызова функции и от проверки результата.
+
+<a id="reading-example-elementary-functions-lmx-3"></a>
+
+### Проверить единицы angle
+
+axis = (0,0,1), direction = (1,0,0); turned объявлен.
+
+```lmx
+rotation :math\linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
+math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
+math\linear\quat_mul_vec3(turned rotation direction)
+Standard\assert(math\fabs(turned[0]) < 1e-6)
+Standard\assert(math\fabs(turned[1] - 1.0) < 1e-6)
+Standard\assert(math\fabs(turned[2]) < 1e-6)
+```
+
+1.570796… radians соответствует quarter turn, то есть 90°.
+
+Пример и операции: [linmath-quaternion-turn.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.lm3&lang=ru#line-11) · [math\\linear\\linmath\\quat\_rotate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-18111) · [math\\linear\\quat\_mul\_vec3](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33483) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326).
+
+<a id="reading-figure-6"></a>
+
+![Проверить единицы angle](images/elementary-functions-6.ru.svg)
+
+1.570796… radians соответствует quarter turn, то есть 90°.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -535,6 +628,10 @@ Sine и cosine связывают угол с положением на окру
 
 2. Exponential function — перевод [Exponential function можно обобщить ещё дальше, чтобы она…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. Cephes: unity functions — перевод [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
+
 <details>
 <summary>Связанные материалы (122)</summary>
 
@@ -665,5 +762,7 @@ Sine и cosine связывают угол с положением на окру
 
 
 Wikipedia contributors: [Exponential function — авторы и история изменений](https://en.wikipedia.org/wiki/Exponential_function?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Stephen L. Moshier: [Cephes: unity functions](https://netlib.org/cephes/doubldoc.html). [Условия источника](https://netlib.org/cephes/doubldoc.html#unity).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

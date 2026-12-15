@@ -90,6 +90,8 @@ Symmetric encryption преобразует plaintext (исходное сооб
 
 [Base64](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-content) полезно противопоставить encryption: обратимое текстовое encoding не требует секретного ключа.
 
+<a id="reading-figure-1"></a>
+
 ![Key и nonce участвуют в защите](images/encryption-1.ru.svg)
 
 Схема показывает authenticated encryption; точные требования к key, nonce и tag задаёт выбранный алгоритм.
@@ -108,6 +110,8 @@ Symmetric encryption преобразует plaintext (исходное сооб
 <a id="reading-connection-keys-randomness"></a>
 
 Надёжность схемы зависит и от [key generation](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-content): правильный алгоритм не исправит предсказуемый секрет.
+
+<a id="reading-figure-2"></a>
 
 ![Не все защищённые данные обязаны быть скрыты](images/encryption-2.ru.svg)
 
@@ -132,9 +136,86 @@ HTTP поверх TLS, то есть [HTTPS](../read.html?doc=html/reading/http.
 
 [Public-key protocols](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-content) помогают договориться о секретах или проверить подписи, после чего данные часто защищаются симметричной схемой.
 
+<a id="reading-figure-3"></a>
+
 ![Plaintext используют после успешной проверки](images/encryption-3.ru.svg)
 
 Ciphertext, tag, key, nonce и associated data участвуют в проверке. Ветвь успеха разрешает использовать plaintext, а ветвь ошибки заканчивается отказом; associated data проверяется, хотя сама остаётся видимой.
+
+## Associated data связывает видимый header с message
+
+AEAD, Authenticated Encryption with Associated Data, объединяет confidentiality и проверку целостности, включая открытые данные вокруг ciphertext. Например, version и message type можно оставить видимыми, но включить в authentication. Получатель должен передать при проверке те же bytes header. Это не устраняет replay, повтор уже правильного message: sequence number и правило его принятия принадлежат application protocol. [Monocypher AEAD](https://monocypher.org/manual/aead#DESCRIPTION).
+
+<a id="reading-quote-3"></a>
+
+> Нельзя дважды использовать один nonce с одним key.
+
+перевод [Нельзя дважды использовать один nonce с одним key…](https://monocypher.org/manual/aead#DESCRIPTION).
+
+
+<a id="reading-example-encryption-seal"></a>
+
+### Зашифровать message и связать header
+
+key и nonce — подготовленные native buffers на 32 и 24 bytes; tag вмещает 16 bytes. Ciphertext вмещает message_size bytes; header передаётся открыто как associated data.
+
+```lmx
+crypto\monocypher\crypto_aead_lock(ciphertext tag key nonce header header_size plaintext message_size)
+```
+
+Получаются ciphertext и authentication tag. Header не шифруется, но его изменение будет обнаружено при проверке вместе с message.
+
+Пример и операции: [crypto\\monocypher\\crypto\_aead\_lock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26586).
+
+<a id="reading-figure-4"></a>
+
+![Открытый header тоже проверяется](images/encryption-4.ru.svg)
+
+Размеры относятся именно к показанному Monocypher AEAD API.
+
+<a id="reading-example-encryption-open"></a>
+
+### Принять plaintext только после проверки
+
+key, nonce, header, tag и ciphertext соответствуют одному message; plaintext — writable buffer нужного размера.
+
+```lmx
+crypto\monocypher\crypto_aead_unlock(plaintext tag key nonce header header_size ciphertext message_size)
+```
+
+Return value 0 означает успешную проверку. При неуспехе application отвергает результат и не использует plaintext как данные message.
+
+Пример и операции: [crypto\\monocypher\\crypto\_aead\_unlock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26588).
+
+<a id="reading-figure-5"></a>
+
+![Verification определяет доступ к plaintext](images/encryption-5.ru.svg)
+
+Читаемость предполагаемого текста не заменяет успешную authentication.
+
+## Выбирается законченная construction, а не только cipher
+
+AES и ChaCha20 обозначают разные encryption primitives; безопасное применение определяется ещё mode и authentication. ChaCha20-Poly1305 — законченная AEAD construction, а Monocypher здесь использует XChaCha20-Poly1305 с 24-byte nonce. NaCl и mbed TLS — libraries с собственными APIs и договорами. Нельзя переносить длины buffers по похожим именам. Для каждой construction отдельно фиксируют key, nonce, tag lengths и правило уникальности nonce.
+
+<a id="reading-example-encryption-wipe"></a>
+
+### Стереть больше не нужную secret copy
+
+key — принадлежащий caller writable buffer на 32 bytes; все cryptographic operations с этой copy завершены.
+
+```lmx
+crypto\monocypher\crypto_wipe(key 32)
+```
+
+Wipe очищает указанный buffer. Другие copies key, если они существовали, требуют собственного lifetime management: очистка одной области не находит их автоматически.
+
+Пример и операции: [crypto\\monocypher\\crypto\_wipe](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26635).
+
+<a id="reading-figure-6"></a>
+
+![Очищается конкретная secret copy](images/encryption-6.ru.svg)
+
+Wipe одного buffer не обещает уничтожить все copies, сделанные ранее.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1439,6 +1520,10 @@ Ciphertext, tag, key, nonce и associated data участвуют в прове�
 
 2. Cryptography — перевод [Есть два основных типа cryptosystems: symmetric и asymmetric…](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
 
+<a id="reading-source-3"></a>
+
+3. Monocypher — Authenticated encryption — перевод [Нельзя дважды использовать один nonce с одним key…](https://monocypher.org/manual/aead#DESCRIPTION).
+
 <details>
 <summary>Связанные материалы (68)</summary>
 
@@ -1515,5 +1600,7 @@ Ciphertext, tag, key, nonce и associated data участвуют в прове�
 
 
 Wikipedia contributors: [Cryptography — авторы и история изменений](https://en.wikipedia.org/wiki/Cryptography?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Loup Vaillant and Monocypher contributors: [Monocypher — Authenticated encryption](https://monocypher.org/manual/aead). [Условия источника](https://monocypher.org/licence).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

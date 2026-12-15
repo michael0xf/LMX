@@ -147,6 +147,8 @@ A geodesic describes a shortest surface path locally. On Earth, finding such pat
 
 A sphere approximates Earth; an ellipsoid accounts for flattening. Latitude and longitude are angles, not ordinary distances on a flat grid. One degree of longitude covers different distances at different latitudes. Treating degree pairs as planar coordinates therefore requires evaluating the error rather than assuming ordinary distance formulas apply.
 
+<a id="reading-figure-1"></a>
+
 ![A path on the surface](images/geodesy-1.en.svg)
 
 The arc follows an illustrative Earth surface; a straight chord through the interior is not a surface route.
@@ -167,6 +169,8 @@ The inverse geodesic problem starts with two points and finds distance and beari
 <a id="reading-connection-astronomy"></a>
 
 In [astronomy](../read.html?doc=html/reading/astronomy.en.md&lang=en#reading-content), an Earth observer's position connects global coordinates to the local sky.
+
+<a id="reading-figure-2"></a>
 
 ![From coordinates to distance](images/geodesy-2.en.svg)
 
@@ -189,9 +193,96 @@ A datum ties a coordinate system to Earth through a reference model of its shape
 
 [Geodata](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content) carries coordinates with CRS information, without which map layers may not align.
 
+<a id="reading-figure-3"></a>
+
 ![More digits do not establish a more accurate position](images/geodesy-3.en.svg)
 
 The numbers on the right contain many digits, while the circle schematically represents measurement uncertainty. Coordinate formatting does not shrink that region by itself; quality indicators and coordinate-system information must accompany the values.
+
+<a id="reading-example-geodesy-lmx-1"></a>
+
+### One degree of longitude
+
+earth and output doubles are declared; coordinates use degrees.
+
+```lmx
+geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
+geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
+Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
+Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
+```
+
+At the equator the result is about 111,319.491 m with azimuth 90°.
+
+Example and operations: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=en#line-15) · [geo\\geod\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2297) · [geo\\geod\_inverse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2059) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+
+<a id="reading-figure-4"></a>
+
+![One degree of longitude](images/geodesy-4.en.svg)
+
+At the equator the result is about 111,319.491 m with azimuth 90°.
+
+## One equatorial degree has a reversible check
+
+On the chosen WGS84 ellipsoid, the route from (0°, 0°) to (0°, 1°) is about 111,319.491 m long with initial azimuth 90°. Azimuth is a direction measured from north. The inverse problem finds distance and directions from endpoints; the direct problem recovers an endpoint from a start, direction and distance. A longitude degree does not have this same length at other latitudes.
+
+<a id="reading-quote-3"></a>
+
+> Solve the inverse geodesic problem.
+
+[Solve the inverse geodesic problem…](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.).
+
+
+<a id="reading-example-geodesy-lmx-2"></a>
+
+### Recover the endpoint
+
+This uses distance and bearing from the preceding inverse call.
+
+```lmx
+geo\geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
+Standard\assert(math\fabs(latitude) < 1e-12)
+Standard\assert(math\fabs(longitude - 1.0) < 1e-12)
+```
+
+The direct calculation recovers latitude 0°, longitude 1°.
+
+Example and operations: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=en#line-19) · [geo\\geod\_direct](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2040) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+
+<a id="reading-figure-5"></a>
+
+![Recover the endpoint](images/geodesy-5.en.svg)
+
+The direct calculation recovers latitude 0°, longitude 1°.
+
+## NMEA coordinates need conversion
+
+An NMEA sentence carries navigation data, including coordinates, a fix-validity flag, time and checksum. In the RMC example, 4807.038 means 48 degrees plus 7.038 minutes, or 48.1173°, not 4807.038°. Hemisphere determines the sign. Validate the sentence and fix status before conversion; successful parsing does not establish the accuracy of the physical measurement.
+
+<a id="reading-example-geodesy-lmx-3"></a>
+
+### Read NMEA coordinates
+
+sentence is the RMC fixture with time 12:35:19 and a valid fix.
+
+```lmx
+fix :geo\minmea\struct_minmea_sentence_rmc
+Standard\assert(geo\minmea_check(sentence 1))
+Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)
+Standard\assert(math\fabs(geo\minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
+Standard\assert(math\fabs(geo\minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
+Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
+```
+
+tocoord converts degrees/minutes into decimal degrees.
+
+Example and operations: [more\_science\_gps\_position.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.lm3&lang=en#line-9) · [geo\\minmea\_check](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3714) · [geo\\minmea\_parse\_rmc](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3827) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326) · [geo\\minmea\_tocoord](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3897).
+
+<a id="reading-figure-6"></a>
+
+![Read NMEA coordinates](images/geodesy-6.en.svg)
+
+tocoord converts degrees/minutes into decimal degrees.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -306,6 +397,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. Geodesics on an ellipsoid — [the geodesics are great circles…](https://en.wikipedia.org/w/index.php?title=Geodesics_on_an_ellipsoid&oldid=1390220213#mw-content-text).
+
+<a id="reading-source-3"></a>
+
+3. GeographicLib C: geod\_inverse — [Solve the inverse geodesic problem…](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.).
 
 <details>
 <summary>Related materials (129)</summary>
@@ -444,5 +539,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Geodesics on an ellipsoid — contributors and revision history](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Charles F. F. Karney: [GeographicLib C: geod\_inverse](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html). [Source terms](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

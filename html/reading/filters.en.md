@@ -795,6 +795,8 @@ A moving average is a simple example: several neighbouring samples produce a new
 
 [Digital audio](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content) offers a concrete filtering example: remove unwanted components before moving to a new sample grid.
 
+<a id="reading-figure-1"></a>
+
 ![Before and after smoothing](images/filters-1.en.svg)
 
 Smoothing reduces rapid variations and can also alter useful sharp transitions.
@@ -815,6 +817,8 @@ An IIR (infinite impulse response) filter also uses previous outputs. This produ
 <a id="reading-connection-fourier"></a>
 
 [Fourier analysis](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-content) offers a frequency-based view of filtering alongside time-domain samples.
+
+<a id="reading-figure-3"></a>
 
 ![Previous output becomes filter memory](images/filters-3.en.svg)
 
@@ -837,9 +841,102 @@ Resampling changes the time grid. Before reducing sample rate, remove frequencie
 
 [Sensor fusion](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content) combines filtering with a model and multiple observation sources.
 
+<a id="reading-figure-2"></a>
+
 ![Preparing a new sample rate](images/filters-2.en.svg)
 
 Changing the time grid includes filtering and calculation of output values.
+
+<a id="reading-example-filters-lmx-1"></a>
+
+### Three taps give four
+
+This is one dot product at one sliding-window position.
+
+```lmx
+[3]float:
+    weights := [0.25, 0.5, 0.25]
+    samples := [2, 4, 6]
+result :float
+filter :audio\dsp\liquid_dsp\dotprod_rrrf audio\dsp\dotprod_rrrf_create(@weights[0] 3)
+Standard\assert(filter != 0)
+Standard\assert(audio\dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
+Standard\assert(result = 4)
+Standard\assert(audio\dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative\okay())
+```
+
+Weights [0.25,0.5,0.25] give 0.5 + 2 + 1.5 = 4.
+
+Example and operations: [more\_science\_three\_tap\_smoothing.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_three_tap_smoothing.lm3&lang=en#line-7) · [audio\\dsp\\dotprod\_rrrf\_create](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-19372) · [audio\\dsp\\dotprod\_rrrf\_execute](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11138) · [audio\\dsp\\dotprod\_rrrf\_destroy](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6245).
+
+<a id="reading-figure-4"></a>
+
+![Three taps give four](images/filters-4.en.svg)
+
+Weights [0.25,0.5,0.25] give 0.5 + 2 + 1.5 = 4.
+
+## Three weights make a checkable smoother
+
+With samples [2, 4, 6] and weights [0.25, 0.5, 0.25], the result is 4. The weights sum to one, so this filter preserves a constant signal. A finite impulse response filter, or FIR, uses a finite input window; an infinite impulse response filter, or IIR, feeds previous output into the calculation. Both need an initial state and rules across buffer boundaries.
+
+<a id="reading-quote-3"></a>
+
+> FIR filters (also known as non-recursive filters)
+
+[FIR filters (also known as non-recursive filters)…](https://liquidsdr.org/doc/firfilt/#:~:text=FIR%20filters%20%28also%20known%20as%20non-recursive%20filters%29).
+
+
+<a id="reading-example-filters-lmx-2"></a>
+
+### Convolution in the frequency domain
+
+input is [1,2,3,0], filter is [1,−1,0,0]; imaginary parts are zero.
+
+```lmx
+math\transform\kiss_fft(forward @input[0] @a[0])
+math\transform\kiss_fft(forward @filter[0] @b[0])
+i := 0
+while: i < 4
+    product[i]\r := a[i]\r * b[i]\r - a[i]\i * b[i]\i
+    product[i]\i := a[i]\r * b[i]\i + a[i]\i * b[i]\r
+    i := i + 1
+```
+
+After the inverse and division by four, the result is [1,1,1,−3].
+
+Example and operations: [kissfft-linear-convolution.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.lm3&lang=en#line-24) · [math\\transform\\kiss\_fft](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39108).
+
+<a id="reading-figure-5"></a>
+
+![Convolution in the frequency domain](images/filters-5.en.svg)
+
+After the inverse and division by four, the result is [1,1,1,−3].
+
+## Level control and resampling are different operations
+
+Automatic gain control, or AGC, adapts gain to a measured level; rapid gain changes can alter the sound. Sample-rate conversion moves a waveform to another time grid. Before reducing the sample rate, suppress frequencies that the new grid cannot distinguish, or aliasing creates false lower frequencies. Simply discarding every second sample does not replace that filtering.
+
+<a id="reading-example-filters-lmx-3"></a>
+
+### A buffer ending does not continue the signal
+
+The buffer contains four mono samples [10,20,30,40].
+
+```lmx
+Standard\assert(audio\miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative\MA_SUCCESS())
+Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative\MA_FALSE()) = 1 && output[0] = 40)
+audio\miniaudio\ma_audio_buffer_ref_uninit(@buffer)
+```
+
+A nonlooping read at position three gets one frame, although two were requested.
+
+Example and operations: [more\_systems\_audio\_buffer\_loop.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_audio_buffer_loop.lm3&lang=en#line-17) · [audio\\miniaudio\\ma\_audio\_buffer\_ref\_seek\_to\_pcm\_frame](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43944) · [audio\\miniaudio\\ma\_audio\_buffer\_ref\_read\_pcm\_frames](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43963) · [audio\\miniaudio\\ma\_audio\_buffer\_ref\_uninit](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50945).
+
+<a id="reading-figure-6"></a>
+
+![A buffer ending does not continue the signal](images/filters-6.en.svg)
+
+A nonlooping read at position three gets one frame, although two were requested.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -2701,6 +2798,10 @@ Sources, translations and rights
 
 2. Digital filter — [how it will respond to any input…](https://en.wikipedia.org/w/index.php?title=Digital_filter&oldid=1373886481#Characterization).
 
+<a id="reading-source-3"></a>
+
+3. liquid-dsp: FIR filters — [FIR filters (also known as non-recursive filters)…](https://liquidsdr.org/doc/firfilt/#:~:text=FIR%20filters%20%28also%20known%20as%20non-recursive%20filters%29).
+
 <details>
 <summary>Related materials (773)</summary>
 
@@ -3482,5 +3583,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Digital filter — contributors and revision history](https://en.wikipedia.org/wiki/Digital_filter?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Joseph D. Gaeddert / liquid-dsp contributors: [liquid-dsp: FIR filters](https://liquidsdr.org/doc/firfilt/). [Source terms](https://liquidsdr.org/doc/firfilt/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

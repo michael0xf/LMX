@@ -246,6 +246,8 @@ Geometry stores points, lines or regions, while attributes describe their proper
 
 [Scientific arrays](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content) help store gridded measurements with coordinates and units.
 
+<a id="reading-figure-1"></a>
+
 ![A shape linked to a record](images/geodata-1.en.svg)
 
 An identifier connects a spatial shape to its descriptive record.
@@ -266,6 +268,8 @@ A coordinate reference system, or CRS, specifies units and a reference frame. Pr
 <a id="reading-connection-geodesy"></a>
 
 [Geodesy](../read.html?doc=html/reading/geodesy.en.md&lang=en#reading-content) explains why the Earth model and coordinate system affect measured distances.
+
+<a id="reading-figure-2"></a>
 
 ![Aligning layers](images/geodata-2.en.svg)
 
@@ -288,9 +292,98 @@ A shapefile usually consists of related files for geometry, indexing and attribu
 
 A [spatial index](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content) speeds map-object queries when its coordinates agree with those of the query.
 
+<a id="reading-figure-3"></a>
+
 ![Related dataset parts travel together](images/geodata-3.en.svg)
 
 The illustrative set combines geometry, index, attributes and CRS information. These parts describe one dataset; moving only the geometry does not automatically preserve its properties or coordinate meaning.
+
+<a id="reading-example-geodata-lmx-1"></a>
+
+### Store a HEIGHT attribute
+
+The example creates its own temporary attributes.dbf.
+
+```lmx
+table :geo\shapelib\DBFHandle geo\DBFCreate("attributes.dbf")
+Standard\assert(table != 0)
+Standard\assert(geo\DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
+Standard\assert(geo\DBFWriteDoubleAttribute(table 0 0 31.25))
+geo\DBFClose(table)
+```
+
+Field width ten and precision two store 31.25.
+
+Example and operations: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=en#line-7) · [geo\\DBFCreate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4542) · [geo\\DBFAddField](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4570) · [geo\\DBFWriteDoubleAttribute](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4770) · [geo\\DBFClose](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4459).
+
+<a id="reading-figure-4"></a>
+
+![Store a HEIGHT attribute](images/geodata-4.en.svg)
+
+Field width ten and precision two store 31.25.
+
+## An attribute table contains data, not map labels
+
+The DBF example writes HEIGHT = 31.25 and reads it after reopening the file. A field is a named attribute-table column with a type, width and precision, which can affect stored values. A feature, one geographic object, connects geometry with attributes. Reordering one part of a dataset while leaving the other unchanged breaks that relationship.
+
+<a id="reading-quote-3"></a>
+
+> An ESRI Shapefile format dataset consists of several files.
+
+[An ESRI Shapefile format dataset consists of several…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
+
+
+<a id="reading-example-geodata-lmx-2"></a>
+
+### Reopen the same attribute
+
+The file was created and closed by the preceding excerpt.
+
+```lmx
+table := geo\DBFOpen("attributes.dbf" "rb")
+Standard\assert(table != 0)
+Standard\assert(geo\DBFGetRecordCount(table) = 1 && geo\DBFGetFieldCount(table) = 1)
+Standard\assert(geo\DBFReadDoubleAttribute(table 0 0) = 31.25)
+geo\DBFClose(table)
+Standard\assert(Standard\remove("attributes.dbf") = 0)
+```
+
+Both table dimensions and value are checked before removing the fixture.
+
+Example and operations: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=en#line-12) · [geo\\DBFOpen](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4523) · [geo\\DBFGetRecordCount](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4511) · [geo\\DBFGetFieldCount](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4506) · [geo\\DBFReadDoubleAttribute](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4679) · [geo\\DBFClose](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4459).
+
+<a id="reading-figure-5"></a>
+
+![Reopen the same attribute](images/geodata-5.en.svg)
+
+Both table dimensions and value are checked before removing the fixture.
+
+## Check the CRS before measuring
+
+A coordinate reference system, CRS, tells us how to interpret coordinates. A longitude difference in degrees is not a distance in metres. To compare layers, choose a compatible CRS or calculate geodesic distance on an ellipsoid. Shapefile’s .shp, .shx and .dbf files have distinct roles; .prj may describe the CRS. A standalone .dbf can be a valid table without containing geometry.
+
+<a id="reading-example-geodata-lmx-3"></a>
+
+### Get metres from coordinates
+
+The ellipsoid and outputs are declared; inputs use degrees.
+
+```lmx
+geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
+geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
+Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
+Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
+```
+
+The geodesic calculation uses an Earth model instead of one universal degree-to-metre factor.
+
+Example and operations: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=en#line-15) · [geo\\geod\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2297) · [geo\\geod\_inverse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2059) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+
+<a id="reading-figure-6"></a>
+
+![Get metres from coordinates](images/geodata-6.en.svg)
+
+The geodesic calculation uses an Earth model instead of one universal degree-to-metre factor.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -470,6 +563,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. Geographic information system — [multiple technologies, processes, techniques and methods…](https://en.wikipedia.org/w/index.php?title=Geographic_information_system&oldid=1389605085#mw-content-text).
+
+<a id="reading-source-3"></a>
+
+3. QGIS: ESRI Shapefile format — [An ESRI Shapefile format dataset consists of several…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
 
 <details>
 <summary>Related materials (224)</summary>
@@ -703,5 +800,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Geographic information system — contributors and revision history](https://en.wikipedia.org/wiki/Geographic_information_system?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+QGIS contributors: [QGIS: ESRI Shapefile format](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst). [Source terms](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

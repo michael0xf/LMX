@@ -1176,6 +1176,48 @@
         "ru": "[Embeddings] используют vectors для описания объектов; это помогает отличить математические координаты от предметного смысла.",
         "en": "[Embeddings] use vectors to describe objects, separating mathematical coordinates from their domain meaning."
       }
+    },
+    {
+      "a": "video-frames",
+      "b": "audio-formats",
+      "a_section": 0,
+      "b_section": 2,
+      "a_note": {
+        "ru": "У video и [audio] разные единицы данных, но общий момент показа или воспроизведения задаётся временем.",
+        "en": "Video and [digital audio] have different data units, but their shared presentation moment is expressed as time."
+      },
+      "b_note": {
+        "ru": "У [video frames] есть своё время показа; decoder может восстанавливать их в другом порядке.",
+        "en": "[Video frames] have presentation times of their own; decode order can differ from display order."
+      }
+    },
+    {
+      "a": "video-frames",
+      "b": "pixels",
+      "a_section": 2,
+      "b_section": 0,
+      "a_note": {
+        "ru": "После decoding очередной frame становится [изображением из pixels]; порядок channels и stride по-прежнему имеют значение.",
+        "en": "After decoding, a frame becomes [an image of pixels]; channel order and row stride still matter."
+      },
+      "b_note": {
+        "ru": "В [video] отдельные изображения ещё нужно расставить во времени: pixel buffer сам по себе не говорит, когда показывать frame.",
+        "en": "In [video], individual pictures must also be placed in time: a pixel buffer alone does not say when a frame should appear."
+      }
+    },
+    {
+      "a": "video-frames",
+      "b": "compression",
+      "a_section": 1,
+      "b_section": 1,
+      "a_note": {
+        "ru": "[Compression] video использует сходство как внутри frame, так и между соседними frames.",
+        "en": "Video [compression] uses similarities both within a frame and between neighbouring frames."
+      },
+      "b_note": {
+        "ru": "[Video codec] может сохранять изменение относительно другого frame, поэтому выбранный frame иногда нельзя восстановить отдельно.",
+        "en": "A [video codec] can store changes relative to another frame, so a selected frame may not be independently decodable."
+      }
     }
   ]
 }

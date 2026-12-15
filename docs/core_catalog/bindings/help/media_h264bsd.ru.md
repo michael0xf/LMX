@@ -61,7 +61,7 @@ video\h264bsd\abs(input_a)
 
 Источник: [h264bsd_util.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-178) · [LMX adapter: video.lm2:12](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-12)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_cd69c1cba3d2e1c3"></a>
@@ -91,7 +91,7 @@ video\h264bsd\clip(input_x input_y input_z)
 
 Источник: [h264bsd_util.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-179) · [LMX adapter: video.lm2:21](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-21)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_30389ad9f77b4304"></a>
@@ -146,7 +146,7 @@ isIdr           , указывающий, является ли изображе
 
 Источник: [h264bsd_storage.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-265) · [h264bsd_storage.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-164) · [LMX adapter: video.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-667)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_5951aef988d939ad"></a>
@@ -170,7 +170,7 @@ storage_t * h264bsdAlloc ( )
 
 Источник: [h264bsd_decoder.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-88) · [Описание LMX: media_h264bsd.lmx:77](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fmedia_h264bsd.lmx&lang=ru#line-77)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_c493a317820c48d2"></a>
@@ -214,7 +214,7 @@ function выделения memory для изображения. Эта functio
 
 Источник: [h264bsd_dpb.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-863) · [h264bsd_dpb.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-120) · [LMX adapter: video.lm2:1444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1444)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_579f9a88f15a1e05"></a>
@@ -277,7 +277,7 @@ accessUnitBoundaryFlag здесь сохраняется результат, TRU
 
 Источник: [h264bsd_storage.c:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-591) · [h264bsd_storage.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-168) · [LMX adapter: video.lm2:756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-756)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_0db8ed298694531d"></a>
@@ -334,7 +334,7 @@ nalUnitType             type текущего модуля NAL picOrderPresentFl
 
 Источник: [h264bsd_slice_header.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1132) · [h264bsd_slice_header.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-166) · [LMX adapter: video.lm2:843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-843)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_1174148e5fbc6891"></a>
@@ -389,7 +389,7 @@ nalUnitType      текущего модуля NAL.
 
 Источник: [h264bsd_slice_header.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1027) · [h264bsd_slice_header.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-160) · [LMX adapter: video.lm2:805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-805)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_81591d8beefe24c3"></a>
@@ -441,7 +441,7 @@ pStrmData pointer на structure данных stream maxFrameNum
 
 Источник: [h264bsd_slice_header.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-768) · [h264bsd_slice_header.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-143) · [LMX adapter: video.lm2:1067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1067)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_854002bebf34e96e"></a>
@@ -494,7 +494,7 @@ dpb 'buffer', возможно, изменен путем вставки нес�
 
 Источник: [h264bsd_dpb.c:1216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1216) · [h264bsd_dpb.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-140) · [LMX adapter: video.lm2:121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-121)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_6db9ea50442da3cf"></a>
@@ -548,7 +548,7 @@ nalUnitType     type текущего модуля NAL
 
 Источник: [h264bsd_slice_header.c:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-842) · [h264bsd_slice_header.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-148) · [LMX adapter: video.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1048)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_e9dd66b725dd4ab7"></a>
@@ -602,7 +602,7 @@ nalUnitType      текущего модуля NAL.
 
 Источник: [h264bsd_slice_header.c:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-927) · [h264bsd_slice_header.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-154) · [LMX adapter: video.lm2:824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-824)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_cf139f0a061b16fd"></a>
@@ -653,7 +653,7 @@ pStrmData pointer на structure данных stream
 
 Источник: [h264bsd_slice_header.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-709) · [h264bsd_slice_header.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-141) · [LMX adapter: video.lm2:945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-945)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_fefd7a42662d0e33"></a>
@@ -689,7 +689,7 @@ video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStr
 
 Источник: [h264bsd_slice_header.c:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1399) · [h264bsd_slice_header.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-180) · [LMX adapter: video.lm2:1084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1084)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_7b562c93a5e8138e"></a>
@@ -746,7 +746,7 @@ redundantPicCnt — сюда записывается значение.
 
 Источник: [h264bsd_slice_header.c:1237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1237) · [h264bsd_slice_header.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-173) · [LMX adapter: video.lm2:865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-865)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_90e7a9011b0c9f94"></a>
@@ -793,7 +793,7 @@ pStorage pointer на structure хранения
 
 Источник: [h264bsd_decoder.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-847) · [h264bsd_decoder.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-82) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_6088d056e53aaeea"></a>
@@ -822,7 +822,7 @@ video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
 
 Источник: [h264bsd_macroblock_layer.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-208) · [LMX adapter: video.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-276)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_6bc174804c2ab2a4"></a>
@@ -873,7 +873,7 @@ pSps1 pointer на набор parameter последовательности pSp
 
 Источник: [h264bsd_seq_param_set.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-492) · [h264bsd_seq_param_set.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=ru#line-84) · [LMX adapter: video.lm2:1493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1493)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_c7d4a661db36e98d"></a>
@@ -922,7 +922,7 @@ pStorage pointer на structure хранения sliceGroupChangeCycle
 
 Источник: [h264bsd_storage.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-556) · [h264bsd_storage.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-165) · [LMX adapter: video.lm2:654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-654)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_01075c0dd3ed3069"></a>
@@ -993,7 +993,7 @@ pStorage pointer на structure хранения currImage pointer на теку
 
 Источник: [h264bsd_conceal.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=ru#line-61) · [h264bsd_conceal.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.h&lang=ru#line-52) · [LMX adapter: video.lm2:476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-476)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_98a5337727438e35"></a>
@@ -1049,7 +1049,7 @@ pOutput pointer на buffer, куда будут записаны данные B
 
 Источник: [h264bsd_decoder.c:1219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1219) · [h264bsd_decoder.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-92) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1396)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_264231cb63c00539"></a>
@@ -1105,7 +1105,7 @@ pOutput pointer на buffer, куда будут записаны данные R
 
 Источник: [h264bsd_decoder.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1138) · [h264bsd_decoder.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-91) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1396)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_29584b41e7b9e2a0"></a>
@@ -1160,7 +1160,7 @@ pOutput pointer на buffer, куда будут записаны данные Y
 
 Источник: [h264bsd_decoder.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1300) · [h264bsd_decoder.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-93) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1396)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_d95083c99fbd0633"></a>
@@ -1211,7 +1211,7 @@ video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
 
 Источник: [h264bsd_util.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-61) · [h264bsd_util.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-166) · [LMX adapter: video.lm2:1714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1714)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_439d7a02394763d4"></a>
@@ -1264,7 +1264,7 @@ croppingFlag flag, указывающий, присутствуют ли зде�
 
 Источник: [h264bsd_decoder.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-947) · [h264bsd_decoder.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-78) · [LMX adapter: video.lm2:590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-590)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_c1b625c2f0adf553"></a>
@@ -1320,7 +1320,7 @@ readBytes Здесь хранится количество byte, прочита�
 
 Источник: [h264bsd_decoder.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-115) · [h264bsd_decoder.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-65) · [LMX adapter: video.lm2:607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-607)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_178837f759e78f26"></a>
@@ -1372,7 +1372,7 @@ pStrmData pointer на structure данных stream. isIntra flag, указыв
 
 Источник: [h264bsd_vlc.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-278) · [h264bsd_vlc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-57) · [LMX adapter: video.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-991)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_a0d615548b14b32e"></a>
@@ -1427,7 +1427,7 @@ pStrmData pointer на structure данных stream
 
 Источник: [h264bsd_vlc.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-203) · [h264bsd_vlc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-55) · [LMX adapter: video.lm2:685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-685)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_79617c18407b9545"></a>
@@ -1485,7 +1485,7 @@ Outputs:
 
 Источник: [h264bsd_vlc.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-333) · [h264bsd_vlc.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-60) · [LMX adapter: video.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-974)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_a886825cfffaf152"></a>
@@ -1543,7 +1543,7 @@ pStrmData pointer на structure данных stream
 
 Источник: [h264bsd_vlc.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-71) · [h264bsd_vlc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-53) · [LMX adapter: video.lm2:959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-959)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 <a id="scenario-more_systems_h264_golomb"></a>
 **Прочитать три числа из битового потока H.264**
@@ -1639,7 +1639,7 @@ structure pMb обновляется текущим макроблоком. Де
 
 Источник: [h264bsd_macroblock_layer.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-938) · [h264bsd_macroblock_layer.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-200) · [LMX adapter: video.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-327)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_1d8d36d391e6dd1d"></a>
@@ -1693,7 +1693,7 @@ pMbLayer хранит данные макроблока, проанализир�
 
 Источник: [h264bsd_macroblock_layer.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-112) · [h264bsd_macroblock_layer.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-191) · [LMX adapter: video.lm2:720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-720)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_6f60c16618fc31a5"></a>
@@ -1744,7 +1744,7 @@ pStrmData pointer на structure данных stream
 
 Источник: [h264bsd_nal_unit.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=ru#line-50) · [h264bsd_nal_unit.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.h&lang=ru#line-74) · [LMX adapter: video.lm2:741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-741)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_f39c65f309ebcf44"></a>
@@ -1799,7 +1799,7 @@ pointer poc на предыдущие результаты pointer sps на на
 
 Источник: [h264bsd_pic_order_cnt.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=ru#line-50) · [h264bsd_pic_order_cnt.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.h&lang=ru#line-65) · [LMX adapter: video.lm2:458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-458)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_be94eaeff1db64dd"></a>
@@ -1857,7 +1857,7 @@ pStrmData pointer на structure данных stream
 
 Источник: [h264bsd_pic_param_set.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=ru#line-59) · [h264bsd_pic_param_set.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.h&lang=ru#line-74) · [LMX adapter: video.lm2:775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-775)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_020e9d6074e0b5d6"></a>
@@ -1911,7 +1911,7 @@ coeffLevel хранит уровни декодированных коэффиц
 
 Источник: [h264bsd_cavlc.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=ru#line-724) · [h264bsd_cavlc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.h&lang=ru#line-52) · [LMX adapter: video.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-700)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_797ef26fa893361f"></a>
@@ -1962,7 +1962,7 @@ function: h264bsdDecodeSeiMessage
 
 Источник: [h264bsd_sei.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=ru#line-166) · [h264bsd_sei.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.h&lang=ru#line-246) · [LMX adapter: video.lm2:886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-886)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_e90b532a937a7790"></a>
@@ -2015,7 +2015,7 @@ pStrmData pointer на structure данных stream
 
 Источник: [h264bsd_seq_param_set.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-60) · [h264bsd_seq_param_set.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=ru#line-81) · [LMX adapter: video.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-790)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_9ba2b212d6e708d9"></a>
@@ -2070,7 +2070,7 @@ currImage Обработанные макроблоки записываются
 
 Источник: [h264bsd_slice_data.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-56) · [h264bsd_slice_data.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=ru#line-54) · [LMX adapter: video.lm2:925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-925)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_b543ee9a4291dc61"></a>
@@ -2123,7 +2123,7 @@ picWidth                 ширина изображения в макробло
 
 Источник: [h264bsd_slice_group_map.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=ru#line-480) · [h264bsd_slice_group_map.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.h&lang=ru#line-53) · [LMX adapter: video.lm2:1104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1104)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_c50b0b5fcf92f1b4"></a>
@@ -2177,7 +2177,7 @@ pStrmData pointer на structure данных stream pSeqParamSet pointer на �
 
 Источник: [h264bsd_slice_header.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-74) · [h264bsd_slice_header.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-135) · [LMX adapter: video.lm2:904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-904)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_1617ef3ec9108f8f"></a>
@@ -2228,7 +2228,7 @@ pStrmData pointer на structure данных stream
 
 Источник: [h264bsd_vui.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=ru#line-63) · [h264bsd_vui.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.h&lang=ru#line-127) · [LMX adapter: video.lm2:1008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1008)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_56edf3d82b3b6999"></a>
@@ -2272,7 +2272,7 @@ function получения изображения следующего поря
 
 Источник: [h264bsd_dpb.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1460) · [h264bsd_dpb.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-143) · [LMX adapter: video.lm2:1432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1432)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_425f413b59555bf9"></a>
@@ -2327,7 +2327,7 @@ pByteStream pointer на buffer stream byte. Длина buffer stream (в byte).
 
 Источник: [h264bsd_byte_stream.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=ru#line-52) · [h264bsd_byte_stream.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.h&lang=ru#line-51) · [LMX adapter: video.lm2:1377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1377)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_7a04e6c7054e3e58"></a>
@@ -2381,7 +2381,7 @@ ref pointer на опорный frame x0 координата x для блок�
 
 Источник: [h264bsd_reconstruct.c:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2222) · [h264bsd_reconstruct.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-72) · [LMX adapter: video.lm2:1256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1256)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_69a14b56f2011420"></a>
@@ -2431,7 +2431,7 @@ pointer заполнения, где хранятся образцы
 
 Источник: [h264bsd_reconstruct.c:2174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2174) · [h264bsd_reconstruct.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-203) · [LMX adapter: video.lm2:1158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1158)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_dc57902dcaabb57f"></a>
@@ -2460,7 +2460,7 @@ video\h264bsd\h264bsdFilterPicture(input_image input_mb)
 
 Источник: [h264bsd_deblocking.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.h&lang=ru#line-52) · [LMX adapter: video.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-207)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_8868a3288054e45a"></a>
@@ -2511,7 +2511,7 @@ pStrmData pointer на structure данных stream numBits количеств�
 
 Источник: [h264bsd_stream.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-169) · [h264bsd_stream.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-63) · [LMX adapter: video.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1024)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_3f1b68bc2b3b62eb"></a>
@@ -2556,7 +2556,7 @@ pStorage pointer на structure данных storage
 
 Источник: [h264bsd_decoder.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-822) · [h264bsd_decoder.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-84) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_acc63da2101fb572"></a>
@@ -2598,7 +2598,7 @@ function для очистки DPB. function помещает все изобр�
 
 Источник: [h264bsd_dpb.c:1489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1489) · [h264bsd_dpb.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-145) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1456)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_c7c21b60f0282daa"></a>
@@ -2646,7 +2646,7 @@ pStorage pointer на structure хранения
 
 Источник: [h264bsd_decoder.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1115) · [h264bsd_decoder.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-89) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_6c972a1f804afe88"></a>
@@ -2688,7 +2688,7 @@ function освобождения памяти, зарезервированно
 
 Источник: [h264bsd_dpb.c:1515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1515) · [h264bsd_dpb.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-147) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1456)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_d9def4e63af4b46b"></a>
@@ -2739,7 +2739,7 @@ pStrmData pointer на structure потоковых данных numBits кол�
 
 Источник: [h264bsd_stream.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-53) · [h264bsd_stream.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-59) · [LMX adapter: video.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1024)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_fdbe85514e459fad"></a>
@@ -2790,7 +2790,7 @@ pMb pointer на structure макроблока макроблока, сосед
 
 Источник: [h264bsd_neighbour.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-178) · [h264bsd_neighbour.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-69) · [LMX adapter: video.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-288)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_687c36def289e346"></a>
@@ -2835,7 +2835,7 @@ function: h264bsdGetNeighbourPels
 
 Источник: [h264bsd_intra_prediction.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-535) · [h264bsd_intra_prediction.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-64) · [LMX adapter: video.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-231)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_dfcb44ba833de815"></a>
@@ -2880,7 +2880,7 @@ function для получения данных опорного изображ�
 
 Источник: [h264bsd_dpb.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-833) · [h264bsd_dpb.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-122) · [LMX adapter: video.lm2:106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-106)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_e999410b22010c2b"></a>
@@ -2931,7 +2931,7 @@ pStorage pointer на инициализированную structure хране�
 
 Источник: [h264bsd_decoder.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-71) · [h264bsd_decoder.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-64) · [LMX adapter: video.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-641)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_ad7b814ea506c5d5"></a>
@@ -2988,7 +2988,7 @@ pointer dpb на storage данных dpb
 
 Источник: [h264bsd_dpb.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-951) · [h264bsd_dpb.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-102) · [LMX adapter: video.lm2:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-139)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_22238c7504f53c6d"></a>
@@ -3039,7 +3039,7 @@ picWidth ширина картинки в макроблоках picSizeInMbs у
 
 Источник: [h264bsd_neighbour.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-104) · [h264bsd_neighbour.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-66) · [LMX adapter: video.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-444)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_72a3187b4728ae36"></a>
@@ -3088,7 +3088,7 @@ field dpb 'list' инициализировано
 
 Источник: [h264bsd_dpb.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1084) · [h264bsd_dpb.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-118) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1456)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_43ea02b036cd194e"></a>
@@ -3135,7 +3135,7 @@ video\h264bsd\h264bsdInitStorage(input_pStorage)
 
 Источник: [h264bsd_storage.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-68) · [h264bsd_storage.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-158) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_28e37bd1f0987b97"></a>
@@ -3191,7 +3191,7 @@ structure pMb обновляется текущим макроблоком. curr
 
 Источник: [h264bsd_inter_prediction.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=ru#line-171) · [h264bsd_inter_prediction.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.h&lang=ru#line-53) · [LMX adapter: video.lm2:303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-303)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_292820b9aef5ab22"></a>
@@ -3246,7 +3246,7 @@ predPartChroma pointer, куда записывается предсказанн
 
 Источник: [h264bsd_reconstruct.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-86) · [h264bsd_reconstruct.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-83) · [LMX adapter: video.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1218)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_8a07b90eb85010f2"></a>
@@ -3297,7 +3297,7 @@ function: h264bsdInterpolateChromaHorVer
 
 Источник: [h264bsd_reconstruct.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-289) · [h264bsd_reconstruct.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-105) · [LMX adapter: video.lm2:1356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1356)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_abc96977cdd27008"></a>
@@ -3348,7 +3348,7 @@ function: h264bsdInterpolateChromaVer
 
 Источник: [h264bsd_reconstruct.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-193) · [h264bsd_reconstruct.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-94) · [LMX adapter: video.lm2:1237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1237)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_329ffed4f5c73b8b"></a>
@@ -3397,7 +3397,7 @@ function для выполнения горизонтальной интерпо
 
 Источник: [h264bsd_reconstruct.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-730) · [h264bsd_reconstruct.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-138) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1173)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_df782ee064db3416"></a>
@@ -3433,7 +3433,7 @@ video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 
 
 Источник: [h264bsd_reconstruct.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-148) · [LMX adapter: video.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1275)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_c8d1cabd6db659b9"></a>
@@ -3469,7 +3469,7 @@ video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_
 
 Источник: [h264bsd_reconstruct.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-159) · [LMX adapter: video.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1306)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_20e234fad4438fd9"></a>
@@ -3519,7 +3519,7 @@ function для выполнения горизонтальной и верти�
 
 Источник: [h264bsd_reconstruct.c:1197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1197) · [h264bsd_reconstruct.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-170) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1173)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_cfa505135aa089d3"></a>
@@ -3555,7 +3555,7 @@ video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_
 
 Источник: [h264bsd_reconstruct.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-191) · [LMX adapter: video.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1275)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_17d2cec8eb918880"></a>
@@ -3591,7 +3591,7 @@ video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_
 
 Источник: [h264bsd_reconstruct.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-180) · [LMX adapter: video.lm2:1324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1324)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_b712f13b26b16e2b"></a>
@@ -3640,7 +3640,7 @@ function для выполнения вертикальной интерполя
 
 Источник: [h264bsd_reconstruct.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-478) · [h264bsd_reconstruct.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-117) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1173)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_ef7fc9fd00a72f6b"></a>
@@ -3676,7 +3676,7 @@ video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 
 
 Источник: [h264bsd_reconstruct.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-127) · [LMX adapter: video.lm2:1324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1324)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_446275260a8f3a01"></a>
@@ -3725,7 +3725,7 @@ function: Intra16x16Prediction
 
 Источник: [h264bsd_intra_prediction.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-616) · [h264bsd_intra_prediction.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-58) · [LMX adapter: video.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-379)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_3ba0fd1fdcdb8fbf"></a>
@@ -3774,7 +3774,7 @@ function: Intra4x4Prediction
 
 Источник: [h264bsd_intra_prediction.c:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-689) · [h264bsd_intra_prediction.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-55) · [LMX adapter: video.lm2:422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-422)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_4b894d0350c67b9c"></a>
@@ -3824,7 +3824,7 @@ function: IntraChromaPrediction
 
 Источник: [h264bsd_intra_prediction.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-835) · [h264bsd_intra_prediction.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-61) · [LMX adapter: video.lm2:400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-400)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_d905bc8433842a0e"></a>
@@ -3879,7 +3879,7 @@ structure pMb обновляется с использованием текущ�
 
 Источник: [h264bsd_intra_prediction.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-450) · [h264bsd_intra_prediction.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-52) · [LMX adapter: video.lm2:355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-355)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_9d64f73680fc2cfa"></a>
@@ -3929,7 +3929,7 @@ pStrmData pointer на structure данных stream
 
 Источник: [h264bsd_stream.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-211) · [h264bsd_stream.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-65) · [LMX adapter: video.lm2:1613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1613) · [h264bsd_stream.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-230)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_244dbf9ddb9f073f"></a>
@@ -3981,7 +3981,7 @@ pStorage pointer на structure хранения
 
 Источник: [h264bsd_storage.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-501) · [h264bsd_storage.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-161) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_4ca6aeee957e07bd"></a>
@@ -4032,7 +4032,7 @@ pMb pointer на текущий макроблок pNeighbour pointer на со�
 
 Источник: [h264bsd_neighbour.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-348) · [h264bsd_neighbour.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-71) · [LMX adapter: video.lm2:1479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1479)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_4f267c23a1fa8cd7"></a>
@@ -4082,7 +4082,7 @@ pStorage pointer на structure хранения
 
 Источник: [h264bsd_storage.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-463) · [h264bsd_storage.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-160) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_d0a5348bd356ca82"></a>
@@ -4139,7 +4139,7 @@ dpb 'buffer' изменен, возможные выходные frame поме�
 
 Источник: [h264bsd_dpb.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-596) · [h264bsd_dpb.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-130) · [LMX adapter: video.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-60)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_4def623b1bb73491"></a>
@@ -4188,7 +4188,7 @@ pStorage        mbStorage  для поврежденных макроблоко�
 
 Источник: [h264bsd_slice_data.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-275) · [h264bsd_slice_data.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=ru#line-57) · [LMX adapter: video.lm2:629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-629)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_18db15f107ca08ac"></a>
@@ -4238,7 +4238,7 @@ pStorage pointer на structure хранения
 
 Источник: [h264bsd_decoder.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-912) · [h264bsd_decoder.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-77) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_a460881b55ccd7a0"></a>
@@ -4282,7 +4282,7 @@ function: h264bsdMbPartPredMode
 
 Источник: [h264bsd_macroblock_layer.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-245) · [h264bsd_macroblock_layer.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-206) · [LMX adapter: video.lm2:33](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-33)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_2e010c3bc7e85ca7"></a>
@@ -4334,7 +4334,7 @@ pStrmData pointer на structure данных stream
 
 Источник: [h264bsd_util.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-150) · [h264bsd_util.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-172) · [LMX adapter: video.lm2:1636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1636)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_7077fa7d821a036d"></a>
@@ -4383,7 +4383,7 @@ blockIndex указывает блок, соседи которого нужны
 
 Источник: [h264bsd_neighbour.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-224) · [h264bsd_neighbour.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-73) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_441e5a3b61c0859f"></a>
@@ -4432,7 +4432,7 @@ blockIndex указывает блок, соседи которого нужны
 
 Источник: [h264bsd_neighbour.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-255) · [h264bsd_neighbour.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-74) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_da7708e07403da08"></a>
@@ -4481,7 +4481,7 @@ blockIndex указывает блок, соседи которого нужны
 
 Источник: [h264bsd_neighbour.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-286) · [h264bsd_neighbour.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-75) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_7d5e1c50547e4214"></a>
@@ -4530,7 +4530,7 @@ blockIndex указывает блок, соседи которого нужны
 
 Источник: [h264bsd_neighbour.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-317) · [h264bsd_neighbour.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-76) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_5126d8296006af97"></a>
@@ -4582,7 +4582,7 @@ pSliceGroupMap Группа слайсов для каждого макробл�
 
 Источник: [h264bsd_util.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-197) · [h264bsd_util.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-174) · [LMX adapter: video.lm2:1121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1121)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_c063a63c80af8cae"></a>
@@ -4635,7 +4635,7 @@ picId Здесь будет храниться идентификатор изо
 
 Источник: [h264bsd_decoder.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-577) · [h264bsd_decoder.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-69) · [LMX adapter: video.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-573)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_bf0a65bd2bc1c67e"></a>
@@ -4689,7 +4689,7 @@ picId Здесь будет храниться идентификатор изо
 
 Источник: [h264bsd_decoder.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-668) · [h264bsd_decoder.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-71) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-535)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_f7978bacba2f298c"></a>
@@ -4743,7 +4743,7 @@ picId Здесь будет храниться идентификатор изо
 
 Источник: [h264bsd_decoder.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-626) · [h264bsd_decoder.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-70) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-535)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_15de9c4d105ffd52"></a>
@@ -4797,7 +4797,7 @@ picId Здесь будет храниться идентификатор изо
 
 Источник: [h264bsd_decoder.c:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-710) · [h264bsd_decoder.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-72) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-535)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_8c122af9a1d95035"></a>
@@ -4856,7 +4856,7 @@ function: h264bsdNumMbPart
 
 Источник: [h264bsd_macroblock_layer.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-273) · [h264bsd_macroblock_layer.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-195) · [LMX adapter: video.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-43)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_4d9d9dcc53e87aab"></a>
@@ -4900,7 +4900,7 @@ function: h264bsdNumSubMbPart
 
 Источник: [h264bsd_macroblock_layer.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-309) · [h264bsd_macroblock_layer.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-196) · [LMX adapter: video.lm2:1667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1667)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_286216f5492e4d39"></a>
@@ -4950,7 +4950,7 @@ pStorage pointer на structure данных storage
 
 Источник: [h264bsd_decoder.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-787) · [h264bsd_decoder.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-75) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_6d5be7998ad2af01"></a>
@@ -5015,7 +5015,7 @@ pStorage pointer на structure данных storage
 
 Источник: [h264bsd_decoder.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-752) · [h264bsd_decoder.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-74) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_dc0ed52d2cdfae7c"></a>
@@ -5059,7 +5059,7 @@ function: h264bsdPredModeIntra16x16
 
 Источник: [h264bsd_macroblock_layer.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-910) · [h264bsd_macroblock_layer.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-204) · [LMX adapter: video.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-43)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_e25035e4e205a74f"></a>
@@ -5114,7 +5114,7 @@ array макроблоков данных (16x16+8x8+8x8), где прогноз
 
 Источник: [h264bsd_reconstruct.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1793) · [h264bsd_reconstruct.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-52) · [LMX adapter: video.lm2:1137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1137)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_7601d609de7ec625"></a>
@@ -5167,7 +5167,7 @@ pointer данных на данные, подлежащие обработке.
 
 Источник: [h264bsd_transform.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-73) · [h264bsd_transform.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-50) · [LMX adapter: video.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-190)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_3d41c472e7d9f2f5"></a>
@@ -5216,7 +5216,7 @@ pointer данных на данные, подлежащие обработке,
 
 Источник: [h264bsd_transform.c:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-340) · [h264bsd_transform.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-52) · [LMX adapter: video.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-169)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_c41a555846e8967f"></a>
@@ -5265,7 +5265,7 @@ pointer данных на данные, подлежащие обработке,
 
 Источник: [h264bsd_transform.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-236) · [h264bsd_transform.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-51) · [LMX adapter: video.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-169)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_615725e872c3fa2a"></a>
@@ -5315,7 +5315,7 @@ profile — текущий profile
 
 Источник: [h264bsd_decoder.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1070) · [h264bsd_decoder.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-86) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_caa7d5da9a81d948"></a>
@@ -5366,7 +5366,7 @@ pStrmData pointer на structure данных stream
 
 Источник: [h264bsd_util.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-102) · [h264bsd_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-170) · [LMX adapter: video.lm2:1636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1636)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_72f3c6d65475bb8e"></a>
@@ -5419,7 +5419,7 @@ dpb 'list' field structure переупорядочено
 
 Источник: [h264bsd_dpb.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-199) · [h264bsd_dpb.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-124) · [LMX adapter: video.lm2:87](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-87)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_c1d16e32da79d3d5"></a>
@@ -5469,7 +5469,7 @@ function вызывает h264bsdFreeDpb для освобождения ста�
 
 Источник: [h264bsd_dpb.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1048) · [h264bsd_dpb.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-110) · [LMX adapter: video.lm2:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-139)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_6045a21513f85652"></a>
@@ -5517,7 +5517,7 @@ pStorage pointer на structure хранения
 
 Источник: [h264bsd_storage.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-421) · [h264bsd_storage.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-159) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_183b82f896aae20d"></a>
@@ -5567,7 +5567,7 @@ sarWidth образец соотношения сторон, высота sarHei
 
 Источник: [h264bsd_decoder.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1003) · [h264bsd_decoder.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-80) · [LMX adapter: video.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-522)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_01bb584f85f220df"></a>
@@ -5615,7 +5615,7 @@ video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
 
 Источник: [h264bsd_util.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-248) · [h264bsd_util.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-176) · [LMX adapter: video.lm2:246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-246)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_8e743eec98933d86"></a>
@@ -5666,7 +5666,7 @@ pStrmData pointer на structure данных stream
 
 Источник: [h264bsd_stream.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-94) · [h264bsd_stream.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-61) · [LMX adapter: video.lm2:1625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1625)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_f9ff8ff378b7025d"></a>
@@ -5711,7 +5711,7 @@ pStorage pointer на structure данных storage
 
 Источник: [h264bsd_decoder.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-517) · [h264bsd_decoder.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-67) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_4c539e78770fd624"></a>
@@ -5762,7 +5762,7 @@ pStorage pointer на structure хранения pPicParamSet pointer на на�
 
 Источник: [h264bsd_storage.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-188) · [h264bsd_storage.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-163) · [LMX adapter: video.lm2:492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-492)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_09fdf163378b50fa"></a>
@@ -5813,7 +5813,7 @@ pStorage pointer на structure хранения pSeqParamSet pointer на на�
 
 Источник: [h264bsd_storage.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-104) · [h264bsd_storage.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-162) · [LMX adapter: video.lm2:507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-507)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_e48290d94100ed56"></a>
@@ -5857,7 +5857,7 @@ function: h264bsdSubMbPartMode
 
 Источник: [h264bsd_macroblock_layer.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-1424) · [h264bsd_macroblock_layer.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-198) · [LMX adapter: video.lm2:1657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1657)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_88a711d626c8030a"></a>
@@ -5908,7 +5908,7 @@ HANTRO_OK есть хотя бы одна допустимая комбинац�
 
 Источник: [h264bsd_storage.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-843) · [h264bsd_storage.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-174) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_2dfffe7cd461e528"></a>
@@ -5956,7 +5956,7 @@ pStorage pointer на structure хранения
 
 Источник: [h264bsd_decoder.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-877) · [h264bsd_decoder.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-76) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_d31a2e527fceba26"></a>
@@ -6005,7 +6005,7 @@ pointer изображения на изображение, куда будет 
 
 Источник: [h264bsd_image.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-61) · [h264bsd_image.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=ru#line-61) · [LMX adapter: video.lm2:218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-218)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_15865c2a605ca3ba"></a>
@@ -6056,4 +6056,4 @@ pointer изображения на изображение, куда будут 
 
 Источник: [h264bsd_image.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-147) · [h264bsd_image.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=ru#line-64) · [LMX adapter: video.lm2:259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-259)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)

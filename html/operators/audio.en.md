@@ -85,7 +85,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   <a id="reading-method-capi_db60c6ab041f16ff"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3302)
 
@@ -103,7 +103,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   <a id="reading-method-capi_ac9ae8dcf2e64baf"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3282)
 
@@ -157,7 +157,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   <a id="reading-method-capi_25c77a1b7346429d"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_file_write_w`](../../docs/core_catalog/bindings/audio.lm2#L3499)
 
@@ -175,7 +175,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   <a id="reading-method-capi_0b03cdc1bd25015b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_memory_write`](../../docs/core_catalog/bindings/audio.lm2#L4126)
 
@@ -205,7 +205,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   <a id="reading-method-capi_f98514bfe0f9373f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
   <a id="scenario-more_systems_wav_memory"></a>
   **Write and read four WAV samples**
@@ -264,7 +264,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   <a id="reading-method-capi_73d71d2acb2d9525"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4081)
 
@@ -324,7 +324,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   <a id="reading-method-capi_1f882198d69d8dd6"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3977)
 
@@ -342,7 +342,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   <a id="reading-method-capi_4a9606290c578405"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3954)
 
@@ -378,7 +378,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   <a id="reading-method-capi_645be2f8bc53cf30"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_target_write_size_bytes`](../../docs/core_catalog/bindings/audio.lm2#L3191)
 
@@ -431,7 +431,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   <a id="reading-method-capi_e05e581e04562fc8"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drwav_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3610)
 
@@ -524,7 +524,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   <a id="reading-method-capi_235f8ad2d7519af8"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\jo_read_mp1`](../../docs/core_catalog/bindings/audio.lm2#L39568)
 
@@ -557,7 +557,7 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   <a id="reading-method-capi_dd7db9a5c2d6654c"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
   <a id="scenario-more_systems_mp1_silent_frame"></a>
   **Decode a silent MPEG Layer I frame**

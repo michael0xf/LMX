@@ -265,6 +265,8 @@ SSH associates a server with a host key, the key by which a client recognises th
 
 Protected exchange still requires transport, whose behaviour is explained under [sockets](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-content).
 
+<a id="reading-figure-1"></a>
+
 ![A key must be tied to the intended identity](images/ssh-files-1.en.svg)
 
 SSH host keys and TLS certificates use different trust mechanisms; peer verification matters in both.
@@ -281,6 +283,8 @@ SSH provides a protected channel for remote services, including interactive acce
 ## Channel protection and user permissions
 
 After establishing a protected connection, authentication verifies the user’s identity and authorisation checks permission for particular actions. Permission to connect does not necessarily grant access to every file or command. SSH can carry several channels, separate logical communication streams, over one connection. Cancelling one action and closing the entire transport therefore need not be the same operation.
+
+<a id="reading-figure-3"></a>
 
 ![One transport can carry several channels](images/ssh-files-3.en.svg)
 
@@ -299,9 +303,86 @@ Replacing plaintext authentication motivates protected transport, while identity
 
 SFTP defines remote file operations over SSH. It is a distinct protocol, not merely FTP inside encryption. Transfers still involve partial writes, permissions, temporary files and completion rules. A protected channel provides confidentiality and integrity within its protocol, but does not turn a truncated file into a complete one or resolve competing writers automatically.
 
+<a id="reading-figure-2"></a>
+
 ![SFTP adds file operations](images/ssh-files-2.en.svg)
 
 The final file’s correctness requires transfer and completion rules above the protected transport.
+
+## SSH identity and TLS certificates are different agreements
+
+SSH commonly verifies a server through its host key and an agreed trust rule. TLS often uses X.509 certificates, documents binding a public key to an identity through a trust chain. Both protocols can protect a channel, but their formats, checks and APIs are not interchangeable. User permission for a file remains separate; a protected channel does not grant it automatically.
+
+<a id="reading-quote-3"></a>
+
+> It returns LIBSSH2_ERROR_EAGAIN when it would otherwise block.
+
+[It returns LIBSSH2\_ERROR\_EAGAIN when it would otherwise block…](https://libssh2.org/libssh2_sftp_read.html#:~:text=It%20returns%20LIBSSH2_ERROR_EAGAIN%20when%20it%20would%20otherwise%20block.).
+
+
+<a id="reading-example-ssh-files-read"></a>
+
+### Read up to 1024 bytes
+
+handle is an open SFTP file after SSH-peer verification and authentication; buffer holds 1024 writable bytes.
+
+```lmx
+net\ssh\libssh2\sftp_read(handle buffer 1024)
+```
+
+A positive result is the actual byte count; zero means end of file. LIBSSH2_ERROR_EAGAIN means waiting for readiness and retrying according to the API.
+
+Example and operations: [net\\ssh\\libssh2\\sftp\_read](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31648).
+
+<a id="reading-figure-4"></a>
+
+![Read capacity differs from read length](images/ssh-files-4.en.svg)
+
+300 illustrates a successful short read; remaining capacity is not received data.
+
+<a id="reading-example-ssh-files-write"></a>
+
+### Write the next file chunk
+
+handle is open for writing and data contains size bytes. This is an agreed step in the file-transfer protocol.
+
+```lmx
+net\ssh\libssh2\sftp_write(handle data size)
+```
+
+A positive result may be smaller than size. Continue after the accepted prefix, retaining the buffer for the lifetime required by the API during an unfinished write.
+
+Example and operations: [net\\ssh\\libssh2\\sftp\_write](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31660).
+
+<a id="reading-figure-5"></a>
+
+![Continue after the accepted prefix](images/ssh-files-5.en.svg)
+
+These numbers are illustrative; the application uses the actual return value.
+
+## SFTP is a sequence of operations, not one send
+
+SFTP, the SSH File Transfer Protocol, provides file operations inside an SSH channel; SCP is a different file-copy mechanism over SSH. SFTP reads and writes may finish only part of the requested bytes. A nonblocking operation returns control when it cannot progress and resumes when ready. Close failures matter too: closure completes a remote operation rather than merely releasing a local variable. [libssh2 SFTP read](https://libssh2.org/libssh2_sftp_read.html).
+
+<a id="reading-example-ssh-files-close"></a>
+
+### Complete closure of the remote handle
+
+All transfers are finished and handle must accept no new work.
+
+```lmx
+net\ssh\libssh2\sftp_close_handle(handle)
+```
+
+Check the result: a nonblocking close may also need continuation after EAGAIN. Only a completed close finishes this protocol stage.
+
+Example and operations: [net\\ssh\\libssh2\\sftp\_close\_handle](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31637).
+
+<a id="reading-figure-6"></a>
+
+![Closure can also wait for readiness](images/ssh-files-6.en.svg)
+
+Other errors are handled separately; EAGAIN is not success.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -2087,6 +2168,10 @@ Sources, translations and rights
 
 2. SSH — [which all use insecure, plaintext methods of authentication…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
 
+<a id="reading-source-3"></a>
+
+3. libssh2 — libssh2\_sftp\_read — [It returns LIBSSH2\_ERROR\_EAGAIN when it would otherwise block…](https://libssh2.org/libssh2_sftp_read.html#:~:text=It%20returns%20LIBSSH2_ERROR_EAGAIN%20when%20it%20would%20otherwise%20block.).
+
 <details>
 <summary>Related materials (243)</summary>
 
@@ -2338,5 +2423,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [SSH — contributors and revision history](https://en.wikipedia.org/wiki/Secure_Shell?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+libssh2 contributors: [libssh2 — libssh2\_sftp\_read](https://libssh2.org/libssh2_sftp_read.html). [Source terms](https://libssh2.org/license.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

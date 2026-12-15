@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from collections import OrderedDict
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import posixpath
@@ -120,10 +121,14 @@ def render_reading_link(record, language="en", *, compact=False):
     leaf = record.get("reading_topic")
     if not leaf:
         raise ValueError("Method has no assigned reading leaf: " + str(record.get("id")))
+    return _topic_link(leaf, language, reader_document(record, language, compact))
+
+
+def _topic_link(leaf, language, from_document):
     caption = ("По теме: " if language == "ru" else "Explore: ") + leaf["title_" + language]
     return "[" + _label(caption) + "](" + reader_url(
         topic_document(leaf["id"], language), language,
-        from_document=reader_document(record, language, compact)) + ")"
+        from_document=from_document) + ")"
 
 
 def retained_reading_records(project_root, taxonomy=None):
@@ -168,7 +173,7 @@ def _expected_records(records):
     return expected
 
 
-def _reading_rows(project_root, records):
+def _reading_rows(project_root, records, *, previous_links=None):
     """Read exact anchors and reject missing, duplicated or stray topic blocks."""
     project = Path(project_root)
     expected = _expected_records(records)
@@ -254,7 +259,9 @@ def _reading_rows(project_root, records):
                     raise ValueError("Duplicate reading block at " + document + "#" + str(anchor))
                 seen.add(identity)
             if content.startswith(_NEW_PREFIXES) and content != render_reading_link(record, language, compact=compact):
-                raise ValueError("Reading link differs from the taxonomy at " + document + "#" + anchor)
+                prior = (previous_links or {}).get((language, document, anchor))
+                if content != prior:
+                    raise ValueError("Reading link differs from the taxonomy at " + document + "#" + anchor)
             rows.append({"document": document, "document_label": title, "anchor": anchor,
                          "line": number, "text": content, "record": record, "language": language,
                          "compact": compact, "indentation": indentation,
@@ -314,7 +321,76 @@ def _load_previous_context(catalog):
     return document
 
 
-def collect_reading_contexts(project_root, *, records=None, taxonomy=None, previous=None):
+def previous_reading_links(project_root, previous):
+    """Whitelist exact former links at their recorded origins for one rebuild.
+
+    Normal validation remains strict. A taxonomy edit can only migrate a
+    formerly generated link at the same document, language and method anchor.
+    New contexts retain the topic titles. For an older context, recover those
+    titles from its existing leaf pages, never from the edited taxonomy.
+    """
+    if previous is None:
+        return {}
+    if previous.get('format') != CONTEXT_FORMAT:
+        raise ValueError('Unsupported retained reading context')
+    project = Path(project_root)
+    result = {}
+    receipt = project / 'docs/core_catalog/reading/generation.json'
+    prior_outputs = json.loads(receipt.read_bytes()).get('outputs', {}) if receipt.is_file() else None
+    for ident, leaf in previous.get('leaves', {}).items():
+        if not _ID.fullmatch(ident):
+            raise ValueError('Invalid retained reading leaf: ' + repr(ident))
+        snapshot = leaf.get('reading_topic')
+        if snapshot is None:
+            if not any(leaf['origins'][language] for language in ('en', 'ru')):
+                continue
+            if prior_outputs is None:
+                # A pre-migration capture may contain only external lists and
+                # no generated topic pages. It cannot authorize an old internal
+                # link, but those external lists need no such authorization.
+                continue
+            snapshot = {'id': ident}
+            for language in ('en', 'ru'):
+                document = topic_document(ident, language)
+                path = project / document
+                if not path.is_file():
+                    raise ValueError('Missing prior reading page: ' + path.as_posix())
+                if hashlib.sha256(path.read_bytes()).hexdigest() != prior_outputs.get(document):
+                    raise ValueError('Prior reading page differs from its generation receipt: ' + document)
+                headings = []
+                fence = None
+                for line in path.read_text(encoding='utf-8').splitlines():
+                    marker = re.match(r'^ {0,3}(`{3,}|~{3,})', line)
+                    if marker:
+                        token = marker[1]
+                        if fence is None:
+                            fence = token
+                        elif token[0] == fence[0] and len(token) >= len(fence):
+                            fence = None
+                        continue
+                    if fence is None and line.startswith('# '):
+                        headings.append(line[2:].strip())
+                if len(headings) != 1:
+                    raise ValueError('Prior reading page needs one unambiguous H1: ' + path.as_posix())
+                snapshot['title_' + language] = headings[0]
+        if (snapshot.get('id') != ident or not _ID.fullmatch(ident)
+                or any(not isinstance(snapshot.get('title_' + language), str)
+                       or not snapshot['title_' + language].strip()
+                       or '\n' in snapshot['title_' + language]
+                       or '\r' in snapshot['title_' + language]
+                       for language in ('en', 'ru'))):
+            raise ValueError('Invalid retained reading-topic snapshot: ' + ident)
+        for language in ('en', 'ru'):
+            for origin in leaf['origins'][language]:
+                key = (language, origin['document'], origin['anchor'])
+                if key in result:
+                    raise ValueError('Duplicate retained reading origin: ' + repr(key))
+                result[key] = _topic_link(snapshot, language, origin['document'])
+    return result
+
+
+def collect_reading_contexts(project_root, *, records=None, taxonomy=None, previous=None,
+                             previous_links=None):
     """Collect every direct documentation parent and every original source.
 
     ``sources[language]`` is a list of ``{url, labels}`` entries.  A URL is
@@ -335,9 +411,10 @@ def collect_reading_contexts(project_root, *, records=None, taxonomy=None, previ
         taxonomy = validate_reading_topics(taxonomy)
     records = (retained_reading_records(project, taxonomy) if records is None else
                attach_reading_topics(records, taxonomy))
-    pages, rows = _reading_rows(project, records)
-    leaves = {ident: {"origins": {"en": [], "ru": []}, "sources": {"en": [], "ru": []}}
-              for ident in taxonomy["_leaves"]}
+    pages, rows = _reading_rows(project, records, previous_links=previous_links)
+    leaves = {ident: {"reading_topic": {name: leaf[name] for name in ('id', 'title_en', 'title_ru')},
+                      "origins": {"en": [], "ru": []}, "sources": {"en": [], "ru": []}}
+              for ident, leaf in taxonomy["_leaves"].items()}
     sources = {(ident, language): OrderedDict() for ident in leaves for language in ("en", "ru")}
 
     def add_source(ident, language, url, labels):
@@ -393,13 +470,13 @@ def collect_reading_contexts(project_root, *, records=None, taxonomy=None, previ
                         for language in ("en", "ru")}}}
 
 
-def prepare_reading_replacements(project_root, *, records=None, taxonomy=None):
+def prepare_reading_replacements(project_root, *, records=None, taxonomy=None, previous_links=None):
     """Project shared reading links and the common English adapter caption."""
     project = Path(project_root).resolve()
     taxonomy = load_reading_topics(project / "docs/core_catalog") if taxonomy is None else taxonomy
     records = (retained_reading_records(project, taxonomy) if records is None else
                attach_reading_topics(records, taxonomy))
-    pages, rows = _reading_rows(project, records)
+    pages, rows = _reading_rows(project, records, previous_links=previous_links)
     lines = {name: text.splitlines(keepends=True) for name, text in pages.items()}
     for row in rows:
         old = lines[row["document"]][row["line"]]

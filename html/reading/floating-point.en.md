@@ -481,6 +481,8 @@ Floating-point represents a number using significant digits and a scale, much li
 
 The significand holds significant digits; the exponent sets a power of the base. At larger magnitudes, adjacent representable numbers are farther apart. A small addition may therefore leave a stored value unchanged. IEEE 754 defines formats and arithmetic behaviour, including special values. Bit width affects range and precision, as well as memory use.
 
+<a id="reading-figure-1"></a>
+
 ![Fields of the representation](images/floating-point-1.en.svg)
 
 Fields describe sign, scale and significant digits; exact widths depend on the format.
@@ -501,6 +503,8 @@ An operation’s result often must be rounded to a representable number. Errors 
 <a id="reading-connection-optimization"></a>
 
 In [optimization](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-content), rounding and parameter scale can affect whether the next step appears better.
+
+<a id="reading-figure-2"></a>
 
 ![Uneven numerical spacing](images/floating-point-2.en.svg)
 
@@ -523,9 +527,100 @@ Decimal arithmetic suits decimal quantities but still has precision and rounding
 
 When an integer result must be exact, [big integers](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content) grow their representation instead of rounding significant digits.
 
+<a id="reading-figure-3"></a>
+
 ![Fixed point defines a constant step](images/floating-point-3.en.svg)
 
 With fixed point at scale 100, stored integer 1234 represents 12.34. Increasing the integer by one always changes the value by 0.01; a constant step does not remove range limits or conversion rules.
+
+<a id="reading-example-floating-point-lmx-1"></a>
+
+### Half an ULP rounds with a flag
+
+SoftFloat: the mode and flags are saved, flags cleared, and ties-to-even selected; a and b are binary64 values.
+
+```lmx
+a\v := 0x3ff0000000000000
+b\v := 0x3ca0000000000000
+sum := number\float\f64_add(a b)
+Standard\assert(sum\v = a\v && SoftFloatNative\exceptionFlags() = SoftFloatNative\inexactFlag())
+SoftFloatNative\setRoundingMode(old_mode)
+SoftFloatNative\setExceptionFlags(old_flags)
+```
+
+An ULP is the gap between adjacent values; 1 + 2⁻⁵³ rounds to 1 with Inexact.
+
+Example and operations: [more\_science\_ieee\_addition\_flags.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_ieee_addition_flags.lm3&lang=en#line-17) · [number\\float\\f64\_add](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-13581).
+
+<a id="reading-figure-4"></a>
+
+![Half an ULP rounds with a flag](images/floating-point-4.en.svg)
+
+An ULP is the gap between adjacent values; 1 + 2⁻⁵³ rounds to 1 with Inexact.
+
+## Halfway between values needs a rule
+
+In binary64, the next representable value above 1 is 2⁻⁵² away. Adding 2⁻⁵³ lands exactly halfway. Round-to-nearest, ties-to-even selects the nearest value, choosing an even last bit for a tie. The SoftFloat example returns 1 and sets the inexact flag: the operation completed, but its exact mathematical result cannot be represented.
+
+<a id="reading-quote-3"></a>
+
+> round to nearest, with ties to even
+
+[round to nearest, with ties to even…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
+
+
+<a id="reading-example-floating-point-lmx-2"></a>
+
+### 1.5 fits binary16 exactly
+
+The fp16 adapter converts a value rather than reinterpreting unrelated bytes.
+
+```lmx
+stored :uint16_t number\float\fp16_ieee_from_fp32_value(1.5)
+restored :float number\float\fp16_ieee_to_fp32_value(stored)
+Standard\assert(stored = 0x3E00)
+Standard\assert(restored = 1.5)
+```
+
+Hex 0x3E00 represents 1.5; not every float value survives conversion exactly.
+
+Example and operations: [more\_science\_half\_precision\_storage.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_half_precision_storage.lm3&lang=en#line-7) · [number\\float\\fp16\_ieee\_from\_fp32\_value](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12929) · [number\\float\\fp16\_ieee\_to\_fp32\_value](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12977).
+
+<a id="reading-figure-5"></a>
+
+![1.5 fits binary16 exactly](images/floating-point-5.en.svg)
+
+Hex 0x3E00 represents 1.5; not every float value survives conversion exactly.
+
+## Binary, decimal and fixed-point choose different grids
+
+Half precision uses 16-bit floating point to save storage at the cost of range and precision, though 1.5 remains exact. Decimal arithmetic preserves decimal fractions such as 0.10 + 0.20 = 0.30 at sufficient precision. Fixed-point uses a constant integer scale, such as Q16.16. None eliminates range limits: choose the value grid, then the rounding and overflow rules.
+
+<a id="reading-example-floating-point-lmx-3"></a>
+
+### Add decimal fractions
+
+ctx and decDouble a, b, total are declared; text has 25 bytes.
+
+```lmx
+number\decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
+number\decimal\decDoubleFromString(@a "0.10" @ctx)
+number\decimal\decDoubleFromString(@b "0.20" @ctx)
+number\decimal\decDoubleAdd(@total @a @b @ctx)
+number\decimal\decDoubleToString(@total @text[0])
+Standard\assert(Standard\strcmp(@text[0] "0.30") = 0)
+Standard\assert(ctx\status = 0)
+```
+
+The decimal context preserves 0.10 + 0.20 as 0.30.
+
+Example and operations: [more\_science\_decimal\_invoice.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_decimal_invoice.lm3&lang=en#line-10) · [number\\decimal\\decContextDefault](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4200) · [number\\decimal\\decDoubleFromString](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4278) · [number\\decimal\\decDoubleAdd](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-4443) · [number\\decimal\\decDoubleToString](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-3690).
+
+<a id="reading-figure-6"></a>
+
+![Add decimal fractions](images/floating-point-6.en.svg)
+
+The decimal context preserves 0.10 + 0.20 as 0.30.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -2607,6 +2702,10 @@ Sources, translations and rights
 
 2. Floating-point arithmetic — [rounding any result that is not a floating-point…](https://en.wikipedia.org/w/index.php?title=Floating-point_arithmetic&oldid=1389092432#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. SoftFloat: rounding modes — [round to nearest, with ties to even…](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
+
 <details>
 <summary>Related materials (463)</summary>
 
@@ -3078,5 +3177,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Floating-point arithmetic — contributors and revision history](https://en.wikipedia.org/wiki/Floating-point_arithmetic?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+John R. Hauser: [SoftFloat: rounding modes](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html). [Source terms](https://www.jhauser.us/arithmetic/SoftFloat-3/doc/SoftFloat.html#section_6_1).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

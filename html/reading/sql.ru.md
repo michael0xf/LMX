@@ -369,6 +369,8 @@ SQL работает с таблицами и отношениями между 
 
 [Document database](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-content) группирует вложенные данные иначе, поэтому границы записи и обновления стоит выбирать по задаче.
 
+<a id="reading-figure-1"></a>
+
 ![Строки и столбцы задают отношения](images/sql-1.ru.svg)
 
 Запрос выбирает данные по условию; index меняет способ поиска, а не смысл условия.
@@ -391,6 +393,8 @@ SQL работает с таблицами и отношениями между 
 
 Transaction объединяет действия в единицу с правилами завершения и отмены: commit подтверждает изменения, а rollback отменяет незавершённую transaction. Isolation определяет, какие промежуточные изменения видят другие участники. Это не обещание одинакового поведения при всех настройках: уровни isolation различаются. Ограничения схемы помогают удерживать условия вроде уникальности имени, а обработка конфликтов остаётся частью поведения приложения.
 
+<a id="reading-figure-2"></a>
+
 ![Два изменения завершаются вместе](images/sql-2.ru.svg)
 
 Transaction связывает несколько действий; точные правила наблюдения задаёт isolation.
@@ -399,9 +403,86 @@ Transaction связывает несколько действий; точные
 
 Prepared statement отделяет структуру запроса от передаваемых значений. Это позволяет корректно передавать данные без склеивания текста запроса. WAL (write-ahead logging) записывает изменения в журнал до того, как обновлённые страницы попадут в основные файлы базы. Журнал помогает согласованно восстановить работу после сбоя; конкретные гарантии зависят от настроек. SQLite и PostgreSQL также по-разному встраиваются в программу. Выбор API нужно читать вместе с правилами соединения, transaction и backup.
 
+<a id="reading-figure-3"></a>
+
 ![Query structure и значение приходят раздельно](images/sql-3.ru.svg)
 
 Слева задана структура условия с условным placeholder ?, справа — отдельное значение с апострофом. Prepared statement связывает их через параметры: знаки внутри значения остаются данными, а не способом достроить query text.
+
+## Prepared statement разделяет grammar и values
+
+Prepared statement — разобранный query с местами для параметров. Binding заполняет эти места typed values, типизированными значениями, сохраняя структуру SQL. Так же BLOB, Binary Large Object, передаёт bytes с явной длиной, а не текст, который надо вручную экранировать. Lifetime переданной памяти зависит от выбранного API. Проверка успеха prepare, bind и step относится к разным этапам одного query.
+
+<a id="reading-quote-3"></a>
+
+> Все reads и writes выполняются внутри transaction.
+
+перевод [Все reads и writes выполняются внутри transaction…](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.).
+
+
+<a id="reading-example-sql-prepare"></a>
+
+### Подготовить query с параметром
+
+db — открытый SQLite connection; sql — C string SELECT name FROM moons WHERE radius > ?1. stmt_out и tail_out указывают на writable output variables.
+
+```lmx
+db\sql\sqlite3\prepare_v2(db sql -1 stmt_out tail_out)
+```
+
+После успешной подготовки stmt_out содержит statement handle. Placeholder ?1 остаётся местом для value; SQL grammar уже разобрана.
+
+Пример и операции: [db\\sql\\sqlite3\\prepare\_v2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-30902).
+
+<a id="reading-figure-4"></a>
+
+![Query имеет отдельное место для value](images/sql-4.ru.svg)
+
+Grammar фиксируется при prepare, а значение приходит позже.
+
+<a id="reading-example-sql-bind"></a>
+
+### Передать число отдельно от SQL
+
+stmt — успешно подготовленный statement из предыдущего примера. Первый parameter имеет index 1.
+
+```lmx
+db\sql\sqlite3\bind_int(stmt 1 100)
+```
+
+Число 100 становится значением условия radius > ?1. Binding передаёт value; он не превращает это число в новый fragment SQL text.
+
+Пример и операции: [db\\sql\\sqlite3\\bind\_int](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-30757).
+
+<a id="reading-figure-5"></a>
+
+![Первый parameter имеет index 1](images/sql-5.ru.svg)
+
+Последняя строка поясняет смысл, а не изображает склеивание SQL string.
+
+## Transaction связывает логические изменения с восстановлением
+
+Transaction объединяет изменения в одну принимаемую или отклоняемую работу. WAL, Write-Ahead Logging, сначала фиксирует сведения об изменениях в log, журнале для восстановления. SQLite работает внутри процесса приложения; PostgreSQL обычно обслуживает clients отдельным server. Но ни архитектура, ни наличие WAL не превращают произвольное копирование файлов в согласованный backup. Используют документированный backup protocol соответствующей database и проверяют восстановление копии. [SQLite transactions](https://www.sqlite.org/lang_transaction.html).
+
+<a id="reading-example-sql-step"></a>
+
+### Получать rows до завершения
+
+stmt подготовлен, binding успешен. Один вызов делает один шаг выполнения.
+
+```lmx
+db\sql\sqlite3\step(stmt)
+```
+
+SQLITE_ROW означает доступную row; SQLITE_DONE — завершение; прочие результаты проверяют как status. После окончания statement освобождают через finalize.
+
+Пример и операции: [db\\sql\\sqlite3\\step](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-31022).
+
+<a id="reading-figure-6"></a>
+
+![Step сообщает row или завершение](images/sql-6.ru.svg)
+
+Помимо этих двух нормальных исходов возможны errors, которые также проверяются.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1673,6 +1754,10 @@ Prepared statement отделяет структуру запроса от пе�
 
 2. SQL — перевод [Появившийся в 1970-х SQL предложил два основных преимущества…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
 
+<a id="reading-source-3"></a>
+
+3. SQLite — Transactions — перевод [Все reads и writes выполняются внутри transaction…](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.).
+
 <details>
 <summary>Связанные материалы (339)</summary>
 
@@ -2020,5 +2105,7 @@ Prepared statement отделяет структуру запроса от пе�
 
 
 Wikipedia contributors: [SQL — авторы и история изменений](https://en.wikipedia.org/wiki/SQL?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+SQLite authors: [SQLite — Transactions](https://www.sqlite.org/lang_transaction.html). [Условия источника](https://www.sqlite.org/lang_transaction.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -81,6 +81,8 @@ Vector representation хранит контуры, заливки и преоб�
 
 [Pixels](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) — конечные элементы raster image; их channels хранят результат расчёта цвета и покрытия.
 
+<a id="reading-figure-1"></a>
+
 ![Контур и клетки](images/raster-vector-1.ru.svg)
 
 Наклонная граница пересекает клетки сетки; пограничные pixels требуют решения о покрытии.
@@ -95,6 +97,8 @@ Vector representation хранит контуры, заливки и преоб�
 ## Где край пересекает клетку
 
 Rasterizer определяет, какие pixels покрывает фигура. На наклонной границе одни клетки заполнены целиком, другие частично. Antialiasing учитывает это промежуточное покрытие, чтобы край выглядел ровнее. Оно не увеличивает геометрическую точность исходного контура: результат по-прежнему ограничен разрешением изображения и выбранным способом выборки.
+
+<a id="reading-figure-2"></a>
 
 ![Как получается raster](images/raster-vector-2.ru.svg)
 
@@ -115,9 +119,100 @@ Rasterizer определяет, какие pixels покрывает фигур
 
 [PDF](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-content) — практический пример документа, в котором vector geometry соседствует с raster images.
 
+<a id="reading-figure-3"></a>
+
 ![Порядок рисования меняет перекрытие](images/raster-vector-3.ru.svg)
 
 Одинаковые фигуры занимают одинаковые места, но нарисованы в обратном порядке. Здесь непрозрачная последняя фигура закрывает пересечение; у полупрозрачных фигур порядок влияет на смешанный цвет этой области.
+
+<a id="reading-example-raster-vector-lmx-1"></a>
+
+### SVG становится одним path
+
+svgSource содержит rectangle (1, 2), размер 10 × 20 внутри SVG 100 × 50.
+
+```lmx
+diagram :@image\svg\libsvgtiny\struct_svgtiny_diagram image\svg\svgtiny_create()
+Standard\assert(diagram != 0)
+Standard\assert(image\svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative\svgtiny_OK())
+Standard\assert(diagram\width = 100 && diagram\height = 50 && diagram\shape_count = 1)
+Standard\assert(diagram\shape[0]\fill = SvgtinyNative\rgb(255, 0, 0))
+Standard\assert(diagram\shape[0]\path_length > 0 && diagram\shape[0]\path[0] = SvgtinyNative\svgtiny_PATH_MOVE())
+```
+
+Parser возвращает geometry и fill; screen pixels здесь ещё не рисуются.
+
+Пример и операции: [more\_data\_svgtiny\_rectangle.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_svgtiny_rectangle.lm3&lang=ru#line-9) · [image\\svg\\svgtiny\_create](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76906) · [image\\svg\\svgtiny\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76896).
+
+<a id="reading-figure-4"></a>
+
+![SVG становится одним path](images/raster-vector-4.ru.svg)
+
+Parser возвращает geometry и fill; screen pixels здесь ещё не рисуются.
+
+## Один прямоугольник, две системы измерения
+
+В SVG из примера прямоугольник начинается в (1, 2), имеет ширину 10 и высоту 20, а весь viewport — область вывода — равен 100 × 50. Эти числа описывают geometry. ViewBox, логическая область координат SVG, позволяет отобразить ту же geometry в другом размере. Ширина контура и округление координат до экранной сетки решаются позже; увеличение viewport само по себе не добавляет новых точек в описание прямоугольника.
+
+<a id="reading-quote-3"></a>
+
+> Всё содержимое SVG рисуется внутри SVG viewports.
+
+перевод [Всё содержимое SVG рисуется внутри SVG viewports…](https://www.w3.org/TR/SVG2/coords.html#Introduction).
+
+
+<a id="reading-example-raster-vector-lmx-2"></a>
+
+### Geometry обрезается по canvas
+
+Перед рисованием canvas заполняется одним цветом.
+
+```lmx
+pixels :[12]uint
+canvas :image\olive\Olivec_Canvas image\olive\olivec_canvas(@pixels[0] 4 3 4)
+image\olive\olivec_fill(canvas 0xff000000)
+image\olive\olivec_rect(canvas, -1, 1, 3, 2, 0xff0000ff)
+```
+
+Из rectangle 3 × 2 на canvas остаются четыре pixels.
+
+Пример и операции: [more\_systems\_olive\_clipped\_rect.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_olive_clipped_rect.lm3&lang=ru#line-7) · [image\\olive\\olivec\_canvas](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70495) · [image\\olive\\olivec\_fill](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70439) · [image\\olive\\olivec\_rect](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70413).
+
+<a id="reading-figure-5"></a>
+
+![Geometry обрезается по canvas](images/raster-vector-5.ru.svg)
+
+Из rectangle 3 × 2 на canvas остаются четыре pixels.
+
+## Clipping можно проверить по клеткам
+
+Clipping — ограничение рисования разрешённой областью. Прямоугольник olive с началом (−1, 1) и размером 3 × 2 частично выходит за левый край canvas 4 × 3. На canvas остаются ровно четыре pixels: две колонки и две строки. Такой маленький пример удобнее большой картинки: он показывает, что отрицательная координата допустима как geometry, но не должна становиться обращением перед началом buffer.
+
+<a id="reading-example-raster-vector-lmx-3"></a>
+
+### Square превращается в triangles
+
+Contour перечисляет четыре угла square 2 × 2.
+
+```lmx
+contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
+tess :@geo\tessellation\libtess2\TESStesselator geo\tessellation\tessNewTess(0)
+Standard\assert(tess != 0)
+geo\tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
+Standard\assert(geo\tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
+count :int geo\tessellation\tessGetElementCount(tess)
+Standard\assert(count = 2)
+```
+
+Tessellator возвращает две triangles; полная программа также проверяет суммарную площадь 4.
+
+Пример и операции: [more\_science\_square\_triangulation.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_triangulation.lm3&lang=ru#line-8) · [geo\\tessellation\\tessNewTess](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5403) · [geo\\tessellation\\tessAddContour](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5354) · [geo\\tessellation\\tessTesselate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5391) · [geo\\tessellation\\tessGetElementCount](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5428).
+
+<a id="reading-figure-6"></a>
+
+![Square превращается в triangles](images/raster-vector-6.ru.svg)
+
+Tessellator возвращает две triangles; полная программа также проверяет суммарную площадь 4.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -213,6 +308,10 @@ Rasterizer определяет, какие pixels покрывает фигур
 
 2. Rasterisation — перевод [Rasterization — один из типичных способов rendering 3D…](https://en.wikipedia.org/w/index.php?title=Rasterisation&oldid=1369020811#3D_images).
 
+<a id="reading-source-3"></a>
+
+3. SVG 2: coordinate systems — перевод [Всё содержимое SVG рисуется внутри SVG viewports…](https://www.w3.org/TR/SVG2/coords.html#Introduction).
+
 <details>
 <summary>Связанные материалы (59)</summary>
 
@@ -280,5 +379,7 @@ Rasterizer определяет, какие pixels покрывает фигур
 
 
 Wikipedia contributors: [Rasterisation — авторы и история изменений](https://en.wikipedia.org/wiki/Rasterisation?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+W3C: [SVG 2: coordinate systems](https://www.w3.org/TR/SVG2/coords.html). [Условия источника](https://www.w3.org/TR/SVG2/coords.html#Introduction).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

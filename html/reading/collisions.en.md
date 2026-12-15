@@ -161,6 +161,8 @@ A complex object can be enclosed in a simple box or another bounding volume. If 
 
 A [spatial index](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content) rejects distant objects early, leaving fewer pairs for exact testing.
 
+<a id="reading-figure-1"></a>
+
 ![Bounds and actual shapes](images/collisions-1.en.svg)
 
 Intersecting bounds call for a closer test; they do not establish contact between the shapes.
@@ -182,6 +184,8 @@ The next stage tests the geometry of selected pairs. In a convex shape, the line
 
 Comparing shapes requires compatible coordinates, which is a job for [transformations](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-content).
 
+<a id="reading-figure-2"></a>
+
 ![Two testing stages](images/collisions-2.en.svg)
 
 Pair selection, geometric testing and physical response solve different problems.
@@ -199,9 +203,103 @@ A broad phase earns its speed by cheaply excluding pairs that cannot need a deta
 
 Testing only the current frame can miss an object that crosses a thin wall between updates. Continuous methods consider motion over an interval. After detection, a separate response determines stopping, sliding or bouncing. Consistent units, tolerances and contact conventions help avoid jitter and ambiguous boundary cases.
 
+<a id="reading-figure-3"></a>
+
 ![Contact can occur between frames](images/collisions-3.en.svg)
 
 The circle overlaps the wall in neither illustrated frame, but its path crosses the wall between them. A continuous motion check can notice that contact; stopping, sliding or bouncing is decided by the separate response.
+
+<a id="reading-example-collisions-lmx-1"></a>
+
+### Moving changes the overlap
+
+Circles have radius 1 and centres (0,0), (1.5,0); contact is declared.
+
+```lmx
+Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b))
+geo\collision\cute_c2\c2CircletoCircleManifold(a b @contact)
+Standard\assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
+Standard\assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
+b\p\x := 3
+Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b) = 0)
+```
+
+Penetration is initially 0.5; after moving x to 3 there is no overlap.
+
+Example and operations: [more\_systems\_circle\_contact.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_circle_contact.lm3&lang=en#line-15) · [geo\\collision\\cute\_c2\\c2CircletoCircle](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-198) · [geo\\collision\\cute\_c2\\c2CircletoCircleManifold](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-612).
+
+<a id="reading-figure-4"></a>
+
+![Moving changes the overlap](images/collisions-4.en.svg)
+
+Penetration is initially 0.5; after moving x to 3 there is no overlap.
+
+## An overlap has a depth
+
+Two radius-one circles whose centres are 1.5 apart overlap by 0.5. A contact manifold adds a normal and penetration depth to a yes/no result. The normal indicates a separation direction, not a rebound velocity. Velocities, masses and material response are still needed. Detecting an overlap and simulating a collision therefore answer different questions.
+
+<a id="reading-quote-3"></a>
+
+> Calculate the intersection of two rectangles.
+
+[Calculate the intersection of two rectangles…](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.).
+
+
+<a id="reading-example-collisions-lmx-2"></a>
+
+### The closest point below an object
+
+a, b, point and nearest are declared ccd_vec3_t values.
+
+```lmx
+geo\collision\ccdVec3Set(@a 0 0 0)
+geo\collision\ccdVec3Set(@b 4 0 0)
+geo\collision\ccdVec3Set(@point 2 3 0)
+squared :double geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+Standard\assert(math\fabs(squared - 9) < 1e-12)
+Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
+Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)
+```
+
+The nearest point is (2,0,0); the API returns squared distance 9.
+
+Example and operations: [more\_science\_point\_segment\_clearance.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=en#line-9) · [geo\\collision\\ccdVec3Set](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1537) · [geo\\collision\\ccdVec3PointSegmentDist2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1639) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326) · [geo\\collision\\ccdVec3X](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1735) · [geo\\collision\\ccdVec3Y](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1740) · [geo\\collision\\ccdVec3Z](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1745).
+
+<a id="reading-figure-5"></a>
+
+![The closest point below an object](images/collisions-5.en.svg)
+
+The nearest point is (2,0,0); the API returns squared distance 9.
+
+## Distance and triangulation answer other questions
+
+Point-to-segment distance is useful before contact, for example when checking clearance, the available gap. The closest point to (2, 3) on the segment from (0, 0) to (4, 0) is (2, 0), giving distance² = 9. Triangulation decomposes a polygon into triangles for subsequent work. Decomposition itself is neither a collision test nor a motion simulation.
+
+<a id="reading-example-collisions-lmx-3"></a>
+
+### Prepare a polygon for later tests
+
+Four corners describe a square of area 4.
+
+```lmx
+contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
+tess :@geo\tessellation\libtess2\TESStesselator geo\tessellation\tessNewTess(0)
+Standard\assert(tess != 0)
+geo\tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
+Standard\assert(geo\tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
+count :int geo\tessellation\tessGetElementCount(tess)
+Standard\assert(count = 2)
+```
+
+Two triangles describe the same region, without simulating motion.
+
+Example and operations: [more\_science\_square\_triangulation.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_square_triangulation.lm3&lang=en#line-8) · [geo\\tessellation\\tessNewTess](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5403) · [geo\\tessellation\\tessAddContour](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5354) · [geo\\tessellation\\tessTesselate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5391) · [geo\\tessellation\\tessGetElementCount](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5428).
+
+<a id="reading-figure-6"></a>
+
+![Prepare a polygon for later tests](images/collisions-6.en.svg)
+
+Two triangles describe the same region, without simulating motion.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -499,6 +597,10 @@ Sources, translations and rights
 
 2. Collision detection — [no further collision test is needed…](https://en.wikipedia.org/w/index.php?title=Collision_detection&oldid=1390386516#Broad_phase).
 
+<a id="reading-source-3"></a>
+
+3. SDL\_GetRectIntersection — [Calculate the intersection of two rectangles…](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection#:~:text=Calculate%20the%20intersection%20of%20two%20rectangles.).
+
 <details>
 <summary>Related materials (139)</summary>
 
@@ -646,5 +748,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Collision detection — contributors and revision history](https://en.wikipedia.org/wiki/Collision_detection?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+SDL contributors: [SDL\_GetRectIntersection](https://wiki.libsdl.org/SDL3/SDL_GetRectIntersection). [Source terms](https://creativecommons.org/licenses/by/4.0/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

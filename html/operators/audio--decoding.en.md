@@ -1351,7 +1351,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_9fc407beecafe0c6"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 <a id="family-audio-ogg"></a>
 ### Ogg data
@@ -1488,7 +1488,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_fd74c21c47a41fe2"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_free`](../../docs/core_catalog/bindings/audio.lm2#L1866)
 
@@ -1515,7 +1515,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_b8ac4e94f7c1f22e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_init_cuesheet_track_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1882)
 
@@ -1535,7 +1535,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_9a30ab5a82f773fb"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_init_vorbis_comment_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1972)
 
@@ -1555,7 +1555,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_af1c823c0d985232"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_next_cuesheet_track`](../../docs/core_catalog/bindings/audio.lm2#L1898)
 
@@ -1575,7 +1575,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_a992fafae4402adf"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_next_vorbis_comment`](../../docs/core_catalog/bindings/audio.lm2#L1988)
 
@@ -1595,7 +1595,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_f8b08c531ffee621"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_open`](../../docs/core_catalog/bindings/audio.lm2#L1779)
 
@@ -1664,7 +1664,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_e55c01161d8af916"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1853)
 
@@ -1789,7 +1789,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_541b7bb70ab5f213"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1559)
 
@@ -1867,7 +1867,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_346e0280b5c335c6"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_open_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1489)
 
@@ -1919,7 +1919,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_c8ef8cb4e9b58217"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_open_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L1674)
 
@@ -1937,7 +1937,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_a1f14027539b1d43"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_open_memory`](../../docs/core_catalog/bindings/audio.lm2#L1596)
 
@@ -1986,7 +1986,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_69054cdaa7adc713"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
   <a id="scenario-more_systems_flac_samples"></a>
   **Restore four FLAC samples**
@@ -2126,7 +2126,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_5d7ff0d83c29226a"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_open_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1710)
 
@@ -2187,7 +2187,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_c6d3b855e5f36436"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_open_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1733)
 
@@ -2263,7 +2263,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_9705b14678078375"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_open_with_metadata_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1759)
 
@@ -2293,7 +2293,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_5c14b0e462217f26"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1956)
 
@@ -2484,7 +2484,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_6c7fa1baa53efea3"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drflac_version_string`](../../docs/core_catalog/bindings/audio.lm2#L1997)
 
@@ -2514,7 +2514,7 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   <a id="reading-method-capi_c0e6c38a3e9ff2aa"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 <a id="example-capi_f08afdc52770e901"></a>
 #### LMX example · `drflac_seek_to_pcm_frame`
@@ -2578,7 +2578,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_ffb82c47e638cc0a"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3_calculate_seek_points`](../../docs/core_catalog/bindings/audio.lm2#L2586)
 
@@ -2609,7 +2609,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_02b6cd57bf5d28c2"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3_free`](../../docs/core_catalog/bindings/audio.lm2#L2375)
 
@@ -2629,7 +2629,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_dca02f86a9ac18f9"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3_get_mp3_and_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2601)
 
@@ -2691,7 +2691,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_3af2fcdadc405762"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3_get_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2664)
 
@@ -2747,7 +2747,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_e085bfdfad662f72"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2410)
 
@@ -2765,7 +2765,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_4e5b4cd0e49f2b71"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L2483)
 
@@ -2783,7 +2783,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_e2badf4fd026a58a"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2395)
 
@@ -2812,7 +2812,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_3c59bd94c51fe71e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L2468)
 
@@ -2830,7 +2830,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_f2e026c539af0c54"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L2449)
 
@@ -2848,7 +2848,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_71510c3f6821670c"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2432)
 
@@ -2878,7 +2878,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_dbbf5f7627f74072"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3_malloc`](../../docs/core_catalog/bindings/audio.lm2#L2635)
 
@@ -2898,7 +2898,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_72b8288581f542a9"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2362)
 
@@ -3118,7 +3118,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_a101fa4df106c49e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3_version`](../../docs/core_catalog/bindings/audio.lm2#L2685)
 
@@ -3138,7 +3138,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_9d5683221e476793"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2644)
 
@@ -3156,7 +3156,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_03e76879a2152b91"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L2621)
 
@@ -3176,7 +3176,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_decf731eafcbadf0"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\drmp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2279)
 
@@ -3241,7 +3241,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_bd4b77ae672c761d"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L55677)
 
@@ -3263,7 +3263,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_78e4e0e0ed659329"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_detect`](../../docs/core_catalog/bindings/audio.lm2#L55402)
 
@@ -3283,7 +3283,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_b313b25441d4e1f5"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_detect_buf`](../../docs/core_catalog/bindings/audio.lm2#L55453)
 
@@ -3303,7 +3303,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_7e39e65659d399ff"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_detect_cb`](../../docs/core_catalog/bindings/audio.lm2#L55617)
 
@@ -3321,7 +3321,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_b5821f136a1da6ac"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_detect_w`](../../docs/core_catalog/bindings/audio.lm2#L55412)
 
@@ -3339,7 +3339,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_4dc354e12a705be6"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_ex_close`](../../docs/core_catalog/bindings/audio.lm2#L55754)
 
@@ -3357,7 +3357,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_e09c6536df236407"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_ex_open`](../../docs/core_catalog/bindings/audio.lm2#L55502)
 
@@ -3375,7 +3375,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_52d2135103a491db"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_ex_open_buf`](../../docs/core_catalog/bindings/audio.lm2#L55521)
 
@@ -3395,7 +3395,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_bbb82ed76de042e8"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_ex_open_cb`](../../docs/core_catalog/bindings/audio.lm2#L55569)
 
@@ -3413,7 +3413,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_56c1d346c362e5a7"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_ex_open_w`](../../docs/core_catalog/bindings/audio.lm2#L55537)
 
@@ -3431,7 +3431,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_9bc6cfce8e6365db"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_ex_read`](../../docs/core_catalog/bindings/audio.lm2#L55553)
 
@@ -3449,7 +3449,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_d90207d202d0351e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_ex_read_frame`](../../docs/core_catalog/bindings/audio.lm2#L55589)
 
@@ -3467,7 +3467,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_b27b07194f0c01b3"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_ex_seek`](../../docs/core_catalog/bindings/audio.lm2#L55603)
 
@@ -3485,7 +3485,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_006e1e36ac88decf"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L55440)
 
@@ -3521,7 +3521,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_826d8c880af3e96c"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
   <a id="scenario-more_systems_mp3_silent_frame"></a>
   **Decode a silent MP3 frame**
@@ -3575,7 +3575,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_48960870eab676e3"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_iterate_buf`](../../docs/core_catalog/bindings/audio.lm2#L55471)
 
@@ -3595,7 +3595,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_5c23372f0261e08c"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_iterate_cb`](../../docs/core_catalog/bindings/audio.lm2#L55636)
 
@@ -3613,7 +3613,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_e2a7abe504114a0c"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_iterate_w`](../../docs/core_catalog/bindings/audio.lm2#L55486)
 
@@ -3631,7 +3631,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_49daa7512a1cc6a1"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_load`](../../docs/core_catalog/bindings/audio.lm2#L55656)
 
@@ -3649,7 +3649,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_412788c6a4131acd"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_load_buf`](../../docs/core_catalog/bindings/audio.lm2#L55700)
 
@@ -3669,7 +3669,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_d1c3fc89c8031670"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_load_cb`](../../docs/core_catalog/bindings/audio.lm2#L55744)
 
@@ -3687,7 +3687,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_b387f78a758f511f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 - [`audio\mp3dec_load_w`](../../docs/core_catalog/bindings/audio.lm2#L55720)
 
@@ -3705,7 +3705,7 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
 
   <a id="reading-method-capi_09ef368158620a73"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 <a id="example-capi_decf731eafcbadf0"></a>
 #### LMX example · `drmp3dec_decode_frame`

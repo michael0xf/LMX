@@ -85,7 +85,7 @@ drflac_open_memory_with_metadata()
 
 Источник: [dr_flac.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-877) · [LMX adapter: audio.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2002) · [dr_flac.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-903) · [LMX adapter: audio.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2002) · [dr_flac.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-883) · [LMX adapter: audio.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2002)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_b8ac4e94f7c1f22e"></a>
@@ -123,7 +123,7 @@ audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
 
 Источник: [dr_flac.h:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1201) · [LMX adapter: audio.lm2:1858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1858) · [dr_flac.h:1206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1206) · [LMX adapter: audio.lm2:1858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1858)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_9a30ab5a82f773fb"></a>
@@ -155,7 +155,7 @@ audio\dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount i
 
 Источник: [dr_flac.h:1255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1255) · [LMX adapter: audio.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1871) · [dr_flac.h:1259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1259) · [LMX adapter: audio.lm2:1871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1871)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_af1c823c0d985232"></a>
@@ -187,7 +187,7 @@ audio\dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount
 
 Источник: [dr_flac.h:1216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1216) · [LMX adapter: audio.lm2:1961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1961) · [dr_flac.h:1220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1220) · [LMX adapter: audio.lm2:1961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1961)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_a992fafae4402adf"></a>
@@ -220,7 +220,7 @@ audio\dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
 
 Источник: [dr_flac.h:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1261) · [LMX adapter: audio.lm2:1887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1887) · [dr_flac.h:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1262) · [LMX adapter: audio.lm2:1887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1887)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_f8b08c531ffee621"></a>
@@ -253,7 +253,7 @@ audio\dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
 
 Источник: [dr_flac.h:1222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1222) · [LMX adapter: audio.lm2:1977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1977) · [dr_flac.h:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1226) · [LMX adapter: audio.lm2:1977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1977)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_e55c01161d8af916"></a>
@@ -330,7 +330,7 @@ drflac_close()
 
 Источник: [dr_flac.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-710) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1764) · [dr_flac.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-761) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1764) · [dr_flac.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-716) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1764) · [dr_flac.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-719) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1764) · [dr_flac.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-722) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1764) · [dr_flac.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-728) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1764) · [dr_flac.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-725) · [LMX adapter: audio.lm2:1764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1764)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_89b4dc8f781f88b4"></a>
@@ -516,7 +516,7 @@ drflac_close()
 
 Источник: [dr_flac.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1014) · [LMX adapter: audio.lm2:1494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1494) · [dr_flac.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1049) · [LMX adapter: audio.lm2:1494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1494) · [dr_flac.h:1023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1023) · [LMX adapter: audio.lm2:1494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1494) · [dr_flac.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1020) · [LMX adapter: audio.lm2:1494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1494)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_7aaf991770aa51a3"></a>
@@ -655,7 +655,7 @@ audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
 
 Источник: [dr_flac.h:1050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1050) · [LMX adapter: audio.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1679)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_c8ef8cb4e9b58217"></a>
@@ -718,7 +718,7 @@ drflac_close()
 
 Источник: [dr_flac.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1052) · [LMX adapter: audio.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1474) · [dr_flac.h:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1085) · [LMX adapter: audio.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1474) · [dr_flac.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1064) · [LMX adapter: audio.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1474) · [dr_flac.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1061) · [LMX adapter: audio.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1474) · [dr_flac.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1058) · [LMX adapter: audio.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1474) · [dr_flac.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1067) · [LMX adapter: audio.lm2:1474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1474)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_a1f14027539b1d43"></a>
@@ -751,7 +751,7 @@ audio\dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta inpu
 
 Источник: [dr_flac.h:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1086) · [LMX adapter: audio.lm2:1662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1662)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_69054cdaa7adc713"></a>
@@ -810,7 +810,7 @@ drflac_close()
 
 Источник: [dr_flac.h:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1089) · [LMX adapter: audio.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1585) · [dr_flac.h:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1120) · [LMX adapter: audio.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1585) · [dr_flac.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1098) · [LMX adapter: audio.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1585) · [dr_flac.h:1101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1101) · [LMX adapter: audio.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1585) · [dr_flac.h:1095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1095) · [LMX adapter: audio.lm2:1585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1585)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 <a id="scenario-more_systems_flac_samples"></a>
 **Восстановить четыре отсчёта FLAC**
@@ -1014,7 +1014,7 @@ drflac_close()
 
 Источник: [dr_flac.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1122) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1564) · [dr_flac.h:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1155) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1564) · [dr_flac.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1131) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1564) · [dr_flac.h:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1134) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1564) · [dr_flac.h:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1140) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1564) · [dr_flac.h:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1128) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1564) · [dr_flac.h:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-1137) · [LMX adapter: audio.lm2:1564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1564)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_c6d3b855e5f36436"></a>
@@ -1084,7 +1084,7 @@ return value
 
 Источник: [dr_flac.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-763) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1692) · [dr_flac.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-805) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1692) · [dr_flac.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-778) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1692) · [dr_flac.h:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-769) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1692) · [dr_flac.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-772) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1692) · [dr_flac.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-775) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1692) · [dr_flac.h:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-784) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1692) · [dr_flac.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-781) · [LMX adapter: audio.lm2:1692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1692)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_9705b14678078375"></a>
@@ -1166,7 +1166,7 @@ drflac_close()
 
 Источник: [dr_flac.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-807) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1715) · [dr_flac.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-865) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1715) · [dr_flac.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-822) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1715) · [dr_flac.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-813) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1715) · [dr_flac.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-816) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1715) · [dr_flac.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-819) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1715) · [dr_flac.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-828) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1715) · [dr_flac.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-825) · [LMX adapter: audio.lm2:1715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1715)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_5c14b0e462217f26"></a>
@@ -1213,7 +1213,7 @@ drflac_open_relaxed()
 
 Источник: [dr_flac.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-867) · [LMX adapter: audio.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1738) · [dr_flac.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-875) · [LMX adapter: audio.lm2:1738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1738)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_3be7058dbe806c2e"></a>
@@ -1457,7 +1457,7 @@ audio\dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
 
 Источник: [dr_flac.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-215) · [LMX adapter: audio.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2012)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_c0e6c38a3e9ff2aa"></a>
@@ -1497,4 +1497,4 @@ hasAddress :int (address != 0)
 
 Источник: [dr_flac.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-216) · [LMX adapter: audio.lm2:1992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1992)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)

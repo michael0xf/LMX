@@ -325,6 +325,8 @@ A square barcode turns a message into a pattern readable by a camera. Its cells 
 
 A photograph may be rotated, tilted or unevenly lit. Structural patterns help locate the code and recover its grid geometry. QR and Data Matrix organize these elements differently. A module is one light or dark cell in the grid. A clear margin helps separate the symbol from nearby artwork; a tight decorative border can defeat even a good camera.
 
+<a id="reading-figure-1"></a>
+
 ![A message in cells](images/barcodes-1.en.svg)
 
 This illustrates a cell representation; it is not a scannable code.
@@ -346,6 +348,8 @@ After recovering the grid, the decoder reads light and dark modules, applies for
 
 Verification resembles a [checksum](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content): recognised elements must still satisfy the format's checks.
 
+<a id="reading-figure-2"></a>
+
 ![How a camera recovers text](images/barcodes-2.en.svg)
 
 Reading includes grid recovery and data checks before returning the message.
@@ -363,9 +367,99 @@ A recovered payload has an application-level meaning beyond the light and dark p
 
 Error correction adds redundancy that can recover some damaged content. Recovery is limited and depends on damage structure. Tiny printing, motion blur or a hidden locator pattern may make a symbol unreadable. Test decorated codes at their actual size and under the conditions in which people will scan them.
 
+<a id="reading-figure-3"></a>
+
 ![Redundancy helps only up to its limit](images/barcodes-3.en.svg)
 
 This teaching example repeats a bit three times and takes the majority: 101 recovers 1, while 001 yields an incorrect 0. QR and Data Matrix use other error-correction rules, but their recovery capacity is finite too.
+
+<a id="reading-example-barcodes-lmx-1"></a>
+
+### QR version one has 21 modules per side
+
+payload contains text; work and code use qrcodegen_BUFFER_LEN_MAX storage.
+
+```lmx
+if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 1 QrcodeNative\qrcodegen_Mask_0() 0) = 0
+    return: 1
+size :int image\code\qrcodegen_getSize(@code[0])
+if: size != 21 || image\code\qrcodegen_getModule(@code[0] 0 0) = 0
+    return: 1
+if: image\code\qrcodegen_getModule(@code[0] 1 1) != 0 || image\code\qrcodegen_getModule(@code[0] 3 3) = 0
+    return: 1
+```
+
+The checks inspect size and several finder-pattern modules.
+
+Example and operations: [qr-text-grid.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm3&lang=en#line-11) · [image\\code\\qrcodegen\_encodeText](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1825) · [image\\code\\qrcodegen\_getSize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1775) · [image\\code\\qrcodegen\_getModule](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1886).
+
+<a id="reading-figure-4"></a>
+
+![QR version one has 21 modules per side](images/barcodes-4.en.svg)
+
+The checks inspect size and several finder-pattern modules.
+
+## A module is not a screen pixel
+
+A module is one light or dark barcode cell. QR version 1 has 21 × 21 modules; at scale four each occupies 4 × 4 screen pixels. Modules need no individual gaps, but the symbol needs a quiet zone of clear background. Smoothing or fractional scaling can blur boundaries. Read modules from the encoder and render them as solid squares.
+
+<a id="reading-quote-3"></a>
+
+> A dark or light pixel in a QR Code symbol.
+
+[A dark or light pixel in a QR…](https://www.nayuki.io/page/qr-code-generator-library#terminology).
+
+
+<a id="reading-example-barcodes-lmx-2"></a>
+
+### A larger payload expands QR
+
+data and code are separate qrcodegen_BUFFER_LEN_MAX-capacity buffers; the first forty data bytes hold the payload.
+
+```lmx
+if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] QrcodeNative\qrcodegen_Ecc_MEDIUM() 1 4 QrcodeNative\qrcodegen_Mask_1() 0) = 0
+    return: 1
+if: image\code\qrcodegen_getSize(@code[0]) != 29
+    return: 1
+```
+
+The encoder selects 29 × 29 modules; data is writable scratch and changes during the call.
+
+Example and operations: [qr-binary-capacity.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm3&lang=en#line-20) · [image\\code\\qrcodegen\_encodeBinary](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1958) · [image\\code\\qrcodegen\_getSize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1775).
+
+<a id="reading-figure-5"></a>
+
+![A larger payload expands QR](images/barcodes-5.en.svg)
+
+The encoder selects 29 × 29 modules; data is writable scratch and changes during the call.
+
+## More data can require a larger symbol
+
+The example’s forty bytes do not fit QR version 1 at the chosen error-correction level. Allowing versions one through four produces a 29 × 29-module symbol. This is an encoder’s capacity decision, not arbitrary image stretching. Data Matrix solves a related problem with a different arrangement of structural and data cells; it requires its own matching encoder and decoder.
+
+<a id="reading-example-barcodes-lmx-3"></a>
+
+### A Data Matrix message
+
+input contains the six bytes box-42.
+
+```lmx
+encoder :@image\barcode\libdmtx\DmtxEncode image\barcode\dmtxEncodeCreate()
+Standard\assert(encoder != 0)
+Standard\assert(image\barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
+decoder :@image\barcode\libdmtx\DmtxDecode image\barcode\dmtxDecodeCreate(encoder\image, 1)
+Standard\assert(decoder != 0)
+```
+
+Data Matrix creates its own symbol; the full example decodes it back.
+
+Example and operations: [more\_data\_dmtx\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dmtx_roundtrip.lm3&lang=en#line-9) · [image\\barcode\\dmtxEncodeCreate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1057) · [image\\barcode\\dmtxEncodeDataMatrix](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-729) · [image\\barcode\\dmtxDecodeCreate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-771).
+
+<a id="reading-figure-6"></a>
+
+![A Data Matrix message](images/barcodes-6.en.svg)
+
+Data Matrix creates its own symbol; the full example decodes it back.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -612,6 +706,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. QR code — [contains information specific to the labeled item…](https://en.wikipedia.org/w/index.php?title=QR_code&oldid=1391060137#mw-content-text).
+
+<a id="reading-source-3"></a>
+
+3. QR Code generator: module — [A dark or light pixel in a QR…](https://www.nayuki.io/page/qr-code-generator-library#terminology).
 
 <details>
 <summary>Related materials (307)</summary>
@@ -928,5 +1026,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [QR code — contributors and revision history](https://en.wikipedia.org/wiki/QR_code?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Project Nayuki: [QR Code generator: module](https://www.nayuki.io/page/qr-code-generator-library). [Source terms](https://www.nayuki.io/page/qr-code-generator-library#terminology).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

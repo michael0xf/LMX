@@ -285,6 +285,8 @@ A grid divides space into cells and assigns a position to a cell address. A hier
 
 A spatial index uses [collections and trees](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content), selecting their parts by geometric bounds.
 
+<a id="reading-figure-1"></a>
+
 ![Region addresses](images/spatial-index-1.en.svg)
 
 Partitioning lets a query search regions before individual objects.
@@ -305,6 +307,8 @@ An R-tree stores object bounding rectangles and groups them into larger rectangl
 <a id="reading-connection-collisions"></a>
 
 [Collision detection](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-content) uses candidate lookup first and then separately tests the actual shapes.
+
+<a id="reading-figure-2"></a>
 
 ![Groups of bounding regions](images/spatial-index-2.en.svg)
 
@@ -327,9 +331,102 @@ A nearby cell or intersecting rectangle identifies candidates. Exact distance, p
 
 [Geodata](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content) associates geometric objects with a CRS and descriptive attributes returned by a query.
 
+<a id="reading-figure-3"></a>
+
 ![Cells supply candidates; radius supplies the exact test](images/spatial-index-3.en.svg)
 
 Highlighted cells intersect the query region. A point outside the circle still occupies one of those cells, so it remains a candidate until exact distance is tested; the other point passes that test.
+
+<a id="reading-example-spatial-index-lmx-1"></a>
+
+### Find rectangle A
+
+A=[0,1]², B=[3,4]², query=[0.5,1.5]²; tree and callback are prepared.
+
+```lmx
+Standard\assert(geo\rtree_insert(tree @amin[0] @amax[0] @first))
+Standard\assert(geo\rtree_insert(tree @bmin[0] @bmax[0] @second))
+Standard\assert(geo\rtree_count(tree) = 2)
+geo\rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
+Standard\assert(result[0] = 1 && result[1] = 7)
+geo\rtree_free(tree)
+```
+
+The result contains one match with ID seven.
+
+Example and operations: [more\_science\_rectangle\_search.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.lm3&lang=en#line-20) · [geo\\rtree\_insert](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4172) · [geo\\rtree\_count](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4236) · [geo\\rtree\_search](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4106) · [geo\\rtree\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4256).
+
+<a id="reading-figure-4"></a>
+
+![Find rectangle A](images/spatial-index-4.en.svg)
+
+The result contains one match with ID seven.
+
+## Two rectangles make search visible
+
+The R-tree example stores rectangle A at [0, 1] × [0, 1] and B at [3, 4] × [3, 4]. The query [0.5, 1.5]² overlaps only A. A bounding rectangle reduces candidate counts for complex shapes. If an item represents a polygon, test the polygon afterwards: overlapping bounds do not guarantee overlapping exact shapes.
+
+<a id="reading-quote-3"></a>
+
+> The functions produce parent cells (coarser), or child cells (finer).
+
+[The functions produce parent cells (coarser), or child…](https://h3geo.org/docs/api/hierarchy/#celltoparent).
+
+
+<a id="reading-example-spatial-index-lmx-2"></a>
+
+### Change H3 resolution
+
+cell, parent and the text buffer are declared.
+
+```lmx
+Standard\assert(geo\stringToH3("8928308280fffff" @cell) = H3Native\success())
+Standard\assert(geo\isValidCell(cell) && geo\getResolution(cell) = 9)
+Standard\assert(geo\cellToParent(cell 7 @parent) = H3Native\success())
+Standard\assert(geo\isValidCell(parent) && geo\getResolution(parent) = 7)
+Standard\assert(geo\h3ToString(parent @text[0] 17) = H3Native\success())
+Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
+```
+
+Resolution nine maps to a resolution-seven parent, a hierarchy relationship.
+
+Example and operations: [more\_science\_cell\_parent\_aggregation.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.lm3&lang=en#line-9) · [geo\\stringToH3](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3178) · [geo\\isValidCell](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2683) · [geo\\getResolution](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2668) · [geo\\cellToParent](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2834) · [geo\\h3ToString](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3085).
+
+<a id="reading-figure-5"></a>
+
+![Change H3 resolution](images/spatial-index-5.en.svg)
+
+Resolution nine maps to a resolution-seven parent, a hierarchy relationship.
+
+## An H3 parent is a logical relationship
+
+H3 resolution sets grid detail. A resolution-nine cell can map to a resolution-seven parent for aggregation, such as adding visits from finer cells. The parent-child relation defines a unique logical group. H3 boundaries at different resolutions align only approximately, so a picture of nested cells must not imply exact polygon containment.
+
+<a id="reading-example-spatial-index-lmx-3"></a>
+
+### Refine distance after candidate selection
+
+Points a, b, point and nearest are declared.
+
+```lmx
+geo\collision\ccdVec3Set(@a 0 0 0)
+geo\collision\ccdVec3Set(@b 4 0 0)
+geo\collision\ccdVec3Set(@point 2 3 0)
+squared :double geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+Standard\assert(math\fabs(squared - 9) < 1e-12)
+Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
+Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)
+```
+
+This geometry test can refine candidates selected by bounds; this excerpt only computes distance.
+
+Example and operations: [more\_science\_point\_segment\_clearance.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=en#line-9) · [geo\\collision\\ccdVec3Set](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1537) · [geo\\collision\\ccdVec3PointSegmentDist2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1639) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326) · [geo\\collision\\ccdVec3X](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1735) · [geo\\collision\\ccdVec3Y](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1740) · [geo\\collision\\ccdVec3Z](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1745).
+
+<a id="reading-figure-6"></a>
+
+![Refine distance after candidate selection](images/spatial-index-6.en.svg)
+
+This geometry test can refine candidates selected by bounds; this excerpt only computes distance.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -548,6 +645,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. Discrete global grid — [progressively finer resolution…](https://en.wikipedia.org/w/index.php?title=Discrete_global_grid&oldid=1386029637#mw-content-text).
+
+<a id="reading-source-3"></a>
+
+3. H3: hierarchical grid functions — [The functions produce parent cells (coarser), or child…](https://h3geo.org/docs/api/hierarchy/#celltoparent).
 
 <details>
 <summary>Related materials (263)</summary>
@@ -820,5 +921,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Discrete global grid — contributors and revision history](https://en.wikipedia.org/wiki/Discrete_global_grid?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+H3 contributors: [H3: hierarchical grid functions](https://h3geo.org/docs/api/hierarchy/). [Source terms](https://h3geo.org/docs/api/hierarchy/#celltoparent).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -303,6 +303,8 @@ Font — набор форм и правил изображения текста
 
 [Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content) задаёт текстовые значения; glyphs и их положение определяются следующим этапом отображения.
 
+<a id="reading-figure-1"></a>
+
 ![От символов к строке](images/fonts-1.ru.svg)
 
 Формирование glyphs и размещение выполняют работу между содержанием текста и его изображением.
@@ -317,6 +319,8 @@ Font — набор форм и правил изображения текста
 ## У строки есть геометрия
 
 Baseline — воображаемая опорная линия для букв. Metrics задают их размеры; advance определяет, насколько следует продвинуться по строке перед следующим glyph. Видимая ширина рисунка не обязательно равна расстоянию до следующего glyph. Kerning уточняет интервалы отдельных пар. Перенос строки должен учитывать уже сформированный текст и доступную ширину, иначе правильные буквы окажутся в неудобочитаемом расположении.
+
+<a id="reading-figure-2"></a>
 
 ![Опора для букв](images/fonts-2.ru.svg)
 
@@ -337,9 +341,88 @@ Font может хранить очертания, которые растери
 
 [PDF](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-content) показывает, почему font metrics и доступность glyphs важны для воспроизводимой страницы.
 
+<a id="reading-figure-3"></a>
+
 ![Размер входит в ключ glyph cache](images/fonts-3.ru.svg)
 
 Один glyph запрашивается у одного font в двух размерах. Две записи cache нужны потому, что rendered images различаются; вместе с размером ключ должен учитывать остальные параметры, которые влияют на rendering.
+
+<a id="reading-example-fonts-lmx-1"></a>
+
+### Метрики относительно baseline
+
+font — уже инициализированный text\font\stb\stbtt_fontinfo; font bytes остаются живы.
+
+```lmx
+int: ascent descent lineGap
+text\font\stbtt_GetFontVMetrics(@font @ascent @descent @lineGap)
+```
+
+Здесь возвращаются font units; для pixels понадобится scale.
+
+Пример и операции: [text.lm2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2312).
+
+<a id="reading-figure-4"></a>
+
+![Метрики относительно baseline](images/fonts-4.ru.svg)
+
+Здесь возвращаются font units; для pixels понадобится scale.
+
+## Advance и видимая ширина расходятся
+
+Advance — сдвиг pen position, позиции начала следующего glyph. У пробела может быть положительный advance без видимого контура. У наклонной буквы контур может выступать за её advance. Поэтому измерять строку по bounding boxes, прямоугольным границам изображений букв, недостаточно. Kerning корректирует расстояние конкретной пары; shaping выбирает glyphs и их размещение с учётом текста.
+
+<a id="reading-quote-3"></a>
+
+> Pen position всегда располагается на baseline.
+
+перевод [Pen position всегда располагается на baseline…](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html#:~:text=The%20pen%20position%20is%20always%20placed%20on%20the%20baseline.).
+
+
+<a id="reading-example-fonts-lmx-2"></a>
+
+### Выбрать высоту в pixels
+
+Используется тот же инициализированный font.
+
+```lmx
+scale :float text\font\stbtt_ScaleForPixelHeight(@font 28.0)
+```
+
+Scale связывает ascent − descent с выбранными 28 pixels.
+
+Пример и операции: [text.lm2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1823).
+
+<a id="reading-figure-5"></a>
+
+![Выбрать высоту в pixels](images/fonts-5.ru.svg)
+
+Scale связывает ascent − descent с выбранными 28 pixels.
+
+## Одинаковая высота не означает одинаковую метрику
+
+Font units — собственные единицы шрифта — сначала переводят в pixels коэффициентом scale. Ascent и descent задают область над baseline и под ней; line gap добавляет расстояние между строками. TrueType хранит outlines и метрики, но конкретное raster image получается при выбранном размере. Ниже показаны вызовы существующего stb font adapter для уже загруженного fontinfo; загрузка bytes шрифта остаётся обязанностью вызывающего кода.
+
+<a id="reading-example-fonts-lmx-3"></a>
+
+### Advance для буквы A
+
+Code point 65 — A; font уже инициализирован.
+
+```lmx
+int: advance bearing
+text\font\stbtt_GetCodepointHMetrics(@font 65 @advance @bearing)
+```
+
+Advance и left side bearing — разные метрики glyph.
+
+Пример и операции: [text.lm2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2159).
+
+<a id="reading-figure-6"></a>
+
+![Advance для буквы A](images/fonts-6.ru.svg)
+
+Advance и left side bearing — разные метрики glyph.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -564,6 +647,10 @@ Font может хранить очертания, которые растери
 <a id="reading-source-2"></a>
 
 2. Typography — перевод [Type design — близкое ремесло, иногда считающееся частью…](https://en.wikipedia.org/w/index.php?title=Typography&oldid=1384007042#mw-content-text).
+
+<a id="reading-source-3"></a>
+
+3. FreeType: glyph metrics — перевод [Pen position всегда располагается на baseline…](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html#:~:text=The%20pen%20position%20is%20always%20placed%20on%20the%20baseline.).
 
 <details>
 <summary>Связанные материалы (281)</summary>
@@ -854,5 +941,7 @@ Font может хранить очертания, которые растери
 
 
 Wikipedia contributors: [Typography — авторы и история изменений](https://en.wikipedia.org/wiki/Typography?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+FreeType contributors: [FreeType: glyph metrics](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html). [Условия источника](https://freetype.org/freetype2/docs/glyphs/glyphs-3.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

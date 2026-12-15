@@ -599,6 +599,8 @@ PDF размещает текст, vector paths и raster images в коорди
 
 Страница может одновременно содержать [raster и vector](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-content) объекты; при увеличении они ведут себя по-разному.
 
+<a id="reading-figure-1"></a>
+
 ![Страница объединяет разные объекты](images/pdf-print-1.ru.svg)
 
 Разные виды объектов размещаются в одной системе координат страницы.
@@ -613,6 +615,8 @@ PDF размещает текст, vector paths и raster images в коорди
 ## Видимый порядок и смысловой порядок
 
 То, что выглядит абзацем, внутри может состоять из множества отдельно расположенных фрагментов. Поэтому копирование текста не всегда восстанавливает естественный порядок чтения. Структурные метки, закладки и описания изображений помогают доступности и навигации. Красивая страница ещё не гарантирует документ, удобный для поиска, чтения вслух или последующей обработки.
+
+<a id="reading-figure-3"></a>
 
 ![Место на странице не задаёт порядок чтения](images/pdf-print-3.ru.svg)
 
@@ -629,9 +633,86 @@ PDF размещает текст, vector paths и raster images в коорди
 
 Перед печатью важны размер страницы, поля, разрешение картинок и выбранное масштабирование. Один и тот же рисунок можно оставить vector или заранее превратить в pixels; второй вариант ограничивает увеличение. При создании документа полезно проверить не только наличие страниц, но и обрезание текста, читаемость мелких подписей и реальную последовательность чтения.
 
+<a id="reading-figure-2"></a>
+
 ![Одна layout, два способа просмотра](images/pdf-print-2.ru.svg)
 
 Воспроизведение layout требует учитывать fonts, масштаб и конечное разрешение.
+
+## Page coordinates — договор о размещении
+
+Point — единица страницы, равная 1/72 inch. Размер font, координаты baseline и толщина line относятся к этой системе, а не к pixels конкретного экрана. В PDFGen позиция текста задаётся относительно нижней части страницы. Поэтому одинаковый PDF может отображаться в разных масштабах, сохраняя взаимное положение элементов. Чтобы подпись и график совпали, им нужны одна система координат и один способ перевода измерений. [PDFGen](https://github.com/AndreRenaud/PDFGen#pdfgen).
+
+<a id="reading-quote-3"></a>
+
+> Подходит для встраивания в программы, которым нужен простой вывод PDF.
+
+перевод [Подходит для встраивания в программы, которым нужен простой…](https://github.com/AndreRenaud/PDFGen#pdfgen).
+
+
+<a id="reading-example-pdf-print-text"></a>
+
+### Поставить текст на страницу
+
+pdf и page — созданные PDFGen document и page; label — C string Moon; colour — выбранный PDFGen colour.
+
+```lmx
+document\pdf\pdfgen\pdf_add_text(pdf page label 12.0 50.0 20.0 colour)
+```
+
+Текст размера 12 размещается в coordinates (50,20). Это элементы страницы в points, а не позиции characters в потоке текста.
+
+Пример и операции: [document\\pdf\\pdfgen\\pdf\_add\_text](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97784).
+
+<a id="reading-figure-4"></a>
+
+![Размер и позиция — разные числа](images/pdf-print-4.ru.svg)
+
+Coordinates указывают место; размер font определяет масштаб букв.
+
+<a id="reading-example-pdf-print-line"></a>
+
+### Начертить отрезок заданной длины
+
+Используются те же pdf, page и colour.
+
+```lmx
+document\pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 colour)
+```
+
+Получается горизонтальный отрезок длиной 100 points и толщиной 2 points. Оба конца имеют одинаковый y = 40.
+
+Пример и операции: [document\\pdf\\pdfgen\\pdf\_add\_line](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97779).
+
+<a id="reading-figure-5"></a>
+
+![100 points между двумя концами](images/pdf-print-5.ru.svg)
+
+150 − 50 = 100, а y не меняется: линия горизонтальна.
+
+## Сохранить scene и сделать её читаемой
+
+PDF page хранит команды размещения текста и graphics. Если расположить слова по отдельности ради красивой картинки, порядок извлечения текста может стать неожиданным. Для поиска, копирования и assistive technology важны доступные текстовые данные и reading order. Font coverage, наличие нужных glyphs, проверяется на реальном наборе символов; отсутствие ошибки у функции добавления текста ещё не гарантирует, что все буквы отобразятся правильно.
+
+<a id="reading-example-pdf-print-save"></a>
+
+### Записать подготовленный document
+
+Страница уже заполнена; filename — C string moon.pdf.
+
+```lmx
+document\pdf\pdfgen\pdf_save(pdf filename)
+```
+
+Проверяется код сохранения. Успешная запись файла не заменяет проверки шрифтов, reading order и пробной печати; document затем освобождают отдельной операцией.
+
+Пример и операции: [document\\pdf\\pdfgen\\pdf\_save](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97794).
+
+<a id="reading-figure-6"></a>
+
+![Файл и качество чтения проверяются отдельно](images/pdf-print-6.ru.svg)
+
+Успех pdf_save относится к записи document; остальные проверки относятся к его содержимому.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1078,6 +1159,10 @@ PDF размещает текст, vector paths и raster images в коорди
 <a id="reading-source-2"></a>
 
 2. PDF — перевод [Tagged PDF, описанный в clause 14.8 ISO 32000…](https://en.wikipedia.org/wiki/PDF#:~:text=A%20tagged%20PDF%20%28see%20clause%2014.8%20in%20ISO%2032000%29).
+
+<a id="reading-source-3"></a>
+
+3. PDFGen — README — перевод [Подходит для встраивания в программы, которым нужен простой…](https://github.com/AndreRenaud/PDFGen#pdfgen).
 
 <details>
 <summary>Связанные материалы (569)</summary>
@@ -1656,5 +1741,7 @@ PDF размещает текст, vector paths и raster images в коорди
 
 
 Wikipedia contributors: [PDF — авторы и история изменений](https://en.wikipedia.org/wiki/PDF?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+André Renaud and PDFGen contributors: [PDFGen — README](https://github.com/AndreRenaud/PDFGen). [Условия источника](https://github.com/AndreRenaud/PDFGen#license).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

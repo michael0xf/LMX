@@ -42,6 +42,8 @@ Element — именованная часть документа, отмечен
 
 [DOM](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content) также представляет документ деревом; назначение узлов и правила обработки зависят от формата и среды.
 
+<a id="reading-figure-1"></a>
+
 ![Документ хранит вложенность](images/xml-1.ru.svg)
 
 Node имеет место в дереве; его имя и attributes позволяют интерпретировать содержимое.
@@ -61,6 +63,8 @@ Parser может построить дерево в памяти, удобно�
 
 Разбор вложенности выполняет [parser](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-content); проверка схемы дополняет его, а не заменяет.
 
+<a id="reading-figure-3"></a>
+
 ![Один XML, два способа держать структуру](images/xml-3.ru.svg)
 
 Слева parser сохраняет связь book → chapter как дерево. Справа те же элементы проходят как последовательность start и end; обработчик может считать записи по мере чтения, не сохраняя целый документ для дальнейшей навигации.
@@ -76,9 +80,86 @@ Parser может построить дерево в памяти, удобно�
 
 Согласованные открывающие и закрывающие tags делают запись структурно корректной. Проверка schema уточняет, соответствует ли эта структура выбранному формату документа. Внешние сущности и ссылки требуют отдельной политики загрузки: разбор локального файла не должен неожиданно означать чтение произвольных ресурсов. Размер, глубину вложенности и развёртывание содержимого тоже полезно ограничивать.
 
+<a id="reading-figure-2"></a>
+
 ![Сначала структура, затем правила словаря](images/xml-2.ru.svg)
 
 Успешный разбор и соответствие выбранной schema — две разные проверки.
+
+## Вопрос к дереву и ссылка на его место
+
+XPath описывает выбор узлов по структуре и условиям; XPointer связывает указатель на часть XML resource с адресом самого resource. Простой child lookup делает только один шаг. DOM-like tree удобно обходить повторно, а SAX, Simple API for XML, выдаёт события чтения без обязательного хранения всего дерева. Expat известен таким событийным разбором; libxml2 предлагает несколько способов работы. Выбор зависит от того, потребуется ли возвращаться к уже прочитанному.
+
+<a id="reading-quote-3"></a>
+
+> XML document имеет логическую и физическую структуру.
+
+перевод [XML document имеет логическую и физическую структуру…](https://www.w3.org/TR/xml/#sec-well-formed).
+
+
+<a id="reading-example-xml-child"></a>
+
+### Найти первый вложенный element
+
+root — разобранный XML element `<sky><moon name="Io"/></sky>`; child_name — C string moon.
+
+```lmx
+document\markup\ezxml\ezxml_child(root child_name)
+```
+
+Lookup возвращает первый подходящий child или null. Это один шаг по дереву, а не исполнение XPath expression.
+
+Пример и операции: [document\\markup\\ezxml\\ezxml\_child](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67805).
+
+<a id="reading-figure-4"></a>
+
+![Один шаг от sky к moon](images/xml-4.ru.svg)
+
+Child lookup выбирает прямого child, а не произвольный похожий fragment текста.
+
+<a id="reading-example-xml-attribute"></a>
+
+### Прочитать attribute найденного element
+
+moon — ненулевой child из предыдущего шага; attribute_name — C string name.
+
+```lmx
+document\markup\ezxml\ezxml_attr(moon attribute_name)
+```
+
+Возвращённая строка содержит Io. Это borrowed view, доступ к данным дерева; её нельзя сохранять после уничтожения соответствующего XML document.
+
+Пример и операции: [document\\markup\\ezxml\\ezxml\_attr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67804).
+
+<a id="reading-figure-5"></a>
+
+![Element и attribute играют разные роли](images/xml-5.ru.svg)
+
+Имя element задаёт роль; attribute хранит значение, связанное с этим element.
+
+## Структура, правила и одинаковые bytes
+
+XML Schema и RELAX NG описывают допустимую структуру документа. Schematron добавляет проверки утверждений: например, конец периода должен идти после начала. Canonical XML задаёт согласованное представление bytes, когда разные записи одного XML должны сравниваться или участвовать в signature. Это разные проверки. Корректно вложенные tags ещё не подтверждают schema, а одинаковый внешний вид текста не гарантирует одинаковый вход cryptographic hash. [XML specification](https://www.w3.org/TR/xml/#sec-well-formed).
+
+<a id="reading-example-xml-parse-error"></a>
+
+### Прочитать parser diagnostic
+
+root — handle, возвращённый parser; проверка ошибок выполняется до использования содержимого дерева.
+
+```lmx
+document\markup\ezxml\ezxml_error(root)
+```
+
+Diagnostic объясняет проблему разбора. Пустая diagnostic string означает отсутствие parser error, но не подтверждает schema или бизнес-правила.
+
+Пример и операции: [document\\markup\\ezxml\\ezxml\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67807).
+
+<a id="reading-figure-6"></a>
+
+![Одна проверка не заменяет остальные](images/xml-6.ru.svg)
+
+ezxml_error относится к parser diagnostic, а не к последним двум строкам.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -2952,6 +3033,10 @@ Parser может построить дерево в памяти, удобно�
 
 2. XML — перевод [Как markup language, XML обозначает, классифицирует и структурно…](https://en.wikipedia.org/wiki/XML#:~:text=As%20a%20markup%20language%2C%20XML%20labels).
 
+<a id="reading-source-3"></a>
+
+3. XML 1.0 — Well-Formed XML Documents — перевод [XML document имеет логическую и физическую структуру…](https://www.w3.org/TR/xml/#sec-well-formed).
+
 <details>
 <summary>Связанные материалы (20)</summary>
 
@@ -2980,5 +3065,7 @@ Parser может построить дерево в памяти, удобно�
 
 
 Wikipedia contributors: [XML — авторы и история изменений](https://en.wikipedia.org/wiki/XML?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+W3C XML Working Group: [XML 1.0 — Well-Formed XML Documents](https://www.w3.org/TR/xml/). [Условия источника](https://www.w3.org/copyright/document-license/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -785,25 +785,27 @@
 
 <a id="reading-navigation-top"></a>
 
-**К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-audio-formats) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-audio-formats)
+**К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-audio-formats) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-audio-formats) · [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-audio-formats)
 
 <a id="reading-content"></a>
 
-# Как codecs и containers хранят звук и видео
+# Как audio codecs и containers сохраняют и восстанавливают звук
 
-Codec — способ кодирования и восстановления медиаданных. Container — оболочка, которая хранит потоки и служебное описание. Оба нужны, чтобы из файла снова получить звук и движущееся изображение.
+Audio codec — способ кодирования и восстановления звука. Container — оболочка, которая хранит потоки и их описание. Чтобы снова получить слышимый звук, нужно знать и способ decoding, и формат полученных samples: channels, sample rate и representation каждого значения.
 
 ## Содержимое и упаковка
 
-WAV может содержать разные способы представления звука, хотя часто встречается с PCM (pulse-code modulation), где каждый sample записан числом, представляющим амплитуду сигнала. WebM связывает несколько потоков в одном container. Поэтому расширение файла ещё не отвечает на все вопросы decoder. Нужно прочитать описание: какие codecs используются, сколько channels у звука и как устроены кадры изображения.
+WAV может содержать разные audio representations, хотя часто встречается с PCM, pulse-code modulation: каждый sample записан числом, представляющим амплитуду. FLAC использует lossless encoding, а MP3 и Vorbis — другие способы описать audio stream. Расширение файла ещё не задаёт sample format. Decoder должен узнать число channels, sample rate, bit depth и расположение data; приложение должно сохранить смысл этих параметров при передаче samples дальше.
 
 <a id="reading-connection-digital-audio"></a>
 
 После decoding остаются [digital audio samples](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-content); их частота и channels определяют дальнейшую обработку.
 
-![Развернуть медиапоток](images/audio-formats-1.ru.svg)
+<a id="reading-figure-1"></a>
 
-Container определяет упаковку, а decoder восстанавливает данные соответствующего потока.
+![Развернуть audio stream](images/audio-formats-1.ru.svg)
+
+Container и codec сообщают, как получить PCM samples и правильно понимать их channels и sample rate.
 
 <a id="reading-quote-1"></a>
 
@@ -814,11 +816,13 @@ Container определяет упаковку, а decoder восстанавл
 
 ## Что сохраняется при сжатии
 
-Lossless compression восстанавливает исходные значения; FLAC относится к этому подходу. Lossy compression, например MP3, допускает изменения, сокращая объём. У видео повторяющиеся области и сходство соседних кадров дают дополнительные возможности сжатия. Из-за зависимостей внутри потока произвольный кадр не всегда можно декодировать независимо от предыдущих данных.
+Lossless compression восстанавливает исходные sample values; FLAC относится к этому подходу. Lossy compression, например MP3, допускает изменения, сокращая объём. Bitrate — число encoded bits на секунду — описывает расход данных, но не заменяет качество исходной записи и настройки codec. Повторное lossy encoding не возвращает уже потерянные детали. Сравнение decoded PCM позволяет отделить изменение звука от различий metadata или упаковки.
 
 <a id="reading-connection-compression"></a>
 
 [Compression](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-content) объясняет, почему размер файла не совпадает с объёмом восстановленных samples.
+
+<a id="reading-figure-3"></a>
 
 ![Compression может сохранять или менять значения](images/audio-formats-3.ru.svg)
 
@@ -835,16 +839,113 @@ Lossless compression восстанавливает исходные значе�
 
 Кроме правильных чисел нужны timestamps — отметки времени воспроизведения. Они помогают синхронизировать речь и изображение, перематывать запись и обрабатывать пропуски. Загрузка всего файла и потоковое чтение предъявляют разные требования к памяти. Практическая цепочка включает разбор container, decoder, очереди готовых данных и устройство вывода; сбой любого звена может проявиться как задержка.
 
+<a id="reading-connection-video-frames"></a>
+
+У [video frames](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-content) есть своё время показа; decoder может восстанавливать их в другом порядке.
+
+<a id="reading-figure-2"></a>
+
 ![Общий момент воспроизведения](images/audio-formats-2.ru.svg)
 
 Оба потока должны соотносить свои данные с общей шкалой времени.
 
+<a id="reading-example-audio-formats-lmx-1"></a>
+
+### WAV round trip в памяти
+
+Подготовлены PCM16 mono samples [−1000,0,1000,2000], 8 kHz.
+
+```lmx
+Standard\assert(audio\dr_wav\drwav_init_memory_write(@writer @bytes @size @format 0))
+Standard\assert(audio\dr_wav\drwav_write_pcm_frames(@writer 4 @samples[0]) = 4)
+Standard\assert(audio\dr_wav\drwav_uninit(@writer) = DrWavNative\DRWAV_SUCCESS())
+Standard\assert(audio\dr_wav\drwav_init_memory(@reader bytes size 0))
+Standard\assert(reader\channels = 1 && reader\sampleRate = 8000 && reader\totalPCMFrameCount = 4)
+Standard\assert(audio\dr_wav\drwav_read_pcm_frames_s16(@reader 4 @restored[0]) = 4)
+Standard\assert(Standard\memcmp(@samples[0] @restored[0] 8) = 0)
+```
+
+Writer и reader сохраняют все восемь bytes исходного PCM.
+
+Пример и операции: [more\_systems\_wav\_memory.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_wav_memory.lm3&lang=ru#line-19) · [audio\\dr\_wav\\drwav\_init\_memory\_write](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4126) · [audio\\dr\_wav\\drwav\_write\_pcm\_frames](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3610) · [audio\\dr\_wav\\drwav\_uninit](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4334) · [audio\\dr\_wav\\drwav\_init\_memory](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3384) · [audio\\dr\_wav\\drwav\_read\_pcm\_frames\_s16](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3680).
+
+<a id="reading-figure-4"></a>
+
+![WAV round trip в памяти](images/audio-formats-4.ru.svg)
+
+Writer и reader сохраняют все восемь bytes исходного PCM.
+
+## Сравнивать нужно decoded samples
+
+WAV и FLAC fixtures содержат четыре одинаковых mono samples: [−1000, 0, 1000, 2000] при 8 kHz. Сравнение decoded samples проверяет сохранение звука независимо от заголовков и упаковки. Lossless codec, обратимый способ сжатия, должен восстановить эти значения. Два корректных файла могут иметь разные bytes из-за metadata или другого encoding, оставаясь одинаковыми после decoding.
+
+<a id="reading-quote-3"></a>
+
+> dr_wav может также записывать WAV files.
+
+перевод [dr\_wav может также записывать WAV files…](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L59-L60).
+
+
+<a id="reading-example-audio-formats-lmx-2"></a>
+
+### FLAC возвращает те же samples
+
+SystemsFixtures содержит согласованный маленький FLAC файл.
+
+```lmx
+decoder :@audio\dr_flac\drflac audio\dr_flac\drflac_open_memory(@(SystemsFixtures\flac[0]) length(SystemsFixtures\flac) 0)
+Standard\assert(decoder != 0 && decoder\channels = 1 && decoder\sampleRate = 8000)
+pcm :[4]short
+Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 4 @pcm[0]) = 4)
+Standard\assert(pcm[0] = -1000 && pcm[1] = 0 && pcm[2] = 1000 && pcm[3] = 2000)
+Standard\assert(audio\dr_flac\drflac_read_pcm_frames_s16(decoder 1 @pcm[0]) = 0)
+audio\dr_flac\drflac_close(decoder)
+```
+
+После четырёх frames следующий read возвращает 0: данные закончились.
+
+Пример и операции: [more\_systems\_flac\_samples.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_flac_samples.lm3&lang=ru#line-8) · [audio\\dr\_flac\\drflac\_open\_memory](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1596) · [audio\\dr\_flac\\drflac\_read\_pcm\_frames\_s16](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-1926) · [audio\\dr\_flac\\drflac\_close](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2007).
+
+<a id="reading-figure-5"></a>
+
+![FLAC возвращает те же samples](images/audio-formats-5.ru.svg)
+
+После четырёх frames следующий read возвращает 0: данные закончились.
+
+## Формат результата тоже часть decoding
+
+MP3 или Vorbis decoding не означает, что приложение обязано сразу получить signed 16-bit PCM. Decoder может выдавать float samples; дальнейший перевод в integer требует rounding и ограничения диапазона. Sample rate и число channels также надо брать из результата. Иначе правильные samples можно воспроизвести с неправильной скоростью или перепутать stereo channels. EOF — конец доступных frames — проверяют отдельно от ошибки decoding.
+
+<a id="reading-example-audio-formats-lmx-3"></a>
+
+### Output decoder имеет формат
+
+Это conversion float → PCM16, не запуск полного MP3 decoder.
+
+```lmx
+samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]
+pcm :[5]short
+audio\dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
+Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
+Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
+```
+
+Преобразование representation — отдельная операция после decoding.
+
+Пример и операции: [more\_systems\_mp3\_pcm\_quantize.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mp3_pcm_quantize.lm3&lang=ru#line-7) · [audio\\dr\_mp3\\drmp3dec\_f32\_to\_s16](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2279).
+
+<a id="reading-figure-6"></a>
+
+![Output decoder имеет формат](images/audio-formats-6.ru.svg)
+
+Преобразование representation — отдельная операция после decoding.
+
 <a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-audio-formats) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-audio-formats)
+**К разделам занимательного чтения:** [Звук, сигналы и передача / Цифровой звук](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-signals-audio) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-audio-formats) · [Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru#reading-connection-audio-formats) · [Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru#reading-connection-audio-formats)
 
 <details>
-<summary>К разделам полной справки (702)</summary>
+<summary>К разделам полной справки (200)</summary>
 
 **media:dr\_flac — справка по методам**
 
@@ -932,143 +1033,9 @@ Lossless compression восстанавливает исходные значе�
 - [drwav\_version\_string](../read.html?doc=docs/core_catalog/bindings/help/media_dr_wav.ru.md&lang=ru#method-capi_79e3a0ca719132df)
 - [drwav\_write\_raw](../read.html?doc=docs/core_catalog/bindings/help/media_dr_wav.ru.md&lang=ru#method-capi_235f8ad2d7519af8)
 
-**media:h264bsd — справка по методам**
-
-- [abs](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_964cfbb9c1c94a4c)
-- [clip](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_cd69c1cba3d2e1c3)
-- [h264bsdActivateParamSets](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_30389ad9f77b4304)
-- [h264bsdAlloc](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_5951aef988d939ad)
-- [h264bsdAllocateDpbImage](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_c493a317820c48d2)
-- [h264bsdCheckAccessUnitBoundary](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_579f9a88f15a1e05)
-- [h264bsdCheckDeltaPicOrderCnt](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_0db8ed298694531d)
-- [h264bsdCheckDeltaPicOrderCntBottom](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_1174148e5fbc6891)
-- [h264bsdCheckFrameNum](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_81591d8beefe24c3)
-- [h264bsdCheckGapsInFrameNum](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_854002bebf34e96e)
-- [h264bsdCheckIdrPicId](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_6db9ea50442da3cf)
-- [h264bsdCheckPicOrderCntLsb](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_e9dd66b725dd4ab7)
-- [h264bsdCheckPpsId](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_cf139f0a061b16fd)
-- [h264bsdCheckPriorPicsFlag](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_fefd7a42662d0e33)
-- [h264bsdCheckRedundantPicCnt](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_7b562c93a5e8138e)
-- [h264bsdCheckValidParamSets](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_90e7a9011b0c9f94)
-- [h264bsdClearMbLayer](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_6088d056e53aaeea)
-- [h264bsdCompareSeqParamSets](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_6bc174804c2ab2a4)
-- [h264bsdComputeSliceGroupMap](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_c7d4a661db36e98d)
-- [h264bsdConceal](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_01075c0dd3ed3069)
-- [h264bsdConvertToBGRA](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_98a5337727438e35)
-- [h264bsdConvertToRGBA](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_264231cb63c00539)
-- [h264bsdConvertToYCbCrA](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_29584b41e7b9e2a0)
-- [h264bsdCountLeadingZeros](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_d95083c99fbd0633)
-- [h264bsdCroppingParams](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_439d7a02394763d4)
-- [h264bsdDecode](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_c1b625c2f0adf553)
-- [h264bsdDecodeExpGolombMapped](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_178837f759e78f26)
-- [h264bsdDecodeExpGolombSigned](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_a0d615548b14b32e)
-- [h264bsdDecodeExpGolombTruncated](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_79617c18407b9545)
-- [h264bsdDecodeExpGolombUnsigned](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_a886825cfffaf152)
-- [h264bsdDecodeMacroblock](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_f127c7289ff61b3f)
-- [h264bsdDecodeMacroblockLayer](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_1d8d36d391e6dd1d)
-- [h264bsdDecodeNalUnit](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_6f60c16618fc31a5)
-- [h264bsdDecodePicOrderCnt](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_f39c65f309ebcf44)
-- [h264bsdDecodePicParamSet](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_be94eaeff1db64dd)
-- [h264bsdDecodeResidualBlockCavlc](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_020e9d6074e0b5d6)
-- [h264bsdDecodeSeiMessage](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_797ef26fa893361f)
-- [h264bsdDecodeSeqParamSet](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_e90b532a937a7790)
-- [h264bsdDecodeSliceData](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_9ba2b212d6e708d9)
-- [h264bsdDecodeSliceGroupMap](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_b543ee9a4291dc61)
-- [h264bsdDecodeSliceHeader](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_c50b0b5fcf92f1b4)
-- [h264bsdDecodeVuiParameters](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_1617ef3ec9108f8f)
-- [h264bsdDpbOutputPicture](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_56edf3d82b3b6999)
-- [h264bsdExtractNalUnit](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_425f413b59555bf9)
-- [h264bsdFillBlock](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_7a04e6c7054e3e58)
-- [h264bsdFillRow7](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_69a14b56f2011420)
-- [h264bsdFilterPicture](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_dc57902dcaabb57f)
-- [h264bsdFlushBits](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_8868a3288054e45a)
-- [h264bsdFlushBuffer](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_3f1b68bc2b3b62eb)
-- [h264bsdFlushDpb](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_acc63da2101fb572)
-- [h264bsdFree](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_c7c21b60f0282daa)
-- [h264bsdFreeDpb](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_6c972a1f804afe88)
-- [h264bsdGetBits](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_d9def4e63af4b46b)
-- [h264bsdGetNeighbourMb](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_fdbe85514e459fad)
-- [h264bsdGetNeighbourPels](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_687c36def289e346)
-- [h264bsdGetRefPicData](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_dfcb44ba833de815)
-- [h264bsdInit](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_e999410b22010c2b)
-- [h264bsdInitDpb](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_ad7b814ea506c5d5)
-- [h264bsdInitMbNeighbours](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_22238c7504f53c6d)
-- [h264bsdInitRefPicList](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_72a3187b4728ae36)
-- [h264bsdInitStorage](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_43ea02b036cd194e)
-- [h264bsdInterPrediction](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_28e37bd1f0987b97)
-- [h264bsdInterpolateChromaHor](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_292820b9aef5ab22)
-- [h264bsdInterpolateChromaHorVer](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_8a07b90eb85010f2)
-- [h264bsdInterpolateChromaVer](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_abc96977cdd27008)
-- [h264bsdInterpolateHorHalf](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_329ffed4f5c73b8b)
-- [h264bsdInterpolateHorQuarter](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_df782ee064db3416)
-- [h264bsdInterpolateHorVerQuarter](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_c8d1cabd6db659b9)
-- [h264bsdInterpolateMidHalf](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_20e234fad4438fd9)
-- [h264bsdInterpolateMidHorQuarter](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_cfa505135aa089d3)
-- [h264bsdInterpolateMidVerQuarter](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_17d2cec8eb918880)
-- [h264bsdInterpolateVerHalf](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_b712f13b26b16e2b)
-- [h264bsdInterpolateVerQuarter](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_ef7fc9fd00a72f6b)
-- [h264bsdIntra16x16Prediction](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_446275260a8f3a01)
-- [h264bsdIntra4x4Prediction](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_3ba0fd1fdcdb8fbf)
-- [h264bsdIntraChromaPrediction](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_4b894d0350c67b9c)
-- [h264bsdIntraPrediction](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_d905bc8433842a0e)
-- [h264bsdIsByteAligned](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_9d64f73680fc2cfa)
-- [h264bsdIsEndOfPicture](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_244dbf9ddb9f073f)
-- [h264bsdIsNeighbourAvailable](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_4ca6aeee957e07bd)
-- [h264bsdIsStartOfPicture](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_4f267c23a1fa8cd7)
-- [h264bsdMarkDecRefPic](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_d0a5348bd356ca82)
-- [h264bsdMarkSliceCorrupted](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_4def623b1bb73491)
-- [h264bsdMatrixCoefficients](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_18db15f107ca08ac)
-- [h264bsdMbPartPredMode](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_a460881b55ccd7a0)
-- [h264bsdMoreRbspData](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_2e010c3bc7e85ca7)
-- [h264bsdNeighbour4x4BlockA](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_7077fa7d821a036d)
-- [h264bsdNeighbour4x4BlockB](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_441e5a3b61c0859f)
-- [h264bsdNeighbour4x4BlockC](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_da7708e07403da08)
-- [h264bsdNeighbour4x4BlockD](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_7d5e1c50547e4214)
-- [h264bsdNextMbAddress](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_5126d8296006af97)
-- [h264bsdNextOutputPicture](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_c063a63c80af8cae)
-- [h264bsdNextOutputPictureBGRA](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_bf0a65bd2bc1c67e)
-- [h264bsdNextOutputPictureRGBA](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_f7978bacba2f298c)
-- [h264bsdNextOutputPictureYCbCrA](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_15de9c4d105ffd52)
-- [h264bsdNumMbPart](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_8c122af9a1d95035)
-- [h264bsdNumSubMbPart](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_4d9d9dcc53e87aab)
-- [h264bsdPicHeight](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_286216f5492e4d39)
-- [h264bsdPicWidth](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_6d5be7998ad2af01)
-- [h264bsdPredModeIntra16x16](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_dc0ed52d2cdfae7c)
-- [h264bsdPredictSamples](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_e25035e4e205a74f)
-- [h264bsdProcessBlock](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_7601d609de7ec625)
-- [h264bsdProcessChromaDc](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_3d41c472e7d9f2f5)
-- [h264bsdProcessLumaDc](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_c41a555846e8967f)
-- [h264bsdProfile](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_615725e872c3fa2a)
-- [h264bsdRbspTrailingBits](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_caa7d5da9a81d948)
-- [h264bsdReorderRefPicList](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_72f3c6d65475bb8e)
-- [h264bsdResetDpb](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_c1d16e32da79d3d5)
-- [h264bsdResetStorage](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_6045a21513f85652)
-- [h264bsdSampleAspectRatio](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_183b82f896aae20d)
-- [h264bsdSetCurrImageMbPointers](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_01bb584f85f220df)
-- [h264bsdShowBits32](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_8e743eec98933d86)
-- [h264bsdShutdown](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_f9ff8ff378b7025d)
-- [h264bsdStorePicParamSet](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_4c539e78770fd624)
-- [h264bsdStoreSeqParamSet](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_09fdf163378b50fa)
-- [h264bsdSubMbPartMode](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_e48290d94100ed56)
-- [h264bsdValidParamSets](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_88a711d626c8030a)
-- [h264bsdVideoRange](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_2dfffe7cd461e528)
-- [h264bsdWriteMacroblock](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_d31a2e527fceba26)
-- [h264bsdWriteOutputBlocks](../read.html?doc=docs/core_catalog/bindings/help/media_h264bsd.ru.md&lang=ru#method-capi_15865c2a605ca3ba)
-
 **media:jo\_mp1 — справка по методам**
 
 - [jo\_read\_mp1](../read.html?doc=docs/core_catalog/bindings/help/media_jo_mp1.ru.md&lang=ru#method-capi_dd7db9a5c2d6654c)
-
-**media:jo\_mpeg — справка по методам**
-
-- [jo\_write\_mpeg](../read.html?doc=docs/core_catalog/bindings/help/media_jo_mpeg.ru.md&lang=ru#method-capi_4b1df25f0240a045)
-
-**media:minih264 — справка по методам**
-
-- [H264E\_encode](../read.html?doc=docs/core_catalog/bindings/help/media_minih264.ru.md&lang=ru#method-capi_dc0749b163baf200)
-- [H264E\_init](../read.html?doc=docs/core_catalog/bindings/help/media_minih264.ru.md&lang=ru#method-capi_2f2d699135e1cf63)
-- [H264E\_set\_vbv\_state](../read.html?doc=docs/core_catalog/bindings/help/media_minih264.ru.md&lang=ru#method-capi_27a199f78f570bbc)
-- [H264E\_sizeof](../read.html?doc=docs/core_catalog/bindings/help/media_minih264.ru.md&lang=ru#method-capi_456860c95259f83f)
 
 **media:minimp3 — справка по методам**
 
@@ -1094,138 +1061,6 @@ Lossless compression восстанавливает исходные значе�
 - [mp3dec\_load\_buf](../read.html?doc=docs/core_catalog/bindings/help/media_minimp3.ru.md&lang=ru#method-capi_d1c3fc89c8031670)
 - [mp3dec\_load\_cb](../read.html?doc=docs/core_catalog/bindings/help/media_minimp3.ru.md&lang=ru#method-capi_b387f78a758f511f)
 - [mp3dec\_load\_w](../read.html?doc=docs/core_catalog/bindings/help/media_minimp3.ru.md&lang=ru#method-capi_09ef368158620a73)
-
-**media:nestegg — справка по методам**
-
-- [nestegg\_destroy](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_bf627c39be5dfc64)
-- [nestegg\_duration](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_bf4e76c6c116bd73)
-- [nestegg\_free\_packet](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_143237ad0fb250a4)
-- [nestegg\_get\_cue\_point](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_9d7e3bfa6b458193)
-- [nestegg\_has\_cues](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_17acc50677033048)
-- [nestegg\_init](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_e5ab1d9446f52ebb)
-- [nestegg\_offset\_seek](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_b8c46b23489e6e1d)
-- [nestegg\_packet\_additional\_data](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_9def6d9d2205e8dc)
-- [nestegg\_packet\_count](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_4c74fcf8cb812ce7)
-- [nestegg\_packet\_data](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_737b85f7fb38af76)
-- [nestegg\_packet\_discard\_padding](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_d49d119ea0ff5c8e)
-- [nestegg\_packet\_duration](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_78230c810cfe533b)
-- [nestegg\_packet\_encryption](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_fb7e74564808676f)
-- [nestegg\_packet\_end\_offset](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_2a6d5f4302b3a832)
-- [nestegg\_packet\_has\_keyframe](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_f1fc0486dabc6791)
-- [nestegg\_packet\_iv](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_c4695af0858ffc8b)
-- [nestegg\_packet\_offsets](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_8d69ba33acb9ce16)
-- [nestegg\_packet\_reference\_block](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_423ff4390deb92b0)
-- [nestegg\_packet\_track](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_e53b4d7e411647eb)
-- [nestegg\_packet\_tstamp](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_7340c45ae49c9152)
-- [nestegg\_read\_last\_packet](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_84009f994768b882)
-- [nestegg\_read\_packet](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_18b563ab2e1eae7f)
-- [nestegg\_read\_reset](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_e6da36f56a9a2c5a)
-- [nestegg\_read\_total\_frames\_count](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_2aefd2c70e0dc63b)
-- [nestegg\_sniff\_mkv](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_66f52b7e9b1664f1)
-- [nestegg\_sniff\_webm](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_10edd758cdb5fa82)
-- [nestegg\_track\_audio\_params](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_0d9c77ab854a72e4)
-- [nestegg\_track\_codec\_data](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_0026c79e2638eb9e)
-- [nestegg\_track\_codec\_data\_count](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_671b2b4e6b37e393)
-- [nestegg\_track\_codec\_id](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_78dc994acee1cd41)
-- [nestegg\_track\_content\_enc\_key\_id](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_539a23147bacaa97)
-- [nestegg\_track\_count](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_733291c55bf38748)
-- [nestegg\_track\_default\_duration](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_7822adac378c2a23)
-- [nestegg\_track\_encoding](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_2841089fd82ca616)
-- [nestegg\_track\_seek](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_3e7869317e00aff3)
-- [nestegg\_track\_type](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_8c60cd4a03dcbfe9)
-- [nestegg\_track\_video\_params](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_086d87a73a2b1579)
-- [nestegg\_tstamp\_scale](../read.html?doc=docs/core_catalog/bindings/help/media_nestegg.ru.md&lang=ru#method-capi_e8192bcbe59db5ff)
-
-**media:pl\_mpeg — справка по методам**
-
-- [plm\_audio\_create\_with\_buffer](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_069b75a031c88c74)
-- [plm\_audio\_decode](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_95a5e52f740a3bf3)
-- [plm\_audio\_destroy](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_053deaeba3faa106)
-- [plm\_audio\_get\_samplerate](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_11ef164780a01045)
-- [plm\_audio\_get\_time](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_cb99f7a37620782f)
-- [plm\_audio\_has\_ended](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_a3e0510b7b0e4cde)
-- [plm\_audio\_has\_header](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_a3277ed03bad6044)
-- [plm\_audio\_rewind](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_10533d82417182c9)
-- [plm\_audio\_set\_time](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_0fa71fd8d5709c4d)
-- [plm\_buffer\_create\_for\_appending](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_a447e25b0efec4e4)
-- [plm\_buffer\_create\_with\_callbacks](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_1976bae8d7aa807b)
-- [plm\_buffer\_create\_with\_capacity](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_dd657ffc66c42088)
-- [plm\_buffer\_create\_with\_file](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_b246fecd1b92d4d0)
-- [plm\_buffer\_create\_with\_filename](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_ad3db3ce5a92323d)
-- [plm\_buffer\_create\_with\_memory](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_d6c4353762a6f289)
-- [plm\_buffer\_destroy](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_50787de5dbd19a09)
-- [plm\_buffer\_get\_remaining](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_c159a44fbad96ea6)
-- [plm\_buffer\_get\_size](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_01d9d42dce989a2a)
-- [plm\_buffer\_has\_ended](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_bdce68cb95f8b864)
-- [plm\_buffer\_rewind](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_7979f7ce9b96548a)
-- [plm\_buffer\_set\_load\_callback](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_f09a8dfede7ffa01)
-- [plm\_buffer\_signal\_end](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_2c9400114d09370b)
-- [plm\_buffer\_write](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_a488ad56c0c1531f)
-- [plm\_create\_with\_buffer](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_2c17d8d8fba73a68)
-- [plm\_create\_with\_file](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_4040ce82df5de804)
-- [plm\_create\_with\_filename](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_182ac8f25fea5e32)
-- [plm\_create\_with\_memory](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_f42e08836ef9cf52)
-- [plm\_decode](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_aa7d79717a64849e)
-- [plm\_decode\_audio](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_1c6c3518f9407bc7)
-- [plm\_decode\_video](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_f4c6954f369e424b)
-- [plm\_demux\_create](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_f5a8a67966f42592)
-- [plm\_demux\_decode](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_220995e7c0276685)
-- [plm\_demux\_destroy](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_d008ad1c504102dc)
-- [plm\_demux\_get\_duration](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_31e779aa19ca91b9)
-- [plm\_demux\_get\_num\_audio\_streams](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_7c60ca4ad735e4e9)
-- [plm\_demux\_get\_num\_video\_streams](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_1a5a933363b88348)
-- [plm\_demux\_get\_start\_time](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_0daf4d70df4f7909)
-- [plm\_demux\_has\_ended](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_9c16ce7d8175f533)
-- [plm\_demux\_has\_headers](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_0532dca61ee4c304)
-- [plm\_demux\_probe](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_967b052762243906)
-- [plm\_demux\_rewind](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_0aa69290c982a0b9)
-- [plm\_demux\_seek](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_90e1f437cf511582)
-- [plm\_destroy](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_6922b3d0e9e7665f)
-- [plm\_frame\_to\_abgr](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_b1002f651a6d421f)
-- [plm\_frame\_to\_argb](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_2855ef61a6a164ea)
-- [plm\_frame\_to\_bgr](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_69a55a427504b5d9)
-- [plm\_frame\_to\_bgra](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_5008a17da6722f8b)
-- [plm\_frame\_to\_rgb](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_28c98a79871b5fe4)
-- [plm\_frame\_to\_rgba](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_1da46370362eaf4c)
-- [plm\_get\_audio\_enabled](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_86e01681d18ff23f)
-- [plm\_get\_audio\_lead\_time](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_d1cacc8d060b0758)
-- [plm\_get\_duration](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_aee552ab05c45083)
-- [plm\_get\_framerate](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_e102b3d5fc5245b0)
-- [plm\_get\_height](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_28bb0608cd62b4c5)
-- [plm\_get\_loop](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_86da7d4d60042602)
-- [plm\_get\_num\_audio\_streams](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_860b1a429f673c19)
-- [plm\_get\_num\_video\_streams](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_ffb63fc99d8ef8fa)
-- [plm\_get\_pixel\_aspect\_ratio](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_90f78347d7f64958)
-- [plm\_get\_samplerate](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_785bb36ad875df54)
-- [plm\_get\_time](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_872744fe18a24380)
-- [plm\_get\_video\_enabled](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_f52200e7db50ceb2)
-- [plm\_get\_width](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_8f743c3fad5bb492)
-- [plm\_has\_ended](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_e77be6bab6615cb1)
-- [plm\_has\_headers](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_c1b3a46a4f36eec3)
-- [plm\_probe](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_7bc68a7c90d49306)
-- [plm\_rewind](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_f1c5281c45eeb337)
-- [plm\_seek](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_f2ba0036b618aae1)
-- [plm\_seek\_frame](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_14d9f1531c40c96c)
-- [plm\_set\_audio\_decode\_callback](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_977bdad319c83b6b)
-- [plm\_set\_audio\_enabled](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_1c202554890cedfe)
-- [plm\_set\_audio\_lead\_time](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_e2adb93da36f5a9c)
-- [plm\_set\_audio\_stream](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_863a59573d2ce816)
-- [plm\_set\_loop](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_6244fb58bb4df129)
-- [plm\_set\_video\_decode\_callback](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_f3f3fd7d4a3f17e4)
-- [plm\_set\_video\_enabled](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_ae210cf1c115cc84)
-- [plm\_video\_create\_with\_buffer](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_f49d2556caf8a110)
-- [plm\_video\_decode](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_290974573333634c)
-- [plm\_video\_destroy](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_82a6cf1cf026f9fe)
-- [plm\_video\_get\_framerate](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_750e93cb9e6d0a73)
-- [plm\_video\_get\_height](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_5b181c63126b1116)
-- [plm\_video\_get\_pixel\_aspect\_ratio](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_11c894d27c3636c3)
-- [plm\_video\_get\_time](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_c368a65c09b02a93)
-- [plm\_video\_get\_width](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_5e7281fc5dd157e1)
-- [plm\_video\_has\_ended](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_dd869313f41fc605)
-- [plm\_video\_has\_header](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_2ce0c28e8a03479c)
-- [plm\_video\_rewind](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_42fd88dd5c232240)
-- [plm\_video\_set\_no\_delay](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_ef8a04937f5a9069)
-- [plm\_video\_set\_time](../read.html?doc=docs/core_catalog/bindings/help/media_pl_mpeg.ru.md&lang=ru#method-capi_564dbdba3f98aa0b)
 
 **Чтение и декодирование**
 
@@ -1336,260 +1171,6 @@ Lossless compression восстанавливает исходные значе�
 - [drwav\_write\_raw](../read.html?doc=html/operators/audio.ru.md&lang=ru#reading-method-capi_235f8ad2d7519af8)
 - [jo\_read\_mp1](../read.html?doc=html/operators/audio.ru.md&lang=ru#reading-method-capi_dd7db9a5c2d6654c)
 
-**Видео**
-
-- [h264bsdAlloc](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_5951aef988d939ad)
-- [h264bsdAllocateDpbImage](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_c493a317820c48d2)
-- [h264bsdCheckFrameNum](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_81591d8beefe24c3)
-- [h264bsdCheckGapsInFrameNum](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_854002bebf34e96e)
-- [h264bsdCheckValidParamSets](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_90e7a9011b0c9f94)
-- [h264bsdConvertToBGRA](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_98a5337727438e35)
-- [h264bsdConvertToRGBA](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_264231cb63c00539)
-- [h264bsdConvertToYCbCrA](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_29584b41e7b9e2a0)
-- [h264bsdCroppingParams](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_439d7a02394763d4)
-- [h264bsdDecode](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_c1b625c2f0adf553)
-- [h264bsdDecodeExpGolombMapped](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_178837f759e78f26)
-- [h264bsdDecodeExpGolombSigned](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_a0d615548b14b32e)
-- [h264bsdDecodeExpGolombTruncated](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_79617c18407b9545)
-- [h264bsdDecodeExpGolombUnsigned](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_a886825cfffaf152)
-- [h264bsdDecodeMacroblock](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_f127c7289ff61b3f)
-- [h264bsdDecodeMacroblockLayer](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_1d8d36d391e6dd1d)
-- [h264bsdDecodeNalUnit](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_6f60c16618fc31a5)
-- [h264bsdDecodePicOrderCnt](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_f39c65f309ebcf44)
-- [h264bsdDecodePicParamSet](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_be94eaeff1db64dd)
-- [h264bsdDecodeResidualBlockCavlc](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_020e9d6074e0b5d6)
-- [h264bsdDecodeSeiMessage](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_797ef26fa893361f)
-- [h264bsdDecodeSeqParamSet](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_e90b532a937a7790)
-- [h264bsdDecodeSliceData](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_9ba2b212d6e708d9)
-- [h264bsdDecodeSliceGroupMap](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_b543ee9a4291dc61)
-- [h264bsdDecodeSliceHeader](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_c50b0b5fcf92f1b4)
-- [h264bsdDecodeVuiParameters](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_1617ef3ec9108f8f)
-- [h264bsdDpbOutputPicture](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_56edf3d82b3b6999)
-- [h264bsdFilterPicture](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_dc57902dcaabb57f)
-- [h264bsdFlushBuffer](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_3f1b68bc2b3b62eb)
-- [h264bsdFree](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_c7c21b60f0282daa)
-- [h264bsdInit](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_e999410b22010c2b)
-- [h264bsdIsEndOfPicture](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_244dbf9ddb9f073f)
-- [h264bsdIsStartOfPicture](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_4f267c23a1fa8cd7)
-- [h264bsdMatrixCoefficients](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_18db15f107ca08ac)
-- [h264bsdNextOutputPicture](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_c063a63c80af8cae)
-- [h264bsdNextOutputPictureBGRA](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_bf0a65bd2bc1c67e)
-- [h264bsdNextOutputPictureRGBA](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_f7978bacba2f298c)
-- [h264bsdNextOutputPictureYCbCrA](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_15de9c4d105ffd52)
-- [h264bsdPicHeight](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_286216f5492e4d39)
-- [h264bsdPicWidth](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_6d5be7998ad2af01)
-- [h264bsdProfile](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_615725e872c3fa2a)
-- [h264bsdSampleAspectRatio](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_183b82f896aae20d)
-- [h264bsdSetCurrImageMbPointers](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_01bb584f85f220df)
-- [h264bsdShutdown](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_f9ff8ff378b7025d)
-- [h264bsdVideoRange](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_2dfffe7cd461e528)
-- [h264bsdWriteMacroblock](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_d31a2e527fceba26)
-- [h264bsdWriteOutputBlocks](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_15865c2a605ca3ba)
-- [nestegg\_offset\_seek](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_b8c46b23489e6e1d)
-- [nestegg\_packet\_has\_keyframe](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_f1fc0486dabc6791)
-- [nestegg\_read\_total\_frames\_count](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_2aefd2c70e0dc63b)
-- [nestegg\_track\_seek](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_3e7869317e00aff3)
-- [plm\_audio\_decode](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_95a5e52f740a3bf3)
-- [plm\_decode](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_aa7d79717a64849e)
-- [plm\_decode\_audio](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_1c6c3518f9407bc7)
-- [plm\_decode\_video](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_f4c6954f369e424b)
-- [plm\_demux\_decode](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_220995e7c0276685)
-- [plm\_demux\_seek](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_90e1f437cf511582)
-- [plm\_frame\_to\_abgr](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_b1002f651a6d421f)
-- [plm\_frame\_to\_argb](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_2855ef61a6a164ea)
-- [plm\_frame\_to\_bgr](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_69a55a427504b5d9)
-- [plm\_frame\_to\_bgra](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_5008a17da6722f8b)
-- [plm\_frame\_to\_rgb](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_28c98a79871b5fe4)
-- [plm\_frame\_to\_rgba](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_1da46370362eaf4c)
-- [plm\_get\_framerate](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_e102b3d5fc5245b0)
-- [plm\_seek](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_f2ba0036b618aae1)
-- [plm\_seek\_frame](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_14d9f1531c40c96c)
-- [plm\_set\_audio\_decode\_callback](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_977bdad319c83b6b)
-- [plm\_set\_video\_decode\_callback](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_f3f3fd7d4a3f17e4)
-- [plm\_video\_decode](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_290974573333634c)
-- [plm\_video\_get\_framerate](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_750e93cb9e6d0a73)
-- [H264E\_encode](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_dc0749b163baf200)
-- [h264bsdExtractNalUnit](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_425f413b59555bf9)
-- [h264bsdFlushBits](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_8868a3288054e45a)
-- [h264bsdGetBits](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_d9def4e63af4b46b)
-- [h264bsdIsByteAligned](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_9d64f73680fc2cfa)
-- [h264bsdPredictSamples](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_e25035e4e205a74f)
-- [h264bsdShowBits32](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_8e743eec98933d86)
-- [jo\_write\_mpeg](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_4b1df25f0240a045)
-- [nestegg\_free\_packet](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_143237ad0fb250a4)
-- [nestegg\_packet\_additional\_data](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_9def6d9d2205e8dc)
-- [nestegg\_packet\_count](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_4c74fcf8cb812ce7)
-- [nestegg\_packet\_data](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_737b85f7fb38af76)
-- [nestegg\_packet\_discard\_padding](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_d49d119ea0ff5c8e)
-- [nestegg\_packet\_duration](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_78230c810cfe533b)
-- [nestegg\_packet\_encryption](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_fb7e74564808676f)
-- [nestegg\_packet\_end\_offset](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_2a6d5f4302b3a832)
-- [nestegg\_packet\_iv](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_c4695af0858ffc8b)
-- [nestegg\_packet\_offsets](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_8d69ba33acb9ce16)
-- [nestegg\_packet\_reference\_block](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_423ff4390deb92b0)
-- [nestegg\_packet\_track](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_e53b4d7e411647eb)
-- [nestegg\_packet\_tstamp](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_7340c45ae49c9152)
-- [nestegg\_read\_last\_packet](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_84009f994768b882)
-- [nestegg\_read\_packet](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_18b563ab2e1eae7f)
-- [nestegg\_track\_audio\_params](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_0d9c77ab854a72e4)
-- [nestegg\_track\_codec\_data](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_0026c79e2638eb9e)
-- [nestegg\_track\_codec\_data\_count](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_671b2b4e6b37e393)
-- [nestegg\_track\_codec\_id](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_78dc994acee1cd41)
-- [nestegg\_track\_content\_enc\_key\_id](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_539a23147bacaa97)
-- [nestegg\_track\_count](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_733291c55bf38748)
-- [nestegg\_track\_default\_duration](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_7822adac378c2a23)
-- [nestegg\_track\_encoding](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_2841089fd82ca616)
-- [nestegg\_track\_type](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_8c60cd4a03dcbfe9)
-- [nestegg\_track\_video\_params](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_086d87a73a2b1579)
-- [plm\_audio\_create\_with\_buffer](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_069b75a031c88c74)
-- [plm\_audio\_destroy](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_053deaeba3faa106)
-- [plm\_audio\_get\_samplerate](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_11ef164780a01045)
-- [plm\_audio\_get\_time](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_cb99f7a37620782f)
-- [plm\_audio\_has\_ended](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_a3e0510b7b0e4cde)
-- [plm\_audio\_has\_header](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_a3277ed03bad6044)
-- [plm\_audio\_rewind](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_10533d82417182c9)
-- [plm\_audio\_set\_time](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_0fa71fd8d5709c4d)
-- [plm\_buffer\_create\_for\_appending](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_a447e25b0efec4e4)
-- [plm\_buffer\_create\_with\_callbacks](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_1976bae8d7aa807b)
-- [plm\_buffer\_create\_with\_capacity](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_dd657ffc66c42088)
-- [plm\_buffer\_create\_with\_file](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_b246fecd1b92d4d0)
-- [plm\_buffer\_create\_with\_filename](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_ad3db3ce5a92323d)
-- [plm\_buffer\_create\_with\_memory](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_d6c4353762a6f289)
-- [plm\_buffer\_destroy](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_50787de5dbd19a09)
-- [plm\_buffer\_get\_remaining](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_c159a44fbad96ea6)
-- [plm\_buffer\_get\_size](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_01d9d42dce989a2a)
-- [plm\_buffer\_has\_ended](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_bdce68cb95f8b864)
-- [plm\_buffer\_rewind](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_7979f7ce9b96548a)
-- [plm\_buffer\_set\_load\_callback](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_f09a8dfede7ffa01)
-- [plm\_buffer\_signal\_end](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_2c9400114d09370b)
-- [plm\_buffer\_write](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_a488ad56c0c1531f)
-- [plm\_create\_with\_buffer](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_2c17d8d8fba73a68)
-- [plm\_create\_with\_file](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_4040ce82df5de804)
-- [plm\_create\_with\_filename](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_182ac8f25fea5e32)
-- [plm\_create\_with\_memory](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_f42e08836ef9cf52)
-- [plm\_demux\_create](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_f5a8a67966f42592)
-- [plm\_demux\_destroy](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_d008ad1c504102dc)
-- [plm\_demux\_get\_duration](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_31e779aa19ca91b9)
-- [plm\_demux\_get\_num\_audio\_streams](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_7c60ca4ad735e4e9)
-- [plm\_demux\_get\_num\_video\_streams](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_1a5a933363b88348)
-- [plm\_demux\_get\_start\_time](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_0daf4d70df4f7909)
-- [plm\_demux\_has\_ended](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_9c16ce7d8175f533)
-- [plm\_demux\_has\_headers](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_0532dca61ee4c304)
-- [plm\_demux\_probe](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_967b052762243906)
-- [plm\_demux\_rewind](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_0aa69290c982a0b9)
-- [plm\_destroy](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_6922b3d0e9e7665f)
-- [plm\_get\_audio\_enabled](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_86e01681d18ff23f)
-- [plm\_get\_audio\_lead\_time](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_d1cacc8d060b0758)
-- [plm\_get\_duration](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_aee552ab05c45083)
-- [plm\_get\_height](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_28bb0608cd62b4c5)
-- [plm\_get\_loop](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_86da7d4d60042602)
-- [plm\_get\_num\_audio\_streams](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_860b1a429f673c19)
-- [plm\_get\_num\_video\_streams](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_ffb63fc99d8ef8fa)
-- [plm\_get\_pixel\_aspect\_ratio](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_90f78347d7f64958)
-- [plm\_get\_samplerate](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_785bb36ad875df54)
-- [plm\_get\_time](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_872744fe18a24380)
-- [plm\_get\_video\_enabled](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_f52200e7db50ceb2)
-- [plm\_get\_width](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_8f743c3fad5bb492)
-- [plm\_has\_ended](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_e77be6bab6615cb1)
-- [plm\_has\_headers](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_c1b3a46a4f36eec3)
-- [plm\_probe](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_7bc68a7c90d49306)
-- [plm\_rewind](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_f1c5281c45eeb337)
-- [plm\_set\_audio\_enabled](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_1c202554890cedfe)
-- [plm\_set\_audio\_lead\_time](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_e2adb93da36f5a9c)
-- [plm\_set\_audio\_stream](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_863a59573d2ce816)
-- [plm\_set\_loop](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_6244fb58bb4df129)
-- [plm\_set\_video\_enabled](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_ae210cf1c115cc84)
-- [plm\_video\_create\_with\_buffer](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_f49d2556caf8a110)
-- [plm\_video\_destroy](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_82a6cf1cf026f9fe)
-- [plm\_video\_get\_height](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_5b181c63126b1116)
-- [plm\_video\_get\_pixel\_aspect\_ratio](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_11c894d27c3636c3)
-- [plm\_video\_get\_time](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_c368a65c09b02a93)
-- [plm\_video\_get\_width](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_5e7281fc5dd157e1)
-- [plm\_video\_has\_ended](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_dd869313f41fc605)
-- [plm\_video\_has\_header](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_2ce0c28e8a03479c)
-- [plm\_video\_rewind](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_42fd88dd5c232240)
-- [plm\_video\_set\_no\_delay](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_ef8a04937f5a9069)
-- [plm\_video\_set\_time](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_564dbdba3f98aa0b)
-- [nestegg\_read\_reset](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_e6da36f56a9a2c5a)
-- [H264E\_init](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_2f2d699135e1cf63)
-- [H264E\_set\_vbv\_state](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_27a199f78f570bbc)
-- [H264E\_sizeof](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_456860c95259f83f)
-- [abs](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_964cfbb9c1c94a4c)
-- [clip](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_cd69c1cba3d2e1c3)
-- [h264bsdActivateParamSets](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_30389ad9f77b4304)
-- [h264bsdCheckAccessUnitBoundary](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_579f9a88f15a1e05)
-- [h264bsdCheckDeltaPicOrderCnt](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_0db8ed298694531d)
-- [h264bsdCheckDeltaPicOrderCntBottom](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_1174148e5fbc6891)
-- [h264bsdCheckIdrPicId](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_6db9ea50442da3cf)
-- [h264bsdCheckPicOrderCntLsb](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_e9dd66b725dd4ab7)
-- [h264bsdCheckPpsId](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_cf139f0a061b16fd)
-- [h264bsdCheckPriorPicsFlag](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_fefd7a42662d0e33)
-- [h264bsdCheckRedundantPicCnt](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_7b562c93a5e8138e)
-- [h264bsdClearMbLayer](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_6088d056e53aaeea)
-- [h264bsdCompareSeqParamSets](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_6bc174804c2ab2a4)
-- [h264bsdComputeSliceGroupMap](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_c7d4a661db36e98d)
-- [h264bsdConceal](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_01075c0dd3ed3069)
-- [h264bsdCountLeadingZeros](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_d95083c99fbd0633)
-- [h264bsdFillBlock](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_7a04e6c7054e3e58)
-- [h264bsdFillRow7](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_69a14b56f2011420)
-- [h264bsdFlushDpb](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_acc63da2101fb572)
-- [h264bsdFreeDpb](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_6c972a1f804afe88)
-- [h264bsdGetNeighbourMb](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_fdbe85514e459fad)
-- [h264bsdGetNeighbourPels](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_687c36def289e346)
-- [h264bsdGetRefPicData](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_dfcb44ba833de815)
-- [h264bsdInitDpb](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_ad7b814ea506c5d5)
-- [h264bsdInitMbNeighbours](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_22238c7504f53c6d)
-- [h264bsdInitRefPicList](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_72a3187b4728ae36)
-- [h264bsdInitStorage](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_43ea02b036cd194e)
-- [h264bsdInterPrediction](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_28e37bd1f0987b97)
-- [h264bsdInterpolateChromaHor](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_292820b9aef5ab22)
-- [h264bsdInterpolateChromaHorVer](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_8a07b90eb85010f2)
-- [h264bsdInterpolateChromaVer](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_abc96977cdd27008)
-- [h264bsdInterpolateHorHalf](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_329ffed4f5c73b8b)
-- [h264bsdInterpolateHorQuarter](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_df782ee064db3416)
-- [h264bsdInterpolateHorVerQuarter](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_c8d1cabd6db659b9)
-- [h264bsdInterpolateMidHalf](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_20e234fad4438fd9)
-- [h264bsdInterpolateMidHorQuarter](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_cfa505135aa089d3)
-- [h264bsdInterpolateMidVerQuarter](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_17d2cec8eb918880)
-- [h264bsdInterpolateVerHalf](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_b712f13b26b16e2b)
-- [h264bsdInterpolateVerQuarter](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_ef7fc9fd00a72f6b)
-- [h264bsdIntra16x16Prediction](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_446275260a8f3a01)
-- [h264bsdIntra4x4Prediction](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_3ba0fd1fdcdb8fbf)
-- [h264bsdIntraChromaPrediction](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_4b894d0350c67b9c)
-- [h264bsdIntraPrediction](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_d905bc8433842a0e)
-- [h264bsdIsNeighbourAvailable](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_4ca6aeee957e07bd)
-- [h264bsdMarkDecRefPic](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_d0a5348bd356ca82)
-- [h264bsdMarkSliceCorrupted](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_4def623b1bb73491)
-- [h264bsdMbPartPredMode](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_a460881b55ccd7a0)
-- [h264bsdMoreRbspData](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_2e010c3bc7e85ca7)
-- [h264bsdNeighbour4x4BlockA](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_7077fa7d821a036d)
-- [h264bsdNeighbour4x4BlockB](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_441e5a3b61c0859f)
-- [h264bsdNeighbour4x4BlockC](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_da7708e07403da08)
-- [h264bsdNeighbour4x4BlockD](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_7d5e1c50547e4214)
-- [h264bsdNextMbAddress](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_5126d8296006af97)
-- [h264bsdNumMbPart](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_8c122af9a1d95035)
-- [h264bsdNumSubMbPart](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_4d9d9dcc53e87aab)
-- [h264bsdPredModeIntra16x16](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_dc0ed52d2cdfae7c)
-- [h264bsdProcessBlock](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_7601d609de7ec625)
-- [h264bsdProcessChromaDc](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_3d41c472e7d9f2f5)
-- [h264bsdProcessLumaDc](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_c41a555846e8967f)
-- [h264bsdRbspTrailingBits](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_caa7d5da9a81d948)
-- [h264bsdReorderRefPicList](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_72f3c6d65475bb8e)
-- [h264bsdResetDpb](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_c1d16e32da79d3d5)
-- [h264bsdResetStorage](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_6045a21513f85652)
-- [h264bsdStorePicParamSet](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_4c539e78770fd624)
-- [h264bsdStoreSeqParamSet](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_09fdf163378b50fa)
-- [h264bsdSubMbPartMode](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_e48290d94100ed56)
-- [h264bsdValidParamSets](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_88a711d626c8030a)
-- [nestegg\_destroy](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_bf627c39be5dfc64)
-- [nestegg\_duration](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_bf4e76c6c116bd73)
-- [nestegg\_get\_cue\_point](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_9d7e3bfa6b458193)
-- [nestegg\_has\_cues](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_17acc50677033048)
-- [nestegg\_init](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_e5ab1d9446f52ebb)
-- [nestegg\_sniff\_mkv](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_66f52b7e9b1664f1)
-- [nestegg\_sniff\_webm](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_10edd758cdb5fa82)
-- [nestegg\_tstamp\_scale](../read.html?doc=html/operators/video.ru.md&lang=ru#reading-method-capi_e8192bcbe59db5ff)
-
 </details>
 
 <a id="reading-sources"></a>
@@ -1603,6 +1184,10 @@ Lossless compression восстанавливает исходные значе�
 <a id="reading-source-2"></a>
 
 2. WAV — перевод [Обычный способ кодирования bitstream — linear pulse-code modulation…](https://en.wikipedia.org/w/index.php?title=WAV&oldid=1389321239#mw-content-text).
+
+<a id="reading-source-3"></a>
+
+3. dr\_wav: writing — перевод [dr\_wav может также записывать WAV files…](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L59-L60).
 
 <details>
 <summary>Связанные материалы (779)</summary>
@@ -2391,5 +1976,7 @@ Lossless compression восстанавливает исходные значе�
 
 
 Wikipedia contributors: [WAV — авторы и история изменений](https://en.wikipedia.org/wiki/WAV?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+David Reid: [dr\_wav: writing](https://github.com/mackron/dr_libs/blob/master/dr_wav.h). [Public domain](https://github.com/mackron/dr_libs/blob/master/dr_wav.h#L1-L3).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

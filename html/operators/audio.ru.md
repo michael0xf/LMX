@@ -83,7 +83,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   <a id="reading-method-capi_db60c6ab041f16ff"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drwav_init_file_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3302)
 
@@ -101,7 +101,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   <a id="reading-method-capi_ac9ae8dcf2e64baf"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3282)
 
@@ -155,7 +155,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   <a id="reading-method-capi_25c77a1b7346429d"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drwav_init_file_write_w`](../../docs/core_catalog/bindings/audio.lm2#L3499)
 
@@ -173,7 +173,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   <a id="reading-method-capi_0b03cdc1bd25015b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drwav_init_memory_write`](../../docs/core_catalog/bindings/audio.lm2#L4126)
 
@@ -202,7 +202,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   <a id="reading-method-capi_f98514bfe0f9373f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
   <a id="scenario-more_systems_wav_memory"></a>
   **Записать и прочитать четыре отсчёта WAV**
@@ -261,7 +261,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   <a id="reading-method-capi_73d71d2acb2d9525"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4081)
 
@@ -319,7 +319,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   <a id="reading-method-capi_1f882198d69d8dd6"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drwav_init_write_sequential`](../../docs/core_catalog/bindings/audio.lm2#L3977)
 
@@ -337,7 +337,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   <a id="reading-method-capi_4a9606290c578405"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3954)
 
@@ -373,7 +373,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   <a id="reading-method-capi_645be2f8bc53cf30"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drwav_target_write_size_bytes`](../../docs/core_catalog/bindings/audio.lm2#L3191)
 
@@ -426,7 +426,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   <a id="reading-method-capi_e05e581e04562fc8"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drwav_write_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3610)
 
@@ -518,7 +518,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   <a id="reading-method-capi_235f8ad2d7519af8"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\jo_read_mp1`](../../docs/core_catalog/bindings/audio.lm2#L39568)
 
@@ -551,7 +551,7 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   <a id="reading-method-capi_dd7db9a5c2d6654c"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
   <a id="scenario-more_systems_mp1_silent_frame"></a>
   **Декодировать бесшумный кадр MPEG Layer I**

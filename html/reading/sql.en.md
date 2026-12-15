@@ -369,6 +369,8 @@ If access always starts from a known key, a [key-value store](../read.html?doc=h
 
 A [document database](../read.html?doc=html/reading/document-database.en.md&lang=en#reading-content) groups nested data differently, so record and update boundaries should follow the task.
 
+<a id="reading-figure-1"></a>
+
 ![Rows and columns organise relations](images/sql-1.en.svg)
 
 A query selects data by a condition; an index changes lookup strategy, not the condition’s meaning.
@@ -395,6 +397,8 @@ Set-oriented commands separate the requested result from the engine’s access s
 
 A transaction groups operations under rules for completion and reversal: commit confirms the changes, while rollback abandons the unfinished transaction. Isolation determines which intermediate changes other participants can observe. This does not promise identical behaviour under every setting: isolation levels differ. Schema constraints help enforce conditions such as unique names, while handling conflicts remains part of application behaviour.
 
+<a id="reading-figure-2"></a>
+
 ![Two changes complete together](images/sql-2.en.svg)
 
 A transaction connects several actions; isolation determines what other participants can observe.
@@ -403,9 +407,86 @@ A transaction connects several actions; isolation determines what other particip
 
 A prepared statement separates query structure from supplied values, avoiding the need to construct query text by concatenation. Write-ahead logging (WAL) records changes in a log before updated pages reach the main database files. The log supports coherent recovery after a failure, with exact guarantees depending on configuration. SQLite and PostgreSQL also integrate differently with applications. Read their APIs together with connection, transaction and backup rules rather than treating SQL syntax as the whole system.
 
+<a id="reading-figure-3"></a>
+
 ![Query structure and value arrive separately](images/sql-3.en.svg)
 
 The left input fixes a condition with an illustrative ? placeholder; the right supplies a separate value containing an apostrophe. A prepared statement binds them through parameters, so punctuation inside the value remains data rather than extending query text.
+
+## A prepared statement separates grammar from values
+
+A prepared statement is a parsed query with parameter slots. Binding fills those slots with typed values while keeping SQL structure separate. Similarly, a BLOB, Binary Large Object, carries bytes with an explicit length rather than manually escaped text. Supplied storage follows the chosen API’s lifetime rules. Prepare, bind and step report success at different stages of one query.
+
+<a id="reading-quote-3"></a>
+
+> No reads or writes occur except within a transaction.
+
+[No reads or writes occur except within a…](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.).
+
+
+<a id="reading-example-sql-prepare"></a>
+
+### Prepare a parameterized query
+
+db is an open SQLite connection; sql is the C string SELECT name FROM moons WHERE radius > ?1. stmt_out and tail_out point to writable output variables.
+
+```lmx
+db\sql\sqlite3\prepare_v2(db sql -1 stmt_out tail_out)
+```
+
+After successful preparation, stmt_out holds the statement handle. The ?1 placeholder remains a slot for a value; the SQL grammar has already been parsed.
+
+Example and operations: [db\\sql\\sqlite3\\prepare\_v2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-30902).
+
+<a id="reading-figure-4"></a>
+
+![A query has a separate value slot](images/sql-4.en.svg)
+
+Prepare fixes the grammar; the value arrives later.
+
+<a id="reading-example-sql-bind"></a>
+
+### Pass a number separately from SQL
+
+stmt is the successfully prepared statement from the previous example. The first parameter has index 1.
+
+```lmx
+db\sql\sqlite3\bind_int(stmt 1 100)
+```
+
+The number 100 becomes the value in radius > ?1. Binding passes a value rather than turning the number into a new SQL-text fragment.
+
+Example and operations: [db\\sql\\sqlite3\\bind\_int](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-30757).
+
+<a id="reading-figure-5"></a>
+
+![The first parameter has index 1](images/sql-5.en.svg)
+
+The last row explains meaning rather than constructing an SQL string.
+
+## A transaction connects logical changes with recovery
+
+A transaction groups changes into work that is committed or rolled back together. WAL, Write-Ahead Logging, records changes in a recovery log first. SQLite runs inside the application process; PostgreSQL normally serves clients from a separate server. Neither architecture nor WAL turns arbitrary file copying into a consistent backup. Use the database’s documented backup protocol and check that the copy can be restored. [SQLite transactions](https://www.sqlite.org/lang_transaction.html).
+
+<a id="reading-example-sql-step"></a>
+
+### Obtain rows until completion
+
+stmt is prepared and binding succeeded. One call takes one execution step.
+
+```lmx
+db\sql\sqlite3\step(stmt)
+```
+
+SQLITE_ROW means a row is available; SQLITE_DONE means completion; inspect other results as status values. Finalize the statement after finishing.
+
+Example and operations: [db\\sql\\sqlite3\\step](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-31022).
+
+<a id="reading-figure-6"></a>
+
+![Step reports a row or completion](images/sql-6.en.svg)
+
+Errors are possible in addition to these two normal outcomes and must also be checked.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1677,6 +1758,10 @@ Sources, translations and rights
 
 2. SQL — [accessing many records with one single command…](https://en.wikipedia.org/wiki/SQL#:~:text=Introduced%20in%20the%201970s%2C%20SQL%20offered%20two%20main%20advantages).
 
+<a id="reading-source-3"></a>
+
+3. SQLite — Transactions — [No reads or writes occur except within a…](https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.).
+
 <details>
 <summary>Related materials (339)</summary>
 
@@ -2024,5 +2109,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [SQL — contributors and revision history](https://en.wikipedia.org/wiki/SQL?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+SQLite authors: [SQLite — Transactions](https://www.sqlite.org/lang_transaction.html). [Source terms](https://www.sqlite.org/lang_transaction.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

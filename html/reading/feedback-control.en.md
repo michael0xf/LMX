@@ -30,6 +30,8 @@ The setpoint defines the target; the measurement describes the current value. Th
 
 [Sensor fusion](../read.html?doc=html/reading/sensor-fusion.en.md&lang=en#reading-content) can provide a controller with a state estimate from several imperfect measurements.
 
+<a id="reading-figure-1"></a>
+
 ![A closed feedback loop](images/feedback-control-1.en.svg)
 
 The measured result returns to the target comparison, closing the feedback loop.
@@ -50,6 +52,8 @@ The proportional term responds to present error. The integral term accumulates p
 <a id="reading-connection-differential-equations"></a>
 
 A process model often uses [differential equations](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content), connecting controller action to state change.
+
+<a id="reading-figure-2"></a>
 
 ![Three PID contributions](images/feedback-control-2.en.svg)
 
@@ -72,9 +76,93 @@ A heater cannot deliver negative power or exceed its maximum. At that limit, the
 
 A [fieldbus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-content) connects sensors and actuators, making communication timing part of the control loop.
 
+<a id="reading-figure-3"></a>
+
 ![Demand above the limit adds no power](images/feedback-control-3.en.svg)
 
 The illustrative heater increases power up to 100%, then the curve stays flat while requested power rises. If the integral keeps accumulating there, the demanded action remains unavailable; anti-windup limits or corrects that contribution.
+
+<a id="reading-example-feedback-control-lmx-1"></a>
+
+### Set gains, period and limits
+
+pid is declared and zeroed, so Ki=Kd=0.
+
+```lmx
+pid\Kp := 2
+pid\T := 1
+pid\tau := 1
+pid\limMin := 0
+pid\limMax := 8
+pid\limMinInt := 0
+pid\limMaxInt := 0
+control\PIDController_Init(@pid)
+```
+
+Kp is two, T is one, and output is limited to zero through eight.
+
+Example and operations: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=en#line-9) · [control\\PIDController\_Init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-37).
+
+<a id="reading-figure-4"></a>
+
+![Set gains, period and limits](images/feedback-control-4.en.svg)
+
+Kp is two, T is one, and output is limited to zero through eight.
+
+## A power limit shows up in two numbers
+
+In the heater example, setpoint 25 and measurement 20 give error 5. With Kp = 2, the proportional request is 10, but the actuator limit clips output to 8. When measurement reaches 24, the request falls to 2 and fits the allowed range. Ki and Kd are zero here, deliberately separating proportional response from the memory of the other PID terms.
+
+<a id="reading-quote-3"></a>
+
+> A separate instance structure must be defined for each PID Controller.
+
+[A separate instance structure must be defined for…](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
+
+
+<a id="reading-example-feedback-control-lmx-2"></a>
+
+### A large error reaches the limit
+
+The prepared PID receives setpoint 25 and measurement 20.
+
+```lmx
+Standard\assert(control\PIDController_Update(@pid 25 20) = 8)
+```
+
+The request 2×5=10 is clipped to eight.
+
+Example and operations: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=en#line-17) · [control\\PIDController\_Update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-27).
+
+<a id="reading-figure-5"></a>
+
+![A large error reaches the limit](images/feedback-control-5.en.svg)
+
+The request 2×5=10 is clipped to eight.
+
+## Controller state needs a time scale
+
+The sampling period, the interval between updates, enters the integral and derivative terms. If updates become half as frequent, the previous period cannot silently remain correct. Anti-windup limits integral accumulation while the actuator is saturated. Reset clears state and consequently changes later responses. Start with a known model and recorded signal so error, output and limits can be inspected over time.
+
+<a id="reading-example-feedback-control-lmx-3"></a>
+
+### Output decreases near the target
+
+The same controller receives the new measurement 24.
+
+```lmx
+Standard\assert(control\PIDController_Update(@pid 25 24) = 2)
+```
+
+Error one gives output two, without clipping.
+
+Example and operations: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=en#line-18) · [control\\PIDController\_Update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-27).
+
+<a id="reading-figure-6"></a>
+
+![Output decreases near the target](images/feedback-control-6.en.svg)
+
+Error one gives output two, without clipping.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -94,6 +182,10 @@ Sources, translations and rights
 
 2. PID controller — [the cumulative sum of past errors…](https://en.wikipedia.org/w/index.php?title=PID_controller&oldid=1385048010#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. CMSIS-DSP: PID state — [A separate instance structure must be defined for…](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
+
 <details>
 <summary>Related materials (8)</summary>
 
@@ -110,5 +202,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [PID controller — contributors and revision history](https://en.wikipedia.org/wiki/PID_controller?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Arm / CMSIS-DSP contributors: [CMSIS-DSP: PID state](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html). [Source terms](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

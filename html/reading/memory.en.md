@@ -151,6 +151,8 @@ Allocation gives a program a region of bytes for a period of time. Size answers 
 
 An [asynchronous operation](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content) may access an object after the request, and its lifetime must cover that later access.
 
+<a id="reading-figure-1"></a>
+
 ![Memory has an owner and a lifetime](images/memory-1.en.svg)
 
 A live object occupies its region. Once all permitted uses are finished, the allocator can reuse that region.
@@ -171,6 +173,8 @@ Deleting several objects may leave many small gaps. Their total size can be larg
 <a id="reading-connection-tilemaps"></a>
 
 A [tile map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content) can store small identifiers for shared images: many cells use one resource set.
+
+<a id="reading-figure-2"></a>
 
 ![Several gaps do not form one large block](images/memory-2.en.svg)
 
@@ -193,9 +197,86 @@ A growing array may move into a larger region and copy its contents. Previously 
 
 Growing an [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) can move its elements, so saved addresses depend on its storage rules.
 
+<a id="reading-figure-3"></a>
+
 ![An old address does not follow moved data](images/memory-3.en.svg)
 
 In this relocation, three values are copied into a larger region. A saved pointer still contains the old address; once the old region is released, that pointer cannot be used.
+
+## An allocator has an owner too
+
+A pool is a reserve serving multiple allocations. TLSF organizes the search for a suitable block within it; the pool size and a live object’s size remain different quantities. The pool must outlive every pointer handed out from it. When several threads, or execution streams, share an allocator, synchronization needs its own agreement: a fast block search does not make shared state safe. [TLSF](https://github.com/mattconte/tlsf#caveats).
+
+<a id="reading-quote-3"></a>
+
+> Not designed to be thread safe; the user must provide this
+
+[Not designed to be thread safe; the user…](https://github.com/mattconte/tlsf#caveats).
+
+
+<a id="reading-example-memory-allocate"></a>
+
+### Room for one object
+
+pool is an initialized TLSF allocator with a live backing buffer, the storage from which it hands out blocks. Request 64 bytes.
+
+```lmx
+os\memory\tlsf\tlsf_malloc(pool 64)
+```
+
+The result is a pointer, or null when space is unavailable. Check it before writing an object; the backing buffer must outlive the block.
+
+Example and operations: [os\\memory\\tlsf\\tlsf\_malloc](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5773).
+
+<a id="reading-figure-4"></a>
+
+![64 bytes still need a successful allocation](images/memory-4.en.svg)
+
+Allocation failure is a separate outcome; no object exists yet.
+
+<a id="reading-example-memory-capacity"></a>
+
+### Size of a live block
+
+block is a non-null result of a successful TLSF allocation. Ask for its size while the block remains live.
+
+```lmx
+os\memory\tlsf\tlsf_block_size(block)
+```
+
+The allocator may round the size. This number describes the allocated block; it does not tell how many meaningful elements the program has written.
+
+Example and operations: [os\\memory\\tlsf\\tlsf\_block\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5763).
+
+<a id="reading-figure-5"></a>
+
+![Capacity is not occupancy](images/memory-5.en.svg)
+
+This illustrative array distinguishes the concepts; it does not promise a particular TLSF block size.
+
+## Keep size, occupancy and lifetime separate
+
+Capacity is allocated room; length is the number of meaningful elements. An eight-slot array containing three records has capacity 8 and length 3. Extra space from allocator rounding does not become initialized data. A useful order is to check allocation, construct the data, finish every use, then release once. This ties the API’s size values to the life of an actual object.
+
+<a id="reading-example-memory-release"></a>
+
+### One release point
+
+Every user of block has finished. pool is the same TLSF allocator that allocated this block.
+
+```lmx
+os\memory\tlsf\tlsf_free(pool block)
+```
+
+After this call, the old pointer no longer permits reads or writes. A variable may still contain the address: releasing memory does not erase every copy.
+
+Example and operations: [os\\memory\\tlsf\\tlsf\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5771).
+
+<a id="reading-figure-6"></a>
+
+![The block ends after its users](images/memory-6.en.svg)
+
+Release returns storage to the allocator. It does not extend the lifetime of saved pointers.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -551,6 +632,10 @@ Sources, translations and rights
 
 2. Memory management — [some parts of the heap are in use…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
 
+<a id="reading-source-3"></a>
+
+3. TLSF — Caveats — [Not designed to be thread safe; the user…](https://github.com/mattconte/tlsf#caveats).
+
 <details>
 <summary>Related materials (129)</summary>
 
@@ -688,5 +773,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Memory management — contributors and revision history](https://en.wikipedia.org/wiki/Memory_management?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Matthew Conte and TLSF contributors: [TLSF — Caveats](https://github.com/mattconte/tlsf). [Source terms](https://github.com/mattconte/tlsf/blob/master/README.md).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

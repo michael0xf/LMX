@@ -167,6 +167,8 @@ DNS name состоит из частей, образующих иерархию
 
 Полученный адрес служит входом для [socket connection](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content), которая может завершиться независимо от DNS lookup.
 
+<a id="reading-figure-1"></a>
+
 ![Имена распределяют ответственность](images/names-addresses-1.ru.svg)
 
 Иерархия позволяет делегировать управление отдельными областями имён.
@@ -181,6 +183,8 @@ DNS name состоит из частей, образующих иерархию
 ## Cache экономит обращения
 
 TTL (time to live) задаёт срок использования сохранённого ответа. Благодаря cache большинство обращений не требует проходить всю цепочку поиска заново. Обратная сторона — изменение записи становится видно не всем одновременно. При диагностике полезно различать authoritative data, cached answer и ошибку соединения с уже найденным адресом: это разные места возможного сбоя.
+
+<a id="reading-figure-2"></a>
 
 ![Resolver может ответить из cache](images/names-addresses-2.ru.svg)
 
@@ -197,9 +201,86 @@ TTL ограничивает повторное использование от�
 
 mDNS (multicast DNS) ищет имена в локальной сети, отправляя вопрос группе соседних устройств, вместо обычного обращения к DNS resolver. Service discovery добавляет вопрос «что здесь доступно?» к вопросу «где этот узел?». Найденный адрес ещё не подтверждает identity собеседника: для защищённого соединения нужны отдельные проверки. Имя, доступность и доверие нельзя объединять в один успешный lookup.
 
+<a id="reading-figure-3"></a>
+
 ![mDNS спрашивает соседей в локальной сети](images/names-addresses-3.ru.svg)
 
 Вопрос адресован группе соседних устройств внутри локальной сети. Показан один ответ подходящего устройства; это иной маршрут, чем запрос обычному DNS resolver, и сам ответ ещё не доказывает личность участника.
+
+## URI разбирается до DNS lookup
+
+URI, Uniform Resource Identifier, отделяет scheme, authority, path, query и fragment. В https://moon.example/tiles?id=3#layer имя host — moon.example; DNS не получает весь URI. Literal IP address вообще можно разобрать без name lookup. Такое разделение помогает понять ошибки: неверная запись URI, неразрешённое имя и отказ соединения происходят на разных этапах.
+
+<a id="reading-quote-3"></a>
+
+> Domain name space имеет структуру дерева.
+
+перевод [Domain name space имеет структуру дерева…](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
+
+
+<a id="reading-example-names-addresses-parse-address"></a>
+
+### Прочитать literal IPv6 address
+
+family — AF_INET6 выбранной native platform; text — C string ::1; address — writable buffer для 16-byte IPv6 address.
+
+```lmx
+net\dns\cares\ares_inet_pton(family text address)
+```
+
+Это parsing literal address, без DNS request. Успех даёт binary representation IPv6 loopback address.
+
+Пример и операции: [net\\dns\\cares\\ares\_inet\_pton](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7687).
+
+<a id="reading-figure-4"></a>
+
+![Literal address обходится без DNS](images/names-addresses-4.ru.svg)
+
+IPv6 address имеет фиксированный binary size, хотя длина текстовой записи меняется.
+
+<a id="reading-example-names-addresses-format-address"></a>
+
+### Вернуть address в текстовую форму
+
+address содержит корректный IPv6 address; text — writable buffer на 64 bytes; family — AF_INET6.
+
+```lmx
+net\dns\cares\ares_inet_ntop(family address text 64)
+```
+
+Результат проверяют перед чтением text. Эквивалентные IPv6 spellings могут выглядеть по-разному; текстовая форма не является новым DNS name.
+
+Пример и операции: [net\\dns\\cares\\ares\_inet\_ntop](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7686).
+
+<a id="reading-figure-5"></a>
+
+![Один address имеет несколько spellings](images/names-addresses-5.ru.svg)
+
+Обе строки обозначают IPv6 loopback; formatter выбирает текстовую запись.
+
+## Name обозначает возможность найти, а не вечный адрес
+
+DNS распределяет name space по hierarchy и возвращает records с type и сроком caching. mDNS, multicast DNS, решает задачу обнаружения имён на local link, отправляя запрос группе соседей. Он не равен глобальной DNS registration. Для обоих вариантов application должен учитывать несколько answers, ошибки и изменения со временем. Полученный address помогает установить connection, но не заменяет authentication удалённого участника. [DNS concepts](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
+
+<a id="reading-example-names-addresses-resolve"></a>
+
+### Запросить addresses для name
+
+channel — инициализированный c-ares channel; node — example.org; service — 443. hints, callback и context готовы и живут до completion.
+
+```lmx
+net\dns\cares\ares_getaddrinfo(channel node service hints callback context)
+```
+
+Callback может выполниться сразу внутри вызова или позже при обслуживании channel. Он получает несколько addresses либо ошибку; имя не обещает один постоянный address.
+
+Пример и операции: [net\\dns\\cares\\ares\_getaddrinfo](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7682).
+
+<a id="reading-figure-6"></a>
+
+![Resolution завершается через callback](images/names-addresses-6.ru.svg)
+
+Context готов до вызова: completion может произойти немедленно или позже.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -838,6 +919,10 @@ mDNS (multicast DNS) ищет имена в локальной сети, отп�
 
 2. Domain Name System — перевод [DNS делегирует назначение domain names и их связывание…](https://en.wikipedia.org/wiki/Domain_Name_System#:~:text=The%20Domain%20Name%20System%20delegates%20the%20responsibility).
 
+<a id="reading-source-3"></a>
+
+3. RFC 1034 — Name space specifications and terminology — перевод [Domain name space имеет структуру дерева…](https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1).
+
 <details>
 <summary>Связанные материалы (145)</summary>
 
@@ -991,5 +1076,7 @@ mDNS (multicast DNS) ищет имена в локальной сети, отп�
 
 
 Wikipedia contributors: [Domain Name System — авторы и история изменений](https://en.wikipedia.org/wiki/Domain_Name_System?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Paul Mockapetris; IETF: [RFC 1034 — Name space specifications and terminology](https://www.rfc-editor.org/rfc/rfc1034.html). [Условия источника](https://www.rfc-editor.org/copyright/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

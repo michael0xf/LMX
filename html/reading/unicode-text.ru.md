@@ -817,6 +817,8 @@
 
 Unicode назначает символам code points — числовые обозначения. Encoding, например UTF-8, превращает эти номера в bytes. Отображение собирает из символов видимые знаки, причём один воспринимаемый знак может включать несколько code points. Такое объединение называют grapheme cluster: например, буква и отдельный accent mark. Поэтому длина в bytes, число code points и число видимых элементов отвечают на разные вопросы. Font добавляет ещё один слой — форму рисунка.
 
+<a id="reading-figure-1"></a>
+
 ![От букв к bytes и обратно](images/unicode-text-1.ru.svg)
 
 Encoding хранит текст, а font и правила отображения превращают его в видимые знаки.
@@ -835,6 +837,8 @@ Encoding хранит текст, а font и правила отображени
 <a id="reading-connection-patterns-parsing"></a>
 
 [Parser](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-content) должен знать, что именно считает единицей: byte, code point или более крупную текстовую структуру.
+
+<a id="reading-figure-2"></a>
 
 ![Один видимый знак может быть составным](images/unicode-text-2.ru.svg)
 
@@ -859,9 +863,86 @@ Encoding хранит текст, а font и правила отображени
 
 Ширина текста в [terminal](../read.html?doc=html/reading/terminal.ru.md&lang=ru#reading-content) зависит не только от числа code points: combining marks и широкие glyphs меняют размещение.
 
+<a id="reading-figure-3"></a>
+
 ![Разные записи могут прийти к одной форме](images/unicode-text-3.ru.svg)
 
 Слева буква и accent занимают два code points, справа тот же пример записан одним. Normalization в показанную составленную форму приводит обе эквивалентные записи к U+00E9; одно только внешнее сходство других букв такого равенства не даёт.
+
+## Граница текста зависит от задачи
+
+Segmentation — разбиение текста по границам graphemes, слов или предложений. Для выделения слова нужны одни границы, для переноса строки — другие: line wrapping учитывает допустимые места разрыва и доступную ширину. UTF-16 добавляет ещё один уровень счёта: некоторые code points занимают два 16-bit code units. Поэтому «передвинуться на один» должно уточнять единицу, а ширина текста не получается простым умножением byte count. [Unicode segmentation](https://www.unicode.org/reports/tr29/#Introduction).
+
+<a id="reading-quote-3"></a>
+
+> Определение границ также называется segmentation.
+
+перевод [Определение границ также называется segmentation…](https://www.unicode.org/reports/tr29/#Introduction).
+
+
+<a id="reading-example-unicode-text-validate"></a>
+
+### Проверяем UTF-8 до подсчёта
+
+accent — NUL-terminated bytes 65 CC 81 00: латинская e и combining acute accent, добавляемое ударение.
+
+```lmx
+text\utf8\utf8valid(accent)
+```
+
+Для этой корректной UTF-8 строки результат null. При ошибке library возвращает pointer на проблемное место; это не то же самое, что число символов.
+
+Пример и операции: [text\\utf8\\utf8valid](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-12141).
+
+<a id="reading-figure-4"></a>
+
+![Корректная UTF-8 последовательность](images/unicode-text-4.ru.svg)
+
+65 кодирует e, CC 81 — combining acute accent, 00 завершает C string.
+
+<a id="reading-example-unicode-text-codepoints"></a>
+
+### Два code points, один grapheme
+
+accent — та же проверенная строка e с combining accent. Grapheme — воспринимаемый читателем цельный знак.
+
+```lmx
+text\utf8\utf8len(accent)
+```
+
+Результат равен 2 code points. Перемещение caret, текстового курсора, обычно должно учитывать один grapheme, а не останавливаться между буквой и accent.
+
+Пример и операции: [text\\utf8\\utf8len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-12119).
+
+<a id="reading-figure-5"></a>
+
+![Граница grapheme охватывает два code points](images/unicode-text-5.ru.svg)
+
+Изображённое é собрано из двух code points; число знаков нельзя брать из utf8len.
+
+## Общая строка не означает одинаковое написание
+
+String interning хранит одну общую копию одинаковых строк и выдаёт ссылки на неё. Оно удобно для повторяющихся имён, но не устанавливает языковое равенство. Написания é одним code point и e с отдельным accent могут выглядеть одинаково, сохраняя разные bytes. Если им нужна общая identity, правило normalization — приведения к выбранной Unicode форме — задают до interning и применяют одинаково при добавлении и поиске.
+
+<a id="reading-example-unicode-text-bytes"></a>
+
+### Сколько места занимает эта строка
+
+accent — тот же buffer. utf8size считает bytes вместе с завершающим NUL.
+
+```lmx
+text\utf8\utf8size(accent)
+```
+
+Получается 4 bytes: три bytes текста и один NUL. Это третье число, отличное и от двух code points, и от одного grapheme.
+
+Пример и операции: [text\\utf8\\utf8size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-12135).
+
+<a id="reading-figure-6"></a>
+
+![1 знак, 2 code points, 4 bytes с NUL](images/unicode-text-6.ru.svg)
+
+Все три результата описывают одну строку и отвечают на разные вопросы.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1782,6 +1863,10 @@ Encoding хранит текст, а font и правила отображени
 
 2. Unicode — перевод [Unicode text обрабатывается и хранится как binary data…](https://en.wikipedia.org/wiki/Unicode#:~:text=Unicode%20text%20is%20processed%20and%20stored%20as%20binary%20data).
 
+<a id="reading-source-3"></a>
+
+3. Unicode Standard Annex #29 — Introduction — перевод [Определение границ также называется segmentation…](https://www.unicode.org/reports/tr29/#Introduction).
+
 <details>
 <summary>Связанные материалы (799)</summary>
 
@@ -2589,5 +2674,7 @@ Encoding хранит текст, а font и правила отображени
 
 
 Wikipedia contributors: [Unicode — авторы и история изменений](https://en.wikipedia.org/wiki/Unicode?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Unicode Consortium: [Unicode Standard Annex #29 — Introduction](https://www.unicode.org/reports/tr29/). [Условия источника](https://www.unicode.org/license.txt).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

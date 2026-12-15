@@ -1,89 +1,84 @@
-# Reading creature artwork
+# Small worlds and friendly visitors
 
-This is the offline asset bank for the small decorative creatures in the
-Lingvamyxa (LMX) reading illustrations. Each diagram uses two to seven creatures,
-approximately 30 native SVG units high. Their positions must leave the diagram's
-labels, arrows and data unobstructed.
+The reading diagrams use a local, reproducible bank of **262 small pictures**
+from the four Kenney collections requested by the author. Complete animals,
+rabbits, hurt poses and hostile spiked characters are excluded.
 
-## Contents and provenance
+| Collection | Pictures in the bank | Treatment |
+| --- | ---: | --- |
+| Monster Builder Pack | 146 | Two recognisable blue/green greeters from the original sample, plus 144 friendly combinations of original body, limb, eye and mouth parts |
+| Planets | 66 | All 10 finished original planets, plus 56 worlds assembled from the original shaded spheres and surface layers |
+| Jumper Pack | 14 | Non-animal flying visitors, winged visitors, a cloud and two suns; original PNGs resized |
+| Splat Pack | 36 | Every original outline, tinted in soft colours and given a friendly face using Monster Builder parts |
 
-The bank has 18 choices, six from each of three Kenney collections:
+The blue two-eyed greeter and green one-eyed greeter reproduce the designs in
+Kenney's original `Sample.png`, also used as the reference for the approved LMX
+mockup. Their bodies and facial features are assembled from the original parts;
+they are not cut out of an AI-generated picture. Placement and proportions are
+recorded in the recipes. Dark closed eyes and smiles are tinted pale gold on
+the dark brown bodies so they remain visible at the small displayed size.
 
-| Collection | Included choices | Preparation |
-| --- | --- | --- |
-| Animal Pack Redux | Frog, owl, panda, rabbit, sloth and penguin | Original round outlined PNGs, reduced in size |
-| Jumper Pack | Tan and lavender bunnies, each standing, walking and jumping | Original complete player PNGs, reduced in size |
-| Monster Builder Pack | Blue, green, coral, yellow, white and cocoa creatures | Original body, limb, eye, smile and ear or antenna parts assembled into friendly poses |
+## Size and use
 
-The files in `sources/` are exact, unmodified PNG members of the original
-downloaded archives. Monster poses contain only the pack's original parts;
-their placements and scale factors are recorded in the manifest. No generated
-replacement art, sheet backgrounds, logos, credit banners, weapons or angry
-expressions are included.
+The derived sprites are 60 pixels high and normally appear about 30 SVG units
+high. Their transparent margins are cropped. Each image keeps its aspect
+ratio, a deterministic 64-colour palette and its original character silhouette.
+The entire derived sprite set is about 362 KiB. Original PNGs and reproducible
+recipes are kept in this source directory; they are not needed in the published
+site. The SVGs embed only the selected tiny sprites.
 
-`collection-links.json` records each collection's author, source page, direct
-archive URL, archive SHA-256, CC0 license URL, and bundled original license
-filename and SHA-256. `licenses/` contains the three original archive license
-files without text normalization, plus the full CC0 1.0 text. `manifest.json`
-records the exact archive member and SHA-256 for every source PNG, the recipe
-for every creature, and the dimensions, byte count and SHA-256 of each rendered
-sprite. Full archives are unnecessary for an offline rebuild because every
-selected source file is bundled here.
+`reading_art_assets.get_creatures(seed, count)` keeps the existing API. It returns
+2–7 distinct images, each with `id`, `collection`, `kind`, `data_uri`, `width`
+and `height`. Every selection includes at least two collections and at least
+two alien, visitor or slime characters. Planets and clouds do not count toward
+that minimum. The two language editions use the same
+seed and therefore the same pictures.
 
-The local `.gitattributes` preserves the upstream license line endings and
-whitespace so their recorded hashes survive checkouts on different platforms.
+Selection uses a fixed deck interleaved in proportion to the available unique
+artwork. It does not force a small collection onto every page. Consecutive
+numbered diagrams take separate nine-position blocks, avoiding repetition
+within a topic while keeping the choice independent of rendering order and
+Python's randomized hash. The two sample greeters are the featured entries
+at the beginning of the deck; no topic-specific exception changes selection.
 
-All three collections are by Kenney (Kenney Vleugels), under CC0 1.0 Universal.
-The source and rights links shown to readers belong together at the end of the
-Russian and English reading indexes; individual pictures have no credit banner
-or source footer. The technical diagrams surrounding these sprites retain
-their own separately stated license.
+## Source and licence records
 
-## Rendering and deterministic selection
+`collection-links.json` records each collection's author, original page,
+author-published archive URL and SHA-256, and the original licence member's
+path and SHA-256. The `sources/` PNGs are exact archive members. `manifest.json`
+records all source hashes, every assembly/tint recipe and each derived sprite
+hash. All 52 original PNGs in the Planets archive's `Planets/` and `Parts/`
+directories are retained, including unused light layers for future worlds.
 
-`../../tools/reading_art_assets.py` supplies:
+`licenses/` contains all four original `License.txt` files plus the full CC0
+text. `.gitattributes` preserves the notices byte for byte. Kenney Vleugels
+published all four collections under **CC0 1.0 Universal**. Collection links
+and the relevant rights information are rendered together at the very end of
+the reading index. They are not inserted between the explanations.
 
-```python
-get_creatures(seed: str, count: int) -> list[dict]
-get_collections() -> tuple[dict, ...]
+## Verification and rebuilding
+
+Normal diagram generation needs only the Python standard library for this
+bank. Verify every source, licence and derived PNG without network access:
+
+```bash
+python3 docs/core_catalog/tools/reading_art_assets.py --verify
 ```
 
-Each creature record has `id`, `collection`, `data_uri`, `width` and `height`.
-Use the language-independent figure variant as the seed and preserve the
-returned aspect ratio. The shipped PNGs are 60 pixels high, ready to display at
-about 30 units high, with transparent backgrounds and a small 64-color palette.
-Embedding their data URIs keeps generated SVGs self-contained. A normal
-documentation build requires only the Python standard library and reads only
-local bytes.
+Rebuild the derived PNGs from their bundled originals and recipes with Pillow
+(the pinned version is listed in `../tools/requirements-reading-art.txt`):
 
-The selector interleaves a SHA-256 seeded order of the three collections. A
-two-creature picture always uses two different collections; every larger
-picture uses all three. Collection counts within a picture differ by at most
-one, and no creature repeats within that picture. A separate seeded order
-selects each pack's creatures. Selection has no global random state and does
-not depend on filesystem order, Python's hash seed, the current language, or
-the order in which figures are rendered. The same seed and count therefore
-select the same sequence on later builds.
-
-## Offline verification and rebuilding
-
-From the repository root:
-
-```sh
-python -B docs/core_catalog/tools/reading_art_assets.py --verify
-python -B docs/core_catalog/tools/reading_art_assets.py --rebuild
+```bash
+python3 docs/core_catalog/tools/reading_art_assets.py --rebuild
 ```
 
-Verification checks the local source, sprite and license hashes and sprite
-dimensions. Rebuilding requires Pillow; its version and the resize and palette
-settings are recorded in `manifest.json`. Rebuilding with those settings and
-the recorded Pillow version produces the same sprite bytes. The operation
-uses the bundled originals, applies the recorded part placements, crops unused
-transparent margins, resizes with Lanczos sampling, and encodes a small PNG
-palette. It never downloads assets. Palette reduction and resizing are the
-only visual changes to the complete animal and bunny artwork.
+The optional authoring helper can reconstruct the manifest and bank from the
+four original downloaded ZIP archives. It makes no network requests:
 
-When changing a choice, preserve the exact original bytes and archive member
-name, update its provenance and recipe, rebuild, and inspect the result at the
-30-unit display size on the reading canvas. Keep collection sizes balanced and
-retain the count and collection-mixing guarantees above.
+```bash
+python3 docs/core_catalog/tools/rebuild_space_art.py --archives /path/to/archives
+```
+
+Expected archive filenames are `kenney_monsterbuilderpack.zip`,
+`JumperPack_Kenney.zip`, `kenney_planets.zip` and `kenney_splatpack.zip`.
+Keep authoring archives outside the published site.

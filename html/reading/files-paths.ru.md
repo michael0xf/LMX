@@ -482,6 +482,8 @@
 
 Path указывает, как найти объект через каталоги. File handle представляет уже открытое обращение к нему. Имя может измениться, пока handle продолжает существовать, а одинаково написанный относительный path зависит от исходной папки. Symbolic link — запись, указывающая на другой path, — добавляет ещё один переход. Поэтому путь и сам открытый файл нельзя считать полностью взаимозаменяемыми.
 
+<a id="reading-figure-1"></a>
+
 ![Path проходит через каталоги](images/files-paths-1.ru.svg)
 
 Относительное имя получает смысл только вместе с исходной папкой.
@@ -501,6 +503,8 @@ Path указывает, как найти объект через катало�
 
 [Archive extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-content) показывает, почему относительное имя и исходный каталог должны рассматриваться вместе.
 
+<a id="reading-figure-2"></a>
+
 ![У записи несколько остановок](images/files-paths-2.ru.svg)
 
 Попадание в промежуточный слой не всегда равнозначно устойчивому сохранению на носителе.
@@ -516,9 +520,86 @@ Path указывает, как найти объект через катало�
 
 Частичный результат не должен незаметно заменить хороший предыдущий файл. Часто используют временный файл и последующую замену имени, но atomicity и durability такого приёма требуют проверки на выбранной платформе. Atomicity означает, что другие участники видят замену целиком, а не частично; durability — что подтверждённый результат переживает предусмотренные виды сбоя. Полезно также учитывать короткое чтение, полный носитель и отказ доступа. Надёжное сохранение описывает поведение при сбое, а не только успешную запись.
 
+<a id="reading-figure-3"></a>
+
 ![Имя переключается между целыми версиями](images/files-paths-3.ru.svg)
 
 Пример показывает atomic name replacement, если целевая система её гарантирует: имя указывает сначала на целые старые данные, затем на целые новые. Подготовка temporary file происходит до переключения; durability после сбоя проверяется отдельно.
+
+## Path описывает маршрут, но не подтверждает объект
+
+Lexical path operation работает с characters: соединяет segments, выделяет имя или убирает лишний separator. Filesystem operation обращается к хранилищу и проверяет реальные objects. Между этими уровнями находятся symbolic links, ссылки на другой path, и изменения directory во времени. Поэтому normalized path удобен для отображения, но не является доказательством identity файла, его существования или права доступа. [cwalk](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
+
+<a id="reading-quote-3"></a>
+
+> UNIX и Windows path styles поддерживаются на всех платформах.
+
+перевод [UNIX и Windows path styles поддерживаются на всех…](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
+
+
+<a id="reading-example-files-paths-absolute"></a>
+
+### Распознать absolute path
+
+Для cwalk выбран UNIX path style; path — C string /sky/moon.txt.
+
+```lmx
+os\path\cwalk\cwk_path_is_absolute(path)
+```
+
+Результат истинен по форме path. Операция не утверждает, что файл существует или доступен для чтения.
+
+Пример и операции: [os\\path\\cwalk\\cwk\_path\_is\_absolute](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6336).
+
+<a id="reading-figure-4"></a>
+
+![Absolute описывает имя, не существование](images/files-paths-4.ru.svg)
+
+is_absolute не открывает файл.
+
+<a id="reading-example-files-paths-join"></a>
+
+### Соединить directory и имя
+
+base содержит /sky, name — moon.txt; output — writable buffer вместимостью 64 bytes. Выбран UNIX style.
+
+```lmx
+os\path\cwalk\cwk_path_join(base name output 64)
+```
+
+При достаточной вместимости output содержит /sky/moon.txt. Возвращённую требуемую длину используют для проверки возможного усечения.
+
+Пример и операции: [os\\path\\cwalk\\cwk\_path\_join](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6339).
+
+<a id="reading-figure-5"></a>
+
+![Два segments дают один path](images/files-paths-5.ru.svg)
+
+Результат помещается в caller-owned buffer, которым владеет вызывающая сторона.
+
+## Filesystem выбирает способ хранить те же bytes
+
+FAT, File Allocation Table, связывает clusters файла через таблицу размещения. Flash filesystem учитывает особенности flash memory: стирание крупными blocks и ограниченное число циклов записи. Эти детали не видны в строке path, но влияют на стоимость writes и восстановление после сбоя. Поэтому переносимый save protocol описывает не только имя: важны завершение записи, ошибки close и гарантии выбранной системы хранения.
+
+<a id="reading-example-files-paths-normalize"></a>
+
+### Упростить запись path
+
+path содержит /sky/./moon.txt; output — writable buffer на 64 bytes; style — UNIX.
+
+```lmx
+os\path\cwalk\cwk_path_normalize(path output 64)
+```
+
+Получается /sky/moon.txt. Это lexical normalization: преобразование записи. Разрешение symbolic links и проверка доступа требуют обращения к filesystem.
+
+Пример и операции: [os\\path\\cwalk\\cwk\_path\_normalize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6341).
+
+<a id="reading-figure-6"></a>
+
+![Упрощается запись, а не хранилище](images/files-paths-6.ru.svg)
+
+Удаление segment . не проверяет ни target, ни права доступа.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1203,6 +1284,10 @@ Path указывает, как найти объект через катало�
 
 2. Computer file — перевод [На некоторых платформах format обозначается filename extension, задающим…](https://en.wikipedia.org/wiki/Computer_file#:~:text=On%20some%20platforms%20the%20format%20is%20indicated%20by%20its%20filename%20extension).
 
+<a id="reading-source-3"></a>
+
+3. cwalk — README — перевод [UNIX и Windows path styles поддерживаются на всех…](https://github.com/likle/cwalk#libcwalk---path-library-for-cc).
+
 <details>
 <summary>Связанные материалы (464)</summary>
 
@@ -1675,5 +1760,7 @@ Path указывает, как найти объект через катало�
 
 
 Wikipedia contributors: [Computer file — авторы и история изменений](https://en.wikipedia.org/wiki/Computer_file?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+likle and cwalk contributors: [cwalk — README](https://github.com/likle/cwalk). [Условия источника](https://github.com/likle/cwalk/blob/master/LICENSE.md).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

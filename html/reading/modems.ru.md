@@ -526,6 +526,8 @@ Modem выполняет modulation — превращает цифровое с
 
 Modulation — выбор параметров передаваемого колебания по данным. Например, сообщения можно различать по частоте, амплитуде или фазе. Один symbol представляет выбранное состояние и может кодировать несколько bits. Чем больше близких состояний нужно различить, тем выше требования к качеству приёма. Скорость symbols и скорость полезных данных поэтому обозначают разные величины.
 
+<a id="reading-figure-1"></a>
+
 ![Сообщение проходит канал](images/modems-1.ru.svg)
 
 Передатчик выбирает сигнал, а приёмник восстанавливает данные по принятому искажённому колебанию.
@@ -545,6 +547,8 @@ Modulation — выбор параметров передаваемого кол
 
 [Spectrum](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-content) помогает увидеть, какие частоты занимают модулированный сигнал и шум канала.
 
+<a id="reading-figure-2"></a>
+
 ![Различимые symbols](images/modems-2.ru.svg)
 
 Условные формы показывают разные передаваемые состояния; шум затрудняет их различение.
@@ -560,9 +564,101 @@ Modulation — выбор параметров передаваемого кол
 
 Error-correcting code добавляет проверочные данные, позволяющие восстановить некоторые повреждения. Его возможности конечны; сильное искажение может потребовать повторной передачи. Полезные данные, служебные поля и коррекция вместе занимают пропускную способность. Поэтому удачный протокол согласует скорость, задержку, допустимую ошибку и возможности канала, а не просто отправляет максимально плотный поток symbols.
 
+<a id="reading-figure-3"></a>
+
 ![Полезные данные делят канал с headers и redundancy](images/modems-3.ru.svg)
 
 Обе строки содержат шесть одинаковых частей payload и две части headers. Нижний пример добавляет две части redundancy, поэтому полезная доля становится меньше: возможность исправления ошибок расходует канал вместе с данными.
+
+<a id="reading-example-modems-lmx-1"></a>
+
+### Передать три bytes encoder
+
+eo и decoder_options получены из одного audible profile.
+
+```lmx
+encoder :@audio\modem\quiet\quiet_encoder audio\modem\quiet_encoder_create(eo 44100)
+decoder :@audio\modem\quiet\quiet_decoder audio\modem\quiet_decoder_create(decoder_options 44100)
+Standard\assert(encoder != 0 && decoder != 0)
+audio\modem\quiet_decoder_set_nonblocking(decoder)
+Standard\assert(audio\modem\quiet_encoder_send(encoder "LMX" 3) = 3)
+audio\modem\quiet_encoder_close(encoder)
+```
+
+Encoder и decoder согласованы по sample rate 44 100 Hz.
+
+Пример и операции: [more\_science\_pcm\_message\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_pcm_message_roundtrip.lm3&lang=ru#line-12) · [audio\\modem\\quiet\_encoder\_create](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56118) · [audio\\modem\\quiet\_decoder\_create](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56102) · [audio\\modem\\quiet\_decoder\_set\_nonblocking](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56767) · [audio\\modem\\quiet\_encoder\_send](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56338) · [audio\\modem\\quiet\_encoder\_close](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56785).
+
+<a id="reading-figure-4"></a>
+
+![Передать три bytes encoder](images/modems-4.ru.svg)
+
+Encoder и decoder согласованы по sample rate 44 100 Hz.
+
+## Сообщение можно прогнать через PCM buffer
+
+Quiet-пример отправляет три bytes `LMX` в encoder и передаёт полученные PCM blocks decoder. Sound device здесь не нужен: это проверка согласованности передачи и приёма в памяти. Profile — набор согласованных настроек — задаёт modulation и другие параметры сигнала. В реальном помещении к этой проверке добавятся расстояние, отражения, шум и ограничения микрофона.
+
+<a id="reading-quote-3"></a>
+
+> Эта библиотека использует liquid SDR для передачи данных через звук.
+
+перевод [Эта библиотека использует liquid SDR для передачи данных…](https://github.com/quiet/quiet#quiet).
+
+
+<a id="reading-example-modems-lmx-2"></a>
+
+### Получить сообщение после PCM
+
+PCM blocks и завершающая тишина уже переданы decoder.
+
+```lmx
+audio\modem\quiet_decoder_flush(decoder)
+message :[16]uint8_t
+Standard\assert(audio\modem\quiet_decoder_recv(decoder @message[0] 16) = 3)
+Standard\assert(Standard\memcmp(@message[0] "LMX" 3) = 0)
+audio\modem\quiet_decoder_destroy(decoder)
+audio\modem\quiet_encoder_destroy(encoder)
+```
+
+Полученные три bytes сравниваются с LMX; устройств ввода-вывода нет.
+
+Пример и операции: [more\_science\_pcm\_message\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_pcm_message_roundtrip.lm3&lang=ru#line-38) · [audio\\modem\\quiet\_decoder\_flush](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56759) · [audio\\modem\\quiet\_decoder\_recv](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56286) · [audio\\modem\\quiet\_decoder\_destroy](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56734) · [audio\\modem\\quiet\_encoder\_destroy](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-56793).
+
+<a id="reading-figure-5"></a>
+
+![Получить сообщение после PCM](images/modems-5.ru.svg)
+
+Полученные три bytes сравниваются с LMX; устройств ввода-вывода нет.
+
+## Исправление ошибок расходует запас
+
+Error-correcting code добавляет redundant symbols, дополнительные данные для восстановления повреждений. Reed–Solomon особенно наглядно показывает этот обмен: часть места занята проверочной информацией. Но decoder не обязан исправлять любое повреждение. В примере повреждают известное число bytes и сравнивают восстановленное сообщение с исходным. Это проверяемая задача, в отличие от обещания «данные проходят при любом шуме».
+
+<a id="reading-example-modems-lmx-3"></a>
+
+### Исправить два повреждения
+
+Codec настроен на 247 data bytes и 8 parity bytes; buffers выделены.
+
+```lmx
+Standard\assert(code\channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
+encoded[1] := encoded[1] ^ 0x55
+encoded[249] := encoded[249] ^ 0xa3
+Standard\assert(code\channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
+Standard\assert(Standard\memcmp(@message[0] @restored[0] 247) = 0)
+code\channel\libcorrect\correct_reed_solomon_destroy(codec)
+```
+
+Изменены два bytes codeword; восстановленные 247 bytes должны совпасть.
+
+Пример и операции: [more\_systems\_reed\_solomon\_repair.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_reed_solomon_repair.lm3&lang=ru#line-17) · [code\\channel\\libcorrect\\correct\_reed\_solomon\_encode](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-404) · [code\\channel\\libcorrect\\correct\_reed\_solomon\_decode](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-385) · [code\\channel\\libcorrect\\correct\_reed\_solomon\_destroy](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-520).
+
+<a id="reading-figure-6"></a>
+
+![Исправить два повреждения](images/modems-6.ru.svg)
+
+Изменены два bytes codeword; восстановленные 247 bytes должны совпасть.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1153,6 +1249,10 @@ Error-correcting code добавляет проверочные данные, п
 
 2. Modem — перевод [Цель состоит в получении сигнала, который удобно передавать…](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. Quiet: overview — перевод [Эта библиотека использует liquid SDR для передачи данных…](https://github.com/quiet/quiet#quiet).
+
 <details>
 <summary>Связанные материалы (508)</summary>
 
@@ -1669,5 +1769,7 @@ Error-correcting code добавляет проверочные данные, п
 
 
 Wikipedia contributors: [Modem — авторы и история изменений](https://en.wikipedia.org/wiki/Modem?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Quiet contributors: [Quiet: overview](https://github.com/quiet/quiet). [Условия источника](https://github.com/quiet/quiet#quiet).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

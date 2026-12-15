@@ -26,6 +26,8 @@ Bessel functions описывают, например, колебания в з�
 
 [Elementary functions](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content) служат знакомой отправной точкой для понимания более специализированных семейств.
 
+<a id="reading-figure-1"></a>
+
 ![Разные задачи — разные функции](images/special-functions-1.ru.svg)
 
 Ветви обозначают отдельные семейства; выбор определяется задачей, а не сходством названий.
@@ -40,6 +42,8 @@ Bessel functions описывают, например, колебания в з�
 ## Одна формула не всегда удобна всюду
 
 Ряд может быстро сходиться около одной точки и медленно — далеко от неё. Recurrence связывает соседние значения, но направление вычисления влияет на устойчивость. Asymptotic approximation описывает главное поведение функции при приближении к пределу, например при очень больших аргументах, вместо вычисления всех деталей исходного выражения. Поэтому библиотека нередко выбирает разные методы для разных областей, сохраняя общий интерфейс для пользователя.
+
+<a id="reading-figure-2"></a>
 
 ![Выбор численного метода](images/special-functions-2.ru.svg)
 
@@ -56,9 +60,98 @@ Bessel functions описывают, например, колебания в з�
 
 Absolute error измеряет само отклонение результата; relative error сравнивает его с величиной правильного ответа. Поэтому возле нулей relative error может быть огромной даже при малой absolute error. Около особенностей результат способен быстро расти. Иногда удобнее вычислить логарифм функции или её масштабированный вариант. Хороший пример использования сообщает не только название функции, но также диапазон аргументов, требуемую точность и способ обработки особых значений.
 
+<a id="reading-figure-3"></a>
+
 ![Одна absolute error имеет разный относительный вес](images/special-functions-3.ru.svg)
 
 Обе строки отличаются от верного значения на 0.01. Для значения 100 это 0.01%, а для 0.01 — уже 100%; близость к нулю меняет смысл relative error даже при одинаковой absolute error.
+
+<a id="reading-example-special-functions-lmx-1"></a>
+
+### Gamma между integers
+
+Используются double и существующий Cephes adapter.
+
+```lmx
+double:
+    orders := math\gamma(6.0)
+    half := math\gamma(0.5)
+Standard\assert(orders = 120.0)
+Standard\assert(math\fabs(half - math\sqrt(3.14159265358979323846)) < 1e-12)
+```
+
+Γ(6) = 120 и Γ(1/2) = √π показывают две области одной функции.
+
+Пример и операции: [cephes-gamma-factorial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=ru#line-7) · [math\\gamma](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-336) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326) · [math\\sqrt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-441).
+
+<a id="reading-figure-4"></a>
+
+![Gamma между integers](images/special-functions-4.ru.svg)
+
+Γ(6) = 120 и Γ(1/2) = √π показывают две области одной функции.
+
+## Gamma продолжает factorial
+
+Для положительного integer n выполняется Γ(n + 1) = n!, поэтому Γ(6) = 120. Но Γ(1/2) = √π показывает, что функция не сводится к циклу умножений integers. У неё есть domain и singularities — места, где обычное конечное значение отсутствует. При больших аргументах log-gamma позволяет работать с logarithm результата, который сам может уже не помещаться в floating point.
+
+<a id="reading-quote-3"></a>
+
+> Натуральный logarithm gamma function
+
+перевод [Натуральный logarithm gamma function…](https://netlib.org/cephes/doubldoc.html#lgam).
+
+
+<a id="reading-example-special-functions-lmx-2"></a>
+
+### Найти 95% threshold
+
+Model имеет mean 100 и standard deviation 15.
+
+```lmx
+double:
+    z := math\ndtri(0.95)
+    cutoff := 100.0 + 15.0 * z
+Standard\assert(math\fabs(cutoff - 124.67280440427209) < 1e-10)
+Standard\assert(math\fabs(math\ndtr(z) - 0.95) < 1e-12)
+```
+
+Threshold ≈ 124.673 проверяется обратным вызовом normal CDF.
+
+Пример и операции: [cephes-normal-quantile.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=ru#line-7) · [math\\ndtri](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-528) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326) · [math\\ndtr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36).
+
+<a id="reading-figure-5"></a>
+
+![Найти 95% threshold](images/special-functions-5.ru.svg)
+
+Threshold ≈ 124.673 проверяется обратным вызовом normal CDF.
+
+## Probability и quantile идут навстречу друг другу
+
+Normal CDF, cumulative distribution function, даёт вероятность оказаться не выше выбранного порога. Quantile выбирает порог для заданной вероятности. Для mean 100 и standard deviation 15, меры разброса, 95% quantile получается около 124.673. Это свойство выбранной mathematical model, а не гарантия для произвольных измерений. В примере обратная проверка CDF(quantile(0.95)) возвращает 0.95 с tolerance.
+
+<a id="reading-example-special-functions-lmx-3"></a>
+
+### Первый ноль Bessel function
+
+J₀ описывает одну из часто встречающихся radial dependencies.
+
+```lmx
+node :double 2.4048255576957728
+Standard\assert(math\j0(0.0) = 1.0)
+Standard\assert(math\fabs(math\j0(node)) < 1e-12)
+Standard\assert(math\j0(2.0) > 0.0)
+Standard\assert(math\j0(3.0) < 0.0)
+```
+
+Около 2.4048255577 значение меняет знак; tolerance проверяет выбранный node.
+
+Пример и операции: [cephes-bessel-radial-node.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=ru#line-7) · [math\\j0](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-361) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-326).
+
+<a id="reading-figure-6"></a>
+
+![Первый ноль Bessel function](images/special-functions-6.ru.svg)
+
+Около 2.4048255577 значение меняет знак; tolerance проверяет выбранный node.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -269,6 +362,10 @@ Absolute error измеряет само отклонение результат
 
 2. Special functions — перевод [Многие special functions возникают как решения differential equations…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
 
+<a id="reading-source-3"></a>
+
+3. Cephes: lgam — перевод [Натуральный logarithm gamma function…](https://netlib.org/cephes/doubldoc.html#lgam).
+
 <details>
 <summary>Связанные материалы (4)</summary>
 
@@ -281,5 +378,7 @@ Absolute error измеряет само отклонение результат
 
 
 Wikipedia contributors: [Special functions — авторы и история изменений](https://en.wikipedia.org/wiki/Special_functions?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Stephen L. Moshier: [Cephes: lgam](https://netlib.org/cephes/doubldoc.html). [Условия источника](https://netlib.org/cephes/doubldoc.html#lgam).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

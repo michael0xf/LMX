@@ -49,7 +49,7 @@
 
   <a id="reading-method-capi_5951aef988d939ad"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1452)
 
@@ -83,7 +83,7 @@
 
   <a id="reading-method-capi_c493a317820c48d2"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1079)
 
@@ -123,7 +123,7 @@
 
   <a id="reading-method-capi_81591d8beefe24c3"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L134)
 
@@ -163,7 +163,7 @@
 
   <a id="reading-method-capi_854002bebf34e96e"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1513)
 
@@ -200,7 +200,7 @@
 
   <a id="reading-method-capi_90e7a9011b0c9f94"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1407)
 
@@ -245,7 +245,7 @@
 
   <a id="reading-method-capi_98a5337727438e35"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1417)
 
@@ -290,7 +290,7 @@
 
   <a id="reading-method-capi_264231cb63c00539"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1427)
 
@@ -334,7 +334,7 @@
 
   <a id="reading-method-capi_29584b41e7b9e2a0"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L602)
 
@@ -374,7 +374,7 @@
 
   <a id="reading-method-capi_439d7a02394763d4"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L624)
 
@@ -416,7 +416,7 @@
 
   <a id="reading-method-capi_c1b625c2f0adf553"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1003)
 
@@ -456,7 +456,7 @@
 
   <a id="reading-method-capi_178837f759e78f26"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L695)
 
@@ -500,7 +500,7 @@
 
   <a id="reading-method-capi_a0d615548b14b32e"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L987)
 
@@ -546,7 +546,7 @@
 
   <a id="reading-method-capi_79617c18407b9545"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L969)
 
@@ -593,7 +593,7 @@
 
   <a id="reading-method-capi_a886825cfffaf152"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
   <a id="scenario-more_systems_h264_golomb"></a>
   **Прочитать три числа из битового потока H.264**
@@ -672,7 +672,7 @@
 
   <a id="reading-method-capi_f127c7289ff61b3f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L736)
 
@@ -712,7 +712,7 @@
 
   <a id="reading-method-capi_1d8d36d391e6dd1d"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L751)
 
@@ -752,7 +752,7 @@
 
   <a id="reading-method-capi_6f60c16618fc31a5"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L471)
 
@@ -794,7 +794,7 @@
 
   <a id="reading-method-capi_f39c65f309ebcf44"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L785)
 
@@ -841,7 +841,7 @@
 
   <a id="reading-method-capi_be94eaeff1db64dd"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L715)
 
@@ -882,7 +882,7 @@
 
   <a id="reading-method-capi_020e9d6074e0b5d6"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L899)
 
@@ -918,7 +918,7 @@
 
   <a id="reading-method-capi_797ef26fa893361f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L800)
 
@@ -960,7 +960,7 @@
 
   <a id="reading-method-capi_e90b532a937a7790"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L940)
 
@@ -1002,7 +1002,7 @@
 
   <a id="reading-method-capi_9ba2b212d6e708d9"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1116)
 
@@ -1043,7 +1043,7 @@
 
   <a id="reading-method-capi_b543ee9a4291dc61"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L920)
 
@@ -1083,7 +1083,7 @@
 
   <a id="reading-method-capi_c50b0b5fcf92f1b4"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1019)
 
@@ -1123,7 +1123,7 @@
 
   <a id="reading-method-capi_1617ef3ec9108f8f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1440)
 
@@ -1157,7 +1157,7 @@
 
   <a id="reading-method-capi_56edf3d82b3b6999"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L213)
 
@@ -1175,7 +1175,7 @@
 
   <a id="reading-method-capi_dc57902dcaabb57f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1580)
 
@@ -1210,7 +1210,7 @@
 
   <a id="reading-method-capi_3f1b68bc2b3b62eb"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1587)
 
@@ -1250,7 +1250,7 @@
 
   <a id="reading-method-capi_c7c21b60f0282daa"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L650)
 
@@ -1290,7 +1290,7 @@
 
   <a id="reading-method-capi_e999410b22010c2b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1521)
 
@@ -1332,7 +1332,7 @@
 
   <a id="reading-method-capi_244dbf9ddb9f073f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1529)
 
@@ -1372,7 +1372,7 @@
 
   <a id="reading-method-capi_4f267c23a1fa8cd7"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1535)
 
@@ -1410,7 +1410,7 @@
 
   <a id="reading-method-capi_18db15f107ca08ac"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L585)
 
@@ -1450,7 +1450,7 @@
 
   <a id="reading-method-capi_c063a63c80af8cae"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L547)
 
@@ -1491,7 +1491,7 @@
 
   <a id="reading-method-capi_bf0a65bd2bc1c67e"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L558)
 
@@ -1532,7 +1532,7 @@
 
   <a id="reading-method-capi_f7978bacba2f298c"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L569)
 
@@ -1573,7 +1573,7 @@
 
   <a id="reading-method-capi_15de9c4d105ffd52"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1543)
 
@@ -1613,7 +1613,7 @@
 
   <a id="reading-method-capi_286216f5492e4d39"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1551)
 
@@ -1668,7 +1668,7 @@
 
   <a id="reading-method-capi_6d5be7998ad2af01"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1557)
 
@@ -1706,7 +1706,7 @@
 
   <a id="reading-method-capi_615725e872c3fa2a"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L530)
 
@@ -1744,7 +1744,7 @@
 
   <a id="reading-method-capi_183b82f896aae20d"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L254)
 
@@ -1783,7 +1783,7 @@
 
   <a id="reading-method-capi_01bb584f85f220df"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1608)
 
@@ -1820,7 +1820,7 @@
 
   <a id="reading-method-capi_f9ff8ff378b7025d"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1571)
 
@@ -1858,7 +1858,7 @@
 
   <a id="reading-method-capi_2dfffe7cd461e528"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L226)
 
@@ -1898,7 +1898,7 @@
 
   <a id="reading-method-capi_d31a2e527fceba26"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L271)
 
@@ -1938,7 +1938,7 @@
 
   <a id="reading-method-capi_15865c2a605ca3ba"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2665)
 
@@ -1961,7 +1961,7 @@
 
   <a id="reading-method-capi_b8c46b23489e6e1d"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L2894)
 
@@ -1986,7 +1986,7 @@
 
   <a id="reading-method-capi_f1fc0486dabc6791"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2603)
 
@@ -2009,7 +2009,7 @@
 
   <a id="reading-method-capi_2aefd2c70e0dc63b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2804)
 
@@ -2032,7 +2032,7 @@
 
   <a id="reading-method-capi_3e7869317e00aff3"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3560)
 
@@ -2052,7 +2052,7 @@
 
   <a id="reading-method-capi_95a5e52f740a3bf3"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3341)
 
@@ -2072,7 +2072,7 @@
 
   <a id="reading-method-capi_aa7d79717a64849e"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L3817)
 
@@ -2092,7 +2092,7 @@
 
   <a id="reading-method-capi_1c6c3518f9407bc7"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L3805)
 
@@ -2112,7 +2112,7 @@
 
   <a id="reading-method-capi_f4c6954f369e424b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3675)
 
@@ -2132,7 +2132,7 @@
 
   <a id="reading-method-capi_220995e7c0276685"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3227)
 
@@ -2152,7 +2152,7 @@
 
   <a id="reading-method-capi_90e1f437cf511582"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3278)
 
@@ -2170,7 +2170,7 @@
 
   <a id="reading-method-capi_b1002f651a6d421f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3285)
 
@@ -2188,7 +2188,7 @@
 
   <a id="reading-method-capi_2855ef61a6a164ea"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3292)
 
@@ -2206,7 +2206,7 @@
 
   <a id="reading-method-capi_69a55a427504b5d9"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3299)
 
@@ -2224,7 +2224,7 @@
 
   <a id="reading-method-capi_5008a17da6722f8b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3310)
 
@@ -2244,7 +2244,7 @@
 
   <a id="reading-method-capi_28c98a79871b5fe4"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
   <a id="scenario-more_systems_plmpeg_yuv_rgb"></a>
   **Преобразовать плоскости яркости и цвета в RGB**
@@ -2311,7 +2311,7 @@
 
   <a id="reading-method-capi_1da46370362eaf4c"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3717)
 
@@ -2331,7 +2331,7 @@
 
   <a id="reading-method-capi_e102b3d5fc5245b0"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3359)
 
@@ -2362,7 +2362,7 @@
 
   <a id="reading-method-capi_f2ba0036b618aae1"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3374)
 
@@ -2382,7 +2382,7 @@
 
   <a id="reading-method-capi_14d9f1531c40c96c"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3427)
 
@@ -2402,7 +2402,7 @@
 
   <a id="reading-method-capi_977bdad319c83b6b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3442)
 
@@ -2422,7 +2422,7 @@
 
   <a id="reading-method-capi_f3f3fd7d4a3f17e4"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L3892)
 
@@ -2442,7 +2442,7 @@
 
   <a id="reading-method-capi_290974573333634c"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3843)
 
@@ -2462,7 +2462,7 @@
 
   <a id="reading-method-capi_750e93cb9e6d0a73"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 <a id="purpose-encoding"></a>
 ## Кодирование
@@ -2516,7 +2516,7 @@
 
   <a id="reading-method-capi_dc0749b163baf200"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 <a id="purpose-demux"></a>
 ## Потоки и контейнеры
@@ -2570,7 +2570,7 @@
 
   <a id="reading-method-capi_425f413b59555bf9"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1034)
 
@@ -2610,7 +2610,7 @@
 
   <a id="reading-method-capi_8868a3288054e45a"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1043)
 
@@ -2650,7 +2650,7 @@
 
   <a id="reading-method-capi_d9def4e63af4b46b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1621)
 
@@ -2690,7 +2690,7 @@
 
   <a id="reading-method-capi_9d64f73680fc2cfa"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1153)
 
@@ -2727,7 +2727,7 @@
 
   <a id="reading-method-capi_e25035e4e205a74f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1632)
 
@@ -2768,7 +2768,7 @@
 
   <a id="reading-method-capi_8e743eec98933d86"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2221)
 
@@ -2793,7 +2793,7 @@
 
   <a id="reading-method-capi_4b1df25f0240a045"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
   <a id="scenario-more_systems_mpeg_gray_clip"></a>
   **Закодировать короткий серый ролик MPEG-1**
@@ -2869,7 +2869,7 @@
 
   <a id="reading-method-capi_143237ad0fb250a4"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2527)
 
@@ -2892,7 +2892,7 @@
 
   <a id="reading-method-capi_9def6d9d2205e8dc"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2466)
 
@@ -2915,7 +2915,7 @@
 
   <a id="reading-method-capi_4c74fcf8cb812ce7"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2545)
 
@@ -2938,7 +2938,7 @@
 
   <a id="reading-method-capi_737b85f7fb38af76"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2424)
 
@@ -2961,7 +2961,7 @@
 
   <a id="reading-method-capi_d49d119ea0ff5c8e"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2493)
 
@@ -2984,7 +2984,7 @@
 
   <a id="reading-method-capi_78230c810cfe533b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L2886)
 
@@ -3010,7 +3010,7 @@
 
   <a id="reading-method-capi_fb7e74564808676f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2439)
 
@@ -3033,7 +3033,7 @@
 
   <a id="reading-method-capi_2a6d5f4302b3a832"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2393)
 
@@ -3056,7 +3056,7 @@
 
   <a id="reading-method-capi_c4695af0858ffc8b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2410)
 
@@ -3079,7 +3079,7 @@
 
   <a id="reading-method-capi_8d69ba33acb9ce16"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2452)
 
@@ -3102,7 +3102,7 @@
 
   <a id="reading-method-capi_423ff4390deb92b0"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2479)
 
@@ -3125,7 +3125,7 @@
 
   <a id="reading-method-capi_e53b4d7e411647eb"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2506)
 
@@ -3148,7 +3148,7 @@
 
   <a id="reading-method-capi_7340c45ae49c9152"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2753)
 
@@ -3171,7 +3171,7 @@
 
   <a id="reading-method-capi_84009f994768b882"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2561)
 
@@ -3195,7 +3195,7 @@
 
   <a id="reading-method-capi_18b563ab2e1eae7f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2721)
 
@@ -3218,7 +3218,7 @@
 
   <a id="reading-method-capi_0d9c77ab854a72e4"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2823)
 
@@ -3241,7 +3241,7 @@
 
   <a id="reading-method-capi_0026c79e2638eb9e"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2770)
 
@@ -3264,7 +3264,7 @@
 
   <a id="reading-method-capi_671b2b4e6b37e393"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2632)
 
@@ -3292,7 +3292,7 @@
 
   <a id="reading-method-capi_78dc994acee1cd41"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2684)
 
@@ -3315,7 +3315,7 @@
 
   <a id="reading-method-capi_539a23147bacaa97"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2575)
 
@@ -3338,7 +3338,7 @@
 
   <a id="reading-method-capi_733291c55bf38748"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2787)
 
@@ -3361,7 +3361,7 @@
 
   <a id="reading-method-capi_7822adac378c2a23"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2641)
 
@@ -3385,7 +3385,7 @@
 
   <a id="reading-method-capi_2841089fd82ca616"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2650)
 
@@ -3410,7 +3410,7 @@
 
   <a id="reading-method-capi_8c60cd4a03dcbfe9"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2737)
 
@@ -3433,7 +3433,7 @@
 
   <a id="reading-method-capi_086d87a73a2b1579"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3133)
 
@@ -3460,7 +3460,7 @@
 
   <a id="reading-method-capi_069b75a031c88c74"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3569)
 
@@ -3480,7 +3480,7 @@
 
   <a id="reading-method-capi_053deaeba3faa106"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3536)
 
@@ -3500,7 +3500,7 @@
 
   <a id="reading-method-capi_11ef164780a01045"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3526)
 
@@ -3520,7 +3520,7 @@
 
   <a id="reading-method-capi_cb99f7a37620782f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3542)
 
@@ -3540,7 +3540,7 @@
 
   <a id="reading-method-capi_a3e0510b7b0e4cde"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3548)
 
@@ -3560,7 +3560,7 @@
 
   <a id="reading-method-capi_a3277ed03bad6044"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3575)
 
@@ -3580,7 +3580,7 @@
 
   <a id="reading-method-capi_10533d82417182c9"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3118)
 
@@ -3600,7 +3600,7 @@
 
   <a id="reading-method-capi_0fa71fd8d5709c4d"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L3931)
 
@@ -3620,7 +3620,7 @@
 
   <a id="reading-method-capi_a447e25b0efec4e4"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3078)
 
@@ -3638,7 +3638,7 @@
 
   <a id="reading-method-capi_1976bae8d7aa807b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L3919)
 
@@ -3658,7 +3658,7 @@
 
   <a id="reading-method-capi_dd657ffc66c42088"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3092)
 
@@ -3678,7 +3678,7 @@
 
   <a id="reading-method-capi_b246fecd1b92d4d0"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3047)
 
@@ -3698,7 +3698,7 @@
 
   <a id="reading-method-capi_ad3db3ce5a92323d"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3501)
 
@@ -3718,7 +3718,7 @@
 
   <a id="reading-method-capi_d6c4353762a6f289"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3612)
 
@@ -3738,7 +3738,7 @@
 
   <a id="reading-method-capi_50787de5dbd19a09"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3596)
 
@@ -3758,7 +3758,7 @@
 
   <a id="reading-method-capi_c159a44fbad96ea6"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3603)
 
@@ -3778,7 +3778,7 @@
 
   <a id="reading-method-capi_01d9d42dce989a2a"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3586)
 
@@ -3798,7 +3798,7 @@
 
   <a id="reading-method-capi_bdce68cb95f8b864"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3619)
 
@@ -3818,7 +3818,7 @@
 
   <a id="reading-method-capi_7979f7ce9b96548a"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3189)
 
@@ -3838,7 +3838,7 @@
 
   <a id="reading-method-capi_f09a8dfede7ffa01"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3627)
 
@@ -3858,7 +3858,7 @@
 
   <a id="reading-method-capi_2c9400114d09370b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3206)
 
@@ -3878,7 +3878,7 @@
 
   <a id="reading-method-capi_a488ad56c0c1531f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3161)
 
@@ -3898,7 +3898,7 @@
 
   <a id="reading-method-capi_2c17d8d8fba73a68"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3105)
 
@@ -3918,7 +3918,7 @@
 
   <a id="reading-method-capi_4040ce82df5de804"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3057)
 
@@ -3938,7 +3938,7 @@
 
   <a id="reading-method-capi_182ac8f25fea5e32"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3515)
 
@@ -3956,7 +3956,7 @@
 
   <a id="reading-method-capi_f42e08836ef9cf52"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3147)
 
@@ -3976,7 +3976,7 @@
 
   <a id="reading-method-capi_f5a8a67966f42592"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3685)
 
@@ -3996,7 +3996,7 @@
 
   <a id="reading-method-capi_d008ad1c504102dc"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3242)
 
@@ -4016,7 +4016,7 @@
 
   <a id="reading-method-capi_31e779aa19ca91b9"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3640)
 
@@ -4036,7 +4036,7 @@
 
   <a id="reading-method-capi_7c60ca4ad735e4e9"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3648)
 
@@ -4056,7 +4056,7 @@
 
   <a id="reading-method-capi_1a5a933363b88348"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3251)
 
@@ -4076,7 +4076,7 @@
 
   <a id="reading-method-capi_0daf4d70df4f7909"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3655)
 
@@ -4096,7 +4096,7 @@
 
   <a id="reading-method-capi_9c16ce7d8175f533"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3663)
 
@@ -4116,7 +4116,7 @@
 
   <a id="reading-method-capi_0532dca61ee4c304"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3265)
 
@@ -4136,7 +4136,7 @@
 
   <a id="reading-method-capi_967b052762243906"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3692)
 
@@ -4156,7 +4156,7 @@
 
   <a id="reading-method-capi_0aa69290c982a0b9"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L3826)
 
@@ -4176,7 +4176,7 @@
 
   <a id="reading-method-capi_6922b3d0e9e7665f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3738)
 
@@ -4196,7 +4196,7 @@
 
   <a id="reading-method-capi_86e01681d18ff23f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3705)
 
@@ -4216,7 +4216,7 @@
 
   <a id="reading-method-capi_d1cacc8d060b0758"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3711)
 
@@ -4236,7 +4236,7 @@
 
   <a id="reading-method-capi_aee552ab05c45083"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3743)
 
@@ -4254,7 +4254,7 @@
 
   <a id="reading-method-capi_28bb0608cd62b4c5"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3749)
 
@@ -4274,7 +4274,7 @@
 
   <a id="reading-method-capi_86da7d4d60042602"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3755)
 
@@ -4294,7 +4294,7 @@
 
   <a id="reading-method-capi_860b1a429f673c19"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3761)
 
@@ -4314,7 +4314,7 @@
 
   <a id="reading-method-capi_ffb63fc99d8ef8fa"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3722)
 
@@ -4332,7 +4332,7 @@
 
   <a id="reading-method-capi_90f78347d7f64958"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3767)
 
@@ -4352,7 +4352,7 @@
 
   <a id="reading-method-capi_785bb36ad875df54"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3728)
 
@@ -4372,7 +4372,7 @@
 
   <a id="reading-method-capi_872744fe18a24380"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3773)
 
@@ -4392,7 +4392,7 @@
 
   <a id="reading-method-capi_f52200e7db50ceb2"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L3779)
 
@@ -4423,7 +4423,7 @@
 
   <a id="reading-method-capi_8f743c3fad5bb492"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3785)
 
@@ -4443,7 +4443,7 @@
 
   <a id="reading-method-capi_e77be6bab6615cb1"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3793)
 
@@ -4463,7 +4463,7 @@
 
   <a id="reading-method-capi_c1b3a46a4f36eec3"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3458)
 
@@ -4494,7 +4494,7 @@
 
   <a id="reading-method-capi_7bc68a7c90d49306"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L3832)
 
@@ -4514,7 +4514,7 @@
 
   <a id="reading-method-capi_f1c5281c45eeb337"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3385)
 
@@ -4532,7 +4532,7 @@
 
   <a id="reading-method-capi_1c202554890cedfe"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3328)
 
@@ -4550,7 +4550,7 @@
 
   <a id="reading-method-capi_e2adb93da36f5a9c"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3412)
 
@@ -4570,7 +4570,7 @@
 
   <a id="reading-method-capi_863a59573d2ce816"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3401)
 
@@ -4588,7 +4588,7 @@
 
   <a id="reading-method-capi_6244fb58bb4df129"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3391)
 
@@ -4606,7 +4606,7 @@
 
   <a id="reading-method-capi_ae210cf1c115cc84"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3175)
 
@@ -4633,7 +4633,7 @@
 
   <a id="reading-method-capi_f49d2556caf8a110"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L3901)
 
@@ -4653,7 +4653,7 @@
 
   <a id="reading-method-capi_82a6cf1cf026f9fe"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3863)
 
@@ -4671,7 +4671,7 @@
 
   <a id="reading-method-capi_5b181c63126b1116"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3848)
 
@@ -4689,7 +4689,7 @@
 
   <a id="reading-method-capi_11c894d27c3636c3"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L3854)
 
@@ -4709,7 +4709,7 @@
 
   <a id="reading-method-capi_c368a65c09b02a93"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L3869)
 
@@ -4729,7 +4729,7 @@
 
   <a id="reading-method-capi_5e7281fc5dd157e1"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3875)
 
@@ -4749,7 +4749,7 @@
 
   <a id="reading-method-capi_dd869313f41fc605"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L3881)
 
@@ -4769,7 +4769,7 @@
 
   <a id="reading-method-capi_2ce0c28e8a03479c"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L3907)
 
@@ -4789,7 +4789,7 @@
 
   <a id="reading-method-capi_42fd88dd5c232240"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3484)
 
@@ -4809,7 +4809,7 @@
 
   <a id="reading-method-capi_ef8a04937f5a9069"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3471)
 
@@ -4829,7 +4829,7 @@
 
   <a id="reading-method-capi_564dbdba3f98aa0b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 <a id="example-capi_4b1df25f0240a045"></a>
 ### Пример на LMX · `jo_write_mpeg`
@@ -4917,7 +4917,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_e6da36f56a9a2c5a"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 <a id="purpose-configuration"></a>
 ## Контексты и параметры
@@ -4954,7 +4954,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_2f2d699135e1cf63"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2290)
 
@@ -4981,7 +4981,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_27a199f78f570bbc"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2344)
 
@@ -5018,7 +5018,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_456860c95259f83f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
   <a id="scenario-more_systems_h264_key_frame"></a>
   **Закодировать ключевой кадр H.264**
@@ -5110,7 +5110,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_964cfbb9c1c94a4c"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\clip`](../../docs/core_catalog/bindings/video.lm2#L28)
 
@@ -5126,7 +5126,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_cd69c1cba3d2e1c3"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L680)
 
@@ -5169,7 +5169,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_30389ad9f77b4304"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L770)
 
@@ -5219,7 +5219,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_579f9a88f15a1e05"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L860)
 
@@ -5262,7 +5262,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_0db8ed298694531d"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L819)
 
@@ -5304,7 +5304,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_1174148e5fbc6891"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1062)
 
@@ -5345,7 +5345,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_6db9ea50442da3cf"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L838)
 
@@ -5386,7 +5386,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_e9dd66b725dd4ab7"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L955)
 
@@ -5426,7 +5426,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_cf139f0a061b16fd"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1099)
 
@@ -5446,7 +5446,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_fefd7a42662d0e33"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L881)
 
@@ -5489,7 +5489,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_7b562c93a5e8138e"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L283)
 
@@ -5505,7 +5505,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_6088d056e53aaeea"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1500)
 
@@ -5543,7 +5543,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_6bc174804c2ab2a4"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L662)
 
@@ -5583,7 +5583,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_c7d4a661db36e98d"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L487)
 
@@ -5642,7 +5642,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_01075c0dd3ed3069"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L1723)
 
@@ -5682,7 +5682,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_d95083c99fbd0633"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1271)
 
@@ -5718,7 +5718,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_7a04e6c7054e3e58"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1168)
 
@@ -5754,7 +5754,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_69a14b56f2011420"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1461)
 
@@ -5786,7 +5786,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_acc63da2101fb572"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1467)
 
@@ -5818,7 +5818,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_6c972a1f804afe88"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L298)
 
@@ -5858,7 +5858,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_fdbe85514e459fad"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L241)
 
@@ -5890,7 +5890,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_687c36def289e346"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L116)
 
@@ -5924,7 +5924,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_dfcb44ba833de815"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L153)
 
@@ -5966,7 +5966,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_ad7b814ea506c5d5"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L453)
 
@@ -6007,7 +6007,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_22238c7504f53c6d"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1474)
 
@@ -6048,7 +6048,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_72a3187b4728ae36"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1594)
 
@@ -6087,7 +6087,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_43ea02b036cd194e"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L322)
 
@@ -6128,7 +6128,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_28e37bd1f0987b97"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1233)
 
@@ -6165,7 +6165,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_292820b9aef5ab22"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1372)
 
@@ -6197,7 +6197,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_8a07b90eb85010f2"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1252)
 
@@ -6230,7 +6230,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_abc96977cdd27008"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1187)
 
@@ -6262,7 +6262,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_329ffed4f5c73b8b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1289)
 
@@ -6280,7 +6280,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_df782ee064db3416"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1320)
 
@@ -6298,7 +6298,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_c8d1cabd6db659b9"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1200)
 
@@ -6331,7 +6331,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_20e234fad4438fd9"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1302)
 
@@ -6349,7 +6349,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_cfa505135aa089d3"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1338)
 
@@ -6367,7 +6367,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_17d2cec8eb918880"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1213)
 
@@ -6399,7 +6399,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_b712f13b26b16e2b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1351)
 
@@ -6417,7 +6417,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_ef7fc9fd00a72f6b"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L395)
 
@@ -6449,7 +6449,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_446275260a8f3a01"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L439)
 
@@ -6481,7 +6481,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_3ba0fd1fdcdb8fbf"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L417)
 
@@ -6513,7 +6513,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_4b894d0350c67b9c"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L374)
 
@@ -6553,7 +6553,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_d905bc8433842a0e"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1488)
 
@@ -6593,7 +6593,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_4ca6aeee957e07bd"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L82)
 
@@ -6633,7 +6633,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_d0a5348bd356ca82"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L637)
 
@@ -6673,7 +6673,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_4def623b1bb73491"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L39)
 
@@ -6705,7 +6705,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_a460881b55ccd7a0"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1644)
 
@@ -6747,7 +6747,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_2e010c3bc7e85ca7"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L1686)
 
@@ -6786,7 +6786,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_7077fa7d821a036d"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L1694)
 
@@ -6825,7 +6825,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_441e5a3b61c0859f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L1702)
 
@@ -6864,7 +6864,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_da7708e07403da08"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L1710)
 
@@ -6903,7 +6903,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_7d5e1c50547e4214"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1132)
 
@@ -6943,7 +6943,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_5126d8296006af97"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L49)
 
@@ -6990,7 +6990,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_8c122af9a1d95035"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L1673)
 
@@ -7022,7 +7022,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_4d9d9dcc53e87aab"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L55)
 
@@ -7054,7 +7054,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_dc0ed52d2cdfae7c"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L202)
 
@@ -7094,7 +7094,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_7601d609de7ec625"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L177)
 
@@ -7134,7 +7134,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_3d41c472e7d9f2f5"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L185)
 
@@ -7174,7 +7174,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_c41a555846e8967f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1652)
 
@@ -7215,7 +7215,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_caa7d5da9a81d948"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L101)
 
@@ -7255,7 +7255,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_72f3c6d65475bb8e"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L164)
 
@@ -7288,7 +7288,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_c1d16e32da79d3d5"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1601)
 
@@ -7328,7 +7328,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_6045a21513f85652"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L502)
 
@@ -7368,7 +7368,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_4c539e78770fd624"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L517)
 
@@ -7408,7 +7408,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_09fdf163378b50fa"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L1663)
 
@@ -7440,7 +7440,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_e48290d94100ed56"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1563)
 
@@ -7479,7 +7479,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_88a711d626c8030a"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L2870)
 
@@ -7499,7 +7499,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_bf627c39be5dfc64"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2589)
 
@@ -7522,7 +7522,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_bf4e76c6c116bd73"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2705)
 
@@ -7545,7 +7545,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_9d7e3bfa6b458193"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L2854)
 
@@ -7568,7 +7568,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_17acc50677033048"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2842)
 
@@ -7591,7 +7591,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_e5ab1d9446f52ebb"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2368)
 
@@ -7614,7 +7614,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_66f52b7e9b1664f1"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 - [`video\nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2376)
 
@@ -7637,7 +7637,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_10edd758cdb5fa82"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
   <a id="scenario-more_systems_webm_signature"></a>
   **Отличить WebM по заголовку EBML**
@@ -7691,7 +7691,7 @@ CanReadStartCode:
 
   <a id="reading-method-capi_e8192bcbe59db5ff"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как frames, codec и timestamps создают движущееся изображение](../read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 <a id="example-capi_456860c95259f83f"></a>
 ### Пример на LMX · `H264E_sizeof`

@@ -140,6 +140,8 @@ Elementary functions include powers, exponentials and trigonometric functions. T
 
 An exponential describes change whose rate is proportional to its current value. A logarithm answers the inverse question about scale or exponent. A root also reverses exponentiation, but possible answers depend on the domain. Squaring hides a number’s sign, so recovering the original value requires another condition.
 
+<a id="reading-figure-1"></a>
+
 ![Growth with increasing slope](images/elementary-functions-1.en.svg)
 
 The curve shows a positive exponential: its rate of change grows with its value.
@@ -156,6 +158,8 @@ Exponential growth links a function’s present value directly to its instantane
 ## An angle becomes coordinates
 
 Sine and cosine connect an angle to a point on a circle, supporting rotations and periodic processes. Radians express angle through arc length divided by radius; degrees use another scale. Passing degrees to a function expecting radians produces a plausible number with the wrong meaning. Record units at interface boundaries.
+
+<a id="reading-figure-2"></a>
 
 ![An angle on a circle](images/elementary-functions-2.en.svg)
 
@@ -182,9 +186,98 @@ Domains, overflow and rounding affect results. Equivalent formulas may differ in
 
 When a function is known through points, a [spline](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content) provides a smooth representation between them.
 
+<a id="reading-figure-3"></a>
+
 ![A small difference depends on retained digits](images/elementary-functions-3.en.svg)
 
 In this decimal teaching example, the inputs are first rounded to seven decimal places. The difference of 0.00000001 disappears before subtraction; specialized evaluations of small values help avoid losing needed digits in nearly equal quantities.
+
+<a id="reading-example-elementary-functions-lmx-1"></a>
+
+### Preserve a small change
+
+All three variables are doubles.
+
+```lmx
+double:
+    relativeChange := 1e-12
+    logarithmicChange := math\log1p(relativeChange)
+    recovered := math\expm1(logarithmicChange)
+Standard\assert(logarithmicChange > 0.0)
+Standard\assert(math\fabs(recovered - relativeChange) < 1e-27)
+```
+
+log1p and expm1 work with a change on the order of 10⁻¹².
+
+Example and operations: [cephes-small-relative-change.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm3&lang=en#line-7) · [math\\log1p](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-406) · [math\\expm1](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-321) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+
+<a id="reading-figure-4"></a>
+
+![Preserve a small change](images/elementary-functions-4.en.svg)
+
+log1p and expm1 work with a change on the order of 10⁻¹².
+
+## Compute a small change directly
+
+For x = 10⁻¹², log(1 + x) first rounds the sum, while exp(x) − 1 subtracts nearby values. The dedicated functions log1p and expm1 compute small changes without that particular intermediate loss of significant digits. Their names resemble the formulas, but their algorithms handle the difficult region near zero. The example checks that expm1(log1p(x)) recovers x within a small tolerance.
+
+<a id="reading-quote-3"></a>
+
+> log1p(x) = log(1+x)
+
+[log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
+
+
+<a id="reading-example-elementary-functions-lmx-2"></a>
+
+### Evaluate a calibration polynomial
+
+Coefficients run from highest degree: 2x² − 3x + 5.
+
+```lmx
+coefficients :[3]double [2.0, -3.0, 5.0]
+measurement :double math\polevl(3.0 @coefficients[0] 2)
+Standard\assert(measurement = 14.0)
+```
+
+At x = 3, the result is 18 − 9 + 5 = 14.
+
+Example and operations: [cephes-calibration-polynomial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-calibration-polynomial.lm3&lang=en#line-7) · [math\\polevl](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-656).
+
+<a id="reading-figure-5"></a>
+
+![Evaluate a calibration polynomial](images/elementary-functions-5.en.svg)
+
+At x = 3, the result is 18 − 9 + 5 = 14.
+
+## A function has units and a domain
+
+Trigonometric functions connect an angle to coordinates, so establish whether the angle is in radians or degrees. An inverse trigonometric function chooses a branch among possible answers. Roots and logarithms also require domain checks. Hyperbolic functions have related names but describe different relationships. Keep unit conversion, function evaluation and result validation as visible separate steps in application code.
+
+<a id="reading-example-elementary-functions-lmx-3"></a>
+
+### Check angle units
+
+axis is (0,0,1), direction is (1,0,0), and turned is declared.
+
+```lmx
+rotation :math\linear\linmath\quat [0.0, 0.0, 0.0, 1.0]
+math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
+math\linear\quat_mul_vec3(turned rotation direction)
+Standard\assert(math\fabs(turned[0]) < 1e-6)
+Standard\assert(math\fabs(turned[1] - 1.0) < 1e-6)
+Standard\assert(math\fabs(turned[2]) < 1e-6)
+```
+
+1.570796… radians is a quarter turn, or 90°.
+
+Example and operations: [linmath-quaternion-turn.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.lm3&lang=en#line-11) · [math\\linear\\linmath\\quat\_rotate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18111) · [math\\linear\\quat\_mul\_vec3](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33483) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+
+<a id="reading-figure-6"></a>
+
+![Check angle units](images/elementary-functions-6.en.svg)
+
+1.570796… radians is a quarter turn, or 90°.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -539,6 +632,10 @@ Sources, translations and rights
 
 2. Exponential function — [accept other types of arguments, such as matrices…](https://en.wikipedia.org/w/index.php?title=Exponential_function&oldid=1389058116#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. Cephes: unity functions — [log1p(x) = log(1+x)…](https://netlib.org/cephes/doubldoc.html#unity).
+
 <details>
 <summary>Related materials (122)</summary>
 
@@ -669,5 +766,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Exponential function — contributors and revision history](https://en.wikipedia.org/wiki/Exponential_function?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Stephen L. Moshier: [Cephes: unity functions](https://netlib.org/cephes/doubldoc.html). [Source terms](https://netlib.org/cephes/doubldoc.html#unity).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

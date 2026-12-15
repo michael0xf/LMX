@@ -81,7 +81,7 @@ free(output);
 
 Источник: [jo_mp1.cpp:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mp1%2Fjo_mp1.cpp&lang=ru#line-1) · [jo_mp1.cpp:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mp1%2Fjo_mp1.cpp&lang=ru#line-18)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 <a id="scenario-more_systems_mp1_silent_frame"></a>
 **Декодировать бесшумный кадр MPEG Layer I**

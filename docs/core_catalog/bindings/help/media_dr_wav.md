@@ -128,7 +128,7 @@ audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
 
 Source: [dr_wav.h:1228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1228) · [LMX adapter: audio.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896) · [dr_wav.h:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1229) · [LMX adapter: audio.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_a879fc2356f232b2"></a>
@@ -218,7 +218,7 @@ audio\dr_wav\drwav_bytes_to_s32(input_data)
 
 Source: [dr_wav.h:1334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1334) · [LMX adapter: audio.lm2:4272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4272) · [dr_wav.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1330) · [LMX adapter: audio.lm2:4272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4272)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_282be5d5b487e620"></a>
@@ -248,7 +248,7 @@ audio\dr_wav\drwav_bytes_to_s64(input_data)
 
 Source: [dr_wav.h:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1336) · [LMX adapter: audio.lm2:4281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4281) · [dr_wav.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1330) · [LMX adapter: audio.lm2:4281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4281)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_2a94760335a88863"></a>
@@ -295,7 +295,7 @@ Calling `run` yields a `drwav_uint16` value that another method of the same inpu
 
 Source: [dr_wav.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1330) · [LMX adapter: audio.lm2:4290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4290) · [dr_wav.h:1331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1331) · [LMX adapter: audio.lm2:4290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4290) · [dr_wav.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1330) · [LMX adapter: audio.lm2:4290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4290)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_b21078314434359a"></a>
@@ -325,7 +325,7 @@ audio\dr_wav\drwav_bytes_to_u32(input_data)
 
 Source: [dr_wav.h:1333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1333) · [LMX adapter: audio.lm2:4300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4300) · [dr_wav.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1330) · [LMX adapter: audio.lm2:4300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4300)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_a30e011ce2be5874"></a>
@@ -355,7 +355,7 @@ audio\dr_wav\drwav_bytes_to_u64(input_data)
 
 Source: [dr_wav.h:1335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1335) · [LMX adapter: audio.lm2:4309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4309) · [dr_wav.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1330) · [LMX adapter: audio.lm2:4309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4309)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_5cb3d4533bf79bda"></a>
@@ -515,7 +515,7 @@ audio\dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
 
 Source: [dr_wav.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1225) · [LMX adapter: audio.lm2:3854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3854) · [dr_wav.h:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1226) · [LMX adapter: audio.lm2:3854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3854)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_889c7ea4839bccac"></a>
@@ -545,7 +545,7 @@ audio\dr_wav\drwav_fmt_get_format(input_pFMT)
 
 Source: [dr_wav.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-381) · [LMX adapter: audio.lm2:4252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4252) · [dr_wav.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-381) · [LMX adapter: audio.lm2:4252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4252)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_001fdb51ec9c13d9"></a>
@@ -578,7 +578,7 @@ audio\dr_wav\drwav_fourcc_equal(input_a input_b)
 
 Source: [dr_wav.h:1342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1342) · [LMX adapter: audio.lm2:3196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3196) · [dr_wav.h:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1343) · [LMX adapter: audio.lm2:3196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3196) · [dr_wav.h:1342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1342) · [LMX adapter: audio.lm2:3196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3196)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_4a4b1f85831acf7e"></a>
@@ -609,7 +609,7 @@ audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
 
 Source: [dr_wav.h:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1327) · [LMX adapter: audio.lm2:3162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3162) · [dr_wav.h:1328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1328) · [LMX adapter: audio.lm2:3162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3162) · [dr_wav.h:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1327) · [LMX adapter: audio.lm2:3162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3162)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_68d4c98938a7aa04"></a>
@@ -708,7 +708,7 @@ audio\dr_wav\drwav_guid_equal(input_a input_b)
 
 Source: [dr_wav.h:1339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1339) · [LMX adapter: audio.lm2:2909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2909) · [dr_wav.h:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1340) · [LMX adapter: audio.lm2:2909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2909) · [dr_wav.h:1339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1339) · [LMX adapter: audio.lm2:2909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2909)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_bf92eed806b5b001"></a>
@@ -776,7 +776,7 @@ See also: drwav_init_file(), drwav_init_memory(), drwav_uninit()
 
 Source: [dr_wav.h:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-967) · [LMX adapter: audio.lm2:3560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3560) · [dr_wav.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-996) · [LMX adapter: audio.lm2:3560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3560)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_664a01799b441110"></a>
@@ -814,7 +814,7 @@ audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell inp
 
 Source: [dr_wav.h:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-997) · [LMX adapter: audio.lm2:3504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3504) · [dr_wav.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-290) · [LMX adapter: audio.lm2:3504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3504)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_1d78958808f43284"></a>
@@ -857,7 +857,7 @@ any given time.
 
 Source: [dr_wav.h:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1240) · [LMX adapter: audio.lm2:3250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3250) · [dr_wav.h:1247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1247) · [LMX adapter: audio.lm2:3250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3250)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_bdb4ba251bae1f39"></a>
@@ -892,7 +892,7 @@ audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pC
 
 Source: [dr_wav.h:1248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1248) · [LMX adapter: audio.lm2:3209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3209) · [dr_wav.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-290) · [LMX adapter: audio.lm2:3209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3209)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_0dbcb2b914e434eb"></a>
@@ -927,7 +927,7 @@ audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_
 
 Source: [dr_wav.h:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1250) · [LMX adapter: audio.lm2:3389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3389) · [dr_wav.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-290) · [LMX adapter: audio.lm2:3389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3389)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_ae6952e90e5b4c19"></a>
@@ -959,7 +959,7 @@ audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallba
 
 Source: [dr_wav.h:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1249) · [LMX adapter: audio.lm2:3430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3430)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_2f4312725931e61f"></a>
@@ -992,7 +992,7 @@ audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags
 
 Source: [dr_wav.h:1251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1251) · [LMX adapter: audio.lm2:3232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3232) · [dr_wav.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-290) · [LMX adapter: audio.lm2:3232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3232)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_bc9efb2203fd2538"></a>
@@ -1025,7 +1025,7 @@ audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_fla
 
 Source: [dr_wav.h:1252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1252) · [LMX adapter: audio.lm2:3412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3412) · [dr_wav.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-290) · [LMX adapter: audio.lm2:3412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3412)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_db60c6ab041f16ff"></a>
@@ -1069,7 +1069,7 @@ any given time.
 
 Source: [dr_wav.h:1255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1255) · [LMX adapter: audio.lm2:3307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3307) · [dr_wav.h:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1262) · [LMX adapter: audio.lm2:3307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3307)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_ac9ae8dcf2e64baf"></a>
@@ -1103,7 +1103,7 @@ audio\dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pF
 
 Source: [dr_wav.h:1263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1263) · [LMX adapter: audio.lm2:3286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3286)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_12e57dc248a5d080"></a>
@@ -1205,7 +1205,7 @@ audio\dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_
 
 Source: [dr_wav.h:1266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1266) · [LMX adapter: audio.lm2:3465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3465)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_0b03cdc1bd25015b"></a>
@@ -1238,7 +1238,7 @@ audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat inp
 
 Source: [dr_wav.h:1265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1265) · [LMX adapter: audio.lm2:3486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3486)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_6ed06742887fccb8"></a>
@@ -1283,7 +1283,7 @@ The buffer should contain the contents of the entire wave file, not just the sam
 
 Source: [dr_wav.h:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1270) · [LMX adapter: audio.lm2:3371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3371) · [dr_wav.h:1278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1278) · [LMX adapter: audio.lm2:3371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3371)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_9bb5d557a237e455"></a>
@@ -1319,7 +1319,7 @@ audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onC
 
 Source: [dr_wav.h:1279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1279) · [LMX adapter: audio.lm2:3326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3326) · [dr_wav.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-290) · [LMX adapter: audio.lm2:3326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3326)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_f3e6635e89d45395"></a>
@@ -1353,7 +1353,7 @@ audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSiz
 
 Source: [dr_wav.h:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1280) · [LMX adapter: audio.lm2:3351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3351) · [dr_wav.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-290) · [LMX adapter: audio.lm2:3351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3351)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_f98514bfe0f9373f"></a>
@@ -1399,7 +1399,7 @@ until after drwav_uninit() has been called.
 
 Source: [dr_wav.h:1282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1282) · [LMX adapter: audio.lm2:4109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4109) · [dr_wav.h:1290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1290) · [LMX adapter: audio.lm2:4109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4109) · [dr_wav.h:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1287) · [LMX adapter: audio.lm2:4109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4109)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 <a id="scenario-more_systems_wav_memory"></a>
 **Write and read four WAV samples**
@@ -1475,7 +1475,7 @@ audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pD
 
 Source: [dr_wav.h:1291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1291) · [LMX adapter: audio.lm2:4085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4085) · [dr_wav.h:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1287) · [LMX adapter: audio.lm2:4085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4085)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_7ab3db6729362b0e"></a>
@@ -1546,7 +1546,7 @@ audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input
 
 Source: [dr_wav.h:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-998) · [LMX adapter: audio.lm2:3534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3534) · [dr_wav.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-290) · [LMX adapter: audio.lm2:3534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3534)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_1f882198d69d8dd6"></a>
@@ -1605,7 +1605,7 @@ See also: drwav_init_file_write(), drwav_init_memory_write(), drwav_uninit()
 
 Source: [dr_wav.h:1000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1000) · [LMX adapter: audio.lm2:4011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4011) · [dr_wav.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1020) · [LMX adapter: audio.lm2:4011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4011)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_4a9606290c578405"></a>
@@ -1640,7 +1640,7 @@ audio\dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSam
 
 Source: [dr_wav.h:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1021) · [LMX adapter: audio.lm2:3958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3958)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_5d348bbd54e12a2c"></a>
@@ -1712,7 +1712,7 @@ audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWri
 
 Source: [dr_wav.h:1023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1023) · [LMX adapter: audio.lm2:3982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3982)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_d109876f7a7ed32f"></a>
@@ -1808,7 +1808,7 @@ audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
 
 Source: [dr_wav.h:1231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1231) · [LMX adapter: audio.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896) · [dr_wav.h:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1232) · [LMX adapter: audio.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_f5fcd4760cf15ddf"></a>
@@ -2745,7 +2745,7 @@ Returns the number of bytes actually read.
 
 Source: [dr_wav.h:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1057) · [LMX adapter: audio.lm2:4146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4146) · [dr_wav.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1070) · [LMX adapter: audio.lm2:4146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4146) · [dr_wav.h:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1066) · [LMX adapter: audio.lm2:4146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4146)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_ce6ed1c6f5da1a71"></a>
@@ -2905,7 +2905,7 @@ audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
 
 Source: [dr_wav.h:1219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1219) · [LMX adapter: audio.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896) · [dr_wav.h:1220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1220) · [LMX adapter: audio.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_5455c8aeab8280ee"></a>
@@ -3050,7 +3050,7 @@ You must free the data returned from this function using drwav_free().
 
 Source: [dr_wav.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1040) · [LMX adapter: audio.lm2:4338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4338) · [dr_wav.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1047) · [LMX adapter: audio.lm2:4338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4338)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_e05e581e04562fc8"></a>
@@ -3118,7 +3118,7 @@ See also: drwav_init_write(), drwav_init_file_write(), drwav_init_memory_write()
 
 Source: [dr_wav.h:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1025) · [LMX adapter: audio.lm2:3175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3175) · [dr_wav.h:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1038) · [LMX adapter: audio.lm2:3175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3175)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_f698380d4dca2a05"></a>
@@ -3214,7 +3214,7 @@ audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
 
 Source: [dr_wav.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1213) · [LMX adapter: audio.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896) · [dr_wav.h:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1214) · [LMX adapter: audio.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-3896)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_ca3865903a08d756"></a>
@@ -3253,7 +3253,7 @@ Use this only for objects initialized with drwav_init*() functions (drwav_init()
 
 Source: [dr_wav.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1049) · [LMX adapter: audio.lm2:4328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4328) · [dr_wav.h:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1054) · [LMX adapter: audio.lm2:4328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4328)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_4fc665aa28ce59d9"></a>
@@ -3285,7 +3285,7 @@ audio\dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
 
 Source: [dr_wav.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-290) · [LMX adapter: audio.lm2:4350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4350) · [dr_wav.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-294) · [LMX adapter: audio.lm2:4350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4350)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_79e3a0ca719132df"></a>
@@ -3313,7 +3313,7 @@ audio\dr_wav\drwav_version_string()
 
 Source: [dr_wav.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-295) · [LMX adapter: audio.lm2:4242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4242)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_0e5eff81e939f0e6"></a>
@@ -3462,4 +3462,4 @@ Returns the number of bytes actually written. If this differs from bytesToWrite,
 
 Source: [dr_wav.h:1108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1108) · [LMX adapter: audio.lm2:4131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4131) · [dr_wav.h:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-1113) · [LMX adapter: audio.lm2:4131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4131)
 
-[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
+[Explore: How audio codecs and containers preserve and reconstruct sound](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)

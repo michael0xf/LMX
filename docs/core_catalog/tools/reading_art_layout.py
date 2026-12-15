@@ -19,6 +19,7 @@ PAPER = '#7ca5ca'
 BLANK = '#bed3e4'
 COLORS = ('#61bbcb', '#e7bb5f', '#a2c893', '#b79ad4')
 TEXT_COLORS = dict(zip(COLORS, ('#0c2f3c', '#402239', '#173727', '#311c40')))
+TEXT_COLORS[INK] = BLANK
 STROKES = dict(zip(COLORS, ('#245776', '#79521c', '#285a3b', '#613b7b')))
 TRACE_COLORS = {
     '#225f95': '#245776', '#1f5e84': '#245776', '#a23547': '#613b7b',
@@ -416,7 +417,7 @@ class Drawing:
                       'license': 'CC BY-SA 4.0',
                       'source': 'https://github.com/michael0xf/LMX/tree/main/html/reading',
                       'decorations': 'Separate CC0 creature artwork; see reading-art provenance.',
-                      'fonts': font_provenance()}
+                      'fonts': font_provenance(bundle['font_keys'])}
         parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
                  f'viewBox="0 0 {width} {height}" role="img" '
                  f'aria-labelledby="title-{uid} description-{uid}" '

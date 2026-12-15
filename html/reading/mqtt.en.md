@@ -343,6 +343,8 @@ A publisher is the sender of a message labelled with a topic. A broker is the in
 
 Received messages can enter [event processing](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content), with explicit queue and recipient-lifetime rules.
 
+<a id="reading-figure-1"></a>
+
 ![The publisher need not list recipients](images/mqtt-1.en.svg)
 
 The broker matches a publication topic against interested clients’ subscriptions.
@@ -359,6 +361,8 @@ Its messaging model suits constrained participants without requiring each publis
 ## Delivery has levels
 
 QoS (quality of service) selects delivery guarantees and the associated acknowledgement and redelivery behaviour. Read its promises within MQTT connection boundaries rather than as a universal guarantee that a business action executes exactly once. A retained message is the latest message the publisher marked for the broker to store and deliver to future subscribers. This suits state, but differs from a complete event history and needs care when used for commands.
+
+<a id="reading-figure-2"></a>
 
 ![A topic describes an area of interest](images/mqtt-2.en.svg)
 
@@ -381,9 +385,86 @@ A device can disappear while its pending message queue grows. Session settings d
 
 A sensor can obtain values over a [fieldbus](../read.html?doc=html/reading/fieldbus.en.md&lang=en#reading-content) and publish them over MQTT; the two segments have different roles and constraints.
 
+<a id="reading-figure-3"></a>
+
 ![A last will is stored before an unexpected disconnect](images/mqtt-3.en.svg)
 
 The client arranges its last-will message with the broker in advance. After an unexpected disconnect that meets the protocol's rules, the broker publishes the stored message to subscribers; the vanished client does not send it at failure time.
+
+## Topics, retained values and sessions answer different questions
+
+A topic names a publication stream. A retained message keeps the latest retained value for a future subscriber. A session preserves connection and subscription protocol state under agreed rules. Receiving the latest measurement after connecting and continuing an earlier subscription are therefore different requirements. If measurements expire, application data supplies a timestamp and validity period rather than inferring freshness from receipt time.
+
+<a id="reading-quote-3"></a>
+
+> This repository contains the coreMQTT library, an MQTT v5.0 client optimized for a low memory footprint.
+
+[This repository contains the coreMQTT library, an MQTT…](https://github.com/FreeRTOS/coreMQTT#readme).
+
+
+<a id="reading-example-mqtt-packet-id"></a>
+
+### Obtain a packet identifier
+
+context is a connected coreMQTT context; a QoS 1 publish is being prepared.
+
+```lmx
+net\mqtt\coremqtt\MQTT_GetPacketId(context)
+```
+
+A nonzero packet_id identifies the protocol exchange. It is not an application message ID suitable for indefinitely deduplicating actions.
+
+Example and operations: [net\\mqtt\\coremqtt\\MQTT\_GetPacketId](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29196).
+
+<a id="reading-figure-4"></a>
+
+![Packet IDs and event IDs have different lifetimes](images/mqtt-4.en.svg)
+
+A packet identifier is not a permanent name for an application action.
+
+<a id="reading-example-mqtt-publish"></a>
+
+### Send a prepared publication
+
+info is an MQTTPublishInfo_t with topic moon/temperature, payload and QoS 1; properties is a valid MQTT 5 property builder; packet_id was obtained earlier.
+
+```lmx
+net\mqtt\coremqtt\MQTT_Publish(context info packet_id properties)
+```
+
+Check the status. The fourth argument carries MQTT 5 properties in this adapter; info contains explicit payload and topic lengths.
+
+Example and operations: [net\\mqtt\\coremqtt\\MQTT\_Publish](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29212).
+
+<a id="reading-figure-5"></a>
+
+![Topic, payload and QoS](images/mqtt-5.en.svg)
+
+The topic routes the publication; the application interprets its payload.
+
+## A protocol ID does not replace an event’s identity
+
+QoS, Quality of Service, defines a protocol delivery agreement. Repeated delivery and repeated execution are different layers: “add one item” may need its own event ID and record of processed events. A packet identifier serves a bounded protocol exchange and is later reused. The MQTT client must also keep processing to receive acknowledgements and maintain coordinated connection state. [coreMQTT](https://github.com/FreeRTOS/coreMQTT#readme).
+
+<a id="reading-example-mqtt-process"></a>
+
+### Continue protocol processing after publishing
+
+context stays live and connected; callbacks are ready for incoming messages and acknowledgements.
+
+```lmx
+net\mqtt\coremqtt\MQTT_ProcessLoop(context)
+```
+
+Processing services incoming packets. Publishing and later handling its acknowledgement are separate stages; several threads must not modify context without coordination.
+
+Example and operations: [net\\mqtt\\coremqtt\\MQTT\_ProcessLoop](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-29211).
+
+<a id="reading-figure-6"></a>
+
+![Protocol work follows publication](images/mqtt-6.en.svg)
+
+This is the successful QoS 1 path; errors and disconnects require separate branches.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -627,6 +708,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. MQTT — [Each client can both produce and receive data…](https://en.wikipedia.org/wiki/MQTT#:~:text=Each%20client%20can%20both%20produce%20and%20receive%20data).
+
+<a id="reading-source-3"></a>
+
+3. coreMQTT — Client Library — [This repository contains the coreMQTT library, an MQTT…](https://github.com/FreeRTOS/coreMQTT#readme).
 
 <details>
 <summary>Related materials (321)</summary>
@@ -957,5 +1042,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [MQTT — contributors and revision history](https://en.wikipedia.org/wiki/MQTT?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+FreeRTOS coreMQTT contributors: [coreMQTT — Client Library](https://github.com/FreeRTOS/coreMQTT). [Source terms](https://github.com/FreeRTOS/coreMQTT/blob/main/LICENSE).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

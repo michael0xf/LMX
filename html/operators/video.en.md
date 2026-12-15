@@ -49,7 +49,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_5951aef988d939ad"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1452)
 
@@ -85,7 +85,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_c493a317820c48d2"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1079)
 
@@ -130,7 +130,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_81591d8beefe24c3"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L134)
 
@@ -181,7 +181,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_854002bebf34e96e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1513)
 
@@ -219,7 +219,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_90e7a9011b0c9f94"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1407)
 
@@ -266,7 +266,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_98a5337727438e35"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1417)
 
@@ -313,7 +313,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_264231cb63c00539"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1427)
 
@@ -359,7 +359,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_29584b41e7b9e2a0"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L602)
 
@@ -404,7 +404,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_439d7a02394763d4"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L624)
 
@@ -463,7 +463,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_c1b625c2f0adf553"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1003)
 
@@ -509,7 +509,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_178837f759e78f26"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L695)
 
@@ -560,7 +560,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_a0d615548b14b32e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L987)
 
@@ -614,7 +614,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_79617c18407b9545"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L969)
 
@@ -670,7 +670,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_a886825cfffaf152"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
   <a id="scenario-more_systems_h264_golomb"></a>
   **Read three numbers from an H.264 bitstream**
@@ -757,7 +757,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_f127c7289ff61b3f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L736)
 
@@ -801,7 +801,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_1d8d36d391e6dd1d"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L751)
 
@@ -842,7 +842,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_6f60c16618fc31a5"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L471)
 
@@ -894,7 +894,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_f39c65f309ebcf44"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L785)
 
@@ -946,7 +946,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_be94eaeff1db64dd"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L715)
 
@@ -993,7 +993,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_020e9d6074e0b5d6"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L899)
 
@@ -1029,7 +1029,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_797ef26fa893361f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L800)
 
@@ -1075,7 +1075,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_e90b532a937a7790"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L940)
 
@@ -1127,7 +1127,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_9ba2b212d6e708d9"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1116)
 
@@ -1173,7 +1173,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_b543ee9a4291dc61"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L920)
 
@@ -1217,7 +1217,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_c50b0b5fcf92f1b4"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1019)
 
@@ -1258,7 +1258,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_1617ef3ec9108f8f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1440)
 
@@ -1293,7 +1293,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_56edf3d82b3b6999"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L213)
 
@@ -1311,7 +1311,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_dc57902dcaabb57f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1580)
 
@@ -1346,7 +1346,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_3f1b68bc2b3b62eb"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1587)
 
@@ -1386,7 +1386,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_c7c21b60f0282daa"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L650)
 
@@ -1427,7 +1427,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_e999410b22010c2b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1521)
 
@@ -1476,7 +1476,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_244dbf9ddb9f073f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1529)
 
@@ -1521,7 +1521,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_4f267c23a1fa8cd7"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1535)
 
@@ -1560,7 +1560,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_18db15f107ca08ac"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L585)
 
@@ -1604,7 +1604,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_c063a63c80af8cae"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L547)
 
@@ -1649,7 +1649,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_bf0a65bd2bc1c67e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L558)
 
@@ -1694,7 +1694,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_f7978bacba2f298c"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L569)
 
@@ -1739,7 +1739,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_15de9c4d105ffd52"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1543)
 
@@ -1780,7 +1780,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_286216f5492e4d39"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1551)
 
@@ -1836,7 +1836,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_6d5be7998ad2af01"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1557)
 
@@ -1874,7 +1874,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_615725e872c3fa2a"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L530)
 
@@ -1913,7 +1913,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_183b82f896aae20d"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L254)
 
@@ -1953,7 +1953,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_01bb584f85f220df"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1608)
 
@@ -1991,7 +1991,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_f9ff8ff378b7025d"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1571)
 
@@ -2029,7 +2029,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_2dfffe7cd461e528"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L226)
 
@@ -2071,7 +2071,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_d31a2e527fceba26"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L271)
 
@@ -2118,7 +2118,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_15865c2a605ca3ba"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2665)
 
@@ -2141,7 +2141,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_b8c46b23489e6e1d"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L2894)
 
@@ -2166,7 +2166,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_f1fc0486dabc6791"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2603)
 
@@ -2189,7 +2189,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_2aefd2c70e0dc63b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2804)
 
@@ -2212,7 +2212,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_3e7869317e00aff3"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3560)
 
@@ -2232,7 +2232,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_95a5e52f740a3bf3"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3341)
 
@@ -2252,7 +2252,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_aa7d79717a64849e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L3817)
 
@@ -2272,7 +2272,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_1c6c3518f9407bc7"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L3805)
 
@@ -2292,7 +2292,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_f4c6954f369e424b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3675)
 
@@ -2312,7 +2312,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_220995e7c0276685"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3227)
 
@@ -2332,7 +2332,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_90e1f437cf511582"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3278)
 
@@ -2350,7 +2350,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_b1002f651a6d421f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3285)
 
@@ -2368,7 +2368,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_2855ef61a6a164ea"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3292)
 
@@ -2386,7 +2386,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_69a55a427504b5d9"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3299)
 
@@ -2404,7 +2404,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_5008a17da6722f8b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3310)
 
@@ -2424,7 +2424,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_28c98a79871b5fe4"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
   <a id="scenario-more_systems_plmpeg_yuv_rgb"></a>
   **Convert luma and chroma planes into RGB**
@@ -2491,7 +2491,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_1da46370362eaf4c"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3717)
 
@@ -2511,7 +2511,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_e102b3d5fc5245b0"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3359)
 
@@ -2542,7 +2542,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_f2ba0036b618aae1"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3374)
 
@@ -2562,7 +2562,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_14d9f1531c40c96c"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3427)
 
@@ -2582,7 +2582,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_977bdad319c83b6b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3442)
 
@@ -2602,7 +2602,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_f3f3fd7d4a3f17e4"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L3892)
 
@@ -2622,7 +2622,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_290974573333634c"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3843)
 
@@ -2642,7 +2642,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   <a id="reading-method-capi_750e93cb9e6d0a73"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 <a id="purpose-encoding"></a>
 ## Encoding
@@ -2696,7 +2696,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_dc0749b163baf200"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 <a id="purpose-demux"></a>
 ## Streams and containers
@@ -2759,7 +2759,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_425f413b59555bf9"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1034)
 
@@ -2801,7 +2801,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_8868a3288054e45a"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1043)
 
@@ -2843,7 +2843,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_d9def4e63af4b46b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1621)
 
@@ -2884,7 +2884,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_9d64f73680fc2cfa"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1153)
 
@@ -2934,7 +2934,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_e25035e4e205a74f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1632)
 
@@ -2978,7 +2978,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_8e743eec98933d86"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2221)
 
@@ -3003,7 +3003,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_4b1df25f0240a045"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
   <a id="scenario-more_systems_mpeg_gray_clip"></a>
   **Encode a short grey MPEG-1 clip**
@@ -3079,7 +3079,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_143237ad0fb250a4"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2527)
 
@@ -3102,7 +3102,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_9def6d9d2205e8dc"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2466)
 
@@ -3125,7 +3125,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_4c74fcf8cb812ce7"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2545)
 
@@ -3148,7 +3148,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_737b85f7fb38af76"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2424)
 
@@ -3171,7 +3171,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_d49d119ea0ff5c8e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2493)
 
@@ -3194,7 +3194,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_78230c810cfe533b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L2886)
 
@@ -3224,7 +3224,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_fb7e74564808676f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2439)
 
@@ -3247,7 +3247,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_2a6d5f4302b3a832"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2393)
 
@@ -3270,7 +3270,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_c4695af0858ffc8b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2410)
 
@@ -3293,7 +3293,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_8d69ba33acb9ce16"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2452)
 
@@ -3316,7 +3316,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_423ff4390deb92b0"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2479)
 
@@ -3339,7 +3339,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_e53b4d7e411647eb"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2506)
 
@@ -3362,7 +3362,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_7340c45ae49c9152"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2753)
 
@@ -3385,7 +3385,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_84009f994768b882"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2561)
 
@@ -3409,7 +3409,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_18b563ab2e1eae7f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2721)
 
@@ -3432,7 +3432,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_0d9c77ab854a72e4"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2823)
 
@@ -3455,7 +3455,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_0026c79e2638eb9e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2770)
 
@@ -3478,7 +3478,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_671b2b4e6b37e393"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2632)
 
@@ -3506,7 +3506,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_78dc994acee1cd41"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2684)
 
@@ -3529,7 +3529,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_539a23147bacaa97"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2575)
 
@@ -3552,7 +3552,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_733291c55bf38748"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2787)
 
@@ -3575,7 +3575,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_7822adac378c2a23"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2641)
 
@@ -3599,7 +3599,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_2841089fd82ca616"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2650)
 
@@ -3624,7 +3624,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_8c60cd4a03dcbfe9"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2737)
 
@@ -3647,7 +3647,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_086d87a73a2b1579"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3133)
 
@@ -3674,7 +3674,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_069b75a031c88c74"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3569)
 
@@ -3694,7 +3694,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_053deaeba3faa106"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3536)
 
@@ -3714,7 +3714,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_11ef164780a01045"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3526)
 
@@ -3734,7 +3734,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_cb99f7a37620782f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3542)
 
@@ -3754,7 +3754,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_a3e0510b7b0e4cde"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3548)
 
@@ -3774,7 +3774,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_a3277ed03bad6044"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3575)
 
@@ -3794,7 +3794,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_10533d82417182c9"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3118)
 
@@ -3814,7 +3814,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_0fa71fd8d5709c4d"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L3931)
 
@@ -3834,7 +3834,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_a447e25b0efec4e4"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3078)
 
@@ -3852,7 +3852,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_1976bae8d7aa807b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L3919)
 
@@ -3872,7 +3872,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_dd657ffc66c42088"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3092)
 
@@ -3892,7 +3892,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_b246fecd1b92d4d0"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3047)
 
@@ -3912,7 +3912,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_ad3db3ce5a92323d"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3501)
 
@@ -3932,7 +3932,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_d6c4353762a6f289"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3612)
 
@@ -3952,7 +3952,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_50787de5dbd19a09"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3596)
 
@@ -3972,7 +3972,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_c159a44fbad96ea6"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3603)
 
@@ -3992,7 +3992,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_01d9d42dce989a2a"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3586)
 
@@ -4012,7 +4012,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_bdce68cb95f8b864"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3619)
 
@@ -4032,7 +4032,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_7979f7ce9b96548a"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3189)
 
@@ -4052,7 +4052,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_f09a8dfede7ffa01"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3627)
 
@@ -4072,7 +4072,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_2c9400114d09370b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3206)
 
@@ -4092,7 +4092,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_a488ad56c0c1531f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3161)
 
@@ -4112,7 +4112,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_2c17d8d8fba73a68"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3105)
 
@@ -4132,7 +4132,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_4040ce82df5de804"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3057)
 
@@ -4152,7 +4152,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_182ac8f25fea5e32"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3515)
 
@@ -4170,7 +4170,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_f42e08836ef9cf52"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3147)
 
@@ -4190,7 +4190,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_f5a8a67966f42592"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3685)
 
@@ -4210,7 +4210,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_d008ad1c504102dc"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3242)
 
@@ -4230,7 +4230,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_31e779aa19ca91b9"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3640)
 
@@ -4250,7 +4250,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_7c60ca4ad735e4e9"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3648)
 
@@ -4270,7 +4270,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_1a5a933363b88348"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3251)
 
@@ -4290,7 +4290,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_0daf4d70df4f7909"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3655)
 
@@ -4310,7 +4310,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_9c16ce7d8175f533"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3663)
 
@@ -4330,7 +4330,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_0532dca61ee4c304"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3265)
 
@@ -4350,7 +4350,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_967b052762243906"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3692)
 
@@ -4370,7 +4370,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_0aa69290c982a0b9"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L3826)
 
@@ -4390,7 +4390,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_6922b3d0e9e7665f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3738)
 
@@ -4410,7 +4410,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_86e01681d18ff23f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3705)
 
@@ -4430,7 +4430,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_d1cacc8d060b0758"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3711)
 
@@ -4450,7 +4450,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_aee552ab05c45083"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3743)
 
@@ -4468,7 +4468,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_28bb0608cd62b4c5"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3749)
 
@@ -4488,7 +4488,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_86da7d4d60042602"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3755)
 
@@ -4508,7 +4508,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_860b1a429f673c19"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3761)
 
@@ -4528,7 +4528,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_ffb63fc99d8ef8fa"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3722)
 
@@ -4546,7 +4546,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_90f78347d7f64958"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3767)
 
@@ -4566,7 +4566,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_785bb36ad875df54"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3728)
 
@@ -4586,7 +4586,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_872744fe18a24380"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3773)
 
@@ -4606,7 +4606,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_f52200e7db50ceb2"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L3779)
 
@@ -4637,7 +4637,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_8f743c3fad5bb492"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3785)
 
@@ -4657,7 +4657,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_e77be6bab6615cb1"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3793)
 
@@ -4677,7 +4677,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_c1b3a46a4f36eec3"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3458)
 
@@ -4708,7 +4708,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_7bc68a7c90d49306"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L3832)
 
@@ -4728,7 +4728,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_f1c5281c45eeb337"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3385)
 
@@ -4746,7 +4746,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_1c202554890cedfe"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3328)
 
@@ -4764,7 +4764,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_e2adb93da36f5a9c"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3412)
 
@@ -4784,7 +4784,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_863a59573d2ce816"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3401)
 
@@ -4802,7 +4802,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_6244fb58bb4df129"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3391)
 
@@ -4820,7 +4820,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_ae210cf1c115cc84"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3175)
 
@@ -4847,7 +4847,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_f49d2556caf8a110"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L3901)
 
@@ -4867,7 +4867,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_82a6cf1cf026f9fe"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3863)
 
@@ -4885,7 +4885,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_5b181c63126b1116"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3848)
 
@@ -4903,7 +4903,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_11c894d27c3636c3"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L3854)
 
@@ -4923,7 +4923,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_c368a65c09b02a93"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L3869)
 
@@ -4943,7 +4943,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_5e7281fc5dd157e1"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3875)
 
@@ -4963,7 +4963,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_dd869313f41fc605"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L3881)
 
@@ -4983,7 +4983,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_2ce0c28e8a03479c"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L3907)
 
@@ -5003,7 +5003,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_42fd88dd5c232240"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3484)
 
@@ -5023,7 +5023,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_ef8a04937f5a9069"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3471)
 
@@ -5043,7 +5043,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   <a id="reading-method-capi_564dbdba3f98aa0b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 <a id="example-capi_4b1df25f0240a045"></a>
 ### LMX example · `jo_write_mpeg`
@@ -5131,7 +5131,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_e6da36f56a9a2c5a"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 <a id="purpose-configuration"></a>
 ## Contexts and options
@@ -5168,7 +5168,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_2f2d699135e1cf63"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2290)
 
@@ -5195,7 +5195,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_27a199f78f570bbc"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2344)
 
@@ -5232,7 +5232,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_456860c95259f83f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
   <a id="scenario-more_systems_h264_key_frame"></a>
   **Encode an H.264 key frame**
@@ -5324,7 +5324,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_964cfbb9c1c94a4c"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\clip`](../../docs/core_catalog/bindings/video.lm2#L28)
 
@@ -5340,7 +5340,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_cd69c1cba3d2e1c3"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L680)
 
@@ -5394,7 +5394,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_30389ad9f77b4304"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L770)
 
@@ -5451,7 +5451,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_579f9a88f15a1e05"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L860)
 
@@ -5499,7 +5499,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_0db8ed298694531d"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L819)
 
@@ -5545,7 +5545,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_1174148e5fbc6891"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1062)
 
@@ -5591,7 +5591,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_6db9ea50442da3cf"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L838)
 
@@ -5637,7 +5637,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_e9dd66b725dd4ab7"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L955)
 
@@ -5681,7 +5681,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_cf139f0a061b16fd"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1099)
 
@@ -5701,7 +5701,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_fefd7a42662d0e33"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L881)
 
@@ -5748,7 +5748,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_7b562c93a5e8138e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L283)
 
@@ -5764,7 +5764,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_6088d056e53aaeea"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1500)
 
@@ -5804,7 +5804,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_6bc174804c2ab2a4"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L662)
 
@@ -5846,7 +5846,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_c7d4a661db36e98d"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L487)
 
@@ -5931,7 +5931,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_01075c0dd3ed3069"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L1723)
 
@@ -5973,7 +5973,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_d95083c99fbd0633"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1271)
 
@@ -6018,7 +6018,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_7a04e6c7054e3e58"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1168)
 
@@ -6059,7 +6059,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_69a14b56f2011420"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1461)
 
@@ -6094,7 +6094,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_acc63da2101fb572"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1467)
 
@@ -6126,7 +6126,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_6c972a1f804afe88"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L298)
 
@@ -6169,7 +6169,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_fdbe85514e459fad"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L241)
 
@@ -6202,7 +6202,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_687c36def289e346"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L116)
 
@@ -6238,7 +6238,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_dfcb44ba833de815"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L153)
 
@@ -6290,7 +6290,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_ad7b814ea506c5d5"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L453)
 
@@ -6336,7 +6336,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_22238c7504f53c6d"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1474)
 
@@ -6379,7 +6379,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_72a3187b4728ae36"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1594)
 
@@ -6420,7 +6420,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_43ea02b036cd194e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L322)
 
@@ -6470,7 +6470,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_28e37bd1f0987b97"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1233)
 
@@ -6517,7 +6517,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_292820b9aef5ab22"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1372)
 
@@ -6552,7 +6552,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_8a07b90eb85010f2"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1252)
 
@@ -6587,7 +6587,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_abc96977cdd27008"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1187)
 
@@ -6622,7 +6622,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_329ffed4f5c73b8b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1289)
 
@@ -6640,7 +6640,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_df782ee064db3416"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1320)
 
@@ -6658,7 +6658,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_c8d1cabd6db659b9"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1200)
 
@@ -6693,7 +6693,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_20e234fad4438fd9"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1302)
 
@@ -6711,7 +6711,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_cfa505135aa089d3"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1338)
 
@@ -6729,7 +6729,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_17d2cec8eb918880"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1213)
 
@@ -6764,7 +6764,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_b712f13b26b16e2b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1351)
 
@@ -6782,7 +6782,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_ef7fc9fd00a72f6b"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L395)
 
@@ -6816,7 +6816,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_446275260a8f3a01"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L439)
 
@@ -6851,7 +6851,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_3ba0fd1fdcdb8fbf"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L417)
 
@@ -6884,7 +6884,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_4b894d0350c67b9c"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L374)
 
@@ -6935,7 +6935,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_d905bc8433842a0e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1488)
 
@@ -6979,7 +6979,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_4ca6aeee957e07bd"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L82)
 
@@ -7034,7 +7034,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_d0a5348bd356ca82"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L637)
 
@@ -7079,7 +7079,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_4def623b1bb73491"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L39)
 
@@ -7111,7 +7111,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_a460881b55ccd7a0"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1644)
 
@@ -7155,7 +7155,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_2e010c3bc7e85ca7"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L1686)
 
@@ -7195,7 +7195,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_7077fa7d821a036d"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L1694)
 
@@ -7235,7 +7235,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_441e5a3b61c0859f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L1702)
 
@@ -7275,7 +7275,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_da7708e07403da08"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L1710)
 
@@ -7315,7 +7315,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_7d5e1c50547e4214"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1132)
 
@@ -7359,7 +7359,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_5126d8296006af97"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L49)
 
@@ -7406,7 +7406,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_8c122af9a1d95035"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L1673)
 
@@ -7438,7 +7438,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_4d9d9dcc53e87aab"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L55)
 
@@ -7470,7 +7470,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_dc0ed52d2cdfae7c"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L202)
 
@@ -7517,7 +7517,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_7601d609de7ec625"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L177)
 
@@ -7559,7 +7559,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_3d41c472e7d9f2f5"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L185)
 
@@ -7601,7 +7601,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_c41a555846e8967f"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1652)
 
@@ -7645,7 +7645,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_caa7d5da9a81d948"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L101)
 
@@ -7693,7 +7693,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_72f3c6d65475bb8e"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L164)
 
@@ -7729,7 +7729,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_c1d16e32da79d3d5"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1601)
 
@@ -7770,7 +7770,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_6045a21513f85652"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L502)
 
@@ -7814,7 +7814,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_4c539e78770fd624"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L517)
 
@@ -7858,7 +7858,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_09fdf163378b50fa"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L1663)
 
@@ -7890,7 +7890,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_e48290d94100ed56"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1563)
 
@@ -7932,7 +7932,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_88a711d626c8030a"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L2870)
 
@@ -7952,7 +7952,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_bf627c39be5dfc64"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2589)
 
@@ -7975,7 +7975,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_bf4e76c6c116bd73"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2705)
 
@@ -7998,7 +7998,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_9d7e3bfa6b458193"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L2854)
 
@@ -8021,7 +8021,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_17acc50677033048"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2842)
 
@@ -8044,7 +8044,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_e5ab1d9446f52ebb"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2368)
 
@@ -8067,7 +8067,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_66f52b7e9b1664f1"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 - [`video\nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2376)
 
@@ -8090,7 +8090,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_10edd758cdb5fa82"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
   <a id="scenario-more_systems_webm_signature"></a>
   **Identify WebM from its EBML header**
@@ -8145,7 +8145,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   <a id="reading-method-capi_e8192bcbe59db5ff"></a>
 
-  [Explore: How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+  [Explore: How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 
 <a id="example-capi_456860c95259f83f"></a>
 ### LMX example · `H264E_sizeof`

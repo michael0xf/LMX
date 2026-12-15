@@ -39,6 +39,8 @@ A scientific dataset often forms a multidimensional array: time, altitude, latit
 
 A [spreadsheet](../read.html?doc=html/reading/spreadsheets.en.md&lang=en#reading-content) makes tabular values visible, while scientific data additionally needs meaningful axes and units.
 
+<a id="reading-figure-1"></a>
+
 ![Axes give numbers coordinates](images/scientific-arrays-1.en.svg)
 
 A value becomes a measurement only together with coordinates and units.
@@ -60,6 +62,8 @@ Loading an entire array can cost more than computing on the desired slice. Chunk
 
 For [geodata](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content), coordinates and a reference system are part of the measurement's meaning, not decorative array labels.
 
+<a id="reading-figure-2"></a>
+
 ![A dataset can be read in chunks](images/scientific-arrays-2.en.svg)
 
 Chunk size and shape affect how much unrelated data a partial read must process.
@@ -77,9 +81,86 @@ Groups organise related datasets, while attached attributes carry descriptions n
 
 Descriptions of axes, transformations and processing versions help reproduce results later. Parallel I/O lets several participants access data but requires coordinated access rules. Moving between programs calls for checking types, dimension order and missing-value interpretation. A good dataset explains itself to the next researcher rather than only to the script that produced it.
 
+<a id="reading-figure-3"></a>
+
 ![A missing-value marker is not a measurement](images/scientific-arrays-3.en.svg)
 
 Metadata declares −9999 to be a missing-value marker. The plot leaves a gap there instead of showing an enormous temperature drop; another program needs this convention alongside the numbers.
+
+## Shape is part of a value, not just buffer size
+
+Shape specifies dimension sizes and order. Six numbers can form a 2 × 3 or 3 × 2 array: storage volume matches but coordinates mean different things. A hyperslab selects a multidimensional region using start and count along each dimension. When exchanging data with MATLAB, verify axis order and element layout separately. Matching byte counts do not prove matching row and column interpretation. [netCDF variables](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html).
+
+<a id="reading-quote-3"></a>
+
+> Variables hold multi-dimensional arrays of data.
+
+[Variables hold multi-dimensional arrays of data…](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.).
+
+
+<a id="reading-example-scientific-arrays-variable"></a>
+
+### Find a variable by name
+
+file_id is an open netCDF dataset; name is the C string temperature; variable_out points to a writable int.
+
+```lmx
+document\netcdf\netcdf\nc_inq_varid(file_id name variable_out)
+```
+
+Success supplies variable_id. The identifier locates a variable without explaining its units, dimension order or missing-value convention.
+
+Example and operations: [document\\netcdf\\netcdf\\nc\_inq\_varid](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78470).
+
+<a id="reading-figure-4"></a>
+
+![Name, identifier and units differ](images/scientific-arrays-4.en.svg)
+
+Finding the identifier begins a read; it does not fully describe the measurement.
+
+<a id="reading-example-scientific-arrays-slice"></a>
+
+### Read one 2 × 3 slab
+
+The variable has dimensions [time,row,column]. start contains [2,0,0], count contains [1,2,3], and output holds six double values.
+
+```lmx
+document\netcdf\netcdf\nc_get_vara_double(file_id variable_id start count output)
+```
+
+This reads only time index 2 and a rectangle of two rows and three columns. Shape selection neither converts units nor interprets fill values.
+
+Example and operations: [document\\netcdf\\netcdf\\nc\_get\_vara\_double](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78358).
+
+<a id="reading-figure-5"></a>
+
+![One slab contains six values](images/scientific-arrays-5.en.svg)
+
+The count product is six; the time dimension selects one slab.
+
+## Metadata connects numbers to an experiment
+
+Metadata describes units, axes, measurement time, types and missing values. HDF5 organizes datasets and groups; netCDF defines variables, dimensions and attributes, with some formats using HDF5. MPI, the Message Passing Interface, coordinates multiple processes and can support parallel I/O. It does not remove the dataset agreement: each process must know its region and the rules for coordinated completion.
+
+<a id="reading-example-scientific-arrays-close"></a>
+
+### Close the dataset after reading
+
+All reads are finished and file_id is no longer needed.
+
+```lmx
+document\netcdf\netcdf\nc_close(file_id)
+```
+
+After successful close the identifier is invalid. Numbers already copied into caller-owned output can outlive the dataset; pointers into internal state cannot.
+
+Example and operations: [document\\netcdf\\netcdf\\nc\_close](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78271).
+
+<a id="reading-figure-6"></a>
+
+![An owned copy survives close](images/scientific-arrays-6.en.svg)
+
+Retained values reside in a caller-owned buffer.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -5272,6 +5353,10 @@ Sources, translations and rights
 
 2. Hierarchical Data Format — [Metadata is stored in the form of user-defined…](https://en.wikipedia.org/wiki/Hierarchical_Data_Format#:~:text=This%20results%20in%20a%20truly%20hierarchical%2C%20filesystem-like%20data%20format.).
 
+<a id="reading-source-3"></a>
+
+3. netCDF-C — Variables — [Variables hold multi-dimensional arrays of data…](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.).
+
 <details>
 <summary>Related materials (17)</summary>
 
@@ -5297,5 +5382,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Hierarchical Data Format — contributors and revision history](https://en.wikipedia.org/wiki/Hierarchical_Data_Format?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Unidata netCDF contributors: [netCDF-C — Variables](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html). [Source terms](https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

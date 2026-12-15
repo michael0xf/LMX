@@ -435,6 +435,8 @@ Big integer — целое число, собранное из нескольк�
 
 [Floating-point](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-content) решает другую задачу: широкий диапазон величин с ограниченной точностью.
 
+<a id="reading-figure-1"></a>
+
 ![Длинное число по частям](images/big-integers-1.ru.svg)
 
 Перенос связывает соседние части при сложении длинных целых.
@@ -449,6 +451,8 @@ Big integer — целое число, собранное из нескольк�
 ## Остатки создают замкнутый круг
 
 Modular arithmetic оставляет остаток от деления на выбранный modulus. Это похоже на часы: после последней отметки счёт возвращается к началу. Multiplicative inverse — число, которое при умножении на исходное даёт остаток 1 по этому modulus. Оно существует, когда исходное число и modulus являются coprime: их единственный общий положительный делитель — 1. GCD (greatest common divisor), наибольший общий делитель, помогает проверять это условие и сокращать дроби.
+
+<a id="reading-figure-2"></a>
 
 ![Счёт по modulus](images/big-integers-2.ru.svg)
 
@@ -469,9 +473,98 @@ Modular arithmetic оставляет остаток от деления на в
 
 [Public-key cryptography](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-content) использует точную арифметику над большими целыми, но требует также свойств конкретного алгоритма.
 
+<a id="reading-figure-3"></a>
+
 ![Одно число, два порядка bytes](images/big-integers-3.ru.svg)
 
 Один unsigned integer 4660 записывается как hex bytes 12 и 34. Порядок 12 34 и порядок 34 12 передают его по разным соглашениям: получателю нужен договор о byte order вместе с величиной и знаком.
+
+<a id="reading-example-big-integers-lmx-1"></a>
+
+### Построить 2¹⁰⁰
+
+mp_int и text buffer инициализируются в этом фрагменте.
+
+```lmx
+value :number\bigint\libtommath\mp_int
+text :[32]char
+Standard\assert(number\bigint\init(@value) = LibTomMathNative\okay())
+Standard\assert(number\bigint\op_2expt(@value 100) = LibTomMathNative\okay())
+Standard\assert(number\bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
+Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
+```
+
+Десятичная запись содержит 31 цифру и завершающий ноль buffer.
+
+Пример и операции: [more\_science\_hundred\_bit\_integer.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.lm3&lang=ru#line-7) · [number\\bigint\\init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3041) · [number\\bigint\\op\_2expt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2510) · [number\\bigint\\to\_radix](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1991).
+
+<a id="reading-figure-4"></a>
+
+![Построить 2¹⁰⁰](images/big-integers-4.ru.svg)
+
+Десятичная запись содержит 31 цифру и завершающий ноль buffer.
+
+## Число 2¹⁰⁰ в обычных цифрах
+
+Число 2¹⁰⁰ равно 1267650600228229401496703205376 и не помещается в 64-bit unsigned integer. Big integer хранит столько частей, сколько нужно; перевод в radix 10, десятичную систему, даёт читаемую строку. Bitwise operations работают с bits, а не с десятичными цифрами. Поэтому число и его печатное представление требуют разных buffer sizes.
+
+<a id="reading-quote-3"></a>
+
+> Int представляет signed integer произвольной точности.
+
+перевод [Int представляет signed integer произвольной точности…](https://pkg.go.dev/math/big#Int).
+
+
+<a id="reading-example-big-integers-lmx-2"></a>
+
+### Сложить fractions без rounding
+
+a, b, sum выделены через mp_rat_alloc; text содержит 32 bytes.
+
+```lmx
+Standard\assert(number\bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
+Standard\assert(number\bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
+Standard\assert(number\bigint\mp_rat_add(a b sum) = ImathNative\okay())
+Standard\assert(number\bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
+Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
+```
+
+Результат нормализован до 1/2, а не приблизительного decimal.
+
+Пример и операции: [more\_science\_exact\_fraction\_sum.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.lm3&lang=ru#line-13) · [number\\bigint\\mp\_rat\_set\_value](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-700) · [number\\bigint\\mp\_rat\_add](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1247) · [number\\bigint\\mp\_rat\_to\_string](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-670).
+
+<a id="reading-figure-5"></a>
+
+![Сложить fractions без rounding](images/big-integers-5.ru.svg)
+
+Результат нормализован до 1/2, а не приблизительного decimal.
+
+## Делимость связывает несколько операций
+
+GCD — greatest common divisor — помогает сократить fraction: 1/6 + 1/3 = 1/2. LCM, least common multiple, даёт общий кратный для согласования периодов. Modular inverse числа a по modulus m существует, когда GCD(a, m) = 1: например, 3 × 5 ≡ 1 mod 7. Primality test отвечает уже на другой вопрос — есть ли нетривиальные делители; exact storage не делает каждую такую проверку автоматически полной.
+
+<a id="reading-example-big-integers-lmx-3"></a>
+
+### Вывести число и освободить части
+
+value уже инициализирован; text имеет 32 bytes.
+
+```lmx
+Standard\assert(number\bigint\op_2expt(@value 100) = LibTomMathNative\okay())
+Standard\assert(number\bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
+Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
+number\bigint\clear(@value)
+```
+
+to_radix выбирает систему счисления 10; clear завершает lifetime большого integer.
+
+Пример и операции: [more\_science\_hundred\_bit\_integer.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.lm3&lang=ru#line-10) · [number\\bigint\\op\_2expt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-2510) · [number\\bigint\\to\_radix](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-1991) · [number\\bigint\\clear](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-3062).
+
+<a id="reading-figure-6"></a>
+
+![Вывести число и освободить части](images/big-integers-6.ru.svg)
+
+to_radix выбирает систему счисления 10; clear завершает lifetime большого integer.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1396,6 +1489,10 @@ Modular arithmetic оставляет остаток от деления на в
 
 2. Arbitrary-precision arithmetic — перевод [Некоторые современные programming languages имеют встроенную поддержку bignums…](https://en.wikipedia.org/w/index.php?title=Arbitrary-precision_arithmetic&oldid=1388917992#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. Go math/big: Int — перевод [Int представляет signed integer произвольной точности…](https://pkg.go.dev/math/big#Int).
+
 <details>
 <summary>Связанные материалы (413)</summary>
 
@@ -1817,5 +1914,7 @@ Modular arithmetic оставляет остаток от деления на в
 
 
 Wikipedia contributors: [Arbitrary-precision arithmetic — авторы и история изменений](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+The Go Authors: [Go math/big: Int](https://pkg.go.dev/math/big). [Условия источника](https://go.dev/LICENSE).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

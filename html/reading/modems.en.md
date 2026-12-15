@@ -526,6 +526,8 @@ A modem performs modulation, turning a digital message into a signal suitable fo
 
 Modulation chooses waveform parameters from the data, such as frequency, amplitude or phase. A symbol denotes one selected state and may encode several bits. More closely spaced states demand better reception. Symbol rate and useful data rate therefore measure different things and should not be treated as interchangeable.
 
+<a id="reading-figure-1"></a>
+
 ![A message crosses a channel](images/modems-1.en.svg)
 
 The transmitter selects a waveform; the receiver recovers data from the distorted received signal.
@@ -547,6 +549,8 @@ Noise alters the channel, and device clocks may differ slightly. A receiver esti
 
 A [spectrum](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-content) helps reveal the frequencies occupied by a modulated signal and channel noise.
 
+<a id="reading-figure-2"></a>
+
 ![Distinguishable symbols](images/modems-2.en.svg)
 
 Illustrative waveforms represent different transmitted states; noise makes them harder to distinguish.
@@ -564,9 +568,101 @@ The channel need not be a telephone line; the central requirement is distinguish
 
 An error-correcting code adds redundancy that can repair some damage. Its power is finite; severe corruption may require retransmission. Payload, headers and redundancy all consume channel capacity. A workable protocol balances rate, latency, acceptable errors and channel conditions, instead of simply transmitting the densest possible symbol stream.
 
+<a id="reading-figure-3"></a>
+
 ![Payload shares capacity with headers and redundancy](images/modems-3.en.svg)
 
 Both rows carry six identical payload units and two header units. The lower example adds two redundancy units, reducing the payload fraction: error-recovery information consumes channel capacity alongside the data.
+
+<a id="reading-example-modems-lmx-1"></a>
+
+### Send three bytes to the encoder
+
+eo and decoder_options come from the same audible profile.
+
+```lmx
+encoder :@audio\modem\quiet\quiet_encoder audio\modem\quiet_encoder_create(eo 44100)
+decoder :@audio\modem\quiet\quiet_decoder audio\modem\quiet_decoder_create(decoder_options 44100)
+Standard\assert(encoder != 0 && decoder != 0)
+audio\modem\quiet_decoder_set_nonblocking(decoder)
+Standard\assert(audio\modem\quiet_encoder_send(encoder "LMX" 3) = 3)
+audio\modem\quiet_encoder_close(encoder)
+```
+
+Encoder and decoder agree on a 44,100 Hz sample rate.
+
+Example and operations: [more\_science\_pcm\_message\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_pcm_message_roundtrip.lm3&lang=en#line-12) · [audio\\modem\\quiet\_encoder\_create](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56118) · [audio\\modem\\quiet\_decoder\_create](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56102) · [audio\\modem\\quiet\_decoder\_set\_nonblocking](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56767) · [audio\\modem\\quiet\_encoder\_send](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56338) · [audio\\modem\\quiet\_encoder\_close](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56785).
+
+<a id="reading-figure-4"></a>
+
+![Send three bytes to the encoder](images/modems-4.en.svg)
+
+Encoder and decoder agree on a 44,100 Hz sample rate.
+
+## A message can travel through a PCM buffer
+
+The Quiet example sends three bytes, `LMX`, through an encoder and feeds the resulting PCM blocks into a decoder. No sound device is needed: the example checks a transmitter and receiver in memory. A profile bundles compatible modulation and signal settings. A real room additionally introduces distance, reflections, noise and microphone limitations.
+
+<a id="reading-quote-3"></a>
+
+> This library uses liquid SDR to transmit data through sound.
+
+[This library uses liquid SDR to transmit data…](https://github.com/quiet/quiet#quiet).
+
+
+<a id="reading-example-modems-lmx-2"></a>
+
+### Receive the message after PCM
+
+PCM blocks and trailing silence have already reached the decoder.
+
+```lmx
+audio\modem\quiet_decoder_flush(decoder)
+message :[16]uint8_t
+Standard\assert(audio\modem\quiet_decoder_recv(decoder @message[0] 16) = 3)
+Standard\assert(Standard\memcmp(@message[0] "LMX" 3) = 0)
+audio\modem\quiet_decoder_destroy(decoder)
+audio\modem\quiet_encoder_destroy(encoder)
+```
+
+The three received bytes are compared with LMX; no audio devices are used.
+
+Example and operations: [more\_science\_pcm\_message\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_pcm_message_roundtrip.lm3&lang=en#line-38) · [audio\\modem\\quiet\_decoder\_flush](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56759) · [audio\\modem\\quiet\_decoder\_recv](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56286) · [audio\\modem\\quiet\_decoder\_destroy](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56734) · [audio\\modem\\quiet\_encoder\_destroy](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-56793).
+
+<a id="reading-figure-5"></a>
+
+![Receive the message after PCM](images/modems-5.en.svg)
+
+The three received bytes are compared with LMX; no audio devices are used.
+
+## Error correction spends a finite margin
+
+An error-correcting code adds redundant symbols that help reconstruct damage. Reed–Solomon makes this trade-off visible: some capacity is spent on repair information. A decoder is not expected to correct arbitrary damage. The example alters a known number of bytes and compares the restored message with the original, giving a precise test instead of promising communication under any amount of noise.
+
+<a id="reading-example-modems-lmx-3"></a>
+
+### Repair two corruptions
+
+The codec uses 247 data bytes and eight parity bytes; buffers are allocated.
+
+```lmx
+Standard\assert(code\channel\libcorrect\correct_reed_solomon_encode(codec @message[0] 247 @encoded[0]) = 255)
+encoded[1] := encoded[1] ^ 0x55
+encoded[249] := encoded[249] ^ 0xa3
+Standard\assert(code\channel\libcorrect\correct_reed_solomon_decode(codec @encoded[0] 255 @restored[0]) = 247)
+Standard\assert(Standard\memcmp(@message[0] @restored[0] 247) = 0)
+code\channel\libcorrect\correct_reed_solomon_destroy(codec)
+```
+
+Two codeword bytes are altered; all 247 recovered bytes must match.
+
+Example and operations: [more\_systems\_reed\_solomon\_repair.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_reed_solomon_repair.lm3&lang=en#line-17) · [code\\channel\\libcorrect\\correct\_reed\_solomon\_encode](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-404) · [code\\channel\\libcorrect\\correct\_reed\_solomon\_decode](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-385) · [code\\channel\\libcorrect\\correct\_reed\_solomon\_destroy](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-520).
+
+<a id="reading-figure-6"></a>
+
+![Repair two corruptions](images/modems-6.en.svg)
+
+Two codeword bytes are altered; all 247 recovered bytes must match.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1157,6 +1253,10 @@ Sources, translations and rights
 
 2. Modem — [can be transmitted easily and decoded reliably…](https://en.wikipedia.org/w/index.php?title=Modem&oldid=1378923663#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. Quiet: overview — [This library uses liquid SDR to transmit data…](https://github.com/quiet/quiet#quiet).
+
 <details>
 <summary>Related materials (508)</summary>
 
@@ -1673,5 +1773,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Modem — contributors and revision history](https://en.wikipedia.org/wiki/Modem?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Quiet contributors: [Quiet: overview](https://github.com/quiet/quiet). [Source terms](https://github.com/quiet/quiet#quiet).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

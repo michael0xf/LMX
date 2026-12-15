@@ -291,6 +291,8 @@ A configuration file associates understandable names with selected values. INI g
 
 [JSON](../read.html?doc=html/reading/json.en.md&lang=en#reading-content) is one configuration representation; it does not define defaults or override precedence.
 
+<a id="reading-figure-1"></a>
+
 ![Sections explain what settings belong to](images/configuration-1.en.svg)
 
 Grouping helps people find settings; the application defines their meanings and valid values.
@@ -307,6 +309,8 @@ INI organises named settings into sections while remaining directly editable as 
 ## A setting passes through validation
 
 After parsing, validate ranges, required fields and combinations of settings. “10” might mean seconds, attempts or megabytes. Handle unknown names explicitly, or a typo may silently leave a default in place. An error should identify the file, field and expected meaning, rather than merely announce that the format is invalid.
+
+<a id="reading-figure-3"></a>
 
 ![Parsing does not check a setting's rule](images/configuration-3.en.svg)
 
@@ -325,9 +329,86 @@ The format trades structural ambition for straightforward reading and parsing of
 
 A common arrangement combines built-in defaults, a shared file, a user file and launch options. Make their precedence visible. Live reload replaces a running program’s settings without restarting it. Validate the complete new set before applying it coherently. Otherwise different parts of the program can use different generations of settings. Secret storage also needs its own decision, regardless of how convenient the format is.
 
+<a id="reading-figure-2"></a>
+
 ![Later layers refine earlier ones](images/configuration-2.en.svg)
 
 This is one possible precedence order; each program must document the order it actually uses.
+
+## Three formats set different expectations
+
+INI commonly offers sections and textual key/value pairs; conversion depends on the parser and application. TOML explicitly defines types and tables, nested named collections. YAML allows richer structures, including aliases referring to previously named elements. For a small configuration, usefulness depends less on feature count than on the reader and program interpreting the same value alike. [TOML](https://toml.io/en/v1.0.0#keyvalue-pair).
+
+<a id="reading-quote-3"></a>
+
+> Unspecified values are invalid.
+
+[Unspecified values are invalid…](https://toml.io/en/v1.0.0#keyvalue-pair).
+
+
+<a id="reading-example-configuration-exists"></a>
+
+### Does the setting exist?
+
+settings is a parsed TOML table; name is the C string retries.
+
+```lmx
+document\config\tomlc99\toml_key_exists(settings name)
+```
+
+Key presence says nothing about its type or validity. This is the first question before choosing a default value.
+
+Example and operations: [document\\config\\tomlc99\\toml\_key\_exists](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24207).
+
+<a id="reading-figure-4"></a>
+
+![Absence is a separate branch](images/configuration-4.en.svg)
+
+A failed typed read alone does not justify selecting the default.
+
+<a id="reading-example-configuration-integer"></a>
+
+### Read the retry count
+
+settings contains retries = 3; name points to retries.
+
+```lmx
+document\config\tomlc99\toml_int_in(settings name)
+```
+
+The toml_datum_t result includes an ok flag and a value. After ok, the application checks its range, for example 0 through 5 inclusive.
+
+Example and operations: [document\\config\\tomlc99\\toml\_int\_in](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24206).
+
+<a id="reading-figure-5"></a>
+
+![A number passes two checks](images/configuration-5.en.svg)
+
+Parsing, type and range are successive acceptance conditions.
+
+## A default applies to an agreed case
+
+A default is a chosen value for an absent setting. It should not silently hide a wrong type or an invalid range, turning a typo into surprising behaviour. Distinguish “missing key”, “present with wrong type” and “validated value”. After merging configuration layers, retain the final value’s origin so the application can explain why it selected that value.
+
+<a id="reading-example-configuration-string"></a>
+
+### Distinguish text from a number
+
+A different document contains retries = "3". name again points to retries.
+
+```lmx
+document\config\tomlc99\toml_string_in(settings name)
+```
+
+The type is now string. A successful read does not make it an integer; release the library-allocated string according to its contract after use.
+
+Example and operations: [document\\config\\tomlc99\\toml\_string\_in](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24221).
+
+<a id="reading-figure-6"></a>
+
+![3 and "3" are different TOML values](images/configuration-6.en.svg)
+
+Quotation marks change the type, not merely the appearance.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -547,6 +628,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. INI file — [INI is human-readable and simple to parse…](https://en.wikipedia.org/wiki/INI_file#:~:text=Besides%20Windows%20software%2C%20platform-agnostic%20software).
+
+<a id="reading-source-3"></a>
+
+3. TOML v1.0.0 — Key/Value Pair — [Unspecified values are invalid…](https://toml.io/en/v1.0.0#keyvalue-pair).
 
 <details>
 <summary>Related materials (269)</summary>
@@ -825,5 +910,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [INI file — contributors and revision history](https://en.wikipedia.org/wiki/INI_file?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+TOML authors and contributors: [TOML v1.0.0 — Key/Value Pair](https://toml.io/en/v1.0.0). [Source terms](https://toml.io/en/v1.0.0#keyvalue-pair).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -90,6 +90,8 @@ Symmetric encryption uses a shared secret key to transform plaintext, the origin
 
 [Base64](../read.html?doc=html/reading/base64.en.md&lang=en#reading-content) provides a useful contrast: reversible textual encoding needs no secret key.
 
+<a id="reading-figure-1"></a>
+
 ![A key and nonce participate in protection](images/encryption-1.en.svg)
 
 This shows authenticated encryption; the selected algorithm defines exact key, nonce and tag requirements.
@@ -110,6 +112,8 @@ Many schemes take a nonce together with the key. It need not be secret, but reus
 <a id="reading-connection-keys-randomness"></a>
 
 Security also depends on [key generation](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-content): a correct algorithm cannot repair a predictable secret.
+
+<a id="reading-figure-2"></a>
 
 ![Protected data need not all be hidden](images/encryption-2.en.svg)
 
@@ -136,9 +140,86 @@ HTTP over TLS, or [HTTPS](../read.html?doc=html/reading/http.en.md&lang=en#readi
 
 [Public-key protocols](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-content) can establish secrets or verify signatures before bulk data is protected symmetrically.
 
+<a id="reading-figure-3"></a>
+
 ![Use plaintext only after successful verification](images/encryption-3.en.svg)
 
 Ciphertext, tag, key, nonce and associated data participate in verification. The successful branch permits use of plaintext, while the failure branch ends in rejection; associated data is verified even though it remains visible.
+
+## Associated data binds a visible header to a message
+
+AEAD, Authenticated Encryption with Associated Data, combines confidentiality with integrity checking, including public data surrounding ciphertext. A version and message type can remain visible while being authenticated. Verification must receive the identical header bytes. This does not prevent replay, resending an already valid message; sequence numbers and acceptance rules belong to the application protocol. [Monocypher AEAD](https://monocypher.org/manual/aead#DESCRIPTION).
+
+<a id="reading-quote-3"></a>
+
+> Never use the same nonce twice with the same key.
+
+[Never use the same nonce twice with the…](https://monocypher.org/manual/aead#DESCRIPTION).
+
+
+<a id="reading-example-encryption-seal"></a>
+
+### Encrypt a message and bind its header
+
+key and nonce are prepared 32- and 24-byte native buffers; tag holds 16 bytes. Ciphertext holds message_size bytes; header is public associated data.
+
+```lmx
+crypto\monocypher\crypto_aead_lock(ciphertext tag key nonce header header_size plaintext message_size)
+```
+
+The call produces ciphertext and an authentication tag. The header is not encrypted, but altering it is detected when verifying the message.
+
+Example and operations: [crypto\\monocypher\\crypto\_aead\_lock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26586).
+
+<a id="reading-figure-4"></a>
+
+![The public header is authenticated too](images/encryption-4.en.svg)
+
+These sizes apply specifically to the illustrated Monocypher AEAD API.
+
+<a id="reading-example-encryption-open"></a>
+
+### Accept plaintext only after verification
+
+key, nonce, header, tag and ciphertext belong to one message; plaintext is writable storage of the required size.
+
+```lmx
+crypto\monocypher\crypto_aead_unlock(plaintext tag key nonce header header_size ciphertext message_size)
+```
+
+A return value of 0 means verification succeeded. Otherwise reject the result rather than using plaintext as message data.
+
+Example and operations: [crypto\\monocypher\\crypto\_aead\_unlock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26588).
+
+<a id="reading-figure-5"></a>
+
+![Verification gates plaintext use](images/encryption-5.en.svg)
+
+Plausible-looking text does not replace successful authentication.
+
+## Choose a complete construction, not just a cipher
+
+AES and ChaCha20 name different encryption primitives; their safe use also depends on mode and authentication. ChaCha20-Poly1305 is an AEAD construction, while this Monocypher interface uses XChaCha20-Poly1305 with a 24-byte nonce. NaCl and mbed TLS are libraries with their own APIs and contracts. Similar names do not justify copying buffer sizes: record each construction’s key, nonce and tag lengths and nonce-uniqueness rule.
+
+<a id="reading-example-encryption-wipe"></a>
+
+### Wipe an unneeded secret copy
+
+key is a caller-owned writable 32-byte buffer; all cryptographic operations using this copy have finished.
+
+```lmx
+crypto\monocypher\crypto_wipe(key 32)
+```
+
+Wipe clears the specified buffer. Other key copies, if any, need their own lifetime management; clearing one region does not find them automatically.
+
+Example and operations: [crypto\\monocypher\\crypto\_wipe](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26635).
+
+<a id="reading-figure-6"></a>
+
+![Wipe one specific secret copy](images/encryption-6.en.svg)
+
+Wiping one buffer does not promise to destroy every earlier copy.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1443,6 +1524,10 @@ Sources, translations and rights
 
 2. Cryptography — [the same secret key encrypts and decrypts a…](https://en.wikipedia.org/wiki/Cryptography#:~:text=There%20are%20two%20main%20types%20of%20cryptosystems%3A%20symmetric%20and%20asymmetric.).
 
+<a id="reading-source-3"></a>
+
+3. Monocypher — Authenticated encryption — [Never use the same nonce twice with the…](https://monocypher.org/manual/aead#DESCRIPTION).
+
 <details>
 <summary>Related materials (68)</summary>
 
@@ -1519,5 +1604,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Cryptography — contributors and revision history](https://en.wikipedia.org/wiki/Cryptography?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Loup Vaillant and Monocypher contributors: [Monocypher — Authenticated encryption](https://monocypher.org/manual/aead). [Source terms](https://monocypher.org/licence).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

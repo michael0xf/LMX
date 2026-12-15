@@ -2683,6 +2683,8 @@ A window receives input events. The program identifies their target, changes sta
 
 A click handler participates in the [event loop](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content); lengthy work there delays other events.
 
+<a id="reading-figure-1"></a>
+
 ![From input to result](images/gui-1.en.svg)
 
 An event changes state; the updated screen shows its consequences.
@@ -2704,6 +2706,8 @@ Controls are interaction elements such as buttons and text fields. In retained m
 
 In a web interface, the [DOM](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content) holds the element structure updated from application state.
 
+<a id="reading-figure-2"></a>
+
 ![Window controls](images/gui-2.en.svg)
 
 The tree distinguishes the window from controls that receive events and focus.
@@ -2721,9 +2725,104 @@ The interaction idea applies across many device sizes and purposes.
 
 Focus identifies the destination of keyboard input. Disabled actions, errors and lengthy work need clear feedback. Clipboard operations and file dialogs connect an application to its environment. Review complete paths: select a control, act, observe the result and repeat with another input device. Appearance alone cannot demonstrate that the interaction works.
 
+<a id="reading-figure-3"></a>
+
 ![Focus selects the text-input destination](images/gui-3.en.svg)
 
 The lower field has focus, so completed text input goes there. A visible indicator helps the user understand which field typing will change; pointer position alone does not determine that destination.
+
+<a id="reading-example-gui-lmx-1"></a>
+
+### Text and modifiers arrive separately
+
+A MicroUI context is created for the example events.
+
+```lmx
+context :ui\microui\mu_Context
+ui\microui\mu_init(@context)
+ui\microui\mu_input_text(@context "hel")
+ui\microui\mu_input_text(@context "lo")
+ui\microui\mu_input_keydown(@context MicrouiNative\MU_KEY_SHIFT())
+ui\microui\mu_input_keydown(@context MicrouiNative\MU_KEY_CTRL())
+ui\microui\mu_input_keyup(@context MicrouiNative\MU_KEY_SHIFT())
+```
+
+The text becomes hello; Ctrl remains held and Shift is released.
+
+Example and operations: [more\_systems\_microui\_input.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_microui_input.lm3&lang=en#line-8) · [ui\\microui\\mu\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-671) · [ui\\microui\\mu\_input\_text](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-86) · [ui\\microui\\mu\_input\_keydown](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-239) · [ui\\microui\\mu\_input\_keyup](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-245).
+
+<a id="reading-figure-4"></a>
+
+![Text and modifiers arrive separately](images/gui-4.en.svg)
+
+The text becomes hello; Ctrl remains held and Shift is released.
+
+## Text input is not a key press
+
+A key event reports a physical action; text input reports entered text. Producing “é” may involve several actions or an input method that composes characters. MicroUI accepts text separately from key state; Nuklear tracks UTF-8 bytes separately from code points. Deleting one character therefore need not mean deleting one byte. Focus, the selected input recipient, determines which control receives an event.
+
+<a id="reading-quote-3"></a>
+
+> A tiny immediate-mode UI library
+
+[A tiny immediate-mode UI library…](https://github.com/rxi/microui#readme).
+
+
+<a id="reading-example-gui-lmx-2"></a>
+
+### Delete the entire é
+
+The Nuklear string uses a preallocated 32-byte buffer.
+
+```lmx
+memory :[32]char
+text :ui\nuklear\struct_nk_str
+ui\nuklear\nk_str_init_fixed(@text @memory[0] 32)
+Standard\assert(ui\nuklear\nk_str_append_text_utf8(@text "AéB" 3) = 3)
+Standard\assert(ui\nuklear\nk_str_len(@text) = 3 && ui\nuklear\nk_str_len_char(@text) = 4)
+ui\nuklear\nk_str_delete_runes(@text 1 1)
+Standard\assert(ui\nuklear\nk_str_len(@text) = 2 && ui\nuklear\nk_str_len_char(@text) = 2)
+Standard\assert(Standard\memcmp(ui\nuklear\nk_str_get_const(@text) "AB" 2) = 0)
+```
+
+AéB occupies four bytes and three code points; deleting é leaves AB.
+
+Example and operations: [more\_systems\_nuklear\_utf8\_edit.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_nuklear_utf8_edit.lm3&lang=en#line-7) · [ui\\nuklear\\nk\_str\_init\_fixed](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7301) · [ui\\nuklear\\nk\_str\_append\_text\_utf8](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7115) · [ui\\nuklear\\nk\_str\_len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7851) · [ui\\nuklear\\nk\_str\_len\_char](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7857) · [ui\\nuklear\\nk\_str\_delete\_runes](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7238) · [ui\\nuklear\\nk\_str\_get\_const](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7841).
+
+<a id="reading-figure-5"></a>
+
+![Delete the entire é](images/gui-5.en.svg)
+
+AéB occupies four bytes and three code points; deleting é leaves AB.
+
+## Mouse, touch and controllers express intent differently
+
+A pointer, a controlled position, suits a mouse or touch input; a controller often moves focus between controls. The clipboard transfers data through system exchange, while a file dialog returns a file selection, including cancellation. An immediate-mode GUI describes controls again during updates but still retains editing and focus state. Drawing again does not mean forgetting what the user typed.
+
+<a id="reading-example-gui-lmx-3"></a>
+
+### Restore a dialog preference
+
+This changes a tinyfiledialogs setting; it does not open a dialog.
+
+```lmx
+original :int ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
+Standard\assert(original >= 0)
+Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
+Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
+Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("unknown_setting" 1) = -1)
+Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" original) = original)
+```
+
+The original setting is saved and restored after checking it.
+
+Example and operations: [more\_systems\_tinyfd\_console\_settings.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinyfd_console_settings.lm3&lang=en#line-7) · [ui\\tinyfiledialogs\\tinyfd\_getGlobalInt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13415) · [ui\\tinyfiledialogs\\tinyfd\_setGlobalInt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-13644).
+
+<a id="reading-figure-6"></a>
+
+![Restore a dialog preference](images/gui-6.en.svg)
+
+The original setting is saved and restored after checking it.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -6381,6 +6480,10 @@ Sources, translations and rights
 
 2. Graphical user interface — [direct manipulation of the graphical elements…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. MicroUI — [A tiny immediate-mode UI library…](https://github.com/rxi/microui#readme).
+
 <details>
 <summary>Related materials (2661)</summary>
 
@@ -9050,5 +9153,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Graphical user interface — contributors and revision history](https://en.wikipedia.org/wiki/Graphical_user_interface?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+rxi: [MicroUI](https://github.com/rxi/microui). [Source terms](https://github.com/rxi/microui/blob/master/LICENSE).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

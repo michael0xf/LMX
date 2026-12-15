@@ -199,6 +199,8 @@
 
 Event — событие вроде нажатия, завершённого чтения или срабатывания таймера. Event loop — цикл, который выбирает готовое сообщение и вызывает handler, функцию реакции на событие. Долгая работа внутри handler задерживает остальные события, даже если сетевой ввод-вывод asynchronous: начатая операция возвращает управление, а её результат поступает позже. Поэтому тяжёлый расчёт разбивают на части или передают другому исполнителю, сохраняя понятный путь возвращения результата.
 
+<a id="reading-figure-1"></a>
+
 ![Разные события встречаются в одном цикле](images/events-async-1.ru.svg)
 
 Готовые события получают короткие handlers; занятый handler задерживает очередь.
@@ -221,6 +223,8 @@ Event — событие вроде нажатия, завершённого ч�
 <a id="reading-connection-gui"></a>
 
 В [GUI](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-content) короткие обработчики позволяют продолжать принимать ввод, пока долгие операции завершаются отдельно.
+
+<a id="reading-figure-3"></a>
 
 ![Readiness не означает полное сообщение](images/events-async-3.ru.svg)
 
@@ -245,9 +249,86 @@ Event — событие вроде нажатия, завершённого ч�
 
 [MQTT](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-content) добавляет ещё один источник событий: публикация может прийти независимо от текущего шага программы.
 
+<a id="reading-figure-2"></a>
+
 ![Ответ приходит после начала ожидания](images/events-async-2.ru.svg)
 
 Между запросом и ответом окно может измениться или закрыться; результат требует проверки актуальности.
+
+## Loop должен получать время
+
+Event loop выбирает готовые события и вызывает их handlers — обработчики. Он не исполняет все callbacks одновременно. Поэтому длинный расчёт или блокирующее чтение внутри handler способны остановить отклик остальных streams. Полезно отделять готовность к работе от самой тяжёлой работы: callback фиксирует состояние и возвращает управление; длительный этап получает отдельный план исполнения. [Dyad](https://github.com/rxi/dyad#dyadc).
+
+<a id="reading-quote-3"></a>
+
+> Dyad.c — asynchronous networking library: лёгкая, переносимая, простая.
+
+перевод [Dyad.c — asynchronous networking library: лёгкая, переносимая, простая…](https://github.com/rxi/dyad#dyadc).
+
+
+<a id="reading-example-events-async-turn"></a>
+
+### Дать events один ход
+
+Dyad инициализирован, streams созданы, callbacks зарегистрированы. Callback — функция, которую library вызывает при событии.
+
+```lmx
+net\dyad\dyad_update()
+```
+
+Update обслуживает события. Долгая работа внутри callback задержит другие события того же loop; async не означает автоматически parallel.
+
+Пример и операции: [net\\dyad\\dyad\_update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8189).
+
+<a id="reading-figure-4"></a>
+
+![Один loop вызывает handlers по очереди](images/events-async-4.ru.svg)
+
+Один долгий callback задерживает следующие callbacks этого loop.
+
+<a id="reading-example-events-async-timeout"></a>
+
+### Ограничить ожидание неактивного stream
+
+stream — живой Dyad stream; установим его timeout в 5 секунд.
+
+```lmx
+net\dyad\dyad_setTimeout(stream 5.0)
+```
+
+Это правило library для данного stream, а не таймер, прерывающий любой участок программы. Обслуживание loop всё ещё должно продолжаться.
+
+Пример и операции: [net\\dyad\\dyad\_setTimeout](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8186).
+
+<a id="reading-figure-5"></a>
+
+![Timeout принадлежит stream](images/events-async-5.ru.svg)
+
+Настроенный timeout требует продолжающегося обслуживания событий.
+
+## Закрытие тоже имеет стадии
+
+Graceful shutdown — завершение с отправкой уже принятой работы. Сначала перестают добавлять данные, затем дают очереди опустеть и только после этого закрывают ресурс. Abort, немедленная остановка, может отбросить остаток. Timeout определяет, сколько ждать выбранного события; cancellation, отмена, задаёт судьбу запоздалого результата. Эти условия нужны вместе, иначе «мы закончили» в интерфейсе не совпадает с жизнью buffer.
+
+<a id="reading-example-events-async-drain"></a>
+
+### Закончить после отправки накопленного
+
+В stream уже поставлены bytes для отправки; новых данных больше не будет.
+
+```lmx
+net\dyad\dyad_end(stream)
+```
+
+End планирует закрытие после отправки queued data. Объект нельзя считать немедленно уничтоженным: завершение доводится через events.
+
+Пример и операции: [net\\dyad\\dyad\_end](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-8168).
+
+<a id="reading-figure-6"></a>
+
+![Очередь должна опустеть до закрытия](images/events-async-6.ru.svg)
+
+Такой порядок описывает graceful end; он не обещает доставку на уровень приложения получателя.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1060,6 +1141,10 @@ Event — событие вроде нажатия, завершённого ч�
 
 2. Event-driven programming — перевод [Поскольку event loop, получающий и распределяющий events, является…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
 
+<a id="reading-source-3"></a>
+
+3. Dyad.c — README — перевод [Dyad.c — asynchronous networking library: лёгкая, переносимая, простая…](https://github.com/rxi/dyad#dyadc).
+
 <details>
 <summary>Связанные материалы (181)</summary>
 
@@ -1249,5 +1334,7 @@ Event — событие вроде нажатия, завершённого ч�
 
 
 Wikipedia contributors: [Event-driven programming — авторы и история изменений](https://en.wikipedia.org/wiki/Event-driven_programming?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+rxi and Dyad contributors: [Dyad.c — README](https://github.com/rxi/dyad). [Условия источника](https://github.com/rxi/dyad/blob/master/LICENSE).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

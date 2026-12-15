@@ -26,7 +26,7 @@ import xml.etree.ElementTree as ET
 import build_reading_pages as pages
 import reading_links
 import reading_routes as routes
-from reading_teasers import TEASERS, image_name as teaser_name
+from reading_teasers import TEASERS, image_name as teaser_name, display_size as teaser_size
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -67,6 +67,9 @@ details{background:#10243b;border:1px solid #40627d;border-radius:8px;padding:10
 summary{cursor:pointer;font-weight:400}
 #contents>section{border-top:2px solid #3b5872;padding-top:18px}
 code{background:#17304c;color:#e3ce9c;padding:2px 4px;border-radius:4px;font-size:.9em}
+pre{background:#10243b;border:1px solid #40627d;border-radius:10px;padding:16px;
+  max-width:100%;overflow-x:auto;line-height:1.5;tab-size:4}
+pre code{background:transparent;padding:0;border-radius:0;white-space:pre}
 li{margin:6px 0}
 #sources{border-top:2px solid #3b5872;margin-top:45px;padding-top:24px}
 #sources-title{font:inherit;font-weight:400;margin:0 0 24px}
@@ -192,8 +195,8 @@ def contents_html(taxonomy, language, root=ROOT):
         rows += ['<section><h2>' + escape(category['title_' + language]) + '</h2>']
         teaser=TEASERS.get(category['id'])
         if teaser and teaser['topic'] in taxonomy['_leaves']:
-            data=(root/'html/reading/images'/teaser_name(category['id'])).read_bytes()
-            width,height=teaser['size']
+            data=(root/'html/reading/images'/teaser_name(category['id'], language)).read_bytes()
+            width,height=teaser_size(data)
             rows += ['<p><img alt="'+escape(teaser[language],quote=True)+'" '
                      f'width="{width}" height="{height}" '
                      'src="data:image/svg+xml;base64,'+base64.b64encode(data).decode('ascii')+'"></p>']

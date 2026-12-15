@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "license_text": {
     "path": "licenses/CC0-1.0.txt",
     "source_url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/CC0-1.0.txt",
@@ -23,21 +23,6 @@
       "license_sha256": "b8c772c6ae1ae3d13fa3e9be9569b35c6b7671845e1d33ff9e2845d3e3ef3080"
     },
     {
-      "id": "animal-pack-redux",
-      "name": "Animal Pack Redux",
-      "author": "Kenney (Kenney Vleugels)",
-      "author_url": "https://kenney.nl/",
-      "source_url": "https://opengameart.org/content/animal-pack-redux",
-      "download_url": "https://opengameart.org/sites/default/files/kenney_animalPackRedux.zip",
-      "archive_filename": "kenney_animalPackRedux.zip",
-      "archive_sha256": "03cc5aa8ae80fabd4c711040e7beee34b09f2373a05d9e871dccea00d289b651",
-      "license": "CC0-1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "license_file": "licenses/animal-pack-redux.txt",
-      "license_archive_member": "License.txt",
-      "license_sha256": "7ff9fffea2507fb4eea52bd297fa79c8e408847b9c4039b149baafafce3f7f54"
-    },
-    {
       "id": "jumper-pack",
       "name": "Jumper Pack",
       "author": "Kenney (Kenney Vleugels)",
@@ -51,6 +36,36 @@
       "license_file": "licenses/jumper-pack.txt",
       "license_archive_member": "License.txt",
       "license_sha256": "03b55f6f80f67d4f1ec8e817cab943696a314e269947a282e68f2bcc31a4de0e"
+    },
+    {
+      "id": "planets",
+      "name": "Planets",
+      "author": "Kenney (Kenney Vleugels)",
+      "author_url": "https://kenney.nl/",
+      "source_url": "https://kenney-assets.itch.io/planets",
+      "download_url": "https://opengameart.org/sites/default/files/kenney_planets.zip",
+      "archive_filename": "kenney_planets.zip",
+      "archive_sha256": "289386e1cbc4a9a727654795b857c1f3f3447b170c7ba1ceeb9b007d1b84f683",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file": "licenses/planets.txt",
+      "license_archive_member": "License.txt",
+      "license_sha256": "f9151e3adda789dc96df0d826b7381c6587fd28c16e423cb7141778ab587d384"
+    },
+    {
+      "id": "splat-pack",
+      "name": "Splat Pack",
+      "author": "Kenney (Kenney Vleugels)",
+      "author_url": "https://kenney.nl/",
+      "source_url": "https://kenney-assets.itch.io/splat-pack",
+      "download_url": "https://opengameart.org/sites/default/files/kenney_splatpack.zip",
+      "archive_filename": "kenney_splatpack.zip",
+      "archive_sha256": "cf50b2671c48fd5b957e249447c9b0dff63c878a538c8e38af282b51f1571925",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_file": "licenses/splat-pack.txt",
+      "license_archive_member": "License.txt",
+      "license_sha256": "c412026a205bedff887e90bb3ce55448ba68b83afc549f3a1bdc8d932a92155b"
     }
   ]
 }

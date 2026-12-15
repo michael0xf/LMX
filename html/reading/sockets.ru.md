@@ -531,6 +531,8 @@ IP address помогает найти узел сети, port — нужную 
 
 Перед соединением имя часто нужно разрешить в [network address](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru#reading-content); успешный lookup ещё не подтверждает доступность службы.
 
+<a id="reading-figure-1"></a>
+
 ![Socket соединяет программы](images/sockets-1.ru.svg)
 
 Программа определяет смысл сообщений поверх транспортного обмена.
@@ -549,6 +551,8 @@ TCP представляет упорядоченный stream bytes: грани
 <a id="reading-connection-binary-messages"></a>
 
 [Binary message formats](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content) задают, как из полученных bytes восстановить отдельную запись и её поля.
+
+<a id="reading-figure-2"></a>
 
 ![Границы TCP-чтений не равны сообщениям](images/sockets-2.ru.svg)
 
@@ -573,9 +577,86 @@ Buffers конечны. Когда получатель не успевает, �
 
 Защищённый обмен добавляет к передаче bytes проверки из [SSH](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru#reading-content): шифрование канала и установление личности другой стороны.
 
+<a id="reading-figure-3"></a>
+
 ![Полный buffer заставляет отправителя ждать](images/sockets-3.ru.svg)
 
 Верхний buffer почти заполнен; в нижнем свободных мест уже нет. Если выбранный API сообщает ожидание готовности, отправитель сохраняет остаток данных и продолжает позже: медленное чтение ограничивает продвижение записи.
+
+## Граница message определяется выбранным уровнем
+
+TCP предоставляет упорядоченный byte stream: один write не обязан совпадать с одним read. UDP сохраняет datagram boundaries, границы отдельных сообщений, но не обещает доставку или порядок. Reliable UDP libraries, например ENet, добавляют выбранные guarantees поверх UDP. lwIP — network stack для ограниченных систем, то есть реализация сетевых protocols; он не превращает TCP bytes в application messages. Для них нужен собственный framing. [TCP specification](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
+
+<a id="reading-quote-3"></a>
+
+> TCP предоставляет приложениям надёжный упорядоченный byte stream.
+
+перевод [TCP предоставляет приложениям надёжный упорядоченный byte stream…](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
+
+
+<a id="reading-example-sockets-service"></a>
+
+### Обслужить transport без ожидания
+
+host — созданный ENet host; event указывает на writable ENetEvent. Timeout 0 запрещает ждать новое событие.
+
+```lmx
+net\enet\enet_host_service(host event 0)
+```
+
+Положительный результат сообщает event, ноль — отсутствие готового event, отрицательный — ошибку. Service также продвигает работу transport.
+
+Пример и операции: [net\\enet\\enet\_host\_service](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9403).
+
+<a id="reading-figure-4"></a>
+
+![Service сообщает готовность event](images/sockets-4.ru.svg)
+
+Отрицательный result проверяется отдельно как error; нулевой timeout не останавливает transport.
+
+<a id="reading-example-sockets-packet"></a>
+
+### Собрать одно application message
+
+payload содержит четыре bytes PING. Flags 0 выбирают обычный packet без флага reliable.
+
+```lmx
+net\enet\enet_packet_create(payload 4 0)
+```
+
+Проверенный ненулевой result — packet. Граница этого message задана library; её нельзя автоматически переносить на произвольный TCP stream.
+
+Пример и операции: [net\\enet\\enet\_packet\_create](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9413).
+
+<a id="reading-figure-5"></a>
+
+![Один ENet packet содержит четыре bytes](images/sockets-5.ru.svg)
+
+Этот пример не запрашивает reliable delivery.
+
+## Queue ещё не означает доставку
+
+Send operation может только принять bytes в локальную queue. Delivery, получение на другой стороне, и application acknowledgement, подтверждение обработки, происходят позже и на разных уровнях. Для event-based library обслуживание transport должно продолжаться после send. Полезно заранее определить, когда buffer передаётся library, когда его можно переиспользовать и что означает отказ: эти правила связывают ownership с действительным движением сообщения.
+
+<a id="reading-example-sockets-send"></a>
+
+### Передать packet в channel
+
+peer — connected ENet peer; packet — успешно созданный packet, ещё не переданный другому owner.
+
+```lmx
+net\enet\enet_peer_send(peer 0 packet)
+```
+
+При успехе ENet принимает ownership packet. При ошибке caller всё ещё отвечает за него. Очередь продвигается последующими service calls.
+
+Пример и операции: [net\\enet\\enet\_peer\_send](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-9432).
+
+<a id="reading-figure-6"></a>
+
+![Ownership меняется только при успехе](images/sockets-6.ru.svg)
+
+Успешный queueing ещё не подтверждает обработку сообщения receiver.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1955,6 +2036,10 @@ Buffers конечны. Когда получатель не успевает, �
 
 2. Network socket — перевод [Из-за стандартизации TCP/IP protocols при развитии Internet выражение…](https://en.wikipedia.org/wiki/Network_socket#:~:text=Because%20of%20the%20standardization%20of%20the%20TCP%2FIP%20protocols).
 
+<a id="reading-source-3"></a>
+
+3. RFC 9293 — Key TCP Concepts — перевод [TCP предоставляет приложениям надёжный упорядоченный byte stream…](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2).
+
 <details>
 <summary>Связанные материалы (509)</summary>
 
@@ -2472,5 +2557,7 @@ Buffers конечны. Когда получатель не успевает, �
 
 
 Wikipedia contributors: [Network socket — авторы и история изменений](https://en.wikipedia.org/wiki/Network_socket?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Wesley Eddy, editor; IETF: [RFC 9293 — Key TCP Concepts](https://www.rfc-editor.org/rfc/rfc9293.html). [Условия источника](https://trustee.ietf.org/license-info/).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

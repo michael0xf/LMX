@@ -297,6 +297,8 @@ A calculator receives an expression that did not exist when the program was buil
 
 A JIT (just-in-time) compiler creates executable code while the program is running. Between the original expression and the processor there is often an intermediate representation, a form suited to analysis and transformation: a tree, instruction list or bytecode. Bytecode describes operations for a software machine rather than directly for the processor. This permits structural checks before target instructions are selected. Preparation takes time, so the benefit depends on how often the result is reused.
 
+<a id="reading-figure-1"></a>
+
 ![From expression to instructions](images/jit-executables-1.en.svg)
 
 Checking and transforming the representation precede executing the generated instructions.
@@ -318,6 +320,8 @@ Machine code needs to know where arguments arrive, where results go and which re
 
 Calling conventions and available services are [platform contracts](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-content) that a portable JIT must respect.
 
+<a id="reading-figure-2"></a>
+
 ![A call must agree with the ABI](images/jit-executables-2.en.svg)
 
 Both sides must agree on how arguments and results are represented and transferred.
@@ -335,9 +339,86 @@ Translation has a cost, so useful JIT work targets code where later execution ca
 
 Generated instructions need storage, appropriate memory permissions and a lifetime that covers every call. External names and functions must also be resolved. An executable file packages code and metadata for a loader, the system component that places the program in memory and prepares it to run. A JIT performs related preparation inside a running process. Neither approach by itself establishes that the program is correct.
 
+<a id="reading-figure-3"></a>
+
 ![Code storage must cover every call](images/jit-executables-3.en.svg)
 
 The lifetime bar starts before execution and ends after the last illustrated call. Releasing the region earlier would remove storage still needed by executing code; memory permissions must also match the current stage.
+
+## Checking generation versus checking a program
+
+Bytecode contains instructions for a virtual machine; machine code contains instructions for a real processor. A JIT translates between these levels while a program runs. Successful generation completes that stage without proving the computation’s meaning. The ABI, or Application Binary Interface, specifies arguments, return values and preserved registers. A broken ABI agreement can spoil an otherwise correctly translated addition. [SLJIT](https://github.com/zherczeg/sljit#purpose).
+
+<a id="reading-quote-3"></a>
+
+> SLJIT is a low-level, platform-independent JIT compiler
+
+[SLJIT is a low-level, platform-independent JIT compiler…](https://github.com/zherczeg/sljit#purpose).
+
+
+<a id="reading-example-jit-executables-status"></a>
+
+### Check the generator state
+
+compiler is an initialized SLJIT compiler to which instructions for a future function have been emitted.
+
+```lmx
+code\jit\sljit\sljit_get_compiler_error(compiler)
+```
+
+The return code reports the generator’s error state. It is neither the generated function’s result nor proof that its algorithm is correct.
+
+Example and operations: [code\\jit\\sljit\\sljit\_get\_compiler\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2479).
+
+<a id="reading-figure-4"></a>
+
+![Generation has its own result](images/jit-executables-4.en.svg)
+
+Neither branch alone verifies the program’s mathematical meaning.
+
+<a id="reading-example-jit-executables-code-size"></a>
+
+### Measure generated code
+
+Machine-code generation, producing instructions for the selected processor, has already succeeded for compiler.
+
+```lmx
+code\jit\sljit\sljit_get_generated_code_size(compiler)
+```
+
+The result is generated-code size in bytes. It differs from input bytecode size and from the size of all temporary compiler structures.
+
+Example and operations: [code\\jit\\sljit\\sljit\_get\_generated\_code\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2485).
+
+<a id="reading-figure-5"></a>
+
+![Three sizes answer different questions](images/jit-executables-5.en.svg)
+
+get_generated_code_size refers to the third row.
+
+## An executable file and a code buffer are different containers
+
+An executable file packages code with information for a loader, the system component that places a program in memory. A JIT can produce a code buffer without such a file. Permissions, lifetime and call addresses still matter. The compiler workspace holds temporary construction state; completed code can have a separate life. Draw two resources and two completion points rather than one undifferentiated “compiler” box.
+
+<a id="reading-example-jit-executables-workspace"></a>
+
+### Finish with the compiler workspace
+
+compiler is no longer needed for generation. Previously produced executable code is tracked as a separate resource.
+
+```lmx
+code\jit\sljit\sljit_free_compiler(compiler)
+```
+
+The call releases the compiler. The generated code buffer has its own lifetime and matching release operation; releasing the workspace does not replace it.
+
+Example and operations: [code\\jit\\sljit\\sljit\_free\_compiler](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2475).
+
+<a id="reading-figure-6"></a>
+
+![Two regions with different lifetimes](images/jit-executables-6.en.svg)
+
+free_compiler ends the workspace lifetime; code is tracked separately.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -557,6 +638,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. Just-in-time compilation — [speedup gained from compilation or recompilation…](https://en.wikipedia.org/wiki/Just-in-time_compilation#:~:text=A%20system%20implementing%20a%20JIT%20compiler%20typically%20continuously%20analyses).
+
+<a id="reading-source-3"></a>
+
+3. SLJIT — Purpose — [SLJIT is a low-level, platform-independent JIT compiler…](https://github.com/zherczeg/sljit#purpose).
 
 <details>
 <summary>Related materials (279)</summary>
@@ -845,5 +930,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Just-in-time compilation — contributors and revision history](https://en.wikipedia.org/wiki/Just-in-time_compilation?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Zoltán Herczeg and contributors: [SLJIT — Purpose](https://github.com/zherczeg/sljit). [Source terms](https://github.com/zherczeg/sljit#purpose).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

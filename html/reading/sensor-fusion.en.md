@@ -247,6 +247,8 @@ A sensor produces values with noise, bias and delay. Calibration relates reading
 
 [Filtering](../read.html?doc=html/reading/filters.en.md&lang=en#reading-content) helps separate a process from noise, but a useful rapid change is not automatically interference.
 
+<a id="reading-figure-1"></a>
+
 ![Several observations, one estimate](images/sensor-fusion-1.en.svg)
 
 Different information sources contribute to a shared state estimate.
@@ -263,6 +265,8 @@ A measurement begins by relating a physical stimulus to a usable signal.
 ## Prediction meets observation
 
 A Kalman filter alternates model-based prediction with measurement updates. Uncertainty describes the possible spread of estimation error. It influences how strongly an observation changes the prediction. This combines information sources with different reliability. The method depends on assumptions about dynamics and errors; bad assumptions can produce a smooth-looking but systematically incorrect trajectory.
+
+<a id="reading-figure-2"></a>
 
 ![Prediction and update](images/sensor-fusion-2.en.svg)
 
@@ -285,9 +289,94 @@ Missing observations, outliers and changing arrival rates need explicit handling
 
 An estimated state can feed a [controller](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content), making estimation error and delay relevant to the response.
 
+<a id="reading-figure-3"></a>
+
 ![Prediction can continue while uncertainty changes](images/sensor-fusion-3.en.svg)
 
 After three measurements, the line continues under the model. Uncertainty widens without new observations in this illustrative example; a smooth prediction alone does not establish accuracy, and its spread depends on model and error assumptions.
+
+<a id="reading-example-sensor-fusion-lmx-1"></a>
+
+### Prediction ten meets measurement fourteen
+
+Filter and observation are initialized with x=10, P=4, z=14, H=1, R=4 in Q16.16.
+
+```lmx
+math\filter\kalman_correct(@filter @observation)
+Standard\assert(filter\x\errors = 0 && filter\P\errors = 0)
+Standard\assert(math\fabs(number\fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
+Standard\assert(math\fabs(number\fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
+```
+
+Under these assumptions the estimate becomes twelve and variance two.
+
+Example and operations: [more\_science\_scalar\_measurement\_update.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_scalar_measurement_update.lm3&lang=en#line-17) · [math\\filter\\kalman\_correct](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1658) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326) · [number\\fixed\\fix16\_to\_dbl](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12359).
+
+<a id="reading-figure-4"></a>
+
+![Prediction ten meets measurement fourteen](images/sensor-fusion-4.en.svg)
+
+Under these assumptions the estimate becomes twelve and variance two.
+
+## Equal uncertainties give a midpoint
+
+The scalar Kalman example predicts 10, measures 14 and assigns both variances 4. Variance measures spread in the error model. The Kalman gain, the correction weight, is 1/2, so the estimate becomes 12 and posterior variance becomes 2. The midpoint follows from these assumptions; it is not a universal rule for averaging arbitrary sensors.
+
+<a id="reading-quote-3"></a>
+
+> libfixkalman is a Kalman filter computation library for microcontrollers.
+
+[libfixkalman is a Kalman filter computation library for…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
+
+
+<a id="reading-example-sensor-fusion-lmx-2"></a>
+
+### A quaternion reveals yaw
+
+q=(w,x,y,z)=(√0.5,0,0,√0.5).
+
+```lmx
+angles :sensor\fusion\FusionEuler sensor\FusionQuaternionToEuler(q)
+Standard\assert(math\fabsf(angles\angle\roll) < 0.001)
+Standard\assert(math\fabsf(angles\angle\pitch) < 0.001)
+Standard\assert(math\fabsf(angles\angle\yaw - 90.0) < 0.001)
+```
+
+Yaw is 90° with zero roll and pitch.
+
+Example and operations: [more\_science\_quaternion\_heading.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quaternion_heading.lm3&lang=en#line-13) · [sensor\\FusionQuaternionToEuler](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-280) · [math\\fabsf](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36891).
+
+<a id="reading-figure-5"></a>
+
+![A quaternion reveals yaw](images/sensor-fusion-5.en.svg)
+
+Yaw is 90° with zero roll and pitch.
+
+## Orientation and measurement need a shared frame
+
+The example quaternion represents a quarter turn around z and converts to Euler angles: roll 0°, pitch 0°, yaw 90°. This changes representation; it does not yet fuse physical measurements. Sensor fusion needs compatible frames, units, timestamps and bias, a persistent sensor offset. Smoothing can hide inconsistency when readings refer to different times or axes.
+
+<a id="reading-example-sensor-fusion-lmx-3"></a>
+
+### Scale two axes consistently
+
+The Q16.16 matrix a=diag(2,3), b=(4,5); output is zeroed.
+
+```lmx
+math\linear\mf16_mul(@out @a @b)
+Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
+Standard\assert(out\data[0][0] = 8 * LibFixMathNative\one() && out\data[1][0] = 15 * LibFixMathNative\one())
+```
+
+Matrix multiplication gives (8,15); this applies a linear transform, not a Kalman measurement update.
+
+Example and operations: [more\_science\_fixed\_matrix\_scale.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.lm3&lang=en#line-20) · [math\\linear\\mf16\_mul](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-32525).
+
+<a id="reading-figure-6"></a>
+
+![Scale two axes consistently](images/sensor-fusion-6.en.svg)
+
+Matrix multiplication gives (8,15); this applies a linear transform, not a Kalman measurement update.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -495,6 +584,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. Sensor — [detects events or changes in its environment…](https://en.wikipedia.org/w/index.php?title=Sensor&oldid=1391133066#mw-content-text).
+
+<a id="reading-source-3"></a>
+
+3. libfixkalman: overview — [libfixkalman is a Kalman filter computation library for…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
 
 <details>
 <summary>Related materials (225)</summary>
@@ -729,5 +822,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Sensor — contributors and revision history](https://en.wikipedia.org/wiki/Sensor?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+libfixkalman contributors: [libfixkalman: overview](https://github.com/sunsided/libfixkalman). [Source terms](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

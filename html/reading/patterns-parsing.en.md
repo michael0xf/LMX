@@ -74,6 +74,8 @@ A regular expression describes allowed characters, repetitions and alternatives.
 
 Before parsing, distinguish [Unicode](../read.html?doc=html/reading/unicode-text.en.md&lang=en#reading-content) units: one visible character need not occupy one byte or code point.
 
+<a id="reading-figure-1"></a>
+
 ![First units, then relationships](images/patterns-parsing-1.en.svg)
 
 Recognising individual units and building nested structure solve different parts of the problem.
@@ -99,6 +101,8 @@ A grammar supplies the rules by which tokens form expressions and nested constru
 
 [XML](../read.html?doc=html/reading/xml.en.md&lang=en#reading-content) makes the distinction between a token sequence and a document tree especially visible.
 
+<a id="reading-figure-2"></a>
+
 ![Structure determines evaluation order](images/patterns-parsing-2.en.svg)
 
 A tree makes expression parts and nesting explicit; a flat token list does not.
@@ -116,9 +120,86 @@ A class describes a set of possible characters rather than one fixed spelling.
 
 Some engines use backtracking: when a match fails, they return to an earlier choice and try another alternative. An unsuccessful pattern on a long input can require unexpectedly many steps. Limit input where appropriate, choose an engine suited to the task, and examine negative examples. For parse errors, preserve the location and expected construct: a useful failure position tells the reader more than a generic “not recognised”.
 
+<a id="reading-figure-3"></a>
+
 ![A useful error points to a position](images/patterns-parsing-3.en.svg)
 
 In this illustrative arithmetic expression, a value is required after + but a closing parenthesis appears. Marking the particular token and naming the expected construct makes the input easier to fix than a generic failure message.
+
+## Searching and whole-input validation differ
+
+A search finds a matching region; validation accepts or rejects the whole input. The pattern [0-9]+ finds 42 inside moon42, although the string is not an integer representation. Anchors identify boundaries to require. Meaning still needs checking afterwards: a numeric range, a permitted unit or a relationship to another field. A regex answers a form question rather than replacing those rules.
+
+<a id="reading-quote-3"></a>
+
+> Atomic groups are not capture groups.
+
+[Atomic groups are not capture groups…](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.).
+
+
+<a id="reading-example-patterns-parsing-compile"></a>
+
+### Prepare a digit pattern
+
+digits is the C string [0-9]+. This pattern belongs to the supported tiny-regex-c subset.
+
+```lmx
+text\tiny_regex_c\re_compile(digits)
+```
+
+The result uses the library’s static storage and must not be freed. The next re_compile or re_match overwrites this compiled pattern; use it with re_matchp beforehand.
+
+Example and operations: [text\\tiny\_regex\_c\\re\_compile](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9384).
+
+<a id="reading-figure-4"></a>
+
+![A pattern defines a set of strings](images/patterns-parsing-4.en.svg)
+
+The + quantifier requires one or more digits.
+
+<a id="reading-example-patterns-parsing-search"></a>
+
+### Find digits inside a string
+
+compiled came from [0-9]+, with no intervening re_compile or re_match. text is the C string moon42; length points to a writable int.
+
+```lmx
+text\tiny_regex_c\re_matchp(compiled text length)
+```
+
+The match starts at offset 4 and has length 2. A successful search does not say the entire string consists of digits.
+
+Example and operations: [text\\tiny\_regex\_c\\re\_matchp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9386).
+
+<a id="reading-figure-5"></a>
+
+![Search inside moon42](images/patterns-parsing-5.en.svg)
+
+The offset is zero-based; the matching region is two ASCII bytes long.
+
+## Regex engines do not share every feature
+
+A regex engine implements pattern matching. PCRE2 supports more constructs than tiny-regex-c, including atomic groups, regions the engine does not re-enter to reconsider alternatives after leaving. Parsing a language adds nested expression structure and later interpretation. For a nested document, select its format parser; moving a complex pattern into a small engine does not make that engine such a parser. [PCRE2](https://www.pcre.org/current/doc/html/pcre2pattern.html).
+
+<a id="reading-example-patterns-parsing-whole"></a>
+
+### Require the whole string
+
+whole is the C string ^[0-9]+$; text is still moon42; length is a writable int pointer.
+
+```lmx
+text\tiny_regex_c\re_match(whole text length)
+```
+
+This finds no match: the ^ and $ anchors require the beginning and end. With text = 42 the same question would have a different answer.
+
+Example and operations: [text\\tiny\_regex\_c\\re\_match](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9385).
+
+<a id="reading-figure-6"></a>
+
+![Anchors change the question](images/patterns-parsing-6.en.svg)
+
+Digits inside the input do not satisfy a whole-input check.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -699,6 +780,10 @@ Sources, translations and rights
 
 2. Regular expression — [The character class is the most basic regex…](https://en.wikipedia.org/wiki/Regular_expression#:~:text=The%20character%20class%20is%20the%20most%20basic%20regex%20concept).
 
+<a id="reading-source-3"></a>
+
+3. PCRE2 pattern syntax — Atomic grouping — [Atomic groups are not capture groups…](https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.).
+
 <details>
 <summary>Related materials (52)</summary>
 
@@ -759,5 +844,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Regular expression — contributors and revision history](https://en.wikipedia.org/wiki/Regular_expression?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+PCRE2 contributors: [PCRE2 pattern syntax — Atomic grouping](https://www.pcre.org/current/doc/html/pcre2pattern.html). [Source terms](https://www.pcre.org/current/doc/html/pcre2pattern.html).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

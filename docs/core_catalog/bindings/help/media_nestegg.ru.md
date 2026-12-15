@@ -61,7 +61,7 @@ video\nestegg\nestegg_destroy(input_context)
 
 Источник: [nestegg.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-231) · [LMX adapter: video.lm2:2865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2865) · [nestegg.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-233) · [LMX adapter: video.lm2:2865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2865)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_bf4e76c6c116bd73"></a>
@@ -95,7 +95,7 @@ video\nestegg\nestegg_duration(input_context input_duration)
 
 Источник: [nestegg.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-235) · [LMX adapter: video.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2580) · [nestegg.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-240) · [LMX adapter: video.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2580)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_143237ad0fb250a4"></a>
@@ -125,7 +125,7 @@ video\nestegg\nestegg_free_packet(input_packet)
 
 Источник: [nestegg.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-421) · [LMX adapter: video.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2898) · [nestegg.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-423) · [LMX adapter: video.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2898)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_9d7e3bfa6b458193"></a>
@@ -163,7 +163,7 @@ video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_of
 
 Источник: [nestegg.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-258) · [LMX adapter: video.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2689) · [nestegg.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-268) · [LMX adapter: video.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2689)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_17acc50677033048"></a>
@@ -196,7 +196,7 @@ video\nestegg\nestegg_has_cues(input_context)
 
 Источник: [nestegg.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-548) · [LMX adapter: video.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2847) · [nestegg.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-552) · [LMX adapter: video.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2847)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_e5ab1d9446f52ebb"></a>
@@ -232,7 +232,7 @@ video\nestegg\nestegg_init(input_context input_io input_callback input_max_offse
 
 Источник: [nestegg.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-220) · [LMX adapter: video.lm2:2828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2828) · [nestegg.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-229) · [LMX adapter: video.lm2:2828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2828)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_b8c46b23489e6e1d"></a>
@@ -266,7 +266,7 @@ video\nestegg\nestegg_offset_seek(input_context input_offset)
 
 Источник: [nestegg.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-272) · [LMX adapter: video.lm2:2655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2655) · [nestegg.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-279) · [LMX adapter: video.lm2:2655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2655)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_9def6d9d2205e8dc"></a>
@@ -302,7 +302,7 @@ video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data in
 
 Источник: [nestegg.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-472) · [LMX adapter: video.lm2:2511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2511) · [nestegg.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-482) · [LMX adapter: video.lm2:2511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2511)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_4c74fcf8cb812ce7"></a>
@@ -336,7 +336,7 @@ video\nestegg\nestegg_packet_count(input_packet input_count)
 
 Источник: [nestegg.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-454) · [LMX adapter: video.lm2:2457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2457) · [nestegg.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-459) · [LMX adapter: video.lm2:2457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2457)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_737b85f7fb38af76"></a>
@@ -372,7 +372,7 @@ video\nestegg\nestegg_packet_data(input_packet input_item input_data input_lengt
 
 Источник: [nestegg.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-461) · [LMX adapter: video.lm2:2531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2531) · [nestegg.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-469) · [LMX adapter: video.lm2:2531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2531)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_d49d119ea0ff5c8e"></a>
@@ -406,7 +406,7 @@ video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
 
 Источник: [nestegg.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-485) · [LMX adapter: video.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2415) · [nestegg.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-490) · [LMX adapter: video.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2415)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_78230c810cfe533b"></a>
@@ -440,7 +440,7 @@ video\nestegg\nestegg_packet_duration(input_packet input_duration)
 
 Источник: [nestegg.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-447) · [LMX adapter: video.lm2:2484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2484) · [nestegg.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-452) · [LMX adapter: video.lm2:2484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2484)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_fb7e74564808676f"></a>
@@ -476,7 +476,7 @@ video\nestegg\nestegg_packet_encryption(input_packet)
 
 Источник: [nestegg.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-493) · [LMX adapter: video.lm2:2875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2875) · [nestegg.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-504) · [LMX adapter: video.lm2:2875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2875)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_2a6d5f4302b3a832"></a>
@@ -510,7 +510,7 @@ video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
 
 Источник: [nestegg.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-538) · [LMX adapter: video.lm2:2428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2428) · [nestegg.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-546) · [LMX adapter: video.lm2:2428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2428)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_f1fc0486dabc6791"></a>
@@ -545,7 +545,7 @@ video\nestegg\nestegg_packet_has_keyframe(input_packet)
 
 Источник: [nestegg.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-425) · [LMX adapter: video.lm2:2875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2875) · [nestegg.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-431) · [LMX adapter: video.lm2:2875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2875)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_c4695af0858ffc8b"></a>
@@ -580,7 +580,7 @@ video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
 
 Источник: [nestegg.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-506) · [LMX adapter: video.lm2:2381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2381) · [nestegg.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-515) · [LMX adapter: video.lm2:2381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2381)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_8d69ba33acb9ce16"></a>
@@ -615,7 +615,7 @@ video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_
 
 Источник: [nestegg.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-518) · [LMX adapter: video.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2398) · [nestegg.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-526) · [LMX adapter: video.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2398)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_423ff4390deb92b0"></a>
@@ -649,7 +649,7 @@ video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
 
 Источник: [nestegg.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-530) · [LMX adapter: video.lm2:2443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2443) · [nestegg.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-535) · [LMX adapter: video.lm2:2443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2443)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_e53b4d7e411647eb"></a>
@@ -683,7 +683,7 @@ video\nestegg\nestegg_packet_track(input_packet input_track)
 
 Источник: [nestegg.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-433) · [LMX adapter: video.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2470) · [nestegg.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-438) · [LMX adapter: video.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2470)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_7340c45ae49c9152"></a>
@@ -717,7 +717,7 @@ video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
 
 Источник: [nestegg.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-440) · [LMX adapter: video.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2497) · [nestegg.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-445) · [LMX adapter: video.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2497)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_84009f994768b882"></a>
@@ -752,7 +752,7 @@ video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
 
 Источник: [nestegg.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-403) · [LMX adapter: video.lm2:2742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2742) · [nestegg.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-409) · [LMX adapter: video.lm2:2742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2742)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_18b563ab2e1eae7f"></a>
@@ -787,7 +787,7 @@ video\nestegg\nestegg_read_packet(input_context input_packet)
 
 Источник: [nestegg.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-392) · [LMX adapter: video.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2550) · [nestegg.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-401) · [LMX adapter: video.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2550)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_e6da36f56a9a2c5a"></a>
@@ -831,7 +831,7 @@ int: observed := video\nestegg\nestegg_read_reset(context), matches := observed 
 
 Источник: [nestegg.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-386) · [LMX adapter: video.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2847) · [nestegg.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-390) · [LMX adapter: video.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2847)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_2aefd2c70e0dc63b"></a>
@@ -865,7 +865,7 @@ video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
 
 Источник: [nestegg.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-413) · [LMX adapter: video.lm2:2593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2593) · [nestegg.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-419) · [LMX adapter: video.lm2:2593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2593)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_66f52b7e9b1664f1"></a>
@@ -899,7 +899,7 @@ video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
 
 Источник: [nestegg.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-561) · [LMX adapter: video.lm2:2359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2359) · [nestegg.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-566) · [LMX adapter: video.lm2:2359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2359)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_10edd758cdb5fa82"></a>
@@ -933,7 +933,7 @@ video\nestegg\nestegg_sniff_webm(input_buffer input_length)
 
 Источник: [nestegg.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-554) · [LMX adapter: video.lm2:2359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2359) · [nestegg.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-559) · [LMX adapter: video.lm2:2359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2359)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 <a id="scenario-more_systems_webm_signature"></a>
 **Отличить WebM по заголовку EBML**
@@ -992,7 +992,7 @@ video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
 
 Источник: [nestegg.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-345) · [LMX adapter: video.lm2:2710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2710) · [nestegg.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-351) · [LMX adapter: video.lm2:2710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2710)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_0026c79e2638eb9e"></a>
@@ -1029,7 +1029,7 @@ video\nestegg\nestegg_track_codec_data(input_context input_track input_item inpu
 
 Источник: [nestegg.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-323) · [LMX adapter: video.lm2:2809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2809) · [nestegg.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-333) · [LMX adapter: video.lm2:2809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2809)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_671b2b4e6b37e393"></a>
@@ -1064,7 +1064,7 @@ video\nestegg\nestegg_track_codec_data_count(input_context input_track input_cou
 
 Источник: [nestegg.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-312) · [LMX adapter: video.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2758) · [nestegg.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-320) · [LMX adapter: video.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2758)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_78dc994acee1cd41"></a>
@@ -1103,7 +1103,7 @@ video\nestegg\nestegg_track_codec_id(input_context input_track)
 
 Источник: [nestegg.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-300) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2621) · [nestegg.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-310) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2621)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_539a23147bacaa97"></a>
@@ -1139,7 +1139,7 @@ video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_c
 
 Источник: [nestegg.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-363) · [LMX adapter: video.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2670) · [nestegg.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-372) · [LMX adapter: video.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2670)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_733291c55bf38748"></a>
@@ -1173,7 +1173,7 @@ video\nestegg\nestegg_track_count(input_context input_tracks)
 
 Источник: [nestegg.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-251) · [LMX adapter: video.lm2:2566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2566) · [nestegg.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-256) · [LMX adapter: video.lm2:2566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2566)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_7822adac378c2a23"></a>
@@ -1208,7 +1208,7 @@ video\nestegg\nestegg_track_default_duration(input_context input_track input_dur
 
 Источник: [nestegg.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-376) · [LMX adapter: video.lm2:2775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2775) · [nestegg.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-383) · [LMX adapter: video.lm2:2775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2775)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_2841089fd82ca616"></a>
@@ -1243,7 +1243,7 @@ video\nestegg\nestegg_track_encoding(input_context input_track)
 
 Источник: [nestegg.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-354) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2621) · [nestegg.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-361) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2621)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_3e7869317e00aff3"></a>
@@ -1278,7 +1278,7 @@ video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
 
 Источник: [nestegg.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-281) · [LMX adapter: video.lm2:2792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2792) · [nestegg.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-289) · [LMX adapter: video.lm2:2792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2792)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_8c60cd4a03dcbfe9"></a>
@@ -1314,7 +1314,7 @@ video\nestegg\nestegg_track_type(input_context input_track)
 
 Источник: [nestegg.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-291) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2621) · [nestegg.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-298) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2621)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_086d87a73a2b1579"></a>
@@ -1349,7 +1349,7 @@ video\nestegg\nestegg_track_video_params(input_context input_track input_params)
 
 Источник: [nestegg.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-336) · [LMX adapter: video.lm2:2726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2726) · [nestegg.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-342) · [LMX adapter: video.lm2:2726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2726)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)
 
 
 <a id="method-capi_e8192bcbe59db5ff"></a>
@@ -1390,4 +1390,4 @@ video\nestegg\nestegg_tstamp_scale(input_context input_scale)
 
 Источник: [nestegg.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-242) · [LMX adapter: video.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2607) · [nestegg.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=ru#line-249) · [LMX adapter: video.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2607)
 
-[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+[По теме: Как frames, codec и timestamps создают движущееся изображение](../../../../html/read.html?doc=html/reading/video-frames.ru.md&lang=ru)

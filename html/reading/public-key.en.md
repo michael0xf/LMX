@@ -90,6 +90,8 @@ In Diffie–Hellman, participants exchange public values and compute a shared se
 
 [Symmetric encryption](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content) uses an established secret to protect larger volumes of data.
 
+<a id="reading-figure-1"></a>
+
 ![Public values help establish a shared secret](images/public-key-1.en.svg)
 
 The resulting shared secret is not transmitted directly; peer authentication needs an additional protocol.
@@ -110,6 +112,8 @@ A digital signature lets a known public key verify that a message corresponds to
 <a id="reading-connection-hash-authentication"></a>
 
 [Hashes and authentication tags](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-content) help distinguish message fingerprints, MACs and signatures, whose key and verification rules differ.
+
+<a id="reading-figure-2"></a>
 
 ![A public key verifies a signature](images/public-key-2.en.svg)
 
@@ -132,9 +136,86 @@ Equal byte lengths do not make keys interchangeable. Purpose, encoding, paramete
 
 [Big integers](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content) explain the arithmetic underlying many schemes; having those operations alone does not create a secure protocol.
 
+<a id="reading-figure-3"></a>
+
 ![Key length does not determine its purpose](images/public-key-3.en.svg)
 
 Two equal-length blocks have different purposes and feed their corresponding operations. Equal byte counts do not make keys interchangeable: each API defines its encoding, parameters and validation.
+
+## A signature checks bytes; identity needs a trust agreement
+
+A detached signature is a separate proof bound to exact bytes. Changing a newline or encoding changes the input. The public key must come through an agreed trust mechanism, or verification may accept a mathematically correct signature from an unknown party. A certificate or previously established key binds verification to an identity; the verify function does not select that identity for the user. [libsodium signatures](https://doc.libsodium.org/public-key_cryptography/public-key_signatures).
+
+<a id="reading-quote-3"></a>
+
+> Appending a signature does not change the representation of the message itself.
+
+[Appending a signature does not change the representation…](https://doc.libsodium.org/public-key_cryptography/public-key_signatures#:~:text=Appending%20a%20signature%20does%20not%20change%20the%20representation%20of%20the%20message%20itself.).
+
+
+<a id="reading-example-public-key-keypair"></a>
+
+### Derive an Ed25519 keypair from a secret seed
+
+After sodium initialization, seed contains 32 cryptographically random bytes; public_key and secret_key are writable 32- and 64-byte buffers.
+
+```lmx
+crypto\libsodium\crypto_sign_seed_keypair(public_key secret_key seed)
+```
+
+The same seed reproduces the same keypair. Keep the seed secret; this operation does not add unpredictability to a poor seed.
+
+Example and operations: [crypto\\libsodium\\crypto\_sign\_seed\_keypair](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9755).
+
+<a id="reading-figure-4"></a>
+
+![One seed reproduces the same keypair](images/public-key-4.en.svg)
+
+These sizes describe libsodium’s Ed25519 API, not every public-key algorithm.
+
+<a id="reading-example-public-key-sign"></a>
+
+### Sign bytes without changing the message
+
+signature holds 64 bytes; signature_size points to a writable unsigned long long; message contains length bytes and secret_key is an Ed25519 secret key.
+
+```lmx
+crypto\libsodium\crypto_sign_detached(signature signature_size message length secret_key)
+```
+
+A detached signature is stored separately. After checking status, transmit the original message and signature; the message has not become encrypted.
+
+Example and operations: [crypto\\libsodium\\crypto\_sign\_detached](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9722).
+
+<a id="reading-figure-5"></a>
+
+![Message and signature remain separate](images/public-key-5.en.svg)
+
+The message remains public; the signature adds a verifiable binding to a key.
+
+## Key agreement and signing use different contracts
+
+Diffie–Hellman agrees on a shared secret; X25519 applies that idea using Curve25519. EdDSA and ECDSA create signatures, while RSA supports distinct encryption and signing schemes. Similar key sizes do not make keys interchangeable. A shared secret normally passes through a KDF, a key-derivation function, with protocol context; a signature key follows its selected signing scheme’s rules.
+
+<a id="reading-example-public-key-verify"></a>
+
+### Verify with a trusted public key
+
+signature, message and length were received together; an established trust rule already binds public_key to the expected author.
+
+```lmx
+crypto\libsodium\crypto_sign_verify_detached(signature message length public_key)
+```
+
+0 means the signature is valid for those bytes and that key. It does not establish that the message’s claims are true or that an unknown key is trustworthy.
+
+Example and operations: [crypto\\libsodium\\crypto\_sign\_verify\_detached](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9759).
+
+<a id="reading-figure-6"></a>
+
+![Three inputs to Verify](images/public-key-6.en.svg)
+
+The public key, exact message bytes and signature independently enter Verify. Success establishes their relationship to the trusted key, not the truth of the contents.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -519,6 +600,10 @@ Sources, translations and rights
 
 2. Diffie–Hellman key exchange — [This key can then be used to encrypt…](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange#:~:text=Traditionally%2C%20secure%20encrypted%20communication%20between%20two%20parties).
 
+<a id="reading-source-3"></a>
+
+3. libsodium — Public-key signatures — [Appending a signature does not change the representation…](https://doc.libsodium.org/public-key_cryptography/public-key_signatures#:~:text=Appending%20a%20signature%20does%20not%20change%20the%20representation%20of%20the%20message%20itself.).
+
 <details>
 <summary>Related materials (68)</summary>
 
@@ -595,5 +680,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Diffie–Hellman key exchange — contributors and revision history](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+libsodium contributors: [libsodium — Public-key signatures](https://doc.libsodium.org/public-key_cryptography/public-key_signatures). [Source terms](https://doc.libsodium.org/public-key_cryptography/public-key_signatures).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

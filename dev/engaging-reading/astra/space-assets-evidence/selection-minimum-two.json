@@ -1,0 +1,1388 @@
+{
+  "scenario": {
+    "scenario": "published taxonomy order and generator count formula",
+    "count_formula": "2 + (leaf_number * 3 + figure_number - 1) % 6; leaf_number is zero-based",
+    "topics": 71,
+    "figures_per_topic": 6,
+    "placements": 1917,
+    "figures_per_count": {
+      "2": 71,
+      "3": 71,
+      "4": 71,
+      "5": 71,
+      "6": 71,
+      "7": 71
+    },
+    "unique_artworks": 262,
+    "minimum_uses": 2,
+    "maximum_uses": 17,
+    "minimum_characters": 2,
+    "same_topic_repeats": [],
+    "missing_artworks": [],
+    "selection_violations": [],
+    "collection_placements": {
+      "splat-pack": 307,
+      "monster-builder": 1048,
+      "planets": 463,
+      "jumper-pack": 99
+    },
+    "featured_placements": {
+      "monster-blue-greeter": [
+        "arrays-lists:5",
+        "document-database:1",
+        "ssh-files:5",
+        "optimization:5",
+        "differential-equations:2",
+        "geodesy:2"
+      ],
+      "monster-green-greeter": [
+        "markdown:1",
+        "ssh-files:5",
+        "big-integers:5",
+        "splines:4",
+        "differential-equations:2",
+        "geodesy:2"
+      ]
+    }
+  },
+  "count_two_selections": [
+    {
+      "seed": "memory:1",
+      "ids": [
+        "slime-17",
+        "monster-red-b-1"
+      ],
+      "kinds": [
+        "slime",
+        "alien"
+      ],
+      "collections": [
+        "splat-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "seed": "portable-c:4",
+      "ids": [
+        "monster-red-a-1",
+        "slime-12"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "jit-executables:1",
+      "ids": [
+        "slime-23",
+        "monster-red-f-3"
+      ],
+      "kinds": [
+        "slime",
+        "alien"
+      ],
+      "collections": [
+        "splat-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "seed": "arrays-lists:4",
+      "ids": [
+        "monster-dark-c-1",
+        "visitor-wingman1"
+      ],
+      "kinds": [
+        "alien",
+        "visitor"
+      ],
+      "collections": [
+        "monster-builder",
+        "jumper-pack"
+      ]
+    },
+    {
+      "seed": "maps-hashes:1",
+      "ids": [
+        "monster-red-b-1",
+        "slime-10"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "threads-locks:4",
+      "ids": [
+        "visitor-flyman-stand",
+        "monster-green-c-3"
+      ],
+      "kinds": [
+        "visitor",
+        "alien"
+      ],
+      "collections": [
+        "jumper-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "seed": "events-async:1",
+      "ids": [
+        "monster-blue-e-4",
+        "slime-02"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "unicode-text:4",
+      "ids": [
+        "slime-01",
+        "visitor-sun1"
+      ],
+      "kinds": [
+        "slime",
+        "visitor"
+      ],
+      "collections": [
+        "splat-pack",
+        "jumper-pack"
+      ]
+    },
+    {
+      "seed": "patterns-parsing:1",
+      "ids": [
+        "slime-21",
+        "monster-yellow-b-1"
+      ],
+      "kinds": [
+        "slime",
+        "alien"
+      ],
+      "collections": [
+        "splat-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "seed": "json:4",
+      "ids": [
+        "slime-15",
+        "monster-green-e-2"
+      ],
+      "kinds": [
+        "slime",
+        "alien"
+      ],
+      "collections": [
+        "splat-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "seed": "binary-messages:1",
+      "ids": [
+        "monster-red-b-3",
+        "slime-27"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "configuration:4",
+      "ids": [
+        "monster-green-f-2",
+        "slime-09"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "xml:1",
+      "ids": [
+        "monster-white-f-4",
+        "slime-24"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "html-dom:4",
+      "ids": [
+        "monster-yellow-a-1",
+        "slime-12"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "markdown:1",
+      "ids": [
+        "monster-green-greeter",
+        "slime-30"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "pdf-print:4",
+      "ids": [
+        "monster-green-b-2",
+        "slime-24"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "spreadsheets:1",
+      "ids": [
+        "monster-dark-a-3",
+        "visitor-flyman-still-jump"
+      ],
+      "kinds": [
+        "alien",
+        "visitor"
+      ],
+      "collections": [
+        "monster-builder",
+        "jumper-pack"
+      ]
+    },
+    {
+      "seed": "compression:4",
+      "ids": [
+        "monster-red-c-2",
+        "slime-22"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "archives:1",
+      "ids": [
+        "monster-red-e-1",
+        "slime-31"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "checksums:4",
+      "ids": [
+        "slime-22",
+        "visitor-flyman-still-fly"
+      ],
+      "kinds": [
+        "slime",
+        "visitor"
+      ],
+      "collections": [
+        "splat-pack",
+        "jumper-pack"
+      ]
+    },
+    {
+      "seed": "files-paths:1",
+      "ids": [
+        "monster-green-a-2",
+        "slime-35"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "sql:4",
+      "ids": [
+        "monster-yellow-c-3",
+        "visitor-flyman-still-stand"
+      ],
+      "kinds": [
+        "alien",
+        "visitor"
+      ],
+      "collections": [
+        "monster-builder",
+        "jumper-pack"
+      ]
+    },
+    {
+      "seed": "key-value:1",
+      "ids": [
+        "monster-blue-d-2",
+        "visitor-flyman-jump"
+      ],
+      "kinds": [
+        "alien",
+        "visitor"
+      ],
+      "collections": [
+        "monster-builder",
+        "jumper-pack"
+      ]
+    },
+    {
+      "seed": "document-database:4",
+      "ids": [
+        "monster-white-f-1",
+        "slime-07"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "scientific-arrays:1",
+      "ids": [
+        "slime-16",
+        "monster-dark-d-3"
+      ],
+      "kinds": [
+        "slime",
+        "alien"
+      ],
+      "collections": [
+        "splat-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "seed": "sockets:4",
+      "ids": [
+        "monster-white-f-3",
+        "slime-06"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "names-addresses:1",
+      "ids": [
+        "monster-red-b-4",
+        "slime-17"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "http:4",
+      "ids": [
+        "monster-yellow-f-1",
+        "slime-19"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "ssh-files:1",
+      "ids": [
+        "slime-16",
+        "monster-green-f-3"
+      ],
+      "kinds": [
+        "slime",
+        "alien"
+      ],
+      "collections": [
+        "splat-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "seed": "mqtt:4",
+      "ids": [
+        "monster-dark-a-2",
+        "slime-34"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "fieldbus:1",
+      "ids": [
+        "monster-red-a-2",
+        "slime-35"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "encryption:4",
+      "ids": [
+        "monster-green-f-2",
+        "slime-09"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "public-key:1",
+      "ids": [
+        "slime-04",
+        "monster-blue-a-3"
+      ],
+      "kinds": [
+        "slime",
+        "alien"
+      ],
+      "collections": [
+        "splat-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "seed": "hash-authentication:4",
+      "ids": [
+        "slime-16",
+        "monster-green-f-3"
+      ],
+      "kinds": [
+        "slime",
+        "alien"
+      ],
+      "collections": [
+        "splat-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "seed": "keys-randomness:1",
+      "ids": [
+        "monster-dark-f-2",
+        "slime-12"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "base64:4",
+      "ids": [
+        "monster-green-d-1",
+        "visitor-wingman5"
+      ],
+      "kinds": [
+        "alien",
+        "visitor"
+      ],
+      "collections": [
+        "monster-builder",
+        "jumper-pack"
+      ]
+    },
+    {
+      "seed": "pixels:1",
+      "ids": [
+        "monster-red-e-3",
+        "slime-06"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "video-frames:4",
+      "ids": [
+        "monster-green-a-3",
+        "slime-30"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "raster-vector:1",
+      "ids": [
+        "monster-red-e-3",
+        "slime-06"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "graphics-pipeline:4",
+      "ids": [
+        "monster-blue-f-2",
+        "slime-30"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "vectors-transforms:1",
+      "ids": [
+        "slime-05",
+        "monster-dark-a-4"
+      ],
+      "kinds": [
+        "slime",
+        "alien"
+      ],
+      "collections": [
+        "splat-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "seed": "collisions:4",
+      "ids": [
+        "monster-white-f-3",
+        "visitor-flyman-fly"
+      ],
+      "kinds": [
+        "alien",
+        "visitor"
+      ],
+      "collections": [
+        "monster-builder",
+        "jumper-pack"
+      ]
+    },
+    {
+      "seed": "sprites:1",
+      "ids": [
+        "monster-white-e-3",
+        "slime-07"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "tilemaps:4",
+      "ids": [
+        "monster-green-a-4",
+        "slime-19"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "gui:1",
+      "ids": [
+        "monster-yellow-c-2",
+        "visitor-flyman-still-stand"
+      ],
+      "kinds": [
+        "alien",
+        "visitor"
+      ],
+      "collections": [
+        "monster-builder",
+        "jumper-pack"
+      ]
+    },
+    {
+      "seed": "fonts:4",
+      "ids": [
+        "monster-blue-c-3",
+        "slime-28"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "terminal:1",
+      "ids": [
+        "slime-34",
+        "monster-red-c-4"
+      ],
+      "kinds": [
+        "slime",
+        "alien"
+      ],
+      "collections": [
+        "splat-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "seed": "barcodes:4",
+      "ids": [
+        "monster-blue-a-4",
+        "slime-09"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "digital-audio:1",
+      "ids": [
+        "monster-red-e-1",
+        "slime-31"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "audio-formats:4",
+      "ids": [
+        "monster-white-b-2",
+        "slime-32"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "music-synthesis:1",
+      "ids": [
+        "slime-13",
+        "monster-white-b-2"
+      ],
+      "kinds": [
+        "slime",
+        "alien"
+      ],
+      "collections": [
+        "splat-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "seed": "fourier:4",
+      "ids": [
+        "monster-dark-d-1",
+        "visitor-sun2"
+      ],
+      "kinds": [
+        "alien",
+        "visitor"
+      ],
+      "collections": [
+        "monster-builder",
+        "jumper-pack"
+      ]
+    },
+    {
+      "seed": "filters:1",
+      "ids": [
+        "monster-white-a-4",
+        "slime-10"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "modems:4",
+      "ids": [
+        "slime-14",
+        "monster-dark-d-4"
+      ],
+      "kinds": [
+        "slime",
+        "alien"
+      ],
+      "collections": [
+        "splat-pack",
+        "monster-builder"
+      ]
+    },
+    {
+      "seed": "floating-point:1",
+      "ids": [
+        "monster-red-e-4",
+        "slime-25"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "big-integers:4",
+      "ids": [
+        "monster-red-b-2",
+        "slime-21"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "elementary-functions:1",
+      "ids": [
+        "monster-yellow-b-1",
+        "slime-30"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "special-functions:4",
+      "ids": [
+        "monster-yellow-f-2",
+        "slime-13"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "splines:1",
+      "ids": [
+        "monster-white-b-2",
+        "slime-13"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "integration:4",
+      "ids": [
+        "monster-dark-f-1",
+        "slime-01"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "optimization:1",
+      "ids": [
+        "monster-dark-d-3",
+        "slime-16"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "differential-equations:4",
+      "ids": [
+        "monster-green-f-4",
+        "slime-14"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "random-sampling:1",
+      "ids": [
+        "monster-blue-c-2",
+        "slime-01"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "geodesy:4",
+      "ids": [
+        "monster-white-b-4",
+        "slime-14"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "spatial-index:1",
+      "ids": [
+        "monster-red-f-4",
+        "slime-05"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "geodata:4",
+      "ids": [
+        "monster-dark-d-1",
+        "visitor-sun2"
+      ],
+      "kinds": [
+        "alien",
+        "visitor"
+      ],
+      "collections": [
+        "monster-builder",
+        "jumper-pack"
+      ]
+    },
+    {
+      "seed": "astronomy:1",
+      "ids": [
+        "monster-white-c-1",
+        "slime-26"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "sensor-fusion:4",
+      "ids": [
+        "monster-blue-b-1",
+        "slime-15"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "feedback-control:1",
+      "ids": [
+        "monster-dark-d-4",
+        "slime-14"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "neural-networks:4",
+      "ids": [
+        "monster-green-b-2",
+        "slime-24"
+      ],
+      "kinds": [
+        "alien",
+        "slime"
+      ],
+      "collections": [
+        "monster-builder",
+        "splat-pack"
+      ]
+    },
+    {
+      "seed": "embeddings:1",
+      "ids": [
+        "monster-white-d-2",
+        "visitor-flyman-jump"
+      ],
+      "kinds": [
+        "alien",
+        "visitor"
+      ],
+      "collections": [
+        "monster-builder",
+        "jumper-pack"
+      ]
+    }
+  ],
+  "per_artwork_usage": {
+    "monster-blue-a-1": 7,
+    "monster-blue-a-2": 10,
+    "monster-blue-a-3": 8,
+    "monster-blue-a-4": 7,
+    "monster-blue-b-1": 4,
+    "monster-blue-b-2": 7,
+    "monster-blue-b-3": 7,
+    "monster-blue-b-4": 5,
+    "monster-blue-c-1": 4,
+    "monster-blue-c-2": 8,
+    "monster-blue-c-3": 6,
+    "monster-blue-c-4": 11,
+    "monster-blue-d-1": 9,
+    "monster-blue-d-2": 7,
+    "monster-blue-d-3": 4,
+    "monster-blue-d-4": 8,
+    "monster-blue-e-1": 7,
+    "monster-blue-e-2": 7,
+    "monster-blue-e-3": 5,
+    "monster-blue-e-4": 5,
+    "monster-blue-f-1": 8,
+    "monster-blue-f-2": 7,
+    "monster-blue-f-3": 6,
+    "monster-blue-f-4": 6,
+    "monster-blue-greeter": 6,
+    "monster-dark-a-1": 10,
+    "monster-dark-a-2": 9,
+    "monster-dark-a-3": 14,
+    "monster-dark-a-4": 5,
+    "monster-dark-b-1": 3,
+    "monster-dark-b-2": 8,
+    "monster-dark-b-3": 5,
+    "monster-dark-b-4": 5,
+    "monster-dark-c-1": 9,
+    "monster-dark-c-2": 11,
+    "monster-dark-c-3": 3,
+    "monster-dark-c-4": 12,
+    "monster-dark-d-1": 6,
+    "monster-dark-d-2": 9,
+    "monster-dark-d-3": 8,
+    "monster-dark-d-4": 8,
+    "monster-dark-e-1": 3,
+    "monster-dark-e-2": 11,
+    "monster-dark-e-3": 8,
+    "monster-dark-e-4": 5,
+    "monster-dark-f-1": 8,
+    "monster-dark-f-2": 7,
+    "monster-dark-f-3": 5,
+    "monster-dark-f-4": 8,
+    "monster-green-a-1": 4,
+    "monster-green-a-2": 11,
+    "monster-green-a-3": 9,
+    "monster-green-a-4": 7,
+    "monster-green-b-1": 8,
+    "monster-green-b-2": 7,
+    "monster-green-b-3": 7,
+    "monster-green-b-4": 7,
+    "monster-green-c-1": 8,
+    "monster-green-c-2": 10,
+    "monster-green-c-3": 5,
+    "monster-green-c-4": 5,
+    "monster-green-d-1": 4,
+    "monster-green-d-2": 7,
+    "monster-green-d-3": 2,
+    "monster-green-d-4": 7,
+    "monster-green-e-1": 5,
+    "monster-green-e-2": 3,
+    "monster-green-e-3": 8,
+    "monster-green-e-4": 8,
+    "monster-green-f-1": 5,
+    "monster-green-f-2": 7,
+    "monster-green-f-3": 7,
+    "monster-green-f-4": 11,
+    "monster-green-greeter": 6,
+    "monster-red-a-1": 7,
+    "monster-red-a-2": 8,
+    "monster-red-a-3": 6,
+    "monster-red-a-4": 7,
+    "monster-red-b-1": 6,
+    "monster-red-b-2": 6,
+    "monster-red-b-3": 7,
+    "monster-red-b-4": 12,
+    "monster-red-c-1": 9,
+    "monster-red-c-2": 14,
+    "monster-red-c-3": 7,
+    "monster-red-c-4": 7,
+    "monster-red-d-1": 6,
+    "monster-red-d-2": 6,
+    "monster-red-d-3": 9,
+    "monster-red-d-4": 9,
+    "monster-red-e-1": 14,
+    "monster-red-e-2": 5,
+    "monster-red-e-3": 11,
+    "monster-red-e-4": 3,
+    "monster-red-f-1": 8,
+    "monster-red-f-2": 5,
+    "monster-red-f-3": 5,
+    "monster-red-f-4": 4,
+    "monster-white-a-1": 9,
+    "monster-white-a-2": 10,
+    "monster-white-a-3": 7,
+    "monster-white-a-4": 10,
+    "monster-white-b-1": 3,
+    "monster-white-b-2": 12,
+    "monster-white-b-3": 7,
+    "monster-white-b-4": 9,
+    "monster-white-c-1": 11,
+    "monster-white-c-2": 10,
+    "monster-white-c-3": 6,
+    "monster-white-c-4": 5,
+    "monster-white-d-1": 4,
+    "monster-white-d-2": 9,
+    "monster-white-d-3": 4,
+    "monster-white-d-4": 6,
+    "monster-white-e-1": 8,
+    "monster-white-e-2": 6,
+    "monster-white-e-3": 7,
+    "monster-white-e-4": 8,
+    "monster-white-f-1": 10,
+    "monster-white-f-2": 5,
+    "monster-white-f-3": 6,
+    "monster-white-f-4": 8,
+    "monster-yellow-a-1": 9,
+    "monster-yellow-a-2": 9,
+    "monster-yellow-a-3": 7,
+    "monster-yellow-a-4": 9,
+    "monster-yellow-b-1": 13,
+    "monster-yellow-b-2": 11,
+    "monster-yellow-b-3": 7,
+    "monster-yellow-b-4": 7,
+    "monster-yellow-c-1": 4,
+    "monster-yellow-c-2": 3,
+    "monster-yellow-c-3": 3,
+    "monster-yellow-c-4": 9,
+    "monster-yellow-d-1": 5,
+    "monster-yellow-d-2": 7,
+    "monster-yellow-d-3": 7,
+    "monster-yellow-d-4": 6,
+    "monster-yellow-e-1": 12,
+    "monster-yellow-e-2": 5,
+    "monster-yellow-e-3": 6,
+    "monster-yellow-e-4": 4,
+    "monster-yellow-f-1": 7,
+    "monster-yellow-f-2": 10,
+    "monster-yellow-f-3": 6,
+    "monster-yellow-f-4": 4,
+    "planet-layer-00": 3,
+    "planet-layer-01": 4,
+    "planet-layer-02": 8,
+    "planet-layer-03": 9,
+    "planet-layer-04": 9,
+    "planet-layer-05": 2,
+    "planet-layer-06": 5,
+    "planet-layer-07": 10,
+    "planet-layer-08": 10,
+    "planet-layer-09": 2,
+    "planet-layer-10": 5,
+    "planet-layer-11": 6,
+    "planet-layer-12": 7,
+    "planet-layer-13": 8,
+    "planet-layer-14": 8,
+    "planet-layer-15": 6,
+    "planet-layer-16": 5,
+    "planet-layer-17": 7,
+    "planet-layer-18": 3,
+    "planet-layer-19": 9,
+    "planet-layer-20": 4,
+    "planet-layer-21": 10,
+    "planet-layer-22": 11,
+    "planet-layer-23": 6,
+    "planet-layer-24": 7,
+    "planet-layer-25": 10,
+    "planet-layer-26": 11,
+    "planet-layer-27": 8,
+    "planet-layer-28": 9,
+    "planet-layer-29": 7,
+    "planet-layer-30": 5,
+    "planet-layer-31": 10,
+    "planet-layer-32": 5,
+    "planet-layer-33": 4,
+    "planet-layer-34": 6,
+    "planet-layer-35": 6,
+    "planet-layer-36": 12,
+    "planet-layer-37": 4,
+    "planet-layer-38": 9,
+    "planet-layer-39": 6,
+    "planet-layer-40": 5,
+    "planet-layer-41": 6,
+    "planet-layer-42": 8,
+    "planet-layer-43": 8,
+    "planet-layer-44": 6,
+    "planet-layer-45": 11,
+    "planet-layer-46": 7,
+    "planet-layer-47": 3,
+    "planet-layer-48": 6,
+    "planet-layer-49": 5,
+    "planet-layer-50": 8,
+    "planet-layer-51": 6,
+    "planet-layer-52": 6,
+    "planet-layer-53": 6,
+    "planet-layer-54": 6,
+    "planet-layer-55": 13,
+    "planet-original-00": 7,
+    "planet-original-01": 8,
+    "planet-original-02": 10,
+    "planet-original-03": 4,
+    "planet-original-04": 7,
+    "planet-original-05": 6,
+    "planet-original-06": 8,
+    "planet-original-07": 11,
+    "planet-original-08": 8,
+    "planet-original-09": 8,
+    "slime-00": 8,
+    "slime-01": 12,
+    "slime-02": 3,
+    "slime-03": 7,
+    "slime-04": 7,
+    "slime-05": 6,
+    "slime-06": 8,
+    "slime-07": 10,
+    "slime-08": 7,
+    "slime-09": 7,
+    "slime-10": 11,
+    "slime-11": 7,
+    "slime-12": 12,
+    "slime-13": 11,
+    "slime-14": 11,
+    "slime-15": 5,
+    "slime-16": 7,
+    "slime-17": 12,
+    "slime-18": 5,
+    "slime-19": 8,
+    "slime-20": 7,
+    "slime-21": 15,
+    "slime-22": 7,
+    "slime-23": 4,
+    "slime-24": 13,
+    "slime-25": 6,
+    "slime-26": 6,
+    "slime-27": 7,
+    "slime-28": 4,
+    "slime-29": 6,
+    "slime-30": 17,
+    "slime-31": 12,
+    "slime-32": 11,
+    "slime-33": 9,
+    "slime-34": 7,
+    "slime-35": 12,
+    "visitor-cloud": 7,
+    "visitor-flyman-fly": 7,
+    "visitor-flyman-jump": 9,
+    "visitor-flyman-stand": 6,
+    "visitor-flyman-still-fly": 9,
+    "visitor-flyman-still-jump": 12,
+    "visitor-flyman-still-stand": 5,
+    "visitor-sun1": 10,
+    "visitor-sun2": 7,
+    "visitor-wingman1": 8,
+    "visitor-wingman2": 5,
+    "visitor-wingman3": 5,
+    "visitor-wingman4": 6,
+    "visitor-wingman5": 3
+  },
+  "all_rotations_checked": 262,
+  "all_supported_counts_checked": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

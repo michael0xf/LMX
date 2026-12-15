@@ -2455,6 +2455,8 @@ A time plot shows samples changing; a spectrum shows contributions from differen
 
 Digital analysis starts from [samples](../read.html?doc=html/reading/digital-audio.en.md&lang=en#reading-content); recording duration and sample rate affect spectrum interpretation.
 
+<a id="reading-figure-1"></a>
+
 ![Adding oscillations](images/fourier-1.en.svg)
 
 Two frequency components combine into a more complicated waveform.
@@ -2475,6 +2477,8 @@ Analysis uses a limited segment of a signal. A window function weights the sampl
 <a id="reading-connection-filters"></a>
 
 A [filter](../read.html?doc=html/reading/filters.en.md&lang=en#reading-content) changes frequency contributions; a spectrum helps explain what it retained or attenuated.
+
+<a id="reading-figure-2"></a>
 
 ![The same signal by frequency](images/fourier-2.en.svg)
 
@@ -2497,9 +2501,100 @@ A brief click and a sustained tone call for different questions. Successive wind
 
 [Modems](../read.html?doc=html/reading/modems.en.md&lang=en#reading-content) use distinguishable waveforms to carry data, and spectra help describe their frequency placement.
 
+<a id="reading-figure-3"></a>
+
 ![Successive windows retain temporal order](images/fourier-3.en.svg)
 
 In this schematic time-frequency view, each column represents the next window. A low tone occurs earlier and a high tone later; a single spectrum of the whole segment does not by itself retain that event order.
+
+<a id="reading-example-fourier-lmx-1"></a>
+
+### Find a pure tone’s bin
+
+input contains [1,0,−1,0,1,0,−1,0]; spectrum has five complex bins.
+
+```lmx
+math\transform\kissfft\kiss_fftr_cfg:
+    forward := math\transform\kiss_fftr_alloc(8 0 0 0)
+    inverse := math\transform\kiss_fftr_alloc(8 1 0 0)
+Standard\assert(forward != 0)
+Standard\assert(inverse != 0)
+math\transform\kiss_fftr(forward @input[0] @spectrum[0])
+```
+
+For this real FFT, bin two has real coefficient four.
+
+Example and operations: [kissfft-real-tone.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm3&lang=en#line-11) · [math\\transform\\kiss\_fftr\_alloc](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39071) · [math\\transform\\kiss\_fftr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39201).
+
+<a id="reading-figure-4"></a>
+
+![Find a pure tone’s bin](images/fourier-4.en.svg)
+
+For this real FFT, bin two has real coefficient four.
+
+## Eight samples, two complete cycles
+
+The sequence [1, 0, −1, 0, 1, 0, −1, 0] contains two cycles in eight samples. The example’s real FFT places it in bin 2 with real coefficient 4. A bin indexes a frequency component at k × sample_rate / N. KissFFT’s floating-point forward and inverse transforms are unnormalized, so divide the inverse result by N to recover the input.
+
+<a id="reading-quote-3"></a>
+
+> For floating-point builds (float or double), neither direction is normalized.
+
+[For floating-point builds (float or double), neither direction…](https://github.com/mborgerding/kissfft#forward-and-inverse-scaling).
+
+
+<a id="reading-example-fourier-lmx-2"></a>
+
+### Recover amplitudes after the inverse
+
+inverse is a prepared plan; spectrum came from eight samples.
+
+```lmx
+math\transform\kiss_fftri(inverse @spectrum[0] @restored[0])
+i :int 0
+while: i < 8
+    Standard\assert(math\fabs(restored[i] / 8.0 - input[i]) < 1e-5)
+    i := i + 1
+```
+
+Dividing by eight compensates for this KissFFT round-trip scaling.
+
+Example and operations: [kissfft-real-tone.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm3&lang=en#line-25) · [math\\transform\\kiss\_fftri](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39186) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+
+<a id="reading-figure-5"></a>
+
+![Recover amplitudes after the inverse](images/fourier-5.en.svg)
+
+Dividing by eight compensates for this KissFFT round-trip scaling.
+
+## Windows and wavelets answer different questions
+
+A window function weights the chosen block, softening its artificial boundary while changing peak widths and amplitudes. A wavelet transform decomposes a signal into localized shapes at different scales, helping relate changes to their time positions. The Haar example demonstrates reconstruction. Neither a smoother spectrum nor a successful inverse proves that the chosen analysis is appropriate for a particular event.
+
+<a id="reading-example-fourier-lmx-3"></a>
+
+### Preserve a signal through Haar
+
+input is [1,2,3,4,5,6,7,8]; output holds eight doubles.
+
+```lmx
+wave :math\transform\wavelib\wave_object math\transform\wave_init("haar")
+Standard\assert(wave != 0)
+transform :math\transform\wavelib\wt_object math\transform\wt_init(wave "dwt" 8 1)
+Standard\assert(transform != 0)
+math\transform\dwt(transform @input[0])
+math\transform\idwt(transform @output[0])
+```
+
+One level of Haar decomposition permits reconstruction.
+
+Example and operations: [more\_science\_haar\_reconstruction.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_haar_reconstruction.lm3&lang=en#line-10) · [math\\transform\\wave\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40039) · [math\\transform\\wt\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40217) · [math\\transform\\dwt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40469) · [math\\transform\\idwt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-40495).
+
+<a id="reading-figure-6"></a>
+
+![Preserve a signal through Haar](images/fourier-6.en.svg)
+
+One level of Haar decomposition permits reconstruction.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -5583,6 +5678,10 @@ Sources, translations and rights
 
 2. Fast Fourier transform — [decomposing a sequence of values into components of…](https://en.wikipedia.org/w/index.php?title=Fast_Fourier_transform&oldid=1388336498#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. KissFFT: forward and inverse scaling — [For floating-point builds (float or double), neither direction…](https://github.com/mborgerding/kissfft#forward-and-inverse-scaling).
+
 <details>
 <summary>Related materials (2433)</summary>
 
@@ -8024,5 +8123,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Fast Fourier transform — contributors and revision history](https://en.wikipedia.org/wiki/Fast_Fourier_transform?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Mark Borgerding / KissFFT contributors: [KissFFT: forward and inverse scaling](https://github.com/mborgerding/kissfft). [Source terms](https://github.com/mborgerding/kissfft/blob/master/COPYING).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -115,6 +115,8 @@ Optimization searches for allowed parameters that improve a chosen objective. Fi
 
 An objective function assigns a score to a parameter set. Least squares adds squared residuals: differences between predictions and observations. Measurement weights may reflect uncertainty. Parameters with different units or scales can make a problem difficult numerically even when its mathematical formula is short.
 
+<a id="reading-figure-1"></a>
+
 ![Steps on an error landscape](images/optimization-1.en.svg)
 
 Successive points reduce the chosen error; the illustration does not guarantee a global minimum.
@@ -135,6 +137,8 @@ The algorithm estimates an improving direction and selects a step size. A gradie
 <a id="reading-connection-differential-equations"></a>
 
 Fitting a dynamic model may require solving [differential equations](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-content) at each parameter trial.
+
+<a id="reading-figure-2"></a>
 
 ![Model and observations](images/optimization-2.en.svg)
 
@@ -161,9 +165,105 @@ Numerical implementations must account for [floating-point](../read.html?doc=htm
 
 Training a [neural network](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-content) is parameter fitting against a loss, with gradients connecting error to weights.
 
+<a id="reading-figure-3"></a>
+
 ![Different starts can finish in different valleys](images/optimization-3.en.svg)
 
 Two illustrative descent paths end in different valleys. The right endpoint has a lower objective within the shown region, so stopping on the left does not establish the best result over the whole domain; checking sensitivity to initialization is useful.
+
+<a id="reading-example-optimization-lmx-1"></a>
+
+### Find a bowl’s minimum
+
+x is allocated with lbfgs_malloc(2), starts at (0,0), and the callback supplies (x₀−3)²+(x₁+2)² and its gradient.
+
+```lmx
+parameters :math\optimize\liblbfgs\lbfgs_parameter_t
+math\optimize\lbfgs_parameter_init(@parameters)
+status :int math\optimize\lbfgs(2 x @value LbfgsNative\quadraticObjective() 0 0 @parameters)
+Standard\assert(status = LbfgsNative\success())
+Standard\assert(math\fabs(x[0] - 3) < 1e-6 && math\fabs(x[1] + 2) < 1e-6)
+Standard\assert(value < 1e-12)
+math\optimize\lbfgs_free(x)
+```
+
+The result is (3,−2); the objective is checked independently of success status.
+
+Example and operations: [more\_science\_quadratic\_minimum.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quadratic_minimum.lm3&lang=en#line-12) · [math\\optimize\\lbfgs\_parameter\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36557) · [math\\optimize\\lbfgs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36547) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326) · [math\\optimize\\lbfgs\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36567).
+
+<a id="reading-figure-4"></a>
+
+![Find a bowl’s minimum](images/optimization-4.en.svg)
+
+The result is (3,−2); the objective is checked independently of success status.
+
+## Parameters and residuals play different roles
+
+For a calibration line y = a + bx, the optimizer changes a and b. Residuals are differences between predictions and observations. Least squares combines their squared values into an objective. For data on y = 1 + 2x, the example finds a = 1 and b = 2. Check parameters in the original units as well as checking the solver’s status.
+
+<a id="reading-quote-3"></a>
+
+> The L-BFGS method solves the unconstrainted minimization problem
+
+[The L-BFGS method solves the unconstrainted minimization problem…](https://www.chokkan.org/software/liblbfgs/#:~:text=The%20L-BFGS%20method%20solves%20the%20unconstrainted%20minimization%20problem).
+
+
+<a id="reading-example-optimization-lmx-2"></a>
+
+### Fit a slope and intercept
+
+calibrationResidual supplies the full program’s four observations.
+
+```lmx
+parameters :[2]double [0, 0]
+result :math\fit\cmpfit\mp_result
+Standard\memset(@result 0 sizeof(result))
+status :int math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
+Standard\assert(math\fabs(parameters[0] - 1) < 1e-9 && math\fabs(parameters[1] - 2) < 1e-9)
+Standard\assert(result\bestnorm < 1e-18)
+```
+
+Parameters become [1,2], meaning y = 1 + 2x.
+
+Example and operations: [more\_science\_fit\_calibration\_line.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fit_calibration_line.lm3&lang=en#line-7) · [math\\fit\\mpfit](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2784) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+
+<a id="reading-figure-5"></a>
+
+![Fit a slope and intercept](images/optimization-5.en.svg)
+
+Parameters become [1,2], meaning y = 1 + 2x.
+
+## A gradient describes local improvement
+
+The gradient collects an objective’s derivatives with respect to its parameters and describes small local changes. L-BFGS uses a history of changes without storing a full curvature matrix. Levenberg–Marquardt exploits least-squares structure and adjusts step caution. Both can suffer from poor scaling: parameters measured in thousands and millionths may benefit from more comparable working units.
+
+<a id="reading-example-optimization-lmx-3"></a>
+
+### Solve residual = 0
+
+The squareRootResidual callback computes x² − 2.
+
+```lmx
+[1]double:
+    x := [1]
+    residual
+work :[8]double
+status :int math\fit\hybrd1(CminpackNative\squareRootResidual() 0 1 @x[0] @residual[0] 1e-10 @work[0] 8)
+Standard\assert(status = 1)
+Standard\assert(math\fabs(x[0] - math\sqrt(2.0)) < 1e-10)
+Standard\assert(math\fabs(residual[0]) < 1e-12)
+```
+
+Starting at one finds the positive root √2, a different task from general minimization.
+
+Example and operations: [more\_science\_nonlinear\_square\_root.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_nonlinear_square_root.lm3&lang=en#line-7) · [math\\fit\\hybrd1](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2178) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326) · [math\\sqrt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-441).
+
+<a id="reading-figure-6"></a>
+
+![Solve residual = 0](images/optimization-6.en.svg)
+
+Starting at one finds the positive root √2, a different task from general minimization.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -262,6 +362,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. Mathematical optimization — [maximizing or minimizing a real function…](https://en.wikipedia.org/w/index.php?title=Mathematical_optimization&oldid=1388470972#mw-content-text).
+
+<a id="reading-source-3"></a>
+
+3. libLBFGS: introduction — [The L-BFGS method solves the unconstrainted minimization problem…](https://www.chokkan.org/software/liblbfgs/#:~:text=The%20L-BFGS%20method%20solves%20the%20unconstrainted%20minimization%20problem).
 
 <details>
 <summary>Related materials (97)</summary>
@@ -368,5 +472,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Mathematical optimization — contributors and revision history](https://en.wikipedia.org/wiki/Mathematical_optimization?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Naoaki Okazaki: [libLBFGS: introduction](https://www.chokkan.org/software/liblbfgs/). [Source terms](https://www.chokkan.org/software/liblbfgs/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

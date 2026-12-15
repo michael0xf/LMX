@@ -88,6 +88,8 @@ A cryptographic hash maps arbitrary-length input to a digest, a fixed-size resul
 
 A [checksum](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content) is useful for accidental corruption; authentication addresses a different threat model.
 
+<a id="reading-figure-1"></a>
+
 ![Identical input gives an identical digest](images/hash-authentication-1.en.svg)
 
 An unkeyed hash has no secret key and does not establish who created the message.
@@ -109,6 +111,8 @@ A message authentication code (MAC) ties a message to a shared key. Only partici
 
 [Digital signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-content) allow public-key verification; a MAC verifier holds the same secret as its creator.
 
+<a id="reading-figure-2"></a>
+
 ![A MAC ties a message to a key](images/hash-authentication-2.en.svg)
 
 Creating and verifying the tag require a shared secret key; this differs from a public fingerprint.
@@ -126,9 +130,86 @@ Length extension shows why authentication needs a designed construction rather t
 
 Digest length alone does not establish an algorithm’s security. The permitted application and protocol threat model matter. Password storage needs a dedicated KDF (key derivation function) that derives a result from the password while deliberately making each attempt costly, and an unkeyed hash does not authenticate a sender. Use the library’s intended authentication-tag comparison facilities so the check does not introduce a timing leak.
 
+<a id="reading-figure-3"></a>
+
 ![A password KDF costs work for every attempt](images/hash-authentication-3.en.svg)
 
 Each row performs its own password-KDF computation before the result can be checked. The small blocks illustrate work cost rather than the internal steps of a particular algorithm: the cost repeats for every attempt.
+
+## A hash fingerprint does not authenticate a sender
+
+SHA-1 and SHA-2 are different hash families; SHA-2 includes SHA-256 and SHA-512 with different output lengths. Anyone possessing a message can calculate an unkeyed hash. HMAC adds a secret key through a specified construction, while Poly1305 has a one-time-key requirement. “A 32-byte hash” is therefore insufficient: name the algorithm, construction, length and purpose of verification.
+
+<a id="reading-quote-3"></a>
+
+> This operation does not encrypt the message.
+
+[This operation does not encrypt the message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
+
+
+<a id="reading-example-hash-authentication-mac"></a>
+
+### Add an authentication tag
+
+After sodium initialization, auth_key holds 32 secret bytes; tag is a writable 32-byte buffer and message contains length bytes.
+
+```lmx
+crypto\libsodium\crypto_auth(tag message length auth_key)
+```
+
+Check status before transmitting the tag. The message remains public: a MAC, Message Authentication Code, authenticates possession of the secret key without hiding contents.
+
+Example and operations: [crypto\\libsodium\\crypto\_auth](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9219).
+
+<a id="reading-figure-4"></a>
+
+![A MAC does not hide the message](images/hash-authentication-4.en.svg)
+
+The key is secret; the message need not be.
+
+<a id="reading-example-hash-authentication-verify"></a>
+
+### Verify a tag without a manual comparison
+
+tag and message were received together; auth_key is the agreed secret key.
+
+```lmx
+crypto\libsodium\crypto_auth_verify(tag message length auth_key)
+```
+
+0 means success; another result means verification failed. Use the dedicated verify operation rather than replacing it with ordinary string comparison.
+
+Example and operations: [crypto\\libsodium\\crypto\_auth\_verify](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9251).
+
+<a id="reading-figure-5"></a>
+
+![A tag is checked as a protocol condition](images/hash-authentication-5.en.svg)
+
+Verification concerns the exact message bytes and the chosen key.
+
+## A shared-secret MAC verifier can also create tags
+
+In symmetric authentication, sender and receiver share a secret key. It verifies message integrity without proving to an outside observer which participant created a tag. A public-key signature separates those roles: the public key verifies and the secret key signs. Use the library’s dedicated MAC-verification operation, and separate protocol purposes with distinct keys or a documented derivation method. [libsodium authentication](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication).
+
+<a id="reading-example-hash-authentication-keyed-hash"></a>
+
+### Compute a hash for a separate purpose
+
+digest holds 32 bytes; hash_key is a separate 32-byte key for this purpose, not auth_key. Message contains length bytes.
+
+```lmx
+crypto\libsodium\crypto_generichash(digest 32 message length hash_key 32)
+```
+
+The generic-hash API uses keyed BLAKE2b here. Output length and key presence belong to the agreement; it is not interchangeable notation for any SHA or HMAC.
+
+Example and operations: [crypto\\libsodium\\crypto\_generichash](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9384).
+
+<a id="reading-figure-6"></a>
+
+![Algorithm and key belong to the agreement](images/hash-authentication-6.en.svg)
+
+Output length alone does not identify the algorithm.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -798,6 +879,10 @@ Sources, translations and rights
 
 2. Cryptographic hash function — [The HMAC construction works around these problems…](https://en.wikipedia.org/wiki/Cryptographic_hash_function#:~:text=A%20function%20meeting%20these%20criteria%20may%20still%20have%20undesirable%20properties.).
 
+<a id="reading-source-3"></a>
+
+3. libsodium — Secret-key authentication — [This operation does not encrypt the message…](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.).
+
 <details>
 <summary>Related materials (66)</summary>
 
@@ -872,5 +957,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Cryptographic hash function — contributors and revision history](https://en.wikipedia.org/wiki/Cryptographic_hash_function?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+libsodium contributors: [libsodium — Secret-key authentication](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication). [Source terms](https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

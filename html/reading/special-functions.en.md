@@ -26,6 +26,8 @@ Bessel functions describe, for example, oscillations in problems with cylindrica
 
 [Elementary functions](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-content) provide a familiar starting point for more specialised function families.
 
+<a id="reading-figure-1"></a>
+
 ![Different problems, different functions](images/special-functions-1.en.svg)
 
 Branches represent distinct families; the problem determines the choice, not similarities between names.
@@ -42,6 +44,8 @@ A recognized name collects a function that recurs across significant mathematica
 ## One formula may not work well everywhere
 
 A series may converge quickly near one point and slowly elsewhere. Recurrences connect neighbouring values, but evaluation direction affects stability. An asymptotic approximation describes a function’s leading behaviour towards a limit, such as very large arguments, without evaluating every detail of the original expression. A library may therefore select different numerical methods across the domain while exposing one consistent function interface.
+
+<a id="reading-figure-2"></a>
 
 ![Choosing an evaluation method](images/special-functions-2.en.svg)
 
@@ -60,9 +64,98 @@ These functions often connect a differential equation with an integral represent
 
 Absolute error measures the difference from the correct value; relative error compares that difference with the size of the correct value. Near a zero, relative error can therefore be large even when absolute error is small. Near singularities, values may grow rapidly. Sometimes a logarithm or scaled form is more useful. A sound example states the argument range, required accuracy and treatment of exceptional values as well as the function’s name.
 
+<a id="reading-figure-3"></a>
+
 ![The same absolute error can have a different relative size](images/special-functions-3.en.svg)
 
 Both rows differ from the correct value by 0.01. That is 0.01% of 100 but 100% of 0.01; proximity to zero changes the meaning of relative error even when absolute error is identical.
+
+<a id="reading-example-special-functions-lmx-1"></a>
+
+### Gamma between integers
+
+This uses doubles and the existing Cephes adapter.
+
+```lmx
+double:
+    orders := math\gamma(6.0)
+    half := math\gamma(0.5)
+Standard\assert(orders = 120.0)
+Standard\assert(math\fabs(half - math\sqrt(3.14159265358979323846)) < 1e-12)
+```
+
+Γ(6) = 120 and Γ(1/2) = √π show two parts of one function.
+
+Example and operations: [cephes-gamma-factorial.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm3&lang=en#line-7) · [math\\gamma](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-336) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326) · [math\\sqrt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-441).
+
+<a id="reading-figure-4"></a>
+
+![Gamma between integers](images/special-functions-4.en.svg)
+
+Γ(6) = 120 and Γ(1/2) = √π show two parts of one function.
+
+## Gamma extends the factorial
+
+For positive integer n, Γ(n + 1) = n!, hence Γ(6) = 120. But Γ(1/2) = √π shows that gamma is more than an integer multiplication loop. It has a domain and singularities where ordinary finite values are absent. For large arguments, log-gamma works with the logarithm of a result that may itself exceed the floating-point range.
+
+<a id="reading-quote-3"></a>
+
+> Natural logarithm of gamma function
+
+[Natural logarithm of gamma function…](https://netlib.org/cephes/doubldoc.html#lgam).
+
+
+<a id="reading-example-special-functions-lmx-2"></a>
+
+### Find a 95% threshold
+
+The model has mean 100 and standard deviation 15.
+
+```lmx
+double:
+    z := math\ndtri(0.95)
+    cutoff := 100.0 + 15.0 * z
+Standard\assert(math\fabs(cutoff - 124.67280440427209) < 1e-10)
+Standard\assert(math\fabs(math\ndtr(z) - 0.95) < 1e-12)
+```
+
+Threshold ≈ 124.673 is checked by calling the normal CDF back.
+
+Example and operations: [cephes-normal-quantile.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm3&lang=en#line-7) · [math\\ndtri](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-528) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326) · [math\\ndtr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36).
+
+<a id="reading-figure-5"></a>
+
+![Find a 95% threshold](images/special-functions-5.en.svg)
+
+Threshold ≈ 124.673 is checked by calling the normal CDF back.
+
+## Probability and quantile reverse the question
+
+A normal cumulative distribution function, CDF, gives the probability of falling at or below a threshold. A quantile reverses the question and selects a threshold for a probability. With mean 100 and standard deviation 15, a measure of spread, the 95% quantile is approximately 124.673. This describes the chosen mathematical model, not arbitrary measurements. The example checks the inverse relation with a numerical tolerance.
+
+<a id="reading-example-special-functions-lmx-3"></a>
+
+### The first zero of a Bessel function
+
+J₀ describes a recurring radial dependence.
+
+```lmx
+node :double 2.4048255576957728
+Standard\assert(math\j0(0.0) = 1.0)
+Standard\assert(math\fabs(math\j0(node)) < 1e-12)
+Standard\assert(math\j0(2.0) > 0.0)
+Standard\assert(math\j0(3.0) < 0.0)
+```
+
+Near 2.4048255577 the value changes sign; tolerance checks the selected node.
+
+Example and operations: [cephes-bessel-radial-node.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm3&lang=en#line-7) · [math\\j0](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-361) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+
+<a id="reading-figure-6"></a>
+
+![The first zero of a Bessel function](images/special-functions-6.en.svg)
+
+Near 2.4048255577 the value changes sign; tolerance checks the selected node.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -273,6 +366,10 @@ Sources, translations and rights
 
 2. Special functions — [appear as solutions of differential equations or integrals…](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
 
+<a id="reading-source-3"></a>
+
+3. Cephes: lgam — [Natural logarithm of gamma function…](https://netlib.org/cephes/doubldoc.html#lgam).
+
 <details>
 <summary>Related materials (4)</summary>
 
@@ -285,5 +382,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Special functions — contributors and revision history](https://en.wikipedia.org/wiki/Special_functions?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Stephen L. Moshier: [Cephes: lgam](https://netlib.org/cephes/doubldoc.html). [Source terms](https://netlib.org/cephes/doubldoc.html#lgam).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

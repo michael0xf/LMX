@@ -6,13 +6,13 @@
 
 # Reading for the Curious
 
-Start with an interesting problem or a familiar concept. Each topic combines explanations, diagrams and source passages. The full reference links to these very same pages, joining the broader account to specific functions.
+Start with an interesting problem or a familiar concept. Each topic combines explanations, diagrams, short LMX examples and source passages. The full reference links to these very same pages, joining the broader account to specific functions.
 
 <a id="reading-systems"></a>
 
 ## Programs, memory and execution
 
-![Memory: data blocks and spare cells](images/index-systems.svg)
+![An array: each element has an index](images/index-systems.en.svg)
 
 <a id="reading-systems-runtime"></a>
 
@@ -40,7 +40,7 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 
 ## Text, documents and formats
 
-![A page with text, vector graphics and a small image](images/index-text.svg)
+![Field boundaries in a binary message](images/index-text.en.svg)
 
 <a id="reading-text-characters"></a>
 
@@ -71,7 +71,7 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 
 ## Storage, packaging and search
 
-![An archive: files inside a zipped box](images/index-data.svg)
+![Reading a dataset in chunks](images/index-data.en.svg)
 
 <a id="reading-data-packing"></a>
 
@@ -100,7 +100,7 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 
 ## Networks and secure communication
 
-![MQTT: a sensor sends a message through a broker](images/index-networks.svg)
+![Equal data produces the same digest](images/index-networks.en.svg)
 
 <a id="reading-networks-transport"></a>
 
@@ -132,13 +132,14 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 
 ## Images, interfaces and games
 
-![A tile map: a game island made from reusable cells](images/index-graphics.svg)
+![Pixels form an image](images/index-graphics.en.svg)
 
 <a id="reading-graphics-pictures"></a>
 
 ### Pixels and shapes
 
 - [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
+- [How frames, a codec and timestamps create moving pictures](../read.html?doc=html/reading/video-frames.en.md&lang=en)
 - [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 - [How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
@@ -164,14 +165,14 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 
 ## Sound, signals and transmission
 
-![Piano keys, a note and sound from a speaker](images/index-signals.svg)
+![A wave and its samples](images/index-signals.en.svg)
 
 <a id="reading-signals-audio"></a>
 
 ### Digital audio
 
 - [How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
-- [How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
+- [How audio codecs and containers preserve and reconstruct sound](../read.html?doc=html/reading/audio-formats.en.md&lang=en)
 - [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en)
 
 <a id="reading-signals-processing"></a>
@@ -191,7 +192,7 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 
 ## Numbers and numerical methods
 
-![A spline: a smooth curve and its control points](images/index-math.svg)
+![The parts of a large integer](images/index-math.en.svg)
 
 <a id="reading-math-representation"></a>
 
@@ -221,7 +222,7 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 
 ## Measurements, space and learning
 
-![A telescope, Earth and the observed star](images/index-science.svg)
+![A path along a planet surface](images/index-science.en.svg)
 
 <a id="reading-science-earth"></a>
 
@@ -256,23 +257,23 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 
 Sources, translations and rights
 
-The small characters in the illustrations come from three Kenney collections:
+Characters, planets and small details in the illustrations come from Kenney collections:
 
-- [Monster Builder Pack](https://kenney-assets.itch.io/monster-builder-pack) — friendly fantasy creatures assembled from parts.
-- [Animal Pack Redux](https://opengameart.org/content/animal-pack-redux) — small animals.
-- [Jumper Pack](https://opengameart.org/content/jumper-pack) — bunnies in different poses.
+- [Monster Builder Pack](https://kenney-assets.itch.io/monster-builder-pack) — friendly alien creatures assembled from original parts.
+- [Jumper Pack](https://opengameart.org/content/jumper-pack) — small flying visitors and other fantasy characters.
+- [Planets](https://kenney-assets.itch.io/planets) — planets and layers for new small worlds.
+- [Splat Pack](https://kenney-assets.itch.io/splat-pack) — soft colourful splats and fantasy shapes.
 
 Other free collections kept here for future illustrations:
 
 - [Foliage Pack](https://opengameart.org/content/foliage-pack-100x) — Kenney; trees, shrubs and seasons.
-- [Planets](https://kenney-assets.itch.io/planets) — Kenney; planets and parts for space scenes.
 - [Simple Fruits](https://opengameart.org/content/simple-fruits) — Bluerobin2; simple colourful fruit.
 - [Boardgame Pack](https://opengameart.org/content/boardgame-pack) — Kenney; dice, playing pieces and cards.
 - [Isometric City](https://opengameart.org/content/isometric-city) — Kenney; a city, roads, trees and bus stops.
 - [Open Peeps](https://www.openpeeps.com/) — Pablo Stanley; people: faces, poses and clothes.
 - [Open Doodles](https://www.opendoodles.com/) — Pablo Stanley; people, reading and everyday activities.
 
-All listed collections are published under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The characters have been reduced; the Monster Builder creatures combine original parts.
+All listed collections are published under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The images have been reduced; creatures and additional worlds combine original parts, and splats are recoloured.
 
 Fonts: [Nunito Black (weight 1000)](https://github.com/google/fonts/tree/main/ofl/nunito) — [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/); [DejaVu Sans (symbol subset)](https://dejavu-fonts.github.io/) — [Bitstream Vera / DejaVu](https://dejavu-fonts.github.io/License.html). These licences apply to the font software; each drawing embeds the characters it needs.
 

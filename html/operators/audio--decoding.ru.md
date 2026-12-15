@@ -1313,7 +1313,7 @@
 
   <a id="reading-method-capi_9fc407beecafe0c6"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 <a id="family-audio-ogg"></a>
 ### Данные Ogg
@@ -1447,7 +1447,7 @@
 
   <a id="reading-method-capi_fd74c21c47a41fe2"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_free`](../../docs/core_catalog/bindings/audio.lm2#L1866)
 
@@ -1474,7 +1474,7 @@
 
   <a id="reading-method-capi_b8ac4e94f7c1f22e"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_init_cuesheet_track_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1882)
 
@@ -1494,7 +1494,7 @@
 
   <a id="reading-method-capi_9a30ab5a82f773fb"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_init_vorbis_comment_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1972)
 
@@ -1514,7 +1514,7 @@
 
   <a id="reading-method-capi_af1c823c0d985232"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_next_cuesheet_track`](../../docs/core_catalog/bindings/audio.lm2#L1898)
 
@@ -1534,7 +1534,7 @@
 
   <a id="reading-method-capi_a992fafae4402adf"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_next_vorbis_comment`](../../docs/core_catalog/bindings/audio.lm2#L1988)
 
@@ -1554,7 +1554,7 @@
 
   <a id="reading-method-capi_f8b08c531ffee621"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_open`](../../docs/core_catalog/bindings/audio.lm2#L1779)
 
@@ -1615,7 +1615,7 @@
 
   <a id="reading-method-capi_e55c01161d8af916"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1853)
 
@@ -1731,7 +1731,7 @@
 
   <a id="reading-method-capi_541b7bb70ab5f213"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1559)
 
@@ -1809,7 +1809,7 @@
 
   <a id="reading-method-capi_346e0280b5c335c6"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_open_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1489)
 
@@ -1857,7 +1857,7 @@
 
   <a id="reading-method-capi_c8ef8cb4e9b58217"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_open_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L1674)
 
@@ -1875,7 +1875,7 @@
 
   <a id="reading-method-capi_a1f14027539b1d43"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_open_memory`](../../docs/core_catalog/bindings/audio.lm2#L1596)
 
@@ -1920,7 +1920,7 @@
 
   <a id="reading-method-capi_69054cdaa7adc713"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
   <a id="scenario-more_systems_flac_samples"></a>
   **Восстановить четыре отсчёта FLAC**
@@ -2057,7 +2057,7 @@
 
   <a id="reading-method-capi_5d7ff0d83c29226a"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_open_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1710)
 
@@ -2110,7 +2110,7 @@
 
   <a id="reading-method-capi_c6d3b855e5f36436"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_open_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1733)
 
@@ -2175,7 +2175,7 @@
 
   <a id="reading-method-capi_9705b14678078375"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_open_with_metadata_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1759)
 
@@ -2204,7 +2204,7 @@
 
   <a id="reading-method-capi_5c14b0e462217f26"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1956)
 
@@ -2381,7 +2381,7 @@
 
   <a id="reading-method-capi_6c7fa1baa53efea3"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drflac_version_string`](../../docs/core_catalog/bindings/audio.lm2#L1997)
 
@@ -2411,7 +2411,7 @@
 
   <a id="reading-method-capi_c0e6c38a3e9ff2aa"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 <a id="example-capi_f08afdc52770e901"></a>
 #### Пример на LMX · `drflac_seek_to_pcm_frame`
@@ -2474,7 +2474,7 @@ RestartFlac:
 
   <a id="reading-method-capi_ffb82c47e638cc0a"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3_calculate_seek_points`](../../docs/core_catalog/bindings/audio.lm2#L2586)
 
@@ -2504,7 +2504,7 @@ RestartFlac:
 
   <a id="reading-method-capi_02b6cd57bf5d28c2"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3_free`](../../docs/core_catalog/bindings/audio.lm2#L2375)
 
@@ -2524,7 +2524,7 @@ RestartFlac:
 
   <a id="reading-method-capi_dca02f86a9ac18f9"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3_get_mp3_and_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2601)
 
@@ -2586,7 +2586,7 @@ RestartFlac:
 
   <a id="reading-method-capi_3af2fcdadc405762"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3_get_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2664)
 
@@ -2642,7 +2642,7 @@ RestartFlac:
 
   <a id="reading-method-capi_e085bfdfad662f72"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2410)
 
@@ -2660,7 +2660,7 @@ RestartFlac:
 
   <a id="reading-method-capi_4e5b4cd0e49f2b71"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L2483)
 
@@ -2678,7 +2678,7 @@ RestartFlac:
 
   <a id="reading-method-capi_e2badf4fd026a58a"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2395)
 
@@ -2705,7 +2705,7 @@ RestartFlac:
 
   <a id="reading-method-capi_3c59bd94c51fe71e"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L2468)
 
@@ -2723,7 +2723,7 @@ RestartFlac:
 
   <a id="reading-method-capi_f2e026c539af0c54"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L2449)
 
@@ -2741,7 +2741,7 @@ RestartFlac:
 
   <a id="reading-method-capi_71510c3f6821670c"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2432)
 
@@ -2770,7 +2770,7 @@ RestartFlac:
 
   <a id="reading-method-capi_dbbf5f7627f74072"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3_malloc`](../../docs/core_catalog/bindings/audio.lm2#L2635)
 
@@ -2790,7 +2790,7 @@ RestartFlac:
 
   <a id="reading-method-capi_72b8288581f542a9"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2362)
 
@@ -3010,7 +3010,7 @@ RestartFlac:
 
   <a id="reading-method-capi_a101fa4df106c49e"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3_version`](../../docs/core_catalog/bindings/audio.lm2#L2685)
 
@@ -3030,7 +3030,7 @@ RestartFlac:
 
   <a id="reading-method-capi_9d5683221e476793"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2644)
 
@@ -3048,7 +3048,7 @@ RestartFlac:
 
   <a id="reading-method-capi_03e76879a2152b91"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L2621)
 
@@ -3068,7 +3068,7 @@ RestartFlac:
 
   <a id="reading-method-capi_decf731eafcbadf0"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\drmp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2279)
 
@@ -3133,7 +3133,7 @@ RestartFlac:
 
   <a id="reading-method-capi_bd4b77ae672c761d"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L55677)
 
@@ -3155,7 +3155,7 @@ RestartFlac:
 
   <a id="reading-method-capi_78e4e0e0ed659329"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_detect`](../../docs/core_catalog/bindings/audio.lm2#L55402)
 
@@ -3175,7 +3175,7 @@ RestartFlac:
 
   <a id="reading-method-capi_b313b25441d4e1f5"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_detect_buf`](../../docs/core_catalog/bindings/audio.lm2#L55453)
 
@@ -3195,7 +3195,7 @@ RestartFlac:
 
   <a id="reading-method-capi_7e39e65659d399ff"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_detect_cb`](../../docs/core_catalog/bindings/audio.lm2#L55617)
 
@@ -3213,7 +3213,7 @@ RestartFlac:
 
   <a id="reading-method-capi_b5821f136a1da6ac"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_detect_w`](../../docs/core_catalog/bindings/audio.lm2#L55412)
 
@@ -3231,7 +3231,7 @@ RestartFlac:
 
   <a id="reading-method-capi_4dc354e12a705be6"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_ex_close`](../../docs/core_catalog/bindings/audio.lm2#L55754)
 
@@ -3249,7 +3249,7 @@ RestartFlac:
 
   <a id="reading-method-capi_e09c6536df236407"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_ex_open`](../../docs/core_catalog/bindings/audio.lm2#L55502)
 
@@ -3267,7 +3267,7 @@ RestartFlac:
 
   <a id="reading-method-capi_52d2135103a491db"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_ex_open_buf`](../../docs/core_catalog/bindings/audio.lm2#L55521)
 
@@ -3287,7 +3287,7 @@ RestartFlac:
 
   <a id="reading-method-capi_bbb82ed76de042e8"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_ex_open_cb`](../../docs/core_catalog/bindings/audio.lm2#L55569)
 
@@ -3305,7 +3305,7 @@ RestartFlac:
 
   <a id="reading-method-capi_56c1d346c362e5a7"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_ex_open_w`](../../docs/core_catalog/bindings/audio.lm2#L55537)
 
@@ -3323,7 +3323,7 @@ RestartFlac:
 
   <a id="reading-method-capi_9bc6cfce8e6365db"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_ex_read`](../../docs/core_catalog/bindings/audio.lm2#L55553)
 
@@ -3341,7 +3341,7 @@ RestartFlac:
 
   <a id="reading-method-capi_d90207d202d0351e"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_ex_read_frame`](../../docs/core_catalog/bindings/audio.lm2#L55589)
 
@@ -3359,7 +3359,7 @@ RestartFlac:
 
   <a id="reading-method-capi_b27b07194f0c01b3"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_ex_seek`](../../docs/core_catalog/bindings/audio.lm2#L55603)
 
@@ -3377,7 +3377,7 @@ RestartFlac:
 
   <a id="reading-method-capi_006e1e36ac88decf"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L55440)
 
@@ -3413,7 +3413,7 @@ RestartFlac:
 
   <a id="reading-method-capi_826d8c880af3e96c"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
   <a id="scenario-more_systems_mp3_silent_frame"></a>
   **Декодировать бесшумный кадр MP3**
@@ -3467,7 +3467,7 @@ RestartFlac:
 
   <a id="reading-method-capi_48960870eab676e3"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_iterate_buf`](../../docs/core_catalog/bindings/audio.lm2#L55471)
 
@@ -3487,7 +3487,7 @@ RestartFlac:
 
   <a id="reading-method-capi_5c23372f0261e08c"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_iterate_cb`](../../docs/core_catalog/bindings/audio.lm2#L55636)
 
@@ -3505,7 +3505,7 @@ RestartFlac:
 
   <a id="reading-method-capi_e2a7abe504114a0c"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_iterate_w`](../../docs/core_catalog/bindings/audio.lm2#L55486)
 
@@ -3523,7 +3523,7 @@ RestartFlac:
 
   <a id="reading-method-capi_49daa7512a1cc6a1"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_load`](../../docs/core_catalog/bindings/audio.lm2#L55656)
 
@@ -3541,7 +3541,7 @@ RestartFlac:
 
   <a id="reading-method-capi_412788c6a4131acd"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_load_buf`](../../docs/core_catalog/bindings/audio.lm2#L55700)
 
@@ -3561,7 +3561,7 @@ RestartFlac:
 
   <a id="reading-method-capi_d1c3fc89c8031670"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_load_cb`](../../docs/core_catalog/bindings/audio.lm2#L55744)
 
@@ -3579,7 +3579,7 @@ RestartFlac:
 
   <a id="reading-method-capi_b387f78a758f511f"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 - [`audio\mp3dec_load_w`](../../docs/core_catalog/bindings/audio.lm2#L55720)
 
@@ -3597,7 +3597,7 @@ RestartFlac:
 
   <a id="reading-method-capi_09ef368158620a73"></a>
 
-  [По теме: Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
+  [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 <a id="example-capi_decf731eafcbadf0"></a>
 #### Пример на LMX · `drmp3dec_decode_frame`

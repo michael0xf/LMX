@@ -2683,6 +2683,8 @@ GUI, graphical user interface, — графический способ взаи�
 
 Обработчик клика — один из участников [event loop](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content); длительная работа в нём задерживает другие события.
 
+<a id="reading-figure-1"></a>
+
 ![От нажатия к результату](images/gui-1.ru.svg)
 
 Событие влияет на состояние; новый экран показывает последствия действия.
@@ -2702,6 +2704,8 @@ Controls — элементы взаимодействия, например к�
 
 В web interface [DOM](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content) хранит структуру элементов, которую обновляет отображение состояния.
 
+<a id="reading-figure-2"></a>
+
 ![Элементы окна](images/gui-2.ru.svg)
 
 Дерево помогает различить окно и элементы, которым направляются события и focus.
@@ -2717,9 +2721,104 @@ Controls — элементы взаимодействия, например к�
 
 Focus показывает, куда попадёт клавиатурная команда. Недоступные действия, ошибки и длительная работа требуют ясного отображения. Буфер обмена и системный выбор файла связывают программу с окружением. Полезно проверять не только красивый экран, но и весь путь: выбрать элемент, выполнить действие, увидеть результат и при необходимости повторить его другим устройством ввода.
 
+<a id="reading-figure-3"></a>
+
 ![Focus определяет получателя text input](images/gui-3.ru.svg)
 
 Нижнее поле отмечено как имеющее Focus, и завершённый text input направляется именно туда. Видимая отметка помогает пользователю понять, какое поле изменится при вводе; положение pointer само по себе этого не определяет.
+
+<a id="reading-example-gui-lmx-1"></a>
+
+### Text и modifiers идут отдельно
+
+Создаётся MicroUI context для событий из примера.
+
+```lmx
+context :ui\microui\mu_Context
+ui\microui\mu_init(@context)
+ui\microui\mu_input_text(@context "hel")
+ui\microui\mu_input_text(@context "lo")
+ui\microui\mu_input_keydown(@context MicrouiNative\MU_KEY_SHIFT())
+ui\microui\mu_input_keydown(@context MicrouiNative\MU_KEY_CTRL())
+ui\microui\mu_input_keyup(@context MicrouiNative\MU_KEY_SHIFT())
+```
+
+Text становится hello; Ctrl остаётся held, а Shift отпущен.
+
+Пример и операции: [more\_systems\_microui\_input.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_microui_input.lm3&lang=ru#line-8) · [ui\\microui\\mu\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-671) · [ui\\microui\\mu\_input\_text](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-86) · [ui\\microui\\mu\_input\_keydown](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-239) · [ui\\microui\\mu\_input\_keyup](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-245).
+
+<a id="reading-figure-4"></a>
+
+![Text и modifiers идут отдельно](images/gui-4.ru.svg)
+
+Text становится hello; Ctrl остаётся held, а Shift отпущен.
+
+## Text input не равен нажатой клавише
+
+Key event сообщает о физическом действии, а text input — о введённом тексте. Для «é» может понадобиться несколько действий или input method, система составления символов. MicroUI отдельно принимает text и key state; Nuklear отдельно хранит UTF-8 bytes и число code points. Поэтому удаление одного символа нельзя автоматически превращать в удаление одного byte. Focus, выбранный получатель ввода, решает, какому control достанется событие.
+
+<a id="reading-quote-3"></a>
+
+> Небольшая библиотека immediate-mode UI
+
+перевод [Небольшая библиотека immediate-mode UI…](https://github.com/rxi/microui#readme).
+
+
+<a id="reading-example-gui-lmx-2"></a>
+
+### Удалить é целиком
+
+Nuklear string использует заранее выделенные 32 bytes.
+
+```lmx
+memory :[32]char
+text :ui\nuklear\struct_nk_str
+ui\nuklear\nk_str_init_fixed(@text @memory[0] 32)
+Standard\assert(ui\nuklear\nk_str_append_text_utf8(@text "AéB" 3) = 3)
+Standard\assert(ui\nuklear\nk_str_len(@text) = 3 && ui\nuklear\nk_str_len_char(@text) = 4)
+ui\nuklear\nk_str_delete_runes(@text 1 1)
+Standard\assert(ui\nuklear\nk_str_len(@text) = 2 && ui\nuklear\nk_str_len_char(@text) = 2)
+Standard\assert(Standard\memcmp(ui\nuklear\nk_str_get_const(@text) "AB" 2) = 0)
+```
+
+AéB занимает 4 bytes и 3 code points; после удаления получается AB.
+
+Пример и операции: [more\_systems\_nuklear\_utf8\_edit.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_nuklear_utf8_edit.lm3&lang=ru#line-7) · [ui\\nuklear\\nk\_str\_init\_fixed](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7301) · [ui\\nuklear\\nk\_str\_append\_text\_utf8](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7115) · [ui\\nuklear\\nk\_str\_len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7851) · [ui\\nuklear\\nk\_str\_len\_char](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7857) · [ui\\nuklear\\nk\_str\_delete\_runes](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7238) · [ui\\nuklear\\nk\_str\_get\_const](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7841).
+
+<a id="reading-figure-5"></a>
+
+![Удалить é целиком](images/gui-5.ru.svg)
+
+AéB занимает 4 bytes и 3 code points; после удаления получается AB.
+
+## Mouse, touch и controller выражают намерение по-разному
+
+Pointer — управляемая позиция — удобен для mouse и touch, а controller часто перемещает focus между controls. Clipboard переносит данные через системный обмен, file dialog возвращает выбор файла; оба действия должны завершаться понятным результатом, включая отмену. Immediate-mode GUI, интерфейс, заново описываемый при обновлении, всё равно хранит состояние редактирования и focus. «Рисовать каждый раз» не означает «забывать введённый текст».
+
+<a id="reading-example-gui-lmx-3"></a>
+
+### Предпочтение dialog можно восстановить
+
+Это изменение настройки tinyfiledialogs; dialog не открывается.
+
+```lmx
+original :int ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
+Standard\assert(original >= 0)
+Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
+Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
+Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("unknown_setting" 1) = -1)
+Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" original) = original)
+```
+
+Исходное значение сохраняется и возвращается после проверки.
+
+Пример и операции: [more\_systems\_tinyfd\_console\_settings.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tinyfd_console_settings.lm3&lang=ru#line-7) · [ui\\tinyfiledialogs\\tinyfd\_getGlobalInt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13415) · [ui\\tinyfiledialogs\\tinyfd\_setGlobalInt](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13644).
+
+<a id="reading-figure-6"></a>
+
+![Предпочтение dialog можно восстановить](images/gui-6.ru.svg)
+
+Исходное значение сохраняется и возвращается после проверки.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -6377,6 +6476,10 @@ Focus показывает, куда попадёт клавиатурная к�
 
 2. Graphical user interface — перевод [Действия в GUI обычно выполняются непосредственным манипулированием графическими…](https://en.wikipedia.org/w/index.php?title=Graphical_user_interface&oldid=1391448599#mw-content-text).
 
+<a id="reading-source-3"></a>
+
+3. MicroUI — перевод [Небольшая библиотека immediate-mode UI…](https://github.com/rxi/microui#readme).
+
 <details>
 <summary>Связанные материалы (2661)</summary>
 
@@ -9046,5 +9149,7 @@ Focus показывает, куда попадёт клавиатурная к�
 
 
 Wikipedia contributors: [Graphical user interface — авторы и история изменений](https://en.wikipedia.org/wiki/Graphical_user_interface?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+rxi: [MicroUI](https://github.com/rxi/microui). [Условия источника](https://github.com/rxi/microui/blob/master/LICENSE).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

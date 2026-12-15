@@ -151,6 +151,8 @@ Allocation выдаёт программе участок bytes на некот�
 
 У [asynchronous operation](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-content) обращение к объекту может произойти позже запроса; lifetime должен охватывать и этот момент.
 
+<a id="reading-figure-1"></a>
+
 ![У памяти есть владелец и срок](images/memory-1.ru.svg)
 
 Пока объект нужен, его участок занят. После завершения всех допустимых обращений участок можно вернуть распределителю.
@@ -169,6 +171,8 @@ Allocation выдаёт программе участок bytes на некот�
 <a id="reading-connection-tilemaps"></a>
 
 В [tile map](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-content) клетки могут хранить небольшие номера общих изображений: множество объектов использует один набор ресурсов.
+
+<a id="reading-figure-2"></a>
 
 ![Несколько щелей не образуют большой блок](images/memory-2.ru.svg)
 
@@ -189,9 +193,86 @@ Allocation выдаёт программе участок bytes на некот�
 
 Рост [array](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) может потребовать переноса элементов; поэтому сохранённые адреса нужно сверять с правилами его хранения.
 
+<a id="reading-figure-3"></a>
+
 ![После переезда старый адрес не следует за данными](images/memory-3.ru.svg)
 
 При показанном переезде три значения копируются в более вместительный участок. Сохранённый pointer по-прежнему указывает на старый адрес: после освобождения старого участка использовать его нельзя.
+
+## У allocator тоже есть хозяин
+
+Pool — запас памяти для нескольких allocations. TLSF организует поиск подходящего блока внутри такого запаса; размер pool и размер живого объекта остаются разными величинами. Сам pool должен пережить все выданные из него pointers. Если к одному allocator обращаются несколько threads, то есть потоков исполнения, правила синхронизации надо определить отдельно: быстрый поиск блока сам по себе не делает общую структуру безопасной. [TLSF](https://github.com/mattconte/tlsf#caveats).
+
+<a id="reading-quote-3"></a>
+
+> Thread safety не обеспечивается: её должен организовать пользователь.
+
+перевод [Thread safety не обеспечивается: её должен организовать пользователь…](https://github.com/mattconte/tlsf#caveats).
+
+
+<a id="reading-example-memory-allocate"></a>
+
+### Место для одного объекта
+
+pool — уже созданный TLSF allocator с живым backing buffer, то есть памятью, из которой он выдаёт блоки. Запросим 64 bytes.
+
+```lmx
+os\memory\tlsf\tlsf_malloc(pool 64)
+```
+
+Результат — pointer или null при нехватке места. До проверки результата нельзя записывать объект; backing buffer должен жить дольше блока.
+
+Пример и операции: [os\\memory\\tlsf\\tlsf\_malloc](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5773).
+
+<a id="reading-figure-4"></a>
+
+![64 bytes ещё надо получить](images/memory-4.ru.svg)
+
+Отказ allocation — отдельный исход, до которого ещё нет объекта.
+
+<a id="reading-example-memory-capacity"></a>
+
+### Размер живого блока
+
+block — ненулевой результат успешного TLSF allocation. Пока блок жив, спросим его размер.
+
+```lmx
+os\memory\tlsf\tlsf_block_size(block)
+```
+
+Allocator может округлять размер. Полученное число описывает выделенный блок; оно не сообщает, сколько осмысленных элементов программа уже записала.
+
+Пример и операции: [os\\memory\\tlsf\\tlsf\_block\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5763).
+
+<a id="reading-figure-5"></a>
+
+![Вместимость не равна заполнению](images/memory-5.ru.svg)
+
+Условный array показывает различие, а не обещанный размер блока TLSF.
+
+## Не смешивать размер, заполнение и срок
+
+Capacity — вместимость выделенного участка; length — число значимых элементов. Для array из восьми мест, содержащего три записи, это 8 и 3. Даже если allocator выдал дополнительное место из-за округления, приложение не должно считать его заполненным. Удобный порядок работы: проверить allocation, создать данные, закончить все обращения, затем освободить ровно один раз. Такая последовательность связывает числа в справке с жизнью настоящего объекта.
+
+<a id="reading-example-memory-release"></a>
+
+### Одна точка освобождения
+
+Все пользователи block уже закончили работу. pool — тот самый TLSF allocator, который выделил этот блок.
+
+```lmx
+os\memory\tlsf\tlsf_free(pool block)
+```
+
+После вызова прежний pointer больше не разрешает чтение или запись. Внешняя переменная может всё ещё хранить адрес: освобождение не стирает все его копии.
+
+Пример и операции: [os\\memory\\tlsf\\tlsf\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5771).
+
+<a id="reading-figure-6"></a>
+
+![Срок блока заканчивается после пользователей](images/memory-6.ru.svg)
+
+Освобождение возвращает место allocator. Оно не продлевает жизнь сохранённых pointers.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -547,6 +628,10 @@ Allocation выдаёт программе участок bytes на некот�
 
 2. Memory management — перевод [Чтобы удовлетворить allocation request, нужно найти достаточно большой…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
 
+<a id="reading-source-3"></a>
+
+3. TLSF — Caveats — перевод [Thread safety не обеспечивается: её должен организовать пользователь…](https://github.com/mattconte/tlsf#caveats).
+
 <details>
 <summary>Связанные материалы (129)</summary>
 
@@ -684,5 +769,7 @@ Allocation выдаёт программе участок bytes на некот�
 
 
 Wikipedia contributors: [Memory management — авторы и история изменений](https://en.wikipedia.org/wiki/Memory_management?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Matthew Conte and TLSF contributors: [TLSF — Caveats](https://github.com/mattconte/tlsf). [Условия источника](https://github.com/mattconte/tlsf/blob/master/README.md).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

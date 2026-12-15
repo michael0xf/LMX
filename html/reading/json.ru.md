@@ -249,6 +249,8 @@ JSON object объединяет имена и значения, а array сох
 
 Проверка скобок и типов токенов относится к [parsing](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru#reading-content); требования к полям записи задаются отдельно.
 
+<a id="reading-figure-1"></a>
+
 ![Запись может содержать коллекции](images/json-1.ru.svg)
 
 Имена объясняют роль значений, а вложенные arrays и objects передают структуру.
@@ -267,6 +269,8 @@ Parsing проверяет кавычки, разделители и струк�
 <a id="reading-connection-document-database"></a>
 
 [Document database](../read.html?doc=html/reading/document-database.ru.md&lang=ru#reading-content) хранит вложенные записи, но добавляет правила поиска, индексации и обновления.
+
+<a id="reading-figure-2"></a>
 
 ![Две последовательные проверки](images/json-2.ru.svg)
 
@@ -291,9 +295,87 @@ Parsing проверяет кавычки, разделители и струк�
 
 Те же записи можно передавать как [binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru#reading-content); компактность не отменяет согласование схемы и версий.
 
+<a id="reading-figure-3"></a>
+
 ![Цифры в JSON и точность получателя](images/json-3.ru.svg)
 
 В числовом примере получатель с недостаточной точностью округляет 9007199254740993 до 9007199254740992. JSON сохранил написанные цифры, но успешный parsing ещё не гарантирует, что числовой тип получателя сохранит их значение.
+
+## Отсутствие, null и значение
+
+Schema — договор о допустимых полях и types. В JSON object может вообще не быть moons, поле может содержать null, либо число 0. Эти случаи часто означают «не сообщено», «явно пусто» и «известный ноль». Parser не выбирает между такими значениями за приложение. Полезно сначала проверить наличие и type, затем диапазон и только после этого записать результат в модель программы.
+
+<a id="reading-quote-3"></a>
+
+> Их необходимо удалить, иначе возникнет memory leak.
+
+перевод [Их необходимо удалить, иначе возникнет memory leak…](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
+
+
+<a id="reading-example-json-parse"></a>
+
+### Разобрать объект с явной длиной
+
+input содержит bytes JSON {"moons":2}; input_size — доступная длина buffer.
+
+```lmx
+document\json\cjson\ParseWithLength(input input_size)
+```
+
+Сначала проверяют полученный root. Успешный parse строит дерево JSON; правила приложения, например допустимый диапазон moons, проверяются отдельно.
+
+Пример и операции: [document\\json\\cjson\\ParseWithLength](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64127).
+
+<a id="reading-figure-4"></a>
+
+![Текст превращается в object](images/json-4.ru.svg)
+
+Синтаксис разобран; ограничение допустимых значений ещё относится к приложению.
+
+<a id="reading-example-json-field"></a>
+
+### Найти поле и проверить type
+
+root — успешно разобранный object; name — C string moons. Объявление item сохраняет результат lookup для следующей проверки.
+
+```lmx
+item :@document\json\cjson\cJSON document\json\cjson\GetObjectItemCaseSensitive(root name)
+document\json\cjson\IsNumber(item)
+```
+
+Case-sensitive lookup различает moons и Moons. Найденное поле ещё надо проверить: строка "2", число 2 и отсутствие поля — три разных состояния.
+
+Пример и операции: [document\\json\\cjson\\GetObjectItemCaseSensitive](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64110) · [document\\json\\cjson\\IsNumber](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64120) · [document\\json\\cjson\\cJSON](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-63086).
+
+<a id="reading-figure-5"></a>
+
+![Три разных состояния поля](images/json-5.ru.svg)
+
+Отсутствие, null и число ноль нельзя бездумно сводить к одному значению.
+
+## Tree имеет owner, найденное поле — нет
+
+Parse tree — дерево, построенное parser. Lookup возвращает доступ к его части, не обязательно создавая независимую копию. Для cJSON владение children связано с parent, родительским элементом дерева. Это удобно: один Delete освобождает всё принадлежащее root. Но pointer, сохранённый для отложенной работы, не переживёт это удаление. Если часть данных нужна дольше, заранее выбирают документированную операцию копирования или переноса ownership. [cJSON](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
+
+<a id="reading-example-json-delete"></a>
+
+### Освободить дерево целиком
+
+Все чтения закончены; root — исходный owning root, а item лишь заимствован из его дерева.
+
+```lmx
+document\json\cjson\Delete(root)
+```
+
+Удаление root освобождает принадлежащие ему children. Item после этого недействителен; удалять его отдельно как второй owner нельзя.
+
+Пример и операции: [document\\json\\cjson\\Delete](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-64096).
+
+<a id="reading-figure-6"></a>
+
+![Borrowed item живёт внутри root](images/json-6.ru.svg)
+
+Lookup не создаёт второго независимого owner.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -491,6 +573,10 @@ Parsing проверяет кавычки, разделители и струк�
 <a id="reading-source-2"></a>
 
 2. JSON — перевод [JSON Schema задаёт основанный на JSON формат описания…](https://en.wikipedia.org/wiki/JSON#:~:text=JSON%20Schema%20specifies%20a%20JSON-based%20format).
+
+<a id="reading-source-3"></a>
+
+3. cJSON — Working with the data structure — перевод [Их необходимо удалить, иначе возникнет memory leak…](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
 
 <details>
 <summary>Связанные материалы (227)</summary>
@@ -727,5 +813,7 @@ Parsing проверяет кавычки, разделители и струк�
 
 
 Wikipedia contributors: [JSON — авторы и история изменений](https://en.wikipedia.org/wiki/JSON?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Dave Gamble and cJSON contributors: [cJSON — Working with the data structure](https://github.com/DaveGamble/cJSON). [Условия источника](https://github.com/DaveGamble/cJSON#working-with-the-data-structure).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

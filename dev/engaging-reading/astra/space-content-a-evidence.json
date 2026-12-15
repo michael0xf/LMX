@@ -1,0 +1,3056 @@
+{
+  "checked_at": "2026-12-15",
+  "baseline": "da5f5430bf9785cbd82603ed6aa804fbe039bc05",
+  "scope": "content_a.json; original introductions, sections, figures and quotations preserved",
+  "validation": "Adapter signatures checked against the committed catalog. Contextual call fragments; no claim of native execution. Compiler window is closed.",
+  "topics": {
+    "memory": {
+      "covered_additions": [
+        "memory_management: pool ownership, allocation failure, capacity versus length, thread-safety boundary"
+      ],
+      "remaining_depth": [
+        "Detailed allocator internals and platform-specific alignment remain in the linked reference."
+      ],
+      "quotation": {
+        "url": "https://github.com/mattconte/tlsf#caveats",
+        "source_ref": "turn983073678view0",
+        "author": "Matthew Conte and TLSF contributors",
+        "rights_url": "https://github.com/mattconte/tlsf/blob/master/README.md",
+        "english_words": 11,
+        "russian_words": 8
+      },
+      "examples": [
+        {
+          "id": "memory-allocate",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\memory\\tlsf\\tlsf_malloc",
+              "line": 5773
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\memory\\tlsf\\tlsf_malloc",
+              "line": 5773
+            }
+          ]
+        },
+        {
+          "id": "memory-capacity",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\memory\\tlsf\\tlsf_block_size",
+              "line": 5763
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\memory\\tlsf\\tlsf_block_size",
+              "line": 5763
+            }
+          ]
+        },
+        {
+          "id": "memory-release",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\memory\\tlsf\\tlsf_free",
+              "line": 5771
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\memory\\tlsf\\tlsf_free",
+              "line": 5771
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "memory_management"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "portable-c": {
+      "covered_additions": [
+        "C standard library: NUL, byte counts, overlap, bounded comparison",
+        "C11, APR, header-only: distinct portability and packaging roles"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://sourceware.org/glibc/manual/latest/html_node/String-Length.html#:~:text=The%20strlen%20function%20returns%20the%20length%20of%20the%20string%20s%20in%20bytes.",
+        "source_ref": "turn135378279view0",
+        "author": "GNU C Library contributors",
+        "rights_url": "https://www.gnu.org/licenses/fdl-1.3.html",
+        "english_words": 12,
+        "russian_words": 7
+      },
+      "examples": [
+        {
+          "id": "portable-c-length",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\ea_libc\\lmx_ea_strlen",
+              "line": 1662
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\ea_libc\\lmx_ea_strlen",
+              "line": 1662
+            }
+          ]
+        },
+        {
+          "id": "portable-c-overlap",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\memory\\ea_libc\\lmx_ea_memmove",
+              "line": 4626
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\memory\\ea_libc\\lmx_ea_memmove",
+              "line": 4626
+            }
+          ]
+        },
+        {
+          "id": "portable-c-prefix",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\ea_libc\\lmx_ea_strncmp",
+              "line": 1663
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\ea_libc\\lmx_ea_strncmp",
+              "line": 1663
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "apache_portable_runtime",
+        "c11_c_standard_revision",
+        "c_standard_library",
+        "header_only",
+        "library_computing"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "jit-executables": {
+      "covered_additions": [
+        "just_in_time_compilation: generation errors, ABI, workspace/code separation",
+        "executable: loader metadata versus a generated code buffer"
+      ],
+      "remaining_depth": [
+        "Executable object-file relocation details remain in the native library manuals."
+      ],
+      "quotation": {
+        "url": "https://github.com/zherczeg/sljit#purpose",
+        "source_ref": "turn297054924view1",
+        "author": "Zoltán Herczeg and contributors",
+        "rights_url": "https://github.com/zherczeg/sljit#purpose",
+        "english_words": 7,
+        "russian_words": 8
+      },
+      "examples": [
+        {
+          "id": "jit-executables-status",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/code.lm2",
+              "symbol": "code\\jit\\sljit\\sljit_get_compiler_error",
+              "line": 2479
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/code.lm2",
+              "symbol": "code\\jit\\sljit\\sljit_get_compiler_error",
+              "line": 2479
+            }
+          ]
+        },
+        {
+          "id": "jit-executables-code-size",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/code.lm2",
+              "symbol": "code\\jit\\sljit\\sljit_get_generated_code_size",
+              "line": 2485
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/code.lm2",
+              "symbol": "code\\jit\\sljit\\sljit_get_generated_code_size",
+              "line": 2485
+            }
+          ]
+        },
+        {
+          "id": "jit-executables-workspace",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/code.lm2",
+              "symbol": "code\\jit\\sljit\\sljit_free_compiler",
+              "line": 2475
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/code.lm2",
+              "symbol": "code\\jit\\sljit\\sljit_free_compiler",
+              "line": 2475
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "executable",
+        "just_in_time_compilation"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "arrays-lists": {
+      "covered_additions": [
+        "queue_abstract_data_type, generic_programming, search_tree, sorting_algorithm: operation-based comparison",
+        "suffix_array: exact banana ordering, validation and interval search"
+      ],
+      "remaining_depth": [
+        "Balanced-tree rotations and detailed sorting complexity are intentionally left to linked references."
+      ],
+      "quotation": {
+        "url": "https://github.com/y-256/libdivsufsort#introduction",
+        "source_ref": "turn135378279view2",
+        "author": "Yuta Mori and libdivsufsort contributors",
+        "rights_url": "https://github.com/y-256/libdivsufsort/blob/master/LICENSE",
+        "english_words": 13,
+        "russian_words": 7
+      },
+      "examples": [
+        {
+          "id": "arrays-lists-suffix-sort",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\search\\libdivsufsort\\divsufsort",
+              "line": 9221
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\search\\libdivsufsort\\divsufsort",
+              "line": 9221
+            }
+          ]
+        },
+        {
+          "id": "arrays-lists-suffix-check",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\search\\libdivsufsort\\sufcheck",
+              "line": 9231
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\search\\libdivsufsort\\sufcheck",
+              "line": 9231
+            }
+          ]
+        },
+        {
+          "id": "arrays-lists-suffix-search",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\search\\libdivsufsort\\sa_search",
+              "line": 9227
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\search\\libdivsufsort\\sa_search",
+              "line": 9227
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "array_data_structure",
+        "data_structure",
+        "dynamic_array",
+        "generic_programming",
+        "linked_list",
+        "queue_abstract_data_type",
+        "search_tree",
+        "sorting_algorithm",
+        "suffix_array"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "maps-hashes": {
+      "covered_additions": [
+        "associative_array,hash_table: equality contract and collision resolution",
+        "hash_function: seed, variant, streaming equivalence and non-cryptographic limits"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://xxhash.com/#choosing-a-variant",
+        "source_ref": "turn297054924view3",
+        "author": "Yann Collet and xxHash contributors",
+        "rights_url": "https://xxhash.com/#choosing-a-variant",
+        "english_words": 4,
+        "russian_words": 3
+      },
+      "examples": [
+        {
+          "id": "maps-hashes-one-shot",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/hash.lm2",
+              "symbol": "hash\\xxhash_modern\\XXH32",
+              "line": 3120
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/hash.lm2",
+              "symbol": "hash\\xxhash_modern\\XXH32",
+              "line": 3120
+            }
+          ]
+        },
+        {
+          "id": "maps-hashes-reset",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/hash.lm2",
+              "symbol": "hash\\xxhash_modern\\XXH32_reset",
+              "line": 3131
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/hash.lm2",
+              "symbol": "hash\\xxhash_modern\\XXH32_reset",
+              "line": 3131
+            }
+          ]
+        },
+        {
+          "id": "maps-hashes-stream",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/hash.lm2",
+              "symbol": "hash\\xxhash_modern\\XXH32_update",
+              "line": 3132
+            },
+            {
+              "path": "docs/core_catalog/bindings/hash.lm2",
+              "symbol": "hash\\xxhash_modern\\XXH32_digest",
+              "line": 3125
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/hash.lm2",
+              "symbol": "hash\\xxhash_modern\\XXH32_update",
+              "line": 3132
+            },
+            {
+              "path": "docs/core_catalog/bindings/hash.lm2",
+              "symbol": "hash\\xxhash_modern\\XXH32_digest",
+              "line": 3125
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "associative_array",
+        "hash_function",
+        "hash_table"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "threads-locks": {
+      "covered_additions": [
+        "atomicity_programming: per-operation scope",
+        "monitor_synchronization,mutual_exclusion: invariant and ownership",
+        "semaphore_programming,concurrency: producer/consumer permits and shutdown"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION",
+        "source_ref": "turn166322946view0",
+        "author": "The Open Group and IEEE; POSIX manual hosted by man7.org",
+        "rights_url": "https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#COPYRIGHT",
+        "english_words": 11,
+        "russian_words": 8
+      },
+      "examples": [
+        {
+          "id": "threads-locks-mutex",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\thread\\cute_sync\\cute_lock",
+              "line": 11042
+            },
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\thread\\cute_sync\\cute_unlock",
+              "line": 11063
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\thread\\cute_sync\\cute_lock",
+              "line": 11042
+            },
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\thread\\cute_sync\\cute_unlock",
+              "line": 11063
+            }
+          ]
+        },
+        {
+          "id": "threads-locks-atomic",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\thread\\cute_sync\\cute_atomic_add",
+              "line": 11031
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\thread\\cute_sync\\cute_atomic_add",
+              "line": 11031
+            }
+          ]
+        },
+        {
+          "id": "threads-locks-permit",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\thread\\cute_sync\\cute_semaphore_post",
+              "line": 11049
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\thread\\cute_sync\\cute_semaphore_post",
+              "line": 11049
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "atomicity_programming",
+        "concurrency_computer_science",
+        "monitor_synchronization",
+        "mutual_exclusion",
+        "semaphore_programming",
+        "synchronization_computer_science",
+        "thread_computing"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "events-async": {
+      "covered_additions": [
+        "event_driven_programming: scheduling and callback fairness",
+        "asynchronous_i_o: idle timeout, drain, cancellation and lifetime"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://github.com/rxi/dyad#dyadc",
+        "source_ref": "turn135378279view1",
+        "author": "rxi and Dyad contributors",
+        "rights_url": "https://github.com/rxi/dyad/blob/master/LICENSE",
+        "english_words": 16,
+        "russian_words": 8
+      },
+      "examples": [
+        {
+          "id": "events-async-turn",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\dyad\\dyad_update",
+              "line": 8189
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\dyad\\dyad_update",
+              "line": 8189
+            }
+          ]
+        },
+        {
+          "id": "events-async-timeout",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\dyad\\dyad_setTimeout",
+              "line": 8186
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\dyad\\dyad_setTimeout",
+              "line": 8186
+            }
+          ]
+        },
+        {
+          "id": "events-async-drain",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\dyad\\dyad_end",
+              "line": 8168
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\dyad\\dyad_end",
+              "line": 8168
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "asynchronous_i_o",
+        "event_driven_programming"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "unicode-text": {
+      "covered_additions": [
+        "utf_8,utf_16,grapheme: byte/code-unit/code-point/grapheme distinction",
+        "line_wrap_and_word_wrap: boundaries and available width",
+        "string_interning: equality and normalization before shared identity"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://www.unicode.org/reports/tr29/#Introduction",
+        "source_ref": "turn111537255view2",
+        "author": "Unicode Consortium",
+        "rights_url": "https://www.unicode.org/license.txt",
+        "english_words": 9,
+        "russian_words": 5
+      },
+      "examples": [
+        {
+          "id": "unicode-text-validate",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\utf8\\utf8valid",
+              "line": 12141
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\utf8\\utf8valid",
+              "line": 12141
+            }
+          ]
+        },
+        {
+          "id": "unicode-text-codepoints",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\utf8\\utf8len",
+              "line": 12119
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\utf8\\utf8len",
+              "line": 12119
+            }
+          ]
+        },
+        {
+          "id": "unicode-text-bytes",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\utf8\\utf8size",
+              "line": 12135
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\utf8\\utf8size",
+              "line": 12135
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "grapheme",
+        "line_wrap_and_word_wrap",
+        "string_computer_science",
+        "string_interning",
+        "unicode",
+        "utf_16",
+        "utf_8"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "patterns-parsing": {
+      "covered_additions": [
+        "regular_expression: search versus full-input matching, offsets and anchors",
+        "perl_compatible_regular_expressions: engine-specific atomic groups",
+        "parsing: nested structure versus a local text pattern"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://www.pcre.org/current/doc/html/pcre2pattern.html#:~:text=Atomic%20groups%20are%20not%20capture%20groups.",
+        "source_ref": "turn210530255view3",
+        "author": "PCRE2 contributors",
+        "rights_url": "https://www.pcre.org/current/doc/html/pcre2pattern.html",
+        "english_words": 6,
+        "russian_words": 6
+      },
+      "examples": [
+        {
+          "id": "patterns-parsing-compile",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\tiny_regex_c\\re_compile",
+              "line": 9384
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\tiny_regex_c\\re_compile",
+              "line": 9384
+            }
+          ]
+        },
+        {
+          "id": "patterns-parsing-search",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\tiny_regex_c\\re_matchp",
+              "line": 9386
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\tiny_regex_c\\re_matchp",
+              "line": 9386
+            }
+          ]
+        },
+        {
+          "id": "patterns-parsing-whole",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\tiny_regex_c\\re_match",
+              "line": 9385
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/text.lm2",
+              "symbol": "text\\tiny_regex_c\\re_match",
+              "line": 9385
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "parsing",
+        "perl_compatible_regular_expressions",
+        "regular_expression"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "json": {
+      "covered_additions": [
+        "json: missing/null/zero, application schema, borrowed members and owning-tree lifetime"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://github.com/DaveGamble/cJSON#working-with-the-data-structure",
+        "source_ref": "turn210530255view0",
+        "author": "Dave Gamble and cJSON contributors",
+        "rights_url": "https://github.com/DaveGamble/cJSON#working-with-the-data-structure",
+        "english_words": 17,
+        "russian_words": 7
+      },
+      "examples": [
+        {
+          "id": "json-parse",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\json\\cjson\\ParseWithLength",
+              "line": 64127
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\json\\cjson\\ParseWithLength",
+              "line": 64127
+            }
+          ]
+        },
+        {
+          "id": "json-field",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\json\\cjson\\GetObjectItemCaseSensitive",
+              "line": 64110
+            },
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\json\\cjson\\IsNumber",
+              "line": 64120
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\json\\cjson\\GetObjectItemCaseSensitive",
+              "line": 64110
+            },
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\json\\cjson\\IsNumber",
+              "line": 64120
+            },
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\json\\cjson\\cJSON",
+              "line": 63086
+            }
+          ]
+        },
+        {
+          "id": "json-delete",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\json\\cjson\\Delete",
+              "line": 64096
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\json\\cjson\\Delete",
+              "line": 64096
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "json"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "binary-messages": {
+      "covered_additions": [
+        "messagepack,serialization: header/count, typed reads, callback I/O",
+        "protocol_buffers,cbor,bson: schema versus in-band tags",
+        "framing and incomplete-message handling"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://github.com/camgunz/cmp#readme",
+        "source_ref": "turn128397548view1",
+        "author": "Charles Gunyon and CMP contributors",
+        "rights_url": "https://github.com/camgunz/cmp#readme",
+        "english_words": 10,
+        "russian_words": 7
+      },
+      "examples": [
+        {
+          "id": "binary-messages-array",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\binary\\cmp\\cmp_write_array",
+              "line": 2686
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\binary\\cmp\\cmp_write_array",
+              "line": 2686
+            }
+          ]
+        },
+        {
+          "id": "binary-messages-values",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\binary\\cmp\\cmp_write_u32",
+              "line": 2750
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\binary\\cmp\\cmp_write_u32",
+              "line": 2750
+            }
+          ]
+        },
+        {
+          "id": "binary-messages-read",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\binary\\cmp\\cmp_read_u32",
+              "line": 2671
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\binary\\cmp\\cmp_read_u32",
+              "line": 2671
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "bson",
+        "cbor",
+        "messagepack",
+        "protocol_buffers",
+        "serialization"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "configuration": {
+      "covered_additions": [
+        "ini_file,toml,yaml: different typing and structural expectations",
+        "missing/default/type/range, layered-configuration provenance"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://toml.io/en/v1.0.0#keyvalue-pair",
+        "source_ref": "turn128397548view2",
+        "author": "TOML authors and contributors",
+        "rights_url": "https://toml.io/en/v1.0.0#keyvalue-pair",
+        "english_words": 4,
+        "russian_words": 3
+      },
+      "examples": [
+        {
+          "id": "configuration-exists",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\config\\tomlc99\\toml_key_exists",
+              "line": 24207
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\config\\tomlc99\\toml_key_exists",
+              "line": 24207
+            }
+          ]
+        },
+        {
+          "id": "configuration-integer",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\config\\tomlc99\\toml_int_in",
+              "line": 24206
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\config\\tomlc99\\toml_int_in",
+              "line": 24206
+            }
+          ]
+        },
+        {
+          "id": "configuration-string",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\config\\tomlc99\\toml_string_in",
+              "line": 24221
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\config\\tomlc99\\toml_string_in",
+              "line": 24221
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "ini_file",
+        "toml",
+        "yaml"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "xml": {
+      "covered_additions": [
+        "xpath,xpointer: selection versus resource-fragment addressing",
+        "simple_api_for_xml,expat_library,libxml2: streaming versus revisitable tree",
+        "xml_schema_w3c,relax_ng,schematron,canonical_xml: distinct validation and representation layers"
+      ],
+      "remaining_depth": [
+        "Full XPath expressions, namespace resolution and schema language tutorials remain in their primary specifications."
+      ],
+      "quotation": {
+        "url": "https://www.w3.org/TR/xml/#sec-well-formed",
+        "source_ref": "turn210530255view2",
+        "author": "W3C XML Working Group",
+        "rights_url": "https://www.w3.org/copyright/document-license/",
+        "english_words": 11,
+        "russian_words": 7
+      },
+      "examples": [
+        {
+          "id": "xml-child",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\ezxml\\ezxml_child",
+              "line": 67805
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\ezxml\\ezxml_child",
+              "line": 67805
+            }
+          ]
+        },
+        {
+          "id": "xml-attribute",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\ezxml\\ezxml_attr",
+              "line": 67804
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\ezxml\\ezxml_attr",
+              "line": 67804
+            }
+          ]
+        },
+        {
+          "id": "xml-parse-error",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\ezxml\\ezxml_error",
+              "line": 67807
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\ezxml\\ezxml_error",
+              "line": 67807
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "canonical_xml",
+        "expat_library",
+        "libxml2",
+        "relax_ng",
+        "schematron",
+        "simple_api_for_xml",
+        "xml",
+        "xml_schema_w3c",
+        "xpath",
+        "xpointer"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "html-dom": {
+      "covered_additions": [
+        "html: optional end tags, implied structure and parser recovery",
+        "document_object_model,dom_events,css: tree/order, cascade/layout and execution boundaries"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://dom.spec.whatwg.org/#trees",
+        "source_ref": "turn927677998view0",
+        "author": "WHATWG contributors",
+        "rights_url": "https://whatwg.org/ipr-policy#copyrights",
+        "english_words": 10,
+        "russian_words": 12
+      },
+      "examples": [
+        {
+          "id": "html-dom-html-tree",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\gumbo\\gumbo_parse",
+              "line": 68048
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\gumbo\\gumbo_parse",
+              "line": 68048
+            }
+          ]
+        },
+        {
+          "id": "html-dom-tag",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\gumbo\\gumbo_tag_enum",
+              "line": 68052
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\gumbo\\gumbo_tag_enum",
+              "line": 68052
+            }
+          ]
+        },
+        {
+          "id": "html-dom-tree-lifetime",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\gumbo\\gumbo_destroy_output",
+              "line": 68044
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\gumbo\\gumbo_destroy_output",
+              "line": 68044
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "css",
+        "document_object_model",
+        "dom_events",
+        "html"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "markdown": {
+      "covered_additions": [
+        "markdown: block/inline contexts, literal code, callbacks versus renderer",
+        "dialect and anchor stability for generated navigation"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://spec.commonmark.org/0.31.2/#characters-and-lines",
+        "source_ref": "turn728706633view3",
+        "author": "John MacFarlane and CommonMark contributors",
+        "rights_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "english_words": 9,
+        "russian_words": 7
+      },
+      "examples": [
+        {
+          "id": "markdown-emphasis",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\md4c\\md_html",
+              "line": 68141
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\md4c\\md_html",
+              "line": 68141
+            }
+          ]
+        },
+        {
+          "id": "markdown-literal",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\md4c\\md_html",
+              "line": 68141
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\md4c\\md_html",
+              "line": 68141
+            }
+          ]
+        },
+        {
+          "id": "markdown-events",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\md4c\\md_parse",
+              "line": 68142
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\markup\\md4c\\md_parse",
+              "line": 68142
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "markdown"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "pdf-print": {
+      "covered_additions": [
+        "pdf: point units, page coordinate system, graphics geometry",
+        "font coverage, reading order and successful save versus document usability"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://github.com/AndreRenaud/PDFGen#pdfgen",
+        "source_ref": "turn440671568view3",
+        "author": "André Renaud and PDFGen contributors",
+        "rights_url": "https://github.com/AndreRenaud/PDFGen#license",
+        "english_words": 11,
+        "russian_words": 10
+      },
+      "examples": [
+        {
+          "id": "pdf-print-text",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\pdf\\pdfgen\\pdf_add_text",
+              "line": 97784
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\pdf\\pdfgen\\pdf_add_text",
+              "line": 97784
+            }
+          ]
+        },
+        {
+          "id": "pdf-print-line",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\pdf\\pdfgen\\pdf_add_line",
+              "line": 97779
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\pdf\\pdfgen\\pdf_add_line",
+              "line": 97779
+            }
+          ]
+        },
+        {
+          "id": "pdf-print-save",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\pdf\\pdfgen\\pdf_save",
+              "line": 97794
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\pdf\\pdfgen\\pdf_save",
+              "line": 97794
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "pdf"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "spreadsheets": {
+      "covered_additions": [
+        "office_open_xml,microsoft_excel: package versus calculation engine",
+        "worksheet coordinates, empty cells, typed conversion and cached formulas"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.",
+        "source_ref": "turn927677998view3",
+        "author": "Brecht Sanders and XLSXIO contributors",
+        "rights_url": "https://brechtsanders.github.io/xlsxio/",
+        "english_words": 10,
+        "russian_words": 6
+      },
+      "examples": [
+        {
+          "id": "spreadsheets-next-row",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_row",
+              "line": 103993
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_row",
+              "line": 103993
+            }
+          ]
+        },
+        {
+          "id": "spreadsheets-integer-cell",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_cell_int",
+              "line": 103991
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_cell_int",
+              "line": 103991
+            }
+          ]
+        },
+        {
+          "id": "spreadsheets-text-cell",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_cell_string",
+              "line": 103992
+            },
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\sheet\\xlsxio\\xlsxioread_free",
+              "line": 103977
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_cell_string",
+              "line": 103992
+            },
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\sheet\\xlsxio\\xlsxioread_free",
+              "line": 103977
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "microsoft_excel",
+        "office_open_xml"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "compression": {
+      "covered_additions": [
+        "dictionary_coder,huffman_coding,deflate,lzss,lzma: mechanism distinctions",
+        "lz4_compression_algorithm,zstd,zlib: algorithm versus block/frame/container",
+        "capacity, actual length and bounded decoding"
+      ],
+      "remaining_depth": [
+        "No synthetic compression ratios or speed benchmarks are asserted."
+      ],
+      "quotation": {
+        "url": "https://github.com/lz4/lz4/blob/dev/lib/lz4.h#:~:text=This%20function%20is%20primarily%20useful%20for%20memory%20allocation%20purposes%20%28destination%20buffer%20size%29.",
+        "source_ref": "turn166322946view2",
+        "author": "Yann Collet and LZ4 contributors",
+        "rights_url": "https://github.com/lz4/lz4/blob/dev/lib/LICENSE",
+        "english_words": 12,
+        "russian_words": 9
+      },
+      "examples": [
+        {
+          "id": "compression-bound",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\lz4\\compressBound",
+              "line": 3109
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\lz4\\compressBound",
+              "line": 3109
+            }
+          ]
+        },
+        {
+          "id": "compression-compress",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\lz4\\compress_default",
+              "line": 3116
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\lz4\\compress_default",
+              "line": 3116
+            }
+          ]
+        },
+        {
+          "id": "compression-decompress",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\lz4\\decompress_safe",
+              "line": 3127
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\lz4\\decompress_safe",
+              "line": 3127
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "data_compression",
+        "deflate",
+        "dictionary_coder",
+        "huffman_coding",
+        "lempel_ziv_markov_chain_algorithm",
+        "lempel_ziv_storer_szymanski",
+        "lz4_compression_algorithm",
+        "zlib",
+        "zstd"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "archives": {
+      "covered_additions": [
+        "zip_file_format: central directory versus tar sequential layout",
+        "tar_computing: member length, 512-byte blocks, padding and finalization",
+        "extraction: metadata-to-path and resource-boundary decisions"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://github.com/rxi/microtar#basic-usage",
+        "source_ref": "turn506404864view1",
+        "author": "rxi and microtar contributors",
+        "rights_url": "https://github.com/rxi/microtar/blob/master/LICENSE",
+        "english_words": 7,
+        "russian_words": 6
+      },
+      "examples": [
+        {
+          "id": "archives-member",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\microtar\\mtar_write_file_header",
+              "line": 8257
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\microtar\\mtar_write_file_header",
+              "line": 8257
+            }
+          ]
+        },
+        {
+          "id": "archives-payload",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\microtar\\mtar_write_data",
+              "line": 8255
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\microtar\\mtar_write_data",
+              "line": 8255
+            }
+          ]
+        },
+        {
+          "id": "archives-finish",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\microtar\\mtar_finalize",
+              "line": 8246
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\microtar\\mtar_finalize",
+              "line": 8246
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "tar_computing",
+        "zip_file_format"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "checksums": {
+      "covered_additions": [
+        "adler_32,cyclic_redundancy_check: initial state and incremental updates",
+        "CRC combination: concatenation order, second length, non-authentication boundary"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://zlib.net/manual.html#Checksum",
+        "source_ref": "turn728706633view0",
+        "author": "Jean-loup Gailly, Mark Adler and zlib contributors",
+        "rights_url": "https://zlib.net/manual.html#Checksum",
+        "english_words": 7,
+        "russian_words": 6
+      },
+      "examples": [
+        {
+          "id": "checksums-adler",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\zlib\\adler32",
+              "line": 13380
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\zlib\\adler32",
+              "line": 13380
+            }
+          ]
+        },
+        {
+          "id": "checksums-crc",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\zlib\\crc32",
+              "line": 13390
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\zlib\\crc32",
+              "line": 13390
+            }
+          ]
+        },
+        {
+          "id": "checksums-combine",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\zlib\\crc32_combine",
+              "line": 13391
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/archive.lm2",
+              "symbol": "archive\\zlib\\crc32_combine",
+              "line": 13391
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "adler_32",
+        "cyclic_redundancy_check"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "files-paths": {
+      "covered_additions": [
+        "path_computing,directory_computing,computer_file: spelling versus object identity",
+        "file_allocation_table,flash_file_system,file_system: storage organization, write cost and persistence boundaries"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://github.com/likle/cwalk#libcwalk---path-library-for-cc",
+        "source_ref": "turn728706633view4",
+        "author": "likle and cwalk contributors",
+        "rights_url": "https://github.com/likle/cwalk/blob/master/LICENSE.md",
+        "english_words": 10,
+        "russian_words": 9
+      },
+      "examples": [
+        {
+          "id": "files-paths-absolute",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\path\\cwalk\\cwk_path_is_absolute",
+              "line": 6336
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\path\\cwalk\\cwk_path_is_absolute",
+              "line": 6336
+            }
+          ]
+        },
+        {
+          "id": "files-paths-join",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\path\\cwalk\\cwk_path_join",
+              "line": 6339
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\path\\cwalk\\cwk_path_join",
+              "line": 6339
+            }
+          ]
+        },
+        {
+          "id": "files-paths-normalize",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\path\\cwalk\\cwk_path_normalize",
+              "line": 6341
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/os.lm2",
+              "symbol": "os\\path\\cwalk\\cwk_path_normalize",
+              "line": 6341
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "computer_file",
+        "directory_computing",
+        "file_allocation_table",
+        "file_system",
+        "flash_file_system",
+        "path_computing"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "sql": {
+      "covered_additions": [
+        "prepared_statement,binary_large_object: typed values, lengths and lifetime",
+        "database_transaction,write_ahead_logging,backup: distinct commit/recovery/copy guarantees",
+        "sqlite,postgresql,sql: embedded versus server architecture"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://www.sqlite.org/lang_transaction.html#:~:text=No%20reads%20or%20writes%20occur%20except%20within%20a%20transaction.",
+        "source_ref": "turn975218015view0",
+        "author": "SQLite authors",
+        "rights_url": "https://www.sqlite.org/lang_transaction.html",
+        "english_words": 9,
+        "russian_words": 7
+      },
+      "examples": [
+        {
+          "id": "sql-prepare",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\sql\\sqlite3\\prepare_v2",
+              "line": 30902
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\sql\\sqlite3\\prepare_v2",
+              "line": 30902
+            }
+          ]
+        },
+        {
+          "id": "sql-bind",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\sql\\sqlite3\\bind_int",
+              "line": 30757
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\sql\\sqlite3\\bind_int",
+              "line": 30757
+            }
+          ]
+        },
+        {
+          "id": "sql-step",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\sql\\sqlite3\\step",
+              "line": 31022
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\sql\\sqlite3\\step",
+              "line": 31022
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "backup",
+        "binary_large_object",
+        "database",
+        "database_transaction",
+        "postgresql",
+        "prepared_statement",
+        "sql",
+        "sqlite",
+        "write_ahead_logging"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "key-value": {
+      "covered_additions": [
+        "key_value_database,redis: namespaces, binary-safe argv, request/reply counts",
+        "pipeline versus transaction and snapshot, bounded outstanding requests"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining",
+        "source_ref": "turn975218015view1",
+        "author": "Redis documentation contributors",
+        "rights_url": "https://redis.io/docs/latest/develop/using-commands/pipelining/#redis-pipelining",
+        "english_words": 7,
+        "russian_words": 5
+      },
+      "examples": [
+        {
+          "id": "key-value-argv",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\redis\\hiredis\\redisCommandArgv",
+              "line": 20376
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\redis\\hiredis\\redisCommandArgv",
+              "line": 20376
+            }
+          ]
+        },
+        {
+          "id": "key-value-queue",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\redis\\hiredis\\redisAppendCommandArgv",
+              "line": 20351
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\redis\\hiredis\\redisAppendCommandArgv",
+              "line": 20351
+            }
+          ]
+        },
+        {
+          "id": "key-value-reply",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\redis\\hiredis\\redisGetReply",
+              "line": 20403
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\redis\\hiredis\\redisGetReply",
+              "line": 20403
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "key_value_database",
+        "redis"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "document-database": {
+      "covered_additions": [
+        "cursor_databases: lazy fetching, batching, end versus error, borrowed lifetime",
+        "data_aggregation: stage order, grouping and result types",
+        "document_oriented_database,mongodb: indexes and query planning"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle",
+        "source_ref": "turn440671568view4",
+        "author": "MongoDB C Driver contributors",
+        "rights_url": "https://mongoc.org/libmongoc/current/mongoc_cursor_next.html#lifecycle",
+        "english_words": 15,
+        "russian_words": 8
+      },
+      "examples": [
+        {
+          "id": "document-database-find",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\document\\mongo_c_driver\\mongoc_collection_find_with_opts",
+              "line": 14249
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\document\\mongo_c_driver\\mongoc_collection_find_with_opts",
+              "line": 14249
+            }
+          ]
+        },
+        {
+          "id": "document-database-next",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\document\\mongo_c_driver\\mongoc_cursor_next",
+              "line": 14285
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\document\\mongo_c_driver\\mongoc_cursor_next",
+              "line": 14285
+            }
+          ]
+        },
+        {
+          "id": "document-database-error",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\document\\mongo_c_driver\\mongoc_cursor_error",
+              "line": 14275
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/db.lm2",
+              "symbol": "db\\document\\mongo_c_driver\\mongoc_cursor_error",
+              "line": 14275
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "cursor_databases",
+        "data_aggregation",
+        "document_oriented_database",
+        "mongodb"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "scientific-arrays": {
+      "covered_additions": [
+        "multidimensional_array,data_type,metadata: shape, units, fill values and axis order",
+        "hierarchical_data_format,netcdf,matlab: data models and interchange",
+        "message_passing_interface: coordinated processes and parallel I/O"
+      ],
+      "remaining_depth": [
+        "Chunk-layout tuning and collective MPI calls remain in native documentation."
+      ],
+      "quotation": {
+        "url": "https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html#:~:text=Variables%20hold%20multi-dimensional%20arrays%20of%20data.",
+        "source_ref": "turn975218015view3",
+        "author": "Unidata netCDF contributors",
+        "rights_url": "https://docs.unidata.ucar.edu/netcdf-c/current/group__variables.html",
+        "english_words": 6,
+        "russian_words": 5
+      },
+      "examples": [
+        {
+          "id": "scientific-arrays-variable",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\netcdf\\netcdf\\nc_inq_varid",
+              "line": 78470
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\netcdf\\netcdf\\nc_inq_varid",
+              "line": 78470
+            }
+          ]
+        },
+        {
+          "id": "scientific-arrays-slice",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\netcdf\\netcdf\\nc_get_vara_double",
+              "line": 78358
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\netcdf\\netcdf\\nc_get_vara_double",
+              "line": 78358
+            }
+          ]
+        },
+        {
+          "id": "scientific-arrays-close",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\netcdf\\netcdf\\nc_close",
+              "line": 78271
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\netcdf\\netcdf\\nc_close",
+              "line": 78271
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "data_type",
+        "hierarchical_data_format",
+        "matlab",
+        "message_passing_interface",
+        "metadata",
+        "multidimensional_array",
+        "netcdf"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "sockets": {
+      "covered_additions": [
+        "network_socket,transmission_control_protocol,user_datagram_protocol: byte streams versus message boundaries",
+        "reliable_user_datagram_protocol,lwip: layered guarantees versus network stack",
+        "ownership, queueing, transport service and application acknowledgement"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2",
+        "source_ref": "turn728706633view1",
+        "author": "Wesley Eddy, editor; IETF",
+        "rights_url": "https://trustee.ietf.org/license-info/",
+        "english_words": 9,
+        "russian_words": 7
+      },
+      "examples": [
+        {
+          "id": "sockets-service",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\enet\\enet_host_service",
+              "line": 9403
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\enet\\enet_host_service",
+              "line": 9403
+            }
+          ]
+        },
+        {
+          "id": "sockets-packet",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\enet\\enet_packet_create",
+              "line": 9413
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\enet\\enet_packet_create",
+              "line": 9413
+            }
+          ]
+        },
+        {
+          "id": "sockets-send",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\enet\\enet_peer_send",
+              "line": 9432
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\enet\\enet_peer_send",
+              "line": 9432
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "lwip",
+        "network_socket",
+        "reliable_user_datagram_protocol",
+        "transmission_control_protocol",
+        "user_datagram_protocol"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "names-addresses": {
+      "covered_additions": [
+        "uniform_resource_identifier: parsing components before DNS",
+        "domain_name_system,multicast_dns: global hierarchy versus local-link discovery",
+        "literal IPv6 parsing/formatting versus asynchronous name resolution"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://www.rfc-editor.org/rfc/rfc1034.html#section-3.1",
+        "source_ref": "turn728706633view2",
+        "author": "Paul Mockapetris; IETF",
+        "rights_url": "https://www.rfc-editor.org/copyright/",
+        "english_words": 8,
+        "russian_words": 6
+      },
+      "examples": [
+        {
+          "id": "names-addresses-parse-address",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\dns\\cares\\ares_inet_pton",
+              "line": 7687
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\dns\\cares\\ares_inet_pton",
+              "line": 7687
+            }
+          ]
+        },
+        {
+          "id": "names-addresses-format-address",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\dns\\cares\\ares_inet_ntop",
+              "line": 7686
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\dns\\cares\\ares_inet_ntop",
+              "line": 7686
+            }
+          ]
+        },
+        {
+          "id": "names-addresses-resolve",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\dns\\cares\\ares_getaddrinfo",
+              "line": 7682
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\dns\\cares\\ares_getaddrinfo",
+              "line": 7682
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "domain_name_system",
+        "multicast_dns",
+        "uniform_resource_identifier"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "http": {
+      "covered_additions": [
+        "http,curl: setup/perform/cleanup, transport versus protocol versus body acceptance",
+        "timeout ambiguity, idempotency and redirect/body completeness"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://curl.se/libcurl/c/curl_easy_perform.html#description",
+        "source_ref": "turn789786237view2",
+        "author": "Daniel Stenberg and curl contributors",
+        "rights_url": "https://curl.se/docs/copyright.html",
+        "english_words": 9,
+        "russian_words": 7
+      },
+      "examples": [
+        {
+          "id": "http-handle",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\curl\\curl_easy_init",
+              "line": 3555
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\curl\\curl_easy_init",
+              "line": 3555
+            }
+          ]
+        },
+        {
+          "id": "http-transfer",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\curl\\curl_easy_perform",
+              "line": 3561
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\curl\\curl_easy_perform",
+              "line": 3561
+            }
+          ]
+        },
+        {
+          "id": "http-cleanup",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\curl\\curl_easy_cleanup",
+              "line": 3551
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\curl\\curl_easy_cleanup",
+              "line": 3551
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "curl",
+        "http"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "ssh-files": {
+      "covered_additions": [
+        "secure_shell,transport_layer_security,x_509: distinct identity/trust mechanisms",
+        "ssh_file_transfer_protocol,secure_copy_protocol: transfer protocol distinction",
+        "partial I/O, readiness retry, buffer lifetime and remote close"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://libssh2.org/libssh2_sftp_read.html#:~:text=It%20returns%20LIBSSH2_ERROR_EAGAIN%20when%20it%20would%20otherwise%20block.",
+        "source_ref": "turn789786237view3",
+        "author": "libssh2 contributors",
+        "rights_url": "https://libssh2.org/license.html",
+        "english_words": 8,
+        "russian_words": 5
+      },
+      "examples": [
+        {
+          "id": "ssh-files-read",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\ssh\\libssh2\\sftp_read",
+              "line": 31648
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\ssh\\libssh2\\sftp_read",
+              "line": 31648
+            }
+          ]
+        },
+        {
+          "id": "ssh-files-write",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\ssh\\libssh2\\sftp_write",
+              "line": 31660
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\ssh\\libssh2\\sftp_write",
+              "line": 31660
+            }
+          ]
+        },
+        {
+          "id": "ssh-files-close",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\ssh\\libssh2\\sftp_close_handle",
+              "line": 31637
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\ssh\\libssh2\\sftp_close_handle",
+              "line": 31637
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "secure_copy_protocol",
+        "secure_shell",
+        "ssh_file_transfer_protocol",
+        "transport_layer_security",
+        "x_509"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "mqtt": {
+      "covered_additions": [
+        "mqtt: retained value versus session, freshness, packet identifier reuse",
+        "QoS versus application deduplication, MQTT5 properties and context processing"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://github.com/FreeRTOS/coreMQTT#readme",
+        "source_ref": "turn382437598view1",
+        "author": "FreeRTOS coreMQTT contributors",
+        "rights_url": "https://github.com/FreeRTOS/coreMQTT/blob/main/LICENSE",
+        "english_words": 16,
+        "russian_words": 6
+      },
+      "examples": [
+        {
+          "id": "mqtt-packet-id",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\mqtt\\coremqtt\\MQTT_GetPacketId",
+              "line": 29196
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\mqtt\\coremqtt\\MQTT_GetPacketId",
+              "line": 29196
+            }
+          ]
+        },
+        {
+          "id": "mqtt-publish",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\mqtt\\coremqtt\\MQTT_Publish",
+              "line": 29212
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\mqtt\\coremqtt\\MQTT_Publish",
+              "line": 29212
+            }
+          ]
+        },
+        {
+          "id": "mqtt-process",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\mqtt\\coremqtt\\MQTT_ProcessLoop",
+              "line": 29211
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\mqtt\\coremqtt\\MQTT_ProcessLoop",
+              "line": 29211
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "mqtt"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "fieldbus": {
+      "covered_additions": [
+        "can_bus,cyphal,modbus: medium arbitration, typed messages, register map",
+        "register addressing, word order, scaling, freshness and timeout status"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://github.com/debevv/nanoMODBUS#readme",
+        "source_ref": "turn565908214view1",
+        "author": "Davide De Biasi and nanoMODBUS contributors",
+        "rights_url": "https://github.com/debevv/nanoMODBUS/blob/master/LICENSE",
+        "english_words": 11,
+        "russian_words": 8
+      },
+      "examples": [
+        {
+          "id": "fieldbus-registers",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\modbus\\nanomodbus\\nmbs_read_holding_registers",
+              "line": 26979
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\modbus\\nanomodbus\\nmbs_read_holding_registers",
+              "line": 26979
+            }
+          ]
+        },
+        {
+          "id": "fieldbus-value",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\modbus\\nanomodbus\\nmbs_write_single_register",
+              "line": 26996
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\modbus\\nanomodbus\\nmbs_write_single_register",
+              "line": 26996
+            }
+          ]
+        },
+        {
+          "id": "fieldbus-timeout",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\modbus\\nanomodbus\\nmbs_set_read_timeout",
+              "line": 26990
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/net.lm2",
+              "symbol": "net\\modbus\\nanomodbus\\nmbs_set_read_timeout",
+              "line": 26990
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "can_bus",
+        "cyphal",
+        "modbus"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "encryption": {
+      "covered_additions": [
+        "advanced_encryption_standard,chacha20_poly1305: primitive versus authenticated construction",
+        "nacl_software,mbed_tls: distinct library contracts",
+        "cryptography: associated data, replay boundary, nonce/key/tag lengths and secret-copy lifetime"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://monocypher.org/manual/aead#DESCRIPTION",
+        "source_ref": "turn565908214view2",
+        "author": "Loup Vaillant and Monocypher contributors",
+        "rights_url": "https://monocypher.org/licence",
+        "english_words": 10,
+        "russian_words": 8
+      },
+      "examples": [
+        {
+          "id": "encryption-seal",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\monocypher\\crypto_aead_lock",
+              "line": 26586
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\monocypher\\crypto_aead_lock",
+              "line": 26586
+            }
+          ]
+        },
+        {
+          "id": "encryption-open",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\monocypher\\crypto_aead_unlock",
+              "line": 26588
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\monocypher\\crypto_aead_unlock",
+              "line": 26588
+            }
+          ]
+        },
+        {
+          "id": "encryption-wipe",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\monocypher\\crypto_wipe",
+              "line": 26635
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\monocypher\\crypto_wipe",
+              "line": 26635
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "advanced_encryption_standard",
+        "chacha20_poly1305",
+        "cryptography",
+        "mbed_tls",
+        "nacl_software"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "public-key": {
+      "covered_additions": [
+        "diffie_hellman_key_exchange,curve25519: agreement versus derivation",
+        "eddsa,elliptic_curve_digital_signature_algorithm,rsa_cryptosystem: signing schemes and role separation",
+        "detached signatures, exact bytes, trusted identity and secret seed"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://doc.libsodium.org/public-key_cryptography/public-key_signatures#:~:text=Appending%20a%20signature%20does%20not%20change%20the%20representation%20of%20the%20message%20itself.",
+        "source_ref": "turn565908214view3",
+        "author": "libsodium contributors",
+        "rights_url": "https://doc.libsodium.org/public-key_cryptography/public-key_signatures",
+        "english_words": 12,
+        "russian_words": 7
+      },
+      "examples": [
+        {
+          "id": "public-key-keypair",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\crypto_sign_seed_keypair",
+              "line": 9755
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\crypto_sign_seed_keypair",
+              "line": 9755
+            }
+          ]
+        },
+        {
+          "id": "public-key-sign",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\crypto_sign_detached",
+              "line": 9722
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\crypto_sign_detached",
+              "line": 9722
+            }
+          ]
+        },
+        {
+          "id": "public-key-verify",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\crypto_sign_verify_detached",
+              "line": 9759
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\crypto_sign_verify_detached",
+              "line": 9759
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "curve25519",
+        "diffie_hellman_key_exchange",
+        "eddsa",
+        "elliptic_curve_digital_signature_algorithm",
+        "rsa_cryptosystem"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "hash-authentication": {
+      "covered_additions": [
+        "cryptographic_hash_function,sha_1,sha_2: named family and output contract",
+        "hmac,poly1305: keyed constructions and distinct key-use rules",
+        "symmetric authentication versus public signatures; dedicated verification"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication#:~:text=This%20operation%20does%20not%20encrypt%20the%20message.",
+        "source_ref": "turn576246712view0",
+        "author": "libsodium contributors",
+        "rights_url": "https://doc.libsodium.org/secret-key_cryptography/secret-key_authentication",
+        "english_words": 7,
+        "russian_words": 5
+      },
+      "examples": [
+        {
+          "id": "hash-authentication-mac",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\crypto_auth",
+              "line": 9219
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\crypto_auth",
+              "line": 9219
+            }
+          ]
+        },
+        {
+          "id": "hash-authentication-verify",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\crypto_auth_verify",
+              "line": 9251
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\crypto_auth_verify",
+              "line": 9251
+            }
+          ]
+        },
+        {
+          "id": "hash-authentication-keyed-hash",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\crypto_generichash",
+              "line": 9384
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\crypto_generichash",
+              "line": 9384
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "cryptographic_hash_function",
+        "hmac",
+        "poly1305",
+        "sha_1",
+        "sha_2"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "keys-randomness": {
+      "covered_additions": [
+        "cryptographically_secure_pseudorandom_number_generator: unpredictability versus uniformity",
+        "key_derivation_function,hkdf,pbkdf2: input quality, salt and purpose separation",
+        "bounded random selection and secret-copy lifetime"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.",
+        "source_ref": "turn382437598view0",
+        "author": "libsodium contributors",
+        "rights_url": "https://doc.libsodium.org/generating_random_data",
+        "english_words": 12,
+        "russian_words": 11
+      },
+      "examples": [
+        {
+          "id": "keys-randomness-random-buffer",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/random.lm2",
+              "symbol": "random\\libsodium\\randombytes_buf",
+              "line": 585
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/random.lm2",
+              "symbol": "random\\libsodium\\randombytes_buf",
+              "line": 585
+            }
+          ]
+        },
+        {
+          "id": "keys-randomness-uniform",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/random.lm2",
+              "symbol": "random\\libsodium\\randombytes_uniform",
+              "line": 593
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/random.lm2",
+              "symbol": "random\\libsodium\\randombytes_uniform",
+              "line": 593
+            }
+          ]
+        },
+        {
+          "id": "keys-randomness-erase",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\memzero",
+              "line": 9860
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\memzero",
+              "line": 9860
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "cryptographically_secure_pseudorandom_number_generator",
+        "hkdf",
+        "key_derivation_function",
+        "pbkdf2"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    },
+    "base64": {
+      "covered_additions": [
+        "base64: 3-to-4 groups, NUL versus padding, size versus length",
+        "variant/alphabet agreement, explicit decoded length and trailing-input validation"
+      ],
+      "remaining_depth": [],
+      "quotation": {
+        "url": "https://doc.libsodium.org/helpers#base64-encodingdecoding",
+        "source_ref": "turn576246712view2",
+        "author": "libsodium contributors",
+        "rights_url": "https://doc.libsodium.org/helpers#base64-encodingdecoding",
+        "english_words": 8,
+        "russian_words": 6
+      },
+      "examples": [
+        {
+          "id": "base64-encoded-size",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\base64_encoded_len",
+              "line": 9147
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\base64_encoded_len",
+              "line": 9147
+            }
+          ]
+        },
+        {
+          "id": "base64-encode",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\bin2base64",
+              "line": 9148
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\bin2base64",
+              "line": 9148
+            }
+          ]
+        },
+        {
+          "id": "base64-decode",
+          "uses": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\base642bin",
+              "line": 9146
+            }
+          ],
+          "sources": [
+            {
+              "path": "docs/core_catalog/bindings/crypto.lm2",
+              "symbol": "crypto\\libsodium\\base642bin",
+              "line": 9146
+            }
+          ]
+        }
+      ],
+      "source_topics": [
+        "base64"
+      ],
+      "runtime_status": "Contextual documentation fragments only; native linking/execution not asserted."
+    }
+  },
+  "review_corrections": [
+    {
+      "topic": "json",
+      "change": "Explicit typed item declaration connects lookup and type test.",
+      "source": "docs/core_catalog/bindings/document.lm2:63086"
+    },
+    {
+      "topic": "patterns-parsing",
+      "change": "Static compiled-pattern storage and overwrite on re_compile/re_match.",
+      "source": "third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c:109"
+    },
+    {
+      "topic": "threads-locks",
+      "change": "Pointer contexts, old atomic return value, semaphore success status.",
+      "source": "third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+    },
+    {
+      "topic": "document-database",
+      "change": "Ordinary non-tailable exhaustion; borrowed document also expires on cursor destruction.",
+      "source": "https://mongoc.org/libmongoc/current/mongoc_cursor_next.html"
+    },
+    {
+      "topic": "key-value",
+      "change": "Blocking context, nullable command reply and reply-type checks.",
+      "source": "third_party/lmx_c99_compact/vendor/hiredis/hiredis.c:1195"
+    },
+    {
+      "topic": "names-addresses",
+      "change": "Callback may occur immediately or later.",
+      "source": "https://c-ares.org/docs/ares_getaddrinfo.html"
+    },
+    {
+      "topic": "http",
+      "change": "Callback state survives through cleanup as well as perform.",
+      "source": "https://curl.se/libcurl/c/curl_easy_cleanup.html"
+    }
+  ],
+  "summary": {
+    "topics": 36,
+    "source_topics": 146,
+    "added_sections": 72,
+    "added_figures": 108,
+    "examples": 108,
+    "new_source_passages": 36,
+    "scope_limit": "Explanatory coverage of routed concepts, not an exhaustive treatment of all algorithms or native API functions. Native execution remains unverified."
+  },
+  "validation_results": {
+    "original_introductions_preserved": 36,
+    "original_sections_preserved": 108,
+    "original_figures_preserved": 108,
+    "original_quotes_preserved": 72,
+    "examples_schema_and_repository_paths": "PASS — 108 examples",
+    "exact_used_alias_declaration_lines": "PASS — 111 distinct aliases",
+    "paired_figure_section_positions": "PASS — 108 pairs",
+    "new_quote_combined_en_ru_budget": "PASS — each source <=25 words across both editions",
+    "independent_semantics_review": "All 108 A snippets reviewed by space_art_assets; accepted API/data-flow corrections applied and rechecked. No native-execution claim.",
+    "root_render_report": "Root confirmed 432 SVG renders (36 topics × 6 figures × 2 languages) and paired-source validation passed."
+  },
+  "remaining_scope": [
+    "Examples are short contextual illustrations, not standalone applications; native profiles, handles, typed buffers and callbacks are supplied by the adjacent lead text.",
+    "Compiler native linking and execution were not opened; syntax/schema/signature evidence is distinct from runtime correctness.",
+    "Several routed concepts receive a comparison or boundary explanation rather than a complete tutorial. Full XML query/schema syntax, balanced-tree rotations, allocator internals, parallel-MPI I/O and cryptographic protocol design remain in primary references."
+  ],
+  "visual_review_fixes": {
+    "content_sha256": "cb977ee3ca8b8a5d958c26d968d715bc21ddbcb73b9858025589a603f7ee78f4",
+    "checked_at": "2026-12-15",
+    "method": "Measured render in RU/EN, unchanged 28/36 text sizes, no clipped or overlapping labels; scratch PNGs rasterized using Nunito Black via the existing fontconfig.",
+    "changes": [
+      "public-key-6: three independent key/message/signature inputs feed Verify.",
+      "mqtt-5: wider value cells, 180px key column, 70px rows and shorter title.",
+      "patterns-parsing-5: compact separate cells for offset 4 and length 2.",
+      "keys-randomness-5: 48px digit cells, shorter labels and a separate boundary value 6."
+    ],
+    "renders": [
+      {
+        "topic": "patterns-parsing",
+        "figure": 5,
+        "language": "ru",
+        "before": {
+          "width": 799,
+          "height": 463,
+          "geometry_scale": 1.1
+        },
+        "after": {
+          "width": 533,
+          "height": 420,
+          "geometry_scale": 1.025,
+          "text_sizes": [
+            28,
+            36
+          ],
+          "creature_count": 3,
+          "clipped": [],
+          "overlaps": []
+        },
+        "svg_sha256": "9c2c2578278e5b48b01d451d81b1e3aa51f57a52f8ad9b818a6f202ce49ba964"
+      },
+      {
+        "topic": "patterns-parsing",
+        "figure": 5,
+        "language": "en",
+        "before": {
+          "width": 753,
+          "height": 444,
+          "geometry_scale": 1.025
+        },
+        "after": {
+          "width": 502,
+          "height": 397,
+          "geometry_scale": 0.95,
+          "text_sizes": [
+            28,
+            36
+          ],
+          "creature_count": 3,
+          "clipped": [],
+          "overlaps": []
+        },
+        "svg_sha256": "bfe1dd035afc8f0dc912231e2dfca3ab0ccfebfde40318fece3ac8eb0b43a04b"
+      },
+      {
+        "topic": "mqtt",
+        "figure": 5,
+        "language": "ru",
+        "before": {
+          "width": 787,
+          "height": 620,
+          "geometry_scale": 1.55
+        },
+        "after": {
+          "width": 563,
+          "height": 380,
+          "geometry_scale": 0.85,
+          "text_sizes": [
+            28,
+            36
+          ],
+          "creature_count": 4,
+          "clipped": [],
+          "overlaps": []
+        },
+        "svg_sha256": "c3c588bd80e18039e9e1723cb2749be7c9d014d351e9efcef6cb0cfd235b5ed8"
+      },
+      {
+        "topic": "mqtt",
+        "figure": 5,
+        "language": "en",
+        "before": {
+          "width": 787,
+          "height": 627,
+          "geometry_scale": 1.55
+        },
+        "after": {
+          "width": 563,
+          "height": 380,
+          "geometry_scale": 0.85,
+          "text_sizes": [
+            28,
+            36
+          ],
+          "creature_count": 4,
+          "clipped": [],
+          "overlaps": []
+        },
+        "svg_sha256": "a4cd4dc95c9d79f3703e1ab4b649ed293229322913de41171556594fa7f46f74"
+      },
+      {
+        "topic": "public-key",
+        "figure": 6,
+        "language": "ru",
+        "before": {
+          "width": 473,
+          "height": 560,
+          "geometry_scale": 1.0
+        },
+        "after": {
+          "width": 766,
+          "height": 480,
+          "geometry_scale": 1.125,
+          "text_sizes": [
+            28,
+            36
+          ],
+          "creature_count": 6,
+          "clipped": [],
+          "overlaps": []
+        },
+        "svg_sha256": "bf45444bfba18ec2afc03689e33324ac4c1b2f58b779c14fafb8b791c2984c2a"
+      },
+      {
+        "topic": "public-key",
+        "figure": 6,
+        "language": "en",
+        "before": {
+          "width": 446,
+          "height": 539,
+          "geometry_scale": 0.925
+        },
+        "after": {
+          "width": 693,
+          "height": 446,
+          "geometry_scale": 1.0,
+          "text_sizes": [
+            28,
+            36
+          ],
+          "creature_count": 6,
+          "clipped": [],
+          "overlaps": []
+        },
+        "svg_sha256": "1baf5577ddae37d4de2d387b1c49b90799691b31378ce340a9df4aa5a665135c"
+      },
+      {
+        "topic": "keys-randomness",
+        "figure": 5,
+        "language": "ru",
+        "before": {
+          "width": 919,
+          "height": 351,
+          "geometry_scale": 1.05
+        },
+        "after": {
+          "width": 623,
+          "height": 323,
+          "geometry_scale": 1.025,
+          "text_sizes": [
+            28,
+            36
+          ],
+          "creature_count": 5,
+          "clipped": [],
+          "overlaps": []
+        },
+        "svg_sha256": "b7b8ac7c968843d2ca563f886e31e82823319d504eee16c7fab3b6a1567101d2"
+      },
+      {
+        "topic": "keys-randomness",
+        "figure": 5,
+        "language": "en",
+        "before": {
+          "width": 919,
+          "height": 351,
+          "geometry_scale": 1.05
+        },
+        "after": {
+          "width": 536,
+          "height": 335,
+          "geometry_scale": 0.85,
+          "text_sizes": [
+            28,
+            36
+          ],
+          "creature_count": 5,
+          "clipped": [],
+          "overlaps": []
+        },
+        "svg_sha256": "af933187702c1a7fd5c878deddb5899762f0796db0a9ec10878beb63bef5f6bb"
+      }
+    ],
+    "visual_inspection": "All four corrected Russian PNGs inspected at native output size with Nunito Black. Public-key arrows independently enter Verify; tables and digits are legible. English counterparts passed measured bounds checks."
+  },
+  "post_generation_markup_correction": {
+    "scope": "HTML-preview markup correction only: literal XML/HTML tag examples must display as inline code, not become page elements. Code, API/source links, source quotes, figures and all other text are unchanged.",
+    "before_content_sha256": "cb977ee3ca8b8a5d958c26d968d715bc21ddbcb73b9858025589a603f7ee78f4",
+    "after_content_sha256": "770ebc0c50327528fd29d6d0c016d33d3d0fe523558744bea55ad3fdc4788dd4",
+    "changed_fields": [
+      "xml.examples[0].lead.ru",
+      "xml.examples[0].lead.en",
+      "html-dom.examples[0].lead.ru",
+      "html-dom.examples[0].lead.en",
+      "html-dom.examples[0].explanation.ru",
+      "html-dom.examples[0].explanation.en"
+    ]
+  }
+}

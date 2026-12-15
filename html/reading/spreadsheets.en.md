@@ -29,6 +29,8 @@ A cell is located by row and column, but headers and workbook conventions define
 
 For measurements, cell coordinates alone are insufficient: a [scientific array](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-content) associates values with axes and units.
 
+<a id="reading-figure-1"></a>
+
 ![Position and value are different things](images/spreadsheets-1.en.svg)
 
 Coordinates locate a cell; headers and value types explain what it means.
@@ -45,6 +47,8 @@ The cell grid supports calculation and visual summaries; appearance is another l
 ## Formulas create dependencies
 
 A formula uses other cells, so changing one source can affect a chain of results. Relative references shift when copied; absolute references preserve selected coordinates. Dependency cycles require special treatment or an error. When a library writes a workbook, determine whether it evaluates formulas or only stores them for a spreadsheet application to evaluate later.
+
+<a id="reading-figure-2"></a>
 
 ![Results depend on source cells](images/spreadsheets-2.en.svg)
 
@@ -67,9 +71,87 @@ Worksheets, styles, drawings and relationships form one document. XLSX packages 
 
 When queries and coordinated row changes matter, compare a worksheet with an [SQL table](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content).
 
+<a id="reading-figure-3"></a>
+
 ![A workbook stores more than cell values](images/spreadsheets-3.en.svg)
 
 The large frame contains workbook parts and their relationships. CSV on the right conveys a much simpler value table; an exchange must decide in advance which formulas, presentation and related parts need preserving.
+
+## An empty cell can preserve a column’s meaning
+
+A worksheet is one sheet in a workbook, a collection of sheets and related data. A row can have empty cells between populated ones. If a parser skips them, the third returned value is not automatically column C. Empty-cell and coordinate handling need an explicit agreement. An importer can recognize headers first, then convert values using each column’s schema, including whether emptiness is permitted.
+
+<a id="reading-quote-3"></a>
+
+> This library does not require Microsoft(R) Excel(TM) to be installed.
+
+[This library does not require Microsoft(R) Excel(TM) to…](https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.).
+
+
+<a id="reading-example-spreadsheets-next-row"></a>
+
+### Advance to the next row
+
+sheet is an open XLSXIO read handle; the application traverses a worksheet by rows.
+
+```lmx
+document\sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
+```
+
+A nonzero result means another row is available. Choose empty-cell skipping options beforehand; they affect preservation of column positions.
+
+Example and operations: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_row](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103993).
+
+<a id="reading-figure-4"></a>
+
+![An empty B does not turn C into B](images/spreadsheets-4.en.svg)
+
+Skipping an empty cell changes the value stream, not the original sheet coordinates.
+
+<a id="reading-example-spreadsheets-integer-cell"></a>
+
+### Read an integer from the current row
+
+The next cell contains 12; amount points to a writable int64_t.
+
+```lmx
+document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheet amount)
+```
+
+After checking success, amount holds 12. Whether it means a quantity, identifier or part of a date comes from the table’s schema, not the integer type.
+
+Example and operations: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_cell\_int](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103991).
+
+<a id="reading-figure-5"></a>
+
+![One integer can have different meanings](images/spreadsheets-5.en.svg)
+
+In this example the schema means an item count rather than a month or identifier.
+
+## Reading XLSX is not formula recalculation
+
+Office Open XML stores a workbook as a package of related XML parts. A cell may contain a formula and a result saved by an earlier recalculation. A reader such as XLSXIO extracts data without becoming Microsoft Excel’s calculation engine. If inputs changed without recalculation, a cached result can be stale. Agree whether an exchange requires formulas, computed values or both, and who performs recalculation. [XLSXIO](https://brechtsanders.github.io/xlsxio/).
+
+<a id="reading-example-spreadsheets-text-cell"></a>
+
+### Read text and release its storage
+
+text_out points to the writable XLSXIOCHAR pointer variable text. This is the successful-read path: the application uses the returned text between read and free.
+
+```lmx
+document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(sheet text_out)
+document\sheet\xlsxio\xlsxioread_free(text)
+```
+
+Release the string after use. Do not free a failed read result, and do not retain borrowed character pointers beyond the string’s lifetime.
+
+Example and operations: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_cell\_string](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103992) · [document\\sheet\\xlsxio\\xlsxioread\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103977).
+
+<a id="reading-figure-6"></a>
+
+![A string lives between read and free](images/spreadsheets-6.en.svg)
+
+Use the string only after a successful read and before release.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -235,6 +317,10 @@ Sources, translations and rights
 
 2. Microsoft Excel — [It allows sectioning of data to view its…](https://en.wikipedia.org/wiki/Microsoft_Excel#:~:text=It%20allows%20sectioning%20of%20data%20to%20view%20its%20dependencies).
 
+<a id="reading-source-3"></a>
+
+3. XLSX I/O — Documentation — [This library does not require Microsoft(R) Excel(TM) to…](https://brechtsanders.github.io/xlsxio/#:~:text=This%20library%20does%20not%20require%20Microsoft%28R%29%20Excel%28TM%29%20to%20be%20installed.).
+
 <details>
 <summary>Related materials (7)</summary>
 
@@ -250,5 +336,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Microsoft Excel — contributors and revision history](https://en.wikipedia.org/wiki/Microsoft_Excel?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Brecht Sanders and XLSXIO contributors: [XLSX I/O — Documentation](https://brechtsanders.github.io/xlsxio/). [Source terms](https://brechtsanders.github.io/xlsxio/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

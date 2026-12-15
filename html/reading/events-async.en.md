@@ -199,6 +199,8 @@ While an image downloads, the window should still respond to the mouse. Waiting 
 
 An event can be a click, a completed read or an expired timer. An event loop selects a ready message and invokes its handler, the function that reacts to that event. Long work inside a handler delays other events even when network input/output is asynchronous: starting the operation returns control, while its result arrives later. Heavy computation is therefore split into pieces or passed to another executor with a clear result path.
 
+<a id="reading-figure-1"></a>
+
 ![Different events meet in one loop](images/events-async-1.en.svg)
 
 Ready events receive short handlers; a busy handler holds up the queue.
@@ -223,6 +225,8 @@ If a handler runs in another [thread](../read.html?doc=html/reading/threads-lock
 <a id="reading-connection-gui"></a>
 
 In a [GUI](../read.html?doc=html/reading/gui.en.md&lang=en#reading-content), short handlers keep input responsive while longer operations finish separately.
+
+<a id="reading-figure-3"></a>
 
 ![Readiness does not mean a complete message](images/events-async-3.en.svg)
 
@@ -249,9 +253,86 @@ Cancelling a task alone does not establish when its [memory](../read.html?doc=ht
 
 [MQTT](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-content) adds an independent event source: a publication may arrive between the program's own steps.
 
+<a id="reading-figure-2"></a>
+
 ![The answer arrives after waiting begins](images/events-async-2.en.svg)
 
 The window may change or close between request and response; the result needs a relevance check.
+
+## The loop needs time to run
+
+An event loop selects ready events and calls their handlers. It does not run all callbacks simultaneously. A long calculation or blocking read inside a handler can stall other streams. Separate readiness from heavy work: a callback records state and returns control, while the longer stage receives its own execution plan. [Dyad](https://github.com/rxi/dyad#dyadc).
+
+<a id="reading-quote-3"></a>
+
+> Dyad.c is an asynchronous networking library which aims to be lightweight, portable and easy to use.
+
+[Dyad.c is an asynchronous networking library which aims…](https://github.com/rxi/dyad#dyadc).
+
+
+<a id="reading-example-events-async-turn"></a>
+
+### Give events a turn
+
+Dyad is initialized, streams exist, and callbacks are registered. A callback is a function the library invokes when an event occurs.
+
+```lmx
+net\dyad\dyad_update()
+```
+
+Update services events. Long work inside a callback delays other events on that loop; async does not automatically mean parallel.
+
+Example and operations: [net\\dyad\\dyad\_update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8189).
+
+<a id="reading-figure-4"></a>
+
+![One loop calls handlers in turn](images/events-async-4.en.svg)
+
+One long callback delays later callbacks on this loop.
+
+<a id="reading-example-events-async-timeout"></a>
+
+### Limit waiting on an idle stream
+
+stream is a live Dyad stream; set its timeout to 5 seconds.
+
+```lmx
+net\dyad\dyad_setTimeout(stream 5.0)
+```
+
+This is a library rule for this stream, not a timer that interrupts arbitrary application code. The loop must still continue to run.
+
+Example and operations: [net\\dyad\\dyad\_setTimeout](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8186).
+
+<a id="reading-figure-5"></a>
+
+![A timeout belongs to a stream](images/events-async-5.en.svg)
+
+A configured timeout requires event processing to continue.
+
+## Closing has stages too
+
+Graceful shutdown finishes work already accepted: stop adding data, drain the queue, then close the resource. An abort may discard the remainder. A timeout limits waiting for a selected event; cancellation specifies what happens to a late result. These rules belong together, or “finished” in the interface will disagree with the buffer’s actual lifetime.
+
+<a id="reading-example-events-async-drain"></a>
+
+### Finish after draining queued output
+
+Bytes are already queued for stream to send; no new data will be added.
+
+```lmx
+net\dyad\dyad_end(stream)
+```
+
+End schedules closure after queued data is sent. Do not treat the object as immediately destroyed; events carry completion through.
+
+Example and operations: [net\\dyad\\dyad\_end](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8168).
+
+<a id="reading-figure-6"></a>
+
+![The queue drains before closure](images/events-async-6.en.svg)
+
+This is a graceful end; it does not promise delivery to the receiving application.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1064,6 +1145,10 @@ Sources, translations and rights
 
 2. Event-driven programming — [the application developer only needs to write the…](https://en.wikipedia.org/wiki/Event-driven_programming#:~:text=Because%20the%20event%20loop%20that%20retrieves%20and%20dispatches%20events).
 
+<a id="reading-source-3"></a>
+
+3. Dyad.c — README — [Dyad.c is an asynchronous networking library which aims…](https://github.com/rxi/dyad#dyadc).
+
 <details>
 <summary>Related materials (181)</summary>
 
@@ -1253,5 +1338,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Event-driven programming — contributors and revision history](https://en.wikipedia.org/wiki/Event-driven_programming?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+rxi and Dyad contributors: [Dyad.c — README](https://github.com/rxi/dyad). [Source terms](https://github.com/rxi/dyad/blob/master/LICENSE).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

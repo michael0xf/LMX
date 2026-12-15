@@ -627,6 +627,8 @@ A pseudorandom generator, or PRNG, computes a sequence with selected random-like
 
 Each call updates internal state and emits a value. The same seed, algorithm and call order reproduce the sequence, which is useful for testing and simulation. Parallel work must consider relationships between streams. An ordinary fast PRNG must not automatically be assumed suitable for passwords or secret keys.
 
+<a id="reading-figure-1"></a>
+
 ![A reproducible sequence](images/random-sampling-1.en.svg)
 
 Repeating the initial state and evaluation order reproduces the value stream.
@@ -647,6 +649,8 @@ A uniform distribution spreads probability evenly over its domain. A normal dist
 <a id="reading-connection-integration"></a>
 
 [Integration](../read.html?doc=html/reading/integration.en.md&lang=en#reading-content) gives sampling a concrete goal: estimating a function's accumulated contribution over a region.
+
+<a id="reading-figure-3"></a>
 
 ![A distribution describes frequencies, not the look of numbers](images/random-sampling-3.en.svg)
 
@@ -669,9 +673,104 @@ Low-discrepancy sequences such as Sobol deliberately cover a region more evenly 
 
 Simulation needs useful sampling properties; [cryptographic randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-content) additionally requires adversarial unpredictability.
 
+<a id="reading-figure-2"></a>
+
 ![Different ways to cover a region](images/random-sampling-2.en.svg)
 
 The comparison is illustrative: random samples may cluster, while low-discrepancy sequences aim at even coverage.
+
+<a id="reading-example-random-sampling-lmx-1"></a>
+
+### Repeat six dice throws
+
+generator is declared; expected=[4,4,3,2,2,5].
+
+```lmx
+random\pcg_setseq_64_srandom_r(@generator 42 54)
+i :int 0
+while: i < 6
+    face :uint32_t (1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6))
+    Standard\assert(face >= 1)
+    Standard\assert(face <= 6)
+    Standard\assert(face = expected[i])
+    i := i + 1
+```
+
+Bounded output zero through five is shifted to faces one through six.
+
+Example and operations: [pcg-six-sided-die.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm3&lang=en#line-9) · [random\\pcg\_setseq\_64\_srandom\_r](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1638) · [random\\pcg\_setseq\_64\_xsh\_rr\_32\_boundedrand\_r](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1586).
+
+<a id="reading-figure-4"></a>
+
+![Repeat six dice throws](images/random-sampling-4.en.svg)
+
+Bounded output zero through five is shifted to faces one through six.
+
+## A seed makes an experiment repeatable
+
+A seed initializes a pseudorandom number generator, or PRNG. With the same seed and stream, the PCG example reproduces dice throws [4, 4, 3, 2, 2, 5]. Bounded sampling selects from a range without an unwanted bias; taking a random integer’s remainder is not always sufficient. Repeatability helps separate algorithm changes from changes in random input.
+
+<a id="reading-quote-3"></a>
+
+> Generates a uniformly distributed 32-bit unsigned integer less than bound
+
+[Generates a uniformly distributed 32-bit unsigned integer less…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
+
+
+<a id="reading-example-random-sampling-lmx-2"></a>
+
+### Two identical streams
+
+first and second are separate state objects; sequence holds six integers.
+
+```lmx
+random\pcg_setseq_64_srandom_r(@first 42 54)
+random\pcg_setseq_64_srandom_r(@second 42 54)
+i :int 0
+while: i < 6
+    sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
+    Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
+    i := i + 1
+```
+
+Matching seeds and stream parameters produce matching sequences.
+
+Example and operations: [pcg-repeatable-sequence.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm3&lang=en#line-9) · [random\\pcg\_setseq\_64\_srandom\_r](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-1638) · [random\\pcg\_setseq\_64\_xsh\_rr\_32\_random\_r](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-2357).
+
+<a id="reading-figure-5"></a>
+
+![Two identical streams](images/random-sampling-5.en.svg)
+
+Matching seeds and stream parameters produce matching sequences.
+
+## Uniform samples, Sobol points and noise differ
+
+A uniform distribution spreads probability evenly; a normal distribution concentrates values near a mean. A Sobol sequence is a deterministic low-discrepancy sequence that aims to cover a region evenly with a finite set of points. Perlin noise creates smoothly related neighbouring values for procedural textures. Looking random is not enough: dice, numerical integration and continuous landscapes need different properties.
+
+<a id="reading-example-random-sampling-lmx-3"></a>
+
+### Four Sobol points
+
+seed is zero, point holds two floats, and expected stores checked coordinates.
+
+```lmx
+i :int 0
+while: i < 4
+    random\lmx_sobol_i4_sobol(2 @seed @point[0])
+    Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
+    i := i + 1
+Standard\assert(seed = 4)
+```
+
+The points are (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75).
+
+Example and operations: [more\_science\_sobol\_square\_samples.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.lm3&lang=en#line-10) · [random\\lmx\_sobol\_i4\_sobol](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3328).
+
+<a id="reading-figure-6"></a>
+
+![Four Sobol points](images/random-sampling-6.en.svg)
+
+The points are (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75).
 
 <a id="reading-navigation-bottom"></a>
 
@@ -1279,6 +1378,10 @@ Sources, translations and rights
 <a id="reading-source-2"></a>
 
 2. Pseudorandom number generator — [their speed in number generation and their reproducibility…](https://en.wikipedia.org/w/index.php?title=Pseudorandom_number_generator&oldid=1383937854#mw-content-text).
+
+<a id="reading-source-3"></a>
+
+3. PCG: bounded random values — [Generates a uniformly distributed 32-bit unsigned integer less…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
 
 <details>
 <summary>Related materials (609)</summary>
@@ -1897,5 +2000,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Pseudorandom number generator — contributors and revision history](https://en.wikipedia.org/wiki/Pseudorandom_number_generator?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+M. E. O’Neill: [PCG: bounded random values](https://www.pcg-random.org/using-pcg-c-basic.html). [Source terms](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

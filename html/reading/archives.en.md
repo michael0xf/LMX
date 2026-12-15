@@ -180,6 +180,8 @@ An archive combines entries with names and metadata. Compression reduces their r
 
 Packaging files and [compression](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content) are distinct: an archive can exist without compression.
 
+<a id="reading-figure-1"></a>
+
 ![One archive holds many parts](images/archives-1.en.svg)
 
 Names and metadata preserve the roles of individual entries.
@@ -200,6 +202,8 @@ During extraction, an entry name becomes a filesystem path. Check it before crea
 <a id="reading-connection-files-paths"></a>
 
 An extracted entry name becomes a [filesystem path](../read.html?doc=html/reading/files-paths.en.md&lang=en#reading-content), interpreted relative to the chosen destination.
+
+<a id="reading-figure-2"></a>
 
 ![Validate a path before writing](images/archives-2.en.svg)
 
@@ -222,9 +226,86 @@ An entry listing can expose omissions before extraction. Checksums detect certai
 
 A [checksum](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-content) can reveal entry corruption without proving that an archive came from a trusted author.
 
+<a id="reading-figure-3"></a>
+
 ![Compare archive contents with what must be restored](images/archives-3.en.svg)
 
 Three parts are required, but the archive listing contains only two. This comparison exposes an omission before extraction; a restoration trial then checks whether the stored parts can actually be recovered.
+
+## Tar is sequential; ZIP carries its own index
+
+Tar places file headers and contents sequentially, traditionally in 512-byte blocks. ZIP stores individual members and a central directory used to navigate the archive. Both can hold many files, while packaging and compression remain distinct operations. A tiny tar member can occupy far more than its payload because of its header, padding and end blocks. [microtar](https://github.com/rxi/microtar#basic-usage).
+
+<a id="reading-quote-3"></a>
+
+> The library consists of microtar.c and microtar.h.
+
+[The library consists of microtar.c and microtar.h…](https://github.com/rxi/microtar#basic-usage).
+
+
+<a id="reading-example-archives-member"></a>
+
+### Declare a file inside tar
+
+tar is an open microtar write handle; name is the C string moon.txt. The payload will contain the five bytes hello.
+
+```lmx
+archive\microtar\mtar_write_file_header(tar name 5)
+```
+
+The header records the name and payload length. The number 5 describes file contents, not the complete archive size.
+
+Example and operations: [archive\\microtar\\mtar\_write\_file\_header](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8257).
+
+<a id="reading-figure-4"></a>
+
+![The header promises five bytes of hello](images/archives-4.en.svg)
+
+The content length excludes the archive header.
+
+<a id="reading-example-archives-payload"></a>
+
+### Write the promised bytes
+
+The preceding header was written successfully; payload points to the five bytes hello.
+
+```lmx
+archive\microtar\mtar_write_data(tar payload 5)
+```
+
+On success the declared contents have been written. Tar pads the entry to a block boundary; padding is not part of the extracted hello.
+
+Example and operations: [archive\\microtar\\mtar\_write\_data](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8255).
+
+<a id="reading-figure-5"></a>
+
+![Five bytes occupy part of a tar block](images/archives-5.en.svg)
+
+Padding fills the block; extraction returns only the five payload bytes.
+
+## Extraction turns metadata into actions
+
+A member name becomes a filesystem path during extraction. An extractor therefore defines a root directory, permitted names, link handling and total-output limits. A checksum concerns byte integrity rather than permission to write anywhere. Reading members individually without extraction can keep memory use bounded and make a particular entry’s failure easier to explain.
+
+<a id="reading-example-archives-finish"></a>
+
+### Mark the end of the archive
+
+All tar members have been written successfully; no further files will be added.
+
+```lmx
+archive\microtar\mtar_finalize(tar)
+```
+
+Finalize appends end blocks. Check the result, then close the handle separately; marking the archive end and releasing the resource are different steps.
+
+Example and operations: [archive\\microtar\\mtar\_finalize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8246).
+
+<a id="reading-figure-6"></a>
+
+![Entries, then the end marker and close](images/archives-6.en.svg)
+
+Finalize and close do not replace checking preceding writes.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -494,6 +575,10 @@ Sources, translations and rights
 
 2. ZIP (file format) — [A directory is placed at the end of…](https://en.wikipedia.org/wiki/ZIP_(file_format)#:~:text=A%20directory%20is%20placed%20at%20the%20end%20of%20a%20ZIP%20file.).
 
+<a id="reading-source-3"></a>
+
+3. microtar — Usage — [The library consists of microtar.c and microtar.h…](https://github.com/rxi/microtar#basic-usage).
+
 <details>
 <summary>Related materials (158)</summary>
 
@@ -660,5 +745,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [ZIP (file format) — contributors and revision history](https://en.wikipedia.org/wiki/ZIP_(file_format)?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+rxi and microtar contributors: [microtar — Usage](https://github.com/rxi/microtar). [Source terms](https://github.com/rxi/microtar/blob/master/LICENSE).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

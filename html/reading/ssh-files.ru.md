@@ -265,6 +265,8 @@ SSH связывает сервер с host key — ключом, по кото�
 
 До защищённого обмена нужен транспортный канал; его поведение разбирается в теме [sockets](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-content).
 
+<a id="reading-figure-1"></a>
+
 ![Ключ нужно связать с нужным именем](images/ssh-files-1.ru.svg)
 
 SSH host keys и TLS certificates используют разные trust mechanisms; проверка собеседника нужна в обоих случаях.
@@ -279,6 +281,8 @@ SSH host keys и TLS certificates используют разные trust mechan
 ## Защита канала и права пользователя
 
 После установления защищённого соединения остаётся authentication — подтверждение личности пользователя — и authorization, проверка разрешений на конкретные действия. Право подключиться не обязательно даёт право читать любой файл или запускать любую команду. В SSH несколько channels, отдельных логических потоков обмена, могут использовать одно соединение. Отмена одного действия и закрытие всего transport поэтому не обязаны быть одной операцией.
+
+<a id="reading-figure-3"></a>
 
 ![Один transport может нести несколько channels](images/ssh-files-3.ru.svg)
 
@@ -295,9 +299,86 @@ SSH host keys и TLS certificates используют разные trust mechan
 
 SFTP задаёт операции над удалёнными файлами поверх SSH. Это отдельный protocol, а не просто FTP внутри encryption. При передаче важны partial writes, права, временные файлы и завершение операции. Защищённый канал сохраняет конфиденциальность и целостность обмена в рамках protocol, но не делает усечённый файл полным и не решает конфликт двух записывающих клиентов.
 
+<a id="reading-figure-2"></a>
+
 ![SFTP добавляет операции над файлами](images/ssh-files-2.ru.svg)
 
 Надёжность итогового файла требует правил передачи и завершения поверх защищённого transport.
+
+## SSH identity и TLS certificate — разные договоры
+
+SSH обычно проверяет server через host key, key конкретного узла, и согласованное правило доверия ему. TLS часто использует X.509 certificates, документы, связывающие public key с identity через цепочку доверия. Оба protocol могут защищать channel, но их форматы, проверки и API не взаимозаменяемы. Отдельно проверяется право пользователя на выбранный файл: защищённый channel не предоставляет это право автоматически.
+
+<a id="reading-quote-3"></a>
+
+> При необходимости блокировки возвращается LIBSSH2_ERROR_EAGAIN.
+
+перевод [При необходимости блокировки возвращается LIBSSH2\_ERROR\_EAGAIN…](https://libssh2.org/libssh2_sftp_read.html#:~:text=It%20returns%20LIBSSH2_ERROR_EAGAIN%20when%20it%20would%20otherwise%20block.).
+
+
+<a id="reading-example-ssh-files-read"></a>
+
+### Прочитать до 1024 bytes
+
+handle — открытый SFTP file после проверки SSH peer и authentication; buffer вмещает 1024 writable bytes.
+
+```lmx
+net\ssh\libssh2\sftp_read(handle buffer 1024)
+```
+
+Положительный result — фактическое число bytes; ноль — конец файла. LIBSSH2_ERROR_EAGAIN означает, что нужно дождаться readiness и повторить согласно API.
+
+Пример и операции: [net\\ssh\\libssh2\\sftp\_read](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31648).
+
+<a id="reading-figure-4"></a>
+
+![Вместимость не равна длине read](images/ssh-files-4.ru.svg)
+
+300 — условный успешный short read; оставшаяся capacity не является полученными data.
+
+<a id="reading-example-ssh-files-write"></a>
+
+### Передать следующий кусок файла
+
+handle открыт для записи; data содержит size bytes. Это уже согласованная часть file-transfer protocol.
+
+```lmx
+net\ssh\libssh2\sftp_write(handle data size)
+```
+
+Положительный result может быть меньше size. Продолжение учитывает принятый префикс; buffer сохраняют на весь срок, требуемый API при незавершённом write.
+
+Пример и операции: [net\\ssh\\libssh2\\sftp\_write](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31660).
+
+<a id="reading-figure-5"></a>
+
+![Продолжение начинается после принятого префикса](images/ssh-files-5.ru.svg)
+
+Числа иллюстративны; приложение использует фактический return value.
+
+## SFTP — последовательность operations, не один send
+
+SFTP, SSH File Transfer Protocol, предлагает file operations внутри SSH channel; SCP — иной способ копирования файлов через SSH. Для SFTP read и write могут завершить только часть requested bytes. Nonblocking operation возвращает управление, когда дальнейшая работа пока невозможна, и требует продолжения при readiness. Ошибка close тоже важна: она относится к завершению remote operation, а не просто к освобождению локальной переменной. [libssh2 SFTP read](https://libssh2.org/libssh2_sftp_read.html).
+
+<a id="reading-example-ssh-files-close"></a>
+
+### Подтвердить закрытие remote handle
+
+Все transfers закончены; handle больше не должен принимать новую работу.
+
+```lmx
+net\ssh\libssh2\sftp_close_handle(handle)
+```
+
+Проверяют result: nonblocking close тоже может потребовать продолжения после EAGAIN. Только завершённое закрытие освобождает этот этап protocol.
+
+Пример и операции: [net\\ssh\\libssh2\\sftp\_close\_handle](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31637).
+
+<a id="reading-figure-6"></a>
+
+![Закрытие тоже может ждать readiness](images/ssh-files-6.ru.svg)
+
+Прочие errors обрабатываются отдельно; EAGAIN не равен успеху.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -2083,6 +2164,10 @@ SFTP задаёт операции над удалёнными файлами п
 
 2. SSH — перевод [SSH был разработан для Unix-like operating systems как…](https://en.wikipedia.org/wiki/Secure_Shell#:~:text=SSH%20was%20designed%20for%20Unix-like%20operating%20systems).
 
+<a id="reading-source-3"></a>
+
+3. libssh2 — libssh2\_sftp\_read — перевод [При необходимости блокировки возвращается LIBSSH2\_ERROR\_EAGAIN…](https://libssh2.org/libssh2_sftp_read.html#:~:text=It%20returns%20LIBSSH2_ERROR_EAGAIN%20when%20it%20would%20otherwise%20block.).
+
 <details>
 <summary>Связанные материалы (243)</summary>
 
@@ -2334,5 +2419,7 @@ SFTP задаёт операции над удалёнными файлами п
 
 
 Wikipedia contributors: [SSH — авторы и история изменений](https://en.wikipedia.org/wiki/Secure_Shell?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+libssh2 contributors: [libssh2 — libssh2\_sftp\_read](https://libssh2.org/libssh2_sftp_read.html). [Условия источника](https://libssh2.org/license.html).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

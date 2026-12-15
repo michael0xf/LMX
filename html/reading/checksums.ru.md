@@ -165,6 +165,8 @@
 
 Checksum вычисляет небольшое значение из всей последовательности bytes. Отправитель передаёт его вместе с данными, получатель рассчитывает заново. Разные результаты означают, что данные или сама checksum изменились. Одинаковые результаты дают ограниченную уверенность: коротких значений меньше, чем возможных длинных сообщений, поэтому совпадения разных входов неизбежны.
 
+<a id="reading-figure-1"></a>
+
 ![Обе стороны считают независимо](images/checksums-1.ru.svg)
 
 Несовпадение обнаруживает проблему; совпадение не является доказательством отсутствия любой возможной ошибки.
@@ -188,6 +190,8 @@ Checksum вычисляет небольшое значение из всей п
 
 В [barcode](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-content) проверочные данные помогают обнаружить ошибки считывания отдельных элементов изображения.
 
+<a id="reading-figure-2"></a>
+
 ![Один изменённый bit может изменить результат](images/checksums-2.ru.svg)
 
 Показан обнаруживаемый пример повреждения, а не обещание различить любые два сообщения.
@@ -207,9 +211,86 @@ Checksum вычисляет небольшое значение из всей п
 
 Для защиты от намеренной подмены нужен другой договор: [authentication](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-content) связывает проверку с секретом или доверенным ключом.
 
+<a id="reading-figure-3"></a>
+
 ![Похожая проверка не означает одинаковую гарантию](images/checksums-3.ru.svg)
 
 Checksum не требует secret key и сам по себе не устанавливает отправителя. MAC проверяется относительно shared key: это другое требование, даже если обе проверки представлены короткими блоками bytes.
+
+## Incremental checksum продолжает тот же поток
+
+Incremental calculation сохраняет промежуточный checksum и добавляет новые bytes в исходном порядке. Так можно проверять большой файл небольшими buffers. Алгоритм требует своего initial value; число, подходящее CRC-32, не обязано подходить Adler-32. При сравнении результатов фиксируют algorithm, его parameters и точную последовательность bytes, включая line endings и наличие headers. [zlib checksums](https://zlib.net/manual.html#Checksum).
+
+<a id="reading-quote-3"></a>
+
+> Объединить два значения CRC-32 в одно.
+
+перевод [Объединить два значения CRC-32 в одно…](https://zlib.net/manual.html#Checksum).
+
+
+<a id="reading-example-checksums-adler"></a>
+
+### Начать Adler-32
+
+data содержит bytes MOON, size = 4. Для нового Adler-32 берётся initial value 1.
+
+```lmx
+archive\zlib\adler32(1 data 4)
+```
+
+Результат — checksum этих четырёх bytes. Продолжение получает этот результат как первый аргумент и следующие bytes как второй.
+
+Пример и операции: [archive\\zlib\\adler32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13380).
+
+<a id="reading-figure-4"></a>
+
+![У Adler-32 своё начальное состояние](images/checksums-4.ru.svg)
+
+Дальнейший chunk продолжает уже полученное состояние.
+
+<a id="reading-example-checksums-crc"></a>
+
+### Начать CRC-32
+
+data содержит те же четыре bytes MOON. Для нового zlib CRC-32 initial value равен 0.
+
+```lmx
+archive\zlib\crc32(0 data 4)
+```
+
+Здесь initial value отличается от Adler-32. Algorithm и параметры — часть checksum contract; одинаковая длина результата не делает algorithms взаимозаменяемыми.
+
+Пример и операции: [archive\\zlib\\crc32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13390).
+
+<a id="reading-figure-5"></a>
+
+![Один input, два algorithm contracts](images/checksums-5.ru.svg)
+
+Различие initial values видно даже до первого byte input.
+
+## Объединение использует длину, а не угадывает её
+
+Combine operation вычисляет checksum объединённого сообщения по checksums частей и дополнительной информации. Для zlib CRC-32 требуется длина второй части: она определяет сдвиг вклада первой. Это удобно при обработке независимых chunks. Но checksum по-прежнему служит обнаружению случайных повреждений. Подтверждение отправителя требует secret-key authentication, проверки с секретным key, о которой короткое контрольное число ничего не говорит.
+
+<a id="reading-example-checksums-combine"></a>
+
+### Собрать checksum из двух частей
+
+first_crc — CRC-32 bytes MO; second_crc — CRC-32 bytes ON. Вторая часть имеет длину 2.
+
+```lmx
+archive\zlib\crc32_combine(first_crc second_crc 2)
+```
+
+Итог равен CRC-32 последовательности MOON. Нужны порядок частей и длина второй: простое XOR двух checksums не выполняет эту задачу.
+
+Пример и операции: [archive\\zlib\\crc32\_combine](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13391).
+
+<a id="reading-figure-6"></a>
+
+![MO + ON = MOON](images/checksums-6.ru.svg)
+
+Combine получает длину второй части вместе с двумя checksums.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -582,6 +663,10 @@ Checksum не требует secret key и сам по себе не устан�
 
 2. Adler-32 — перевод [Adler-32 checksum получают вычислением двух 16-bit checksums A…](https://en.wikipedia.org/wiki/Adler-32#:~:text=An%20Adler-32%20checksum%20is%20obtained%20by%20calculating%20two).
 
+<a id="reading-source-3"></a>
+
+3. zlib manual — Checksum Functions — перевод [Объединить два значения CRC-32 в одно…](https://zlib.net/manual.html#Checksum).
+
 <details>
 <summary>Связанные материалы (147)</summary>
 
@@ -737,5 +822,7 @@ Checksum не требует secret key и сам по себе не устан�
 
 
 Wikipedia contributors: [Adler-32 — авторы и история изменений](https://en.wikipedia.org/wiki/Adler-32?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Jean-loup Gailly, Mark Adler and zlib contributors: [zlib manual — Checksum Functions](https://zlib.net/manual.html). [Условия источника](https://zlib.net/manual.html#Checksum).
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

@@ -26,6 +26,8 @@ A draft should remain readable both in an editor and on its finished page. Markd
 
 Headings divide a text into meaningful parts, lists collect parallel items, and links connect documents. These marks are converted into a representation a site can display. A good source exposes the reasoning without requiring rendering first. Heading levels should reflect the topic hierarchy rather than merely the desired size of the letters.
 
+<a id="reading-figure-1"></a>
+
 ![One source, a finished page](images/markdown-1.en.svg)
 
 Structural marks become a displayable document structure.
@@ -46,6 +48,8 @@ Tables, notes and special blocks are not supported identically everywhere. Check
 <a id="reading-connection-html-dom"></a>
 
 After Markdown conversion, the browser works with [HTML and the DOM](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content), not the original asterisks and indentation.
+
+<a id="reading-figure-3"></a>
 
 ![One source can render differently](images/markdown-3.en.svg)
 
@@ -68,9 +72,86 @@ A link that describes its subject helps readers choose a next step more effectiv
 
 Printing adds another transformation: [PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content) fixes the document's arrangement on pages.
 
+<a id="reading-figure-2"></a>
+
 ![Several paths to one explanation](images/markdown-2.en.svg)
 
 A shared article avoids copying the explanation; explicit return links preserve the reader’s context.
+
+## The same marks change role with context
+
+Inline parsing recognizes emphasis, links and code spans within a text block. Block parsing first identifies headings, lists, paragraphs and code blocks. Backticks can therefore turn asterisks into literal content. This sequence explains more than symbol-replacement tricks: structure comes first, followed by the marks’ roles within it. When changing dialects, check representative fragments, particularly lists and embedded HTML. [CommonMark](https://spec.commonmark.org/0.31.2/#characters-and-lines).
+
+<a id="reading-quote-3"></a>
+
+> Any sequence of characters is a valid CommonMark document.
+
+[Any sequence of characters is a valid CommonMark…](https://spec.commonmark.org/0.31.2/#characters-and-lines).
+
+
+<a id="reading-example-markdown-emphasis"></a>
+
+### Render emphasis
+
+source contains the six bytes *moon*; output_callback receives output chunks, and userdata is its live context.
+
+```lmx
+document\markup\md4c\md_html(source 6 output_callback userdata 0 0)
+```
+
+MD4C emits HTML with em inside a paragraph. Output may arrive in multiple chunks; the callback uses their lengths rather than assuming one NUL-terminated string.
+
+Example and operations: [document\\markup\\md4c\\md\_html](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68141).
+
+<a id="reading-figure-4"></a>
+
+![Asterisks become emphasis](images/markdown-4.en.svg)
+
+The reader sees emphasized moon rather than the delimiters.
+
+<a id="reading-example-markdown-literal"></a>
+
+### Display asterisks literally
+
+source contains the eight bytes `*moon*`, including two backticks; callback and userdata are configured as above.
+
+```lmx
+document\markup\md4c\md_html(source 8 output_callback userdata 0 0)
+```
+
+Now *moon* belongs to a code span, an inline-code fragment. Its asterisks remain visible instead of marking emphasis.
+
+Example and operations: [document\\markup\\md4c\\md\_html](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68141).
+
+<a id="reading-figure-5"></a>
+
+![Backticks preserve the asterisks](images/markdown-5.en.svg)
+
+A code span changes the role of the marks inside it.
+
+## One Markdown source can feed different tools
+
+A renderer converts parsed structure to HTML or another format. The same parser can instead collect a navigation tree, headings and nested sections, or inspect links. There is no need to emit HTML only to parse it again for that information. Reproducible documents fix the dialect, parser options and heading-anchor rules because those rules determine whether internal links survive the next build.
+
+<a id="reading-example-markdown-events"></a>
+
+### Parse structure without rendering HTML
+
+source contains Markdown and source_size is its length. parser is an MD_PARSER with block, span and text callbacks; userdata holds traversal state.
+
+```lmx
+document\markup\md4c\md_parse(source source_size parser userdata)
+```
+
+This can collect headings without extracting them from HTML with a regex. Parser events describe structure; the application chooses what result to build.
+
+Example and operations: [document\\markup\\md4c\\md\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68142).
+
+<a id="reading-figure-6"></a>
+
+![One structure, two results](images/markdown-6.en.svg)
+
+Callbacks let an application choose the result without intermediate HTML.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -90,6 +171,10 @@ Sources, translations and rights
 
 2. Markdown — [many Markdown implementations appeared…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
 
+<a id="reading-source-3"></a>
+
+3. CommonMark 0.31.2 — Characters and lines — [Any sequence of characters is a valid CommonMark…](https://spec.commonmark.org/0.31.2/#characters-and-lines).
+
 <details>
 <summary>Related materials (8)</summary>
 
@@ -106,5 +191,7 @@ Sources, translations and rights
 
 
 Wikipedia contributors: [Markdown — contributors and revision history](https://en.wikipedia.org/wiki/Markdown?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+John MacFarlane and CommonMark contributors: [CommonMark 0.31.2 — Characters and lines](https://spec.commonmark.org/0.31.2/). [Source terms](https://creativecommons.org/licenses/by-sa/4.0/).
 
 This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -2568,24 +2568,21 @@ Binding:
                     return: 0
                 base := Names\arena_bytes_count\intern(arena (cast: (@char) head\storage) + plain_ats length(head) - plain_ats)
             if: Printer\arena_name\composite(arena head) != 0
-                parts :@@ (cast: (@@) head\storage)
-                i :size_t 0U
-                word :@KernelLmx 0
-                while: i < length(head)
-                    part_kind :int Printer\arena_place\field(arena parts + i)
-                    if: part_kind = Printer\field\square
-                        i := i + 1U
-                        continue
-                    if: part_kind != Printer\field\atom || word != 0
-                        return: 0
-                    word := Names\arena_slot\lookup(arena parts + i)
-                    i := i + 1U
-                if: word = 0
+                # a square head: the word after its last square, the terminal read as the Builder reads it (SquareParts); any other shape decides nothing
+                slots :@@ (cast: (@@) head\storage)
+                last :size_t (length(head) - 1U)
+                if: Printer\arena_place\field(arena @slots[last]) = Printer\field\group
                     return: 0
-                part_ats :size_t Builder\word\ats(word)
-                if: part_ats >= length(word)
+                if: Builder\arena_slot_to_size_t\type_square(arena @slots[last]) = 0U
                     return: 0
-                base := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) + part_ats length(word) - part_ats)
+                tail :@KernelLmx 0
+                tail_status :int SquareParts\arena_square_output_to_int\base(arena, (cast: (@KernelLmx) slots[last]), @tail)
+                if: tail_status != 0 || tail = 0
+                    return: 0
+                tail_ats :size_t Builder\word\ats(tail)
+                if: tail_ats >= length(tail)
+                    return: 0
+                base := Names\arena_bytes_count\intern(arena (cast: (@char) tail\storage) + tail_ats length(tail) - tail_ats)
             if: base = 0
                 return: -1
             if: Builder\arena_word\base(arena base) != 0

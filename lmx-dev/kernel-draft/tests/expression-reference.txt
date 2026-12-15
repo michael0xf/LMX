@@ -3409,7 +3409,7 @@ list head
   (* b 2)
 list frame [a][b * 2]int
   z
-== head_extent_none 621 21
+== head_extent_none 621 50
 probe:
     a :int 1
     b :int 2
@@ -3454,8 +3454,11 @@ probe:
     run:
         []int: z
 list code
-  z :[]int
-== head_extent_unwritten 624 56
+  []int:
+list head
+list frame []int
+  z
+== head_extent_unwritten 624 61
 probe:
     a :int 1
     b :int 2
@@ -3500,11 +3503,11 @@ probe:
     run:
         z :[]@int p
 list code
-  []@int:
-list head
-list frame []@int
-  z
+  z :[]@int p
+list frame z
+  :[]@int
   p
+list head
 == head_extent_unwritten_then_written 627 76
 probe:
     a :int 1
@@ -5671,7 +5674,7 @@ probe:
     run:
         .(2) Plain()
 refused E10 1 2 0
-== declaration_prefix_initializer 622 48
+== declaration_prefix_initializer 622 55
 probe:
     a :int 1
     b :int 2
@@ -5716,11 +5719,11 @@ probe:
     run:
         z :int -a
 list code
-  int:
-list frame int
-  z
+  z :int - a
+list frame z
+  :int
   (pre - a)
-== declaration_deref_initializer 622 48
+== declaration_deref_initializer 622 55
 probe:
     a :int 1
     b :int 2
@@ -5765,11 +5768,11 @@ probe:
     run:
         z :int \p
 list code
-  int:
-list frame int
-  z
+  z :int \ p
+list frame z
+  :int
   (pre \ p)
-== declaration_sum_initializer 625 46
+== declaration_sum_initializer 625 55
 probe:
     a :int 1
     b :int 2
@@ -5814,9 +5817,9 @@ probe:
     run:
         z :int a + b
 list code
-  int:
-list frame int
-  z
+  z :int a + b
+list frame z
+  :int
   (+ a b)
 == refuse_declaration_two_initializers 623 19
 probe:
@@ -7875,18 +7878,27 @@ probe:
         y :int a b
         return: y
 refused E17 0 3 0
-== group_items_grouped 80 12
+== group_items_grouped 80 93
 probe:
     return: int
     run:
         int: a b c := 1 + 2 d
         return: 0
-PLACEHOLDER
-== group_left_side_refused 87 12
+list code
+  int:
+  return:
+list frame int
+  a
+  b
+  (:= c (+ 1 2))
+  d
+list frame return
+  0
+== group_left_side_refused 87 20
 probe:
     b :int 1
     return: int
     run:
         int: a + b := 1
         return: 0
-PLACEHOLDER
+refused E17 0 2 0 3

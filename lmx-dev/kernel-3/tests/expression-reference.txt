@@ -7851,3 +7851,27 @@ list code
   (\ Single take:)
 list frame take
   0 => value
+== cell_grouped 88 97
+probe:
+    a :int 1
+    return: int
+    run:
+        y :int a + 1 * 2
+        return: y
+list code
+  y :int a + 1 * 2
+  return:
+list frame y
+  :int
+  (+ a (* 1 2))
+list frame return
+  y
+== cell_two_values 95 18
+probe:
+    a :int 1
+    b :int 2
+    return: int
+    run:
+        y :int a b
+        return: y
+refused E17 0 3 0

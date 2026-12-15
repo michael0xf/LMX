@@ -37,6 +37,8 @@ Printer:
         disabled_mark :int 11
         depth :int 12
         frame :int 13
+        # a single declaration the Builder left as ONE cell: the shared reader says it (Builder\arena_place_declared_to_ref_lmx); it is no call
+        declaration :int 14
     ---
     arena_structure:
         arena :@KernelArena
@@ -234,7 +236,7 @@ Printer:
             else:
                 Printer\state_column\newline(state column)
             state\closed := 0
-            if: kind = Printer\field\frame || kind = Printer\field\record
+            if: kind = Printer\field\frame || kind = Printer\field\record || kind = Printer\field\declaration
                 ending()
                 return
             Printer\state_list_at_column_flags\field(state list at column 0)
@@ -254,7 +256,7 @@ Printer:
             ---
             kind :int Printer\arena_place\field(arena slots + at)
             # a single declaration the Builder left as ONE cell is written as it was read: the name, the head with its colon, what follows it
-            if: kind = Printer\field\frame && Builder\arena_place_declared_to_ref_lmx\head(arena slots + at 0) != 0
+            if: kind = Printer\field\declaration
                 ended :int 2
                 if: mark != 0
                     ended := 1
@@ -337,7 +339,7 @@ Printer:
                 if: (colon != 0 || kind = Printer\field\record) && Printer\arena_list_at\following(arena list at) < length(list)
                     Printer\state_word\write(state ";")
                 return
-            if: kind = Printer\field\frame && Builder\arena_place_declared_to_ref_lmx\head(arena place 0) != 0
+            if: kind = Printer\field\declaration
                 ended :int 0
                 if: Printer\arena_list_at\following(arena list at) < length(list)
                     ended := 1
@@ -1081,6 +1083,9 @@ Printer:
                 return: Printer\field\record
             if: name = 0
                 return: Printer\field\group
+            # a Structure named by the variable it declares, whose first cell is the head of its TYPE, is a declaration and no call, whatever its name is
+            if: Builder\arena_place_declared_to_ref_lmx\head(arena place 0) != 0
+                return: Printer\field\declaration
             if: Printer\arena_name\composite(arena name) != 0
                 return: Printer\field\frame
             bytes :@char (cast: (@char) name\storage)
@@ -1198,7 +1203,7 @@ Printer:
             i :size_t 0U
             while: i < length(list)
                 kind :int Printer\arena_place\field(arena slots + i)
-                if: kind = Printer\field\frame || kind = Printer\field\record || kind = Printer\field\comment
+                if: kind = Printer\field\frame || kind = Printer\field\record || kind = Printer\field\declaration || kind = Printer\field\comment
                     return: 1
                 i := i + 1U
             return: 0

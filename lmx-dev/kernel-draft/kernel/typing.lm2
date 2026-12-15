@@ -53,8 +53,12 @@ Typing:
             number :size_t 1U
             while: number <= walk\node_count
                 made :@ExpressionNode (walk\nodes + (number - 1U))
-                if: made\form = Expression\forms\operand && Printer\arena_place\field(arena made\slot) = Printer\field\frame
+                if: made\form = Expression\forms\operand && (Printer\arena_place\field(arena made\slot) = Printer\field\frame || Printer\arena_place\field(arena made\slot) = Printer\field\declaration)
                     head :@KernelLmx Names\arena_slot\lookup(arena made\slot)
+                    # the head of the TYPE of a declaration of ONE cell is the head of its first cell, the colon taken off, by the shared reader
+                    if: Printer\arena_place\field(arena made\slot) = Printer\field\declaration
+                        spelled_name :@KernelLmx 0
+                        head := Builder\arena_place_declared_to_ref_lmx\head(arena made\slot @spelled_name)
                     if: head != 0 && Printer\arena_name\composite(arena head) != 0 && Typing\arena_lmx_value_to_int\refused(arena head found) != 0
                         rule :@char "E18"
                         if: found\rule != 0
@@ -151,7 +155,7 @@ Typing:
                 if: row\squared = 1 || row\squared = 2
                     return: 0U
                 return: none
-            if: field != Printer\field\frame
+            if: field != Printer\field\frame && field != Printer\field\declaration
                 return: none
             head :@KernelLmx Names\arena_slot\lookup(arena opener\slot)
             if: head = 0
@@ -164,7 +168,8 @@ Typing:
                 return: none
             if: row\class = Binding\classes\typed && Printer\arena_name_word\equals(arena head "cast") != 0
                 return: 1U
-            if: row\class = Binding\classes\declaring
+            # the first field of the list of a declaration is its NAME, or, for a declaration of ONE cell, the head of its TYPE: the value is from the second
+            if: row\class = Binding\classes\declaring || row\class = Binding\classes\declared
                 return: 1U
             if: row\class = Binding\classes\plain
                 if: Printer\arena_name_word\equals(arena head "length") != 0
@@ -235,7 +240,7 @@ Typing:
                 return: framed()
             if: field = Printer\field\square
                 return: squared()
-            if: field = Printer\field\record
+            if: field = Printer\field\record || field = Printer\field\declaration
                 made\sort := Expression\sorts\value
                 return: Typing\walk_made_slot_container_to_int\declared(walk made made\slot 0)
             return: 0
@@ -631,9 +636,15 @@ Typing:
                     written := (cast: (@KernelLmx) (fields\target)@)
                 made\type := written
                 return: 0
-            if: field != Printer\field\frame
-                return: 0
-            head :@KernelLmx Names\arena_slot\lookup(arena slot)
+            head :@KernelLmx 0
+            if: field = Printer\field\declaration
+                # the TYPE of a declaration of ONE cell is the head of its first cell, the colon taken off, by the shared reader; the name of the cell is the variable's
+                spelled_name :@KernelLmx 0
+                head := Builder\arena_place_declared_to_ref_lmx\head(arena slot @spelled_name)
+            else:
+                if: field != Printer\field\frame
+                    return: 0
+                head := Names\arena_slot\lookup(arena slot)
             if: head = 0
                 return: 0
             int:
@@ -799,12 +810,12 @@ Typing:
             if: owner = 0U || row\operation != 0 || walk\lists[index]\count = 0U
                 return: 0
             opener :@ExpressionNode (walk\nodes + (owner - 1U))
-            if: Printer\arena_place\field(arena opener\slot) != Printer\field\frame
+            if: Printer\arena_place\field(arena opener\slot) != Printer\field\frame && Printer\arena_place\field(arena opener\slot) != Printer\field\declaration
                 return: 0
             head :@KernelLmx Names\arena_slot\lookup(arena opener\slot)
             if: head = 0
                 return: 0
-            if: row\class = Binding\classes\declaring && walk\lists[index]\count >= 2U
+            if: (row\class = Binding\classes\declaring || row\class = Binding\classes\declared) && walk\lists[index]\count >= 2U
                 return: Typing\walk_into_size_t_to_int\taken(walk opener walk\roots[walk\lists[index]\first + 1U])
             if: row\class = Binding\classes\plain && row\coded != 0 && Printer\arena_name_word\equals(arena head "return") != 0
                 return: returned()

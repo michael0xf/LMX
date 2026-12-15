@@ -1,4 +1,4 @@
-== m01 0 144 29
+== m01 0 144 45
 Rec:
     q :int 0
 probe:
@@ -10,9 +10,11 @@ probe:
     return: int
     run:
         [2]@(n)int: v
-name [2]@(n0)int
-fields 1: n
-== m02 0 140 25
+name [2]@(n)int
+head same 1
+bound 1
+reread 1
+== m02 0 140 41
 Rec:
     q :int 0
 probe:
@@ -24,9 +26,11 @@ probe:
     return: int
     run:
         [n]int: v
-name [n0]int
-fields 1: n
-== m03 0 141 26
+name [n]int
+head same 1
+bound 1
+reread 1
+== m03 0 141 42
 Rec:
     q :int 0
 probe:
@@ -38,9 +42,11 @@ probe:
     return: int
     run:
         [n]@int: v
-name [n0]@int
-fields 1: n
-== m04 0 144 33
+name [n]@int
+head same 1
+bound 1
+reread 1
+== m04 0 144 45
 Rec:
     q :int 0
 probe:
@@ -52,9 +58,11 @@ probe:
     return: int
     run:
         [n]@(a)int: v
-name [n0]@(n1)int
-fields 2: n, a
-== m05 0 144 33
+name [n]@(a)int
+head same 1
+bound 2
+reread 1
+== m05 0 144 45
 Rec:
     q :int 0
 probe:
@@ -66,9 +74,11 @@ probe:
     return: int
     run:
         [n]@[b]int: v
-name [n0]@[n1]int
-fields 2: n, b
-== m06 0 146 35
+name [n]@[b]int
+head same 1
+bound 2
+reread 1
+== m06 0 146 47
 Rec:
     q :int 0
 probe:
@@ -80,9 +90,11 @@ probe:
     return: int
     run:
         @(a)[](b)int: v
-name @(n0)[](n1)int
-fields 2: a, b
-== m07 0 143 28
+name @(a)[](b)int
+head same 1
+bound 2
+reread 1
+== m07 0 143 44
 Rec:
     q :int 0
 probe:
@@ -94,9 +106,11 @@ probe:
     return: int
     run:
         [5][n]int: v
-name [5][n0]int
-fields 1: n
-== m08 0 144 29
+name [5][n]int
+head same 1
+bound 1
+reread 1
+== m08 0 144 45
 Rec:
     q :int 0
 probe:
@@ -108,9 +122,11 @@ probe:
     return: int
     run:
         [](arr)int: v
-name [](n0)int
-fields 1: arr
-== m09 0 142 27
+name [](arr)int
+head same 1
+bound 1
+reread 1
+== m09 0 142 43
 Rec:
     q :int 0
 probe:
@@ -122,8 +138,10 @@ probe:
     return: int
     run:
         [](n)int: v
-name [](n0)int
-fields 1: n
+name [](n)int
+head same 1
+bound 1
+reread 1
 == m10 0 144 10
 Rec:
     q :int 0
@@ -150,7 +168,7 @@ probe:
     run:
         c :[](2)@(3)
 internal [][]@@@
-== p1 2 166 9
+== p1 2 166 30
 Rec:
     q :int 0
 probe:
@@ -163,7 +181,8 @@ probe:
     run:
         [a]@(b)int: x
         [n]@(m)int: y
-one type
+different types
+same recipe 0
 == p2 2 157 16
 Rec:
     q :int 0
@@ -270,7 +289,7 @@ probe:
     run:
         x :[3][3]int
 internal [3][3]int
-== g1 3 140 36
+== g1 3 140 35
 Rec:
     q :int 0
 probe:
@@ -282,8 +301,8 @@ probe:
     return: int
     run:
         [n]int: v
-marker [n0]int: product 1 unknown 1
-== t1 4 142 29
+marker [n]int: product 1 unknown 1
+== t1 4 142 45
 Rec:
     q :int 0
 probe:
@@ -295,9 +314,11 @@ probe:
     return: int
     run:
         [](n)int: v
-name [](n0)int
-fields 1: arr
-== t2 5 144 33
+name [](arr)int
+head same 1
+bound 1
+reread 1
+== t2 5 144 45
 Rec:
     q :int 0
 probe:
@@ -309,5 +330,38 @@ probe:
     return: int
     run:
         [n]@(a)int: v
-name [n0]@(n1)int
-fields 2: b, a
+name [b]@(a)int
+head same 1
+bound 2
+reread 1
+== m12 0 144 45
+Rec:
+    q :int 0
+probe:
+    a :int 1
+    b :int 2
+    n :size_t 6U
+    m :int 7
+    [4]int: arr
+    return: int
+    run:
+        [a + 1]int: v
+name [a + 1]int
+head same 1
+bound 1
+reread 1
+== p4 2 158 30
+Rec:
+    q :int 0
+probe:
+    a :int 1
+    b :int 2
+    n :size_t 6U
+    m :int 7
+    [4]int: arr
+    return: int
+    run:
+        [n]int: x
+        [n]int: y
+different types
+same recipe 1

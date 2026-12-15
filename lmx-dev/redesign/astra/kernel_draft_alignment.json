@@ -1145,13 +1145,13 @@
       "target": "lmx-dev/kernel-draft/tests/s3a-machine-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/s3a-machine-reference.txt",
       "previousActiveSha256": "7b365dee70a4eaf64236f3957daed7c47dc5d51a1f34e353c56264e10e06228b",
-      "sha256": "7464ac4b237f054ac2a60450e56ae6d864394a2333a0ef39417f7e571d41379a"
+      "sha256": "8dec443913188be420dcaa1f1fa500070b3d614348cf0abed2e9c9cc5fff7b62"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/s3a_machine.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/s3a_machine.lm2",
       "previousActiveSha256": "0c794aba51a5d4026b563a8c17ecde7c900a4ef358e24e63b6545f518756180c",
-      "sha256": "e65eaede8009f6f59b74b5b2cc5ceabe61327cadfe7464121b27f504e77fde89"
+      "sha256": "a74c2e96ae5ac6cafa58cce5415994a899e25e1d9d230d6417f61cea94b4fc5f"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/static-reference.txt",
@@ -2428,13 +2428,13 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/s3a-machine-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/s3a-machine-reference.txt",
       "previousActiveSha256": "7b365dee70a4eaf64236f3957daed7c47dc5d51a1f34e353c56264e10e06228b",
-      "sha256": "7464ac4b237f054ac2a60450e56ae6d864394a2333a0ef39417f7e571d41379a"
+      "sha256": "8dec443913188be420dcaa1f1fa500070b3d614348cf0abed2e9c9cc5fff7b62"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/s3a_machine.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/s3a_machine.lm2",
       "previousActiveSha256": "cef5391471633b038f8e2999e012d70a016bb60160c0d53c263c605a151d4eb2",
-      "sha256": "e65eaede8009f6f59b74b5b2cc5ceabe61327cadfe7464121b27f504e77fde89"
+      "sha256": "a74c2e96ae5ac6cafa58cce5415994a899e25e1d9d230d6417f61cea94b4fc5f"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/static-reference.txt",
